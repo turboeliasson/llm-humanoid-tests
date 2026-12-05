@@ -69,18 +69,36 @@ The run ids say what they are, for example `20261115-201514-bare-carry-opus-1`.
 You need a Linux GPU machine for the simulator (I used RunPod: an RTX 4090 for test 1, any CPU box works for the
 MuJoCo plant in test 2) and something that can call the models.
 
-- Test 1: `pod/setup.sh` installs a pinned Isaac Lab. The H2 Plus + Sharpa asset is the one NVIDIA's Isaac Lab
-  demo uses. `controller/kin.py` needs `controller/model/h2plus_kinematics.json`, exported once from that asset.
+- Test 1: `pod/setup.sh` installs a pinned Isaac Lab, which loads the H2 Plus + Sharpa USD that NVIDIA's Isaac
+  Lab demo uses. `controller/model/` has the URDF, the hand meshes and `h2plus_kinematics.json` (exported once from
+  that asset) for `controller/kin.py`. `ref/` has the NVIDIA demo scripts the simulator setup was based on.
   The `offload` commands in `test1-arms-isaaclab/README.md` are a small private RunPod helper; plain SSH works.
-- Test 2: `plant/h2_build.py` builds the MuJoCo model from three public repos cloned into `vendor/`:
-  `unitree_rl_mjlab` (H2 body), `sharpa-urdf-usd-xml` (Wave hands) and `unitree_ros` (H2 Plus URDF, for the hand
-  mount). Then `plant/export_model.py` writes `model/kinematics.json` and `model/standing_qpos.npy`.
+- Test 2: `plant/h2_build.py` builds the MuJoCo model from the files in `vendor/`: the H2 body from Unitree's
+  `unitree_rl_mjlab`, the Wave hands from `sharpa-urdf-usd-xml` and the H2 Plus URDF from `unitree_ros` (for the
+  hand mount). `plant/export_model.py` writes `model/kinematics.json` and `model/standing_qpos.npy`, which are
+  included. The compiled `.mjb` scenes (about 100 MB each) are not; the build script makes them.
   `pod/setup.sh` and `pod/install.sh` set up the plant and the locked-down user the AI's code runs as.
 - Models: Claude runs through `claude -p` (Claude Code), Astra through Codex, Gemini through Vertex AI
   (set `GCP_PROJECT`). `jev.ask()` calls Jev, a fast typed-judgment model, through the TypeSafe API (set
   `TYPESAFE_API_KEY`). It is optional.
 
-The robot model files (URDF, STL, USD, MJCF) are not in this repo. They belong to Unitree, Sharpa and NVIDIA.
+## Third-party files
+
+The robot model files belong to their makers and keep their own licenses. They are included unmodified for
+non-commercial research and reproducibility:
+
+- `test2-freestanding-mujoco/vendor/unitree_rl_mjlab/`: Unitree Robotics, Apache 2.0 (`LICENCE`),
+  from https://github.com/unitreerobotics/unitree_rl_mjlab (commit 1425b15)
+- `test2-freestanding-mujoco/vendor/sharpa-urdf-usd-xml/`: Sharpa Group, Apache 2.0 (`LICENSE.txt`),
+  from https://github.com/sharpa-robotics/sharpa-urdf-usd-xml (commit d323b37)
+- `test2-freestanding-mujoco/vendor/unitree_ros/`: Unitree Robotics, BSD 3-Clause (`LICENSE`),
+  from https://github.com/unitreerobotics/unitree_ros (commit 157ff95)
+- `test1-arms-isaaclab/controller/model/`: H2 Plus with Sharpa hands URDF and Sharpa meshes, from the same
+  Unitree and Sharpa sources
+- `test1-arms-isaaclab/ref/`: scripts from NVIDIA's Isaac Lab H2 + Sharpa demo, under Isaac Lab's license
+  (https://github.com/isaac-sim/IsaacLab)
+
+If you own any of these files and want them removed, open an issue.
 
 ## Caveats
 
@@ -92,4 +110,4 @@ If you have ideas for making this a fairer test, or know what would break first 
 
 ## License
 
-MIT for the code, prompts and logs (see `LICENSE`).
+MIT for my code, prompts and logs (see `LICENSE`). Third-party files keep their own licenses (see above).
