@@ -1,0 +1,74 @@
+def status(self):
+        """Balance facts: where the centre of mass is relative to the support, foot loads, tilt."""
+        com = kin.com()
+        o = self.obs
+        tot = o["foot"]["left"]["force_N"] + o["foot"]["right"]["force_N"]
+        return {"com_error_mm": [round(float(x) * 1000, 1) for x in (self.com_target - com[:2])],
+                "left_load_share": round(o["foot"]["left"]["force_N"] / tot, 2) if tot > 1 else None,
+                "foot": o["foot"], "tilt_deg": [round(math.degrees(o["imu"]["roll"]), 1), round(math.degrees(o["imu"]["pitch"]), 1)],
+                "pelvis": [round(float(x), 3) for x in kin.pelvis_pose()[0]], "support": self.support,
+                "upright": bool(abs(o["imu"]["roll"]) < 0.35 and abs(o["imu"]["pitch"]) < 0.5 and tot > 200)}
+
+    def _single_support_point(self, side):
+        """Where the centre of mass should sit over one foot: under the ankle roll axis (the roll motor is weak, 19 Nm,
+        so the pressure centre can only move about 25 mm either side of that axis), nudged 5 mm toward the other foot."""
+        fp, fy = self.feet[side]
+        R = yaw_R(fy)
+        sid = kin.sole[side]
+        A = kin.d.xanchor[kin.jid[f"{side}_ankle_roll_joint"]]
+        Rs = kin.d.site_xmat[sid].reshape(3, 3)
+        dy = float((kin.d.site_xpos[sid] - A) @ Rs[:, 1])          # sole centre relative to the roll axis, along the foot's y
+        inward = -1.0 if side == "left" else 1.0
+        return fp[:2] + R[:2, 1] * (-dy + 0.005 * inward)
+
+    def start(self, fresh=False):
+        """Take over the robot. First call (or after a reset): stiffen the legs and start balancing where it stands.
+        Later programs resume exactly where the last one stopped."""
+        obs = robot.observe()
+        st = None
+        if STATE_FILE.exists() and not fresh:
+            st = pickle.loads(STATE_FILE.read_bytes())
+            if abs(st["time"] - obs["time"]) > 1e-3:
+                st = None                 # the robot moved without us (reset): start over
+        kp, kd = {}, {}
+        for s in SIDES:
+            for j in LEG:
+                kp[f"{s}_{j}_joint"], kd[f"{s}_{j}_joint"] = LEG_GAINS[j]
+        robot.set_gains(kp=kp, kd=kd)
+        if st:
+            for k in ("target", "feet", "pelvis_des", "pelvis_yaw", "pelvis_pitch", "height", "com_target", "support", "fin_int"):
+                setattr(self, k, st[k])
+            kin.anchor, kin.anchor_pos = st["anchor"], st["anchor_pos"]
+            kin.update(obs)
+            self.ik.qpos[:] = st["ikq"]
+        else:
+            kin.anchor, kin.anchor_pos = "left", None
+            kin.update(obs)
+            self.target = dict(obs["joint_pos"])
+            p, R = kin.pelvis_pose()
+            self.pelvis_yaw = math.atan2(R[1, 0], R[0, 0])
+            self.pelvis_pitch = 0.0
+            for s in SIDES:
+                fp, fR = kin.point(f"{s}_sole"), kin.frame(f"{s}_sole")
+                self.feet[s] = (np.array([fp[0], fp[1], 0.0]), math.atan2(fR[1, 0], fR[0, 0]))
+            kin.anchor_pos = self.feet["left"][0].copy()
+            kin.update(obs)
+            p, _ = kin.pelvis_pose()
+            self.pelvis_des = p.copy()
+            self.height = float(p[2])
+            self.support = "both"
+            self.com_target = self._support_centre()
+            self.ik.qpos[:] = kin.d.qpos
+            self.fin_int = {}
+        self.obs = obs
+        self.started = True
+        return obs
+
+    def settle(self, max_s=4.0, tol=0.003):
+        """Wait until the body has stopped shifting (the pelvis moves to re-centre the weight after every arm move)."""
+        for i in range(int(max_s / DT)):
+            self.tick()
+            e = self.com_target - kin.com()[:2]
+            if i > 10 and np.linalg.norm(e) < tol and np.linalg.norm(self.com_v) < 0.006:
+                break
+        return self.obs

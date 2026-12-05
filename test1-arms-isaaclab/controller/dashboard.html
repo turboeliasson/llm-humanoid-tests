@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H2 Code Control</title>
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6a66; --line: #e2e0da;
+  --code-bg: #f1f0ec; --accent: #c2570c; --ok: #2f7d4f; --bad: #b3261e; --think: #5b5bd6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161615; --panel: #1f1f1d; --ink: #ecebe7; --muted: #9c9a94; --line: #34332f;
+    --code-bg: #262623; --accent: #f08a3c; --ok: #5cbf86; --bad: #f07a72; --think: #9b9bff;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161615; --panel: #1f1f1d; --ink: #ecebe7; --muted: #9c9a94; --line: #34332f;
+  --code-bg: #262623; --accent: #f08a3c; --ok: #5cbf86; --bad: #f07a72; --think: #9b9bff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
+header { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; }
+header h1 { font-size: 17px; margin: 0; }
+header .task { color: var(--muted); flex: 1 1 400px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; padding: 16px 20px; height: calc(100vh - 58px); }
+@media (max-width: 1000px) { .layout { grid-template-columns: 1fr; height: auto; } .viewer { height: 60vh; } }
+.viewer { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.viewer iframe { border: 0; flex: 1; width: 100%; }
+.viewer .cap { padding: 8px 12px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); }
+.timeline { overflow-y: auto; padding-right: 4px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.stat b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 12px; }
+details.card, .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; }
+.card > summary, .card .head { padding: 10px 12px; cursor: pointer; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.card .body { padding: 0 12px 12px; }
+.pill { font-size: 11px; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.pill.thinking { color: var(--think); border-color: var(--think); }
+.pill.running { color: var(--accent); border-color: var(--accent); }
+.pill.done { color: var(--ok); border-color: var(--ok); }
+.pill.no_code, .pill.failed { color: var(--bad); border-color: var(--bad); }
+.meta { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 12px 0 4px; }
+pre { background: var(--code-bg); border-radius: 6px; padding: 10px; margin: 0; overflow-x: auto; font: 12px/1.45 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre; max-height: 480px; }
+pre.wrap { white-space: pre-wrap; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; }
+td, th { border-top: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+.expl { margin: 0 0 4px; }
+.empty { color: var(--muted); padding: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>H2 Plus, controlled by code</h1>
+  <div class="task" id="task">No run yet.</div>
+  <div class="meta" id="runmeta"></div>
+  <select id="picker" aria-label="Run"></select>
+</header>
+<div class="layout">
+  <section class="viewer">
+    <iframe id="viewer" src="http://localhost:8080" title="Live robot"></iframe>
+    <div class="cap">Live robot (viser, from the RunPod plant). Physics advances only while a code step moves the robot.</div>
+  </section>
+  <section class="timeline">
+    <details class="card" id="benchcard" open><summary><b>Benchmark</b><span class="meta">all runs, referee uses the cube's true position</span></summary>
+      <div class="body" style="overflow-x:auto"><table id="bench"></table></div></details>
+    <div class="stats" id="stats"></div>
+    <details class="card"><summary><b>System prompt</b><span class="meta">what the AI is told, word for word</span></summary>
+      <div class="body"><pre class="wrap" id="system"></pre></div></details>
+    <div id="steps"><div class="empty">Waiting for the first turn.</div></div>
+  </section>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const open = new Set();
+let lastJson = "";
+
+function jevRows(events) {
+  const rows = (events || []).filter((e) => e.kind === "jev").map((e) => {
+    const qs = Object.entries(e.questions).map(([id, q]) => {
+      const a = e.answers[id];
+      const ans = Array.isArray(a) ? `${esc(a[0])} <span class="meta">${esc(JSON.stringify(a[1]))}</span>` : esc(a);
+      return `<tr><td><b>${esc(id)}</b> <span class="meta">${esc(q[0])}</span><br>${esc(q[1])}</td><td>${ans}</td></tr>`;
+    }).join("");
+    return `<tr><td colspan="2" class="meta">state: ${esc(JSON.stringify(e.state))} · ${e.wall_s}s</td></tr>${qs}`;
+  }).join("");
+  return rows ? `<h3>Jev questions and answers</h3><table>${rows}</table>` : "";
+}
+
+function watchdog(events) {
+  const w = (events || []).filter((e) => e.kind === "watchdog");
+  if (!w.length) return "";
+  const stops = (events || []).filter((e) => e.kind === "move_joints" && e.watchdog && e.watchdog.stopped);
+  const rows = w.map((e) => `<tr><td>${e.state.move_progress_percent}%</td><td>${esc(e.state.intent)}</td><td>${e.p_stop}</td><td class="meta">cube moved ${e.state.cube_moved_horizontally_mm} mm / ${e.state.cube_moved_vertically_mm} mm, pinch-to-cube ${e.state.pinch_point_to_cube_center_mm} mm, lowest fingertip ${e.state.lowest_fingertip_above_table_mm} mm</td></tr>`).join("");
+  return `<h3>Jev watchdog: ${w.length} checks, ${stops.length} stop${stops.length === 1 ? "" : "s"}</h3><details><summary class="meta">every check</summary><table><tr><th>at</th><th>intent</th><th>P(stop)</th><th>what Jev saw</th></tr>${rows}</table></details>`;
+}
+
+function moves(events) {
+  const m = (events || []).filter((e) => e.kind === "move_joints");
+  if (!m.length) return "";
+  const r = m.map((e, i) => `<tr><td>${i + 1}</td><td>${e.n_joints} joints over ${e.duration}s</td><td>sim ${e.sim_time}s</td><td>cube ${esc(JSON.stringify(e.cube))}</td>${e.error ? `<td>${esc(e.error)}</td>` : ""}</tr>`).join("");
+  return `<h3>Robot moves (${m.length})</h3><table>${r}</table>`;
+}
+
+const params = new URLSearchParams(location.search);
+let selected = params.get("run") || "latest";
+async function renderBench() {
+  let runs;
+  try { runs = await (await fetch("/api/runs")).json(); } catch { return; }
+  const pick = $("picker");
+  const opts = '<option value="latest">latest run</option>' + runs.map((r) => `<option value="${r.id}">${esc(r.label || r.id)} · ${esc(r.status)}</option>`).join("");
+  if (pick.dataset.opts !== opts) { pick.innerHTML = opts; pick.dataset.opts = opts; pick.value = selected; }
+  const head = "<tr><th>Run</th><th>Model</th><th>Referee</th><th>Max lift</th><th>Turns</th><th>AI think</th><th>Code compute</th><th>Robot motion</th><th>At 36x</th><th>Jev calls</th><th>Code errors</th></tr>";
+  $("bench").innerHTML = head + runs.filter((r) => r.label).map((r) => {
+    const ok = r.referee ? (r.referee.success ? '<span class="pill done">lifted</span>' : '<span class="pill failed">not lifted</span>') : `<span class="pill running">${esc(r.status)}</span>`;
+    return `<tr><td><a href="?run=${r.id}">${esc(r.label)}</a></td><td>${esc(r.model)}</td><td>${ok}</td><td>${r.max_lift_m == null ? "" : (r.max_lift_m * 100).toFixed(1) + " cm"}</td><td>${r.turns}</td><td>${r.ai_s}s</td><td>${r.code_s}s</td><td>${r.sim_s}s</td><td>${Math.round(r.ai_s / 36 + r.sim_s)}s</td><td>${r.jev_calls}</td><td>${r.code_errors}</td></tr>`;
+  }).join("");
+}
+$("picker").addEventListener("change", (e) => { selected = e.target.value; history.replaceState(null, "", selected === "latest" ? "/" : `?run=${selected}`); lastJson = ""; render(); });
+async function render() {
+  renderBench();
+  let run;
+  try { run = await (await fetch(`/api/run/${selected}`)).json(); } catch { return; }
+  if (run.viewer && $("viewer").getAttribute("src") !== run.viewer) $("viewer").setAttribute("src", run.viewer);
+  const j = JSON.stringify(run);
+  if (j === lastJson) return;
+  lastJson = j;
+  $("task").textContent = run.task || "";
+  $("runmeta").textContent = `${run.id} · ${run.model} · ${run.status}`;
+  const steps = run.steps || [];
+  const llm = steps.reduce((a, s) => a + (s.llm_wall_s || 0), 0);
+  const exec = steps.reduce((a, s) => a + (s.exec_wall_s || 0), 0);
+  const sim = steps.length ? (steps.at(-1).sim_time_after ?? steps.at(-1).sim_time_before) - steps[0].sim_time_before : 0;
+  $("stats").innerHTML = [
+    [steps.length, "turns"], [`${llm.toFixed(0)}s`, "AI thinking (wall)"],
+    [`${sim.toFixed(1)}s`, "robot motion (sim clock)"], [`${(llm / 36 + sim).toFixed(0)}s`, "same run at 36x faster AI"],
+  ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  $("steps").innerHTML = steps.slice().reverse().map((s) => {
+    const id = `s${s.n}`;
+    const isOpen = open.has(id) || s.n === steps.length;
+    return `<details class="card" id="${id}" ${isOpen ? "open" : ""}>
+      <summary><b>Turn ${s.n}</b><span class="pill ${s.status}">${s.status}</span>
+        <span class="meta">AI ${s.llm_wall_s ?? "…"}s · code ${s.exec_wall_s ?? "…"}s · sim ${s.sim_time_before}→${s.sim_time_after ?? "…"}s${s.output_tokens ? ` · ${s.output_tokens} tokens out` : ""}</span></summary>
+      <div class="body">
+        ${s.explanation ? `<p class="expl">${esc(s.explanation)}</p>` : ""}
+        <details data-prompt="${run.id}/${s.n}"><summary class="meta">Prompt sent to the AI for this turn</summary><pre class="wrap">loading…</pre></details>
+        <h3>Code the AI wrote</h3><pre>${esc(s.code || "")}</pre>
+        <h3>Printed output</h3><pre class="wrap">${esc(s.output || "")}</pre>
+        ${jevRows(s.events)}${watchdog(s.events)}${moves(s.events)}
+      </div></details>`;
+  }).join("") || '<div class="empty">Waiting for the first turn.</div>';
+  document.querySelectorAll("details.card").forEach((d) => d.addEventListener("toggle", () => d.open ? open.add(d.id) : open.delete(d.id)));
+  document.querySelectorAll("details[data-prompt]").forEach((d) => d.addEventListener("toggle", async () => {
+    if (!d.open) return;
+    const [rid, n] = d.dataset.prompt.split("/");
+    d.querySelector("pre").textContent = await (await fetch(`/api/prompt/${rid}/${n}`)).text();
+  }, { once: true }));
+}
+fetch("/api/system").then((r) => r.text()).then((t) => ($("system").textContent = t));
+render();
+setInterval(render, 2000);
+</script>
+</body>
+</html>

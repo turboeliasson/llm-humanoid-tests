@@ -1,0 +1,47 @@
+Right hand joint limits:
+  thumb:
+    right_thumb_CMC_FE: val=1.8206, limits=(-0.1745000034570694, 1.919899821281433)
+    right_thumb_CMC_AA: val=0.1438, limits=(-0.3490999639034271, 0.3490999639034271)
+    right_thumb_MCP_FE: val=-0.4926, limits=(-0.5235999226570129, 1.3962998390197754)
+    right_thumb_MCP_AA: val=0.0745, limits=(-0.3490999639034271, 0.3490999639034271)
+    right_thumb_IP: val=0.0301, limits=(0.0, 1.7452999353408813)
+  index:
+    right_index_MCP_FE: val=0.9477, limits=(-0.1745329201221466, 1.5707999467849731)
+    right_index_MCP_AA: val=0.2915, limits=(-0.3490999639034271, 0.3490999639034271)
+    right_index_PIP: val=0.5466, limits=(0.0, 1.7452999353408813)
+    right_index_DIP: val=0.0299, limits=(0.0, 1.3962998390197754)
+  middle:
+    right_middle_MCP_FE: val=0.4461, limits=(-0.1745329201221466, 1.5707999467849731)
+    right_middle_MCP_AA: val=0.3056, limits=(-0.3490999639034271, 0.3490999639034271)
+    right_middle_PIP: val=1.3853, limits=(0.0, 1.7452999353408813)
+    right_middle_DIP: val=1.3497, limits=(0.0, 1.3962998390197754)
+  ring:
+    right_ring_MCP_FE: val=0.0982, limits=(-0.1745329201221466, 1.5707999467849731)
+    right_ring_MCP_AA: val=0.3001, limits=(-0.3490999639034271, 0.3490999639034271)
+    right_ring_PIP: val=1.5497, limits=(0.0, 1.7452999353408813)
+    right_ring_DIP: val=1.2000, limits=(0.0, 1.3962998390197754)
+  pinky:
+    right_pinky_CMC: val=0.0990, limits=(0.0, 0.26179996132850647)
+    right_pinky_MCP_FE: val=0.0981, limits=(-0.1745329201221466, 1.5707999467849731)
+    right_pinky_MCP_AA: val=0.2999, limits=(-0.3490999639034271, 0.3490999639034271)
+    right_pinky_PIP: val=1.5497, limits=(0.0, 1.7452999353408813)
+    right_pinky_DIP: val=1.2000, limits=(0.0, 1.3962998390197754)
+
+In initial q0 (open version of demo):
+  right_thumb_DP: local=[0.085  0.0134 0.0887], world=[-0.3697 -0.2496  1.1034]
+  right_index_DP: local=[0.068  0.0091 0.1239], world=[-0.3588 -0.254   1.0658]
+  right_middle_DP: local=[ 0.0497 -0.0059  0.131 ], world=[-0.3681 -0.2438  1.0453]
+  right_ring_DP: local=[ 0.0373 -0.0244  0.1351], world=[-0.3748 -0.2287  1.0299]
+  right_pinky_DP: local=[ 0.0405 -0.0424  0.1291], world=[-0.3768 -0.2097  1.0321]
+  PALM_POINT local: [0.0861 0.0067 0.1157] world: [-0.351  -0.2473  1.0829]
+
+In closed demo configuration:
+  right_thumb_DP: local=[0.0761 0.0096 0.0971], world=[-0.3707 -0.2488  1.0906]
+  right_index_DP: local=[0.0681 0.0092 0.1237], world=[-0.3589 -0.2541  1.0661]
+
+In wide open configuration (with middle/ring/pinky MCP_FE=1.4):
+  right_thumb_DP: local=[0.0921 0.0492 0.0737], world=[-0.3737 -0.2808  1.1273]
+  right_index_DP: local=[0.0383 0.0083 0.1603], world=[-0.3565 -0.2643  1.02  ]
+  right_middle_DP: local=[ 0.0549 -0.0059  0.077 ], world=[-0.4003 -0.2342  1.0878]
+  right_ring_DP: local=[ 0.0517 -0.0244  0.0696], world=[-0.408  -0.2156  1.0867]
+  right_pinky_DP: local=[ 0.0549 -0.041   0.0636], world=[-0.41   -0.198   1.0892]

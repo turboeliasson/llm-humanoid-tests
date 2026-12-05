@@ -1,0 +1,20 @@
+duvet corner [ 0.681 -1.106  0.4  ] cover corner [ 0.666 -1.119  0.357] mid now [ 0.721 -1.116  0.438]
+F2 err 0.006 thumb [ 0.698 -1.101  0.47 ] index [ 0.691 -1.134  0.419]
+[watchdog] Jev stopped the move at 40% (p_stop=0.62): {"intent": "Shift the open pinch 2 cm toward the bed's centre so the duvet's hanging corner sits between the thumb (behind) and index (in front).", "expected": "the duvet's corner may be nudged by up to 2 cm; the cover's corner stays", "move_progress_percent": 40, "hand_moved_mm": 10, "largest_cover_point_move_mm": 25, "largest_duvet_point_move_mm": 22, "lowest_fingertip_height_m": 0.415, "arm_tracking_error_deg": 1.2, "vision_noise_note": "cloth points are noisy by about 3 mm; moves under about 10 mm are noise"}
+wd {'stopped': True, 'at_progress': 0.4, 'p_stop': 0.62, 'reason_state': {'intent': "Shift the open pinch 2 cm toward the bed's centre so the duvet's hanging corner sits between the thumb (behind) and index (in front).", 'expected': "the duvet's corner may be nudged by up to 2 cm; the cover's corner stays", 'move_progress_percent': 40, 'hand_moved_mm': 10, 'largest_cover_point_move_mm': 25, 'largest_duvet_point_move_mm': 22, 'lowest_fingertip_height_m': 0.415, 'arm_tracking_error_deg': 1.2, 'vision_noise_note': 'cloth points are noisy by about 3 mm; moves under about 10 mm are noise'}}
+after shift duvet corner [ 0.666 -1.108  0.406] cover corner [ 0.649 -1.115  0.368]
+close wd {'stopped': False, 'checks': 4} lag {'thumb': 0.025, 'index': 0.0731, 'middle': 0.0041, 'ring': 0.0042, 'pinky': 0.0046}
+moved cover_corner_foot_xneg [-0.216 -1.13   0.359] d [ 0.006 -0.004 -0.008]
+moved cover_corner_foot_xpos [ 0.64  -1.11   0.366] d [-0.026  0.009  0.009]
+moved cover_corner_head_xneg [-0.364  0.845  0.406] d [ 0.002 -0.008  0.006]
+moved cover_opening_top_1 [-0.021 -1.13   0.644] d [-0.001 -0.007 -0.004]
+moved cover_opening_top_2 [ 0.229 -1.121  0.65 ] d [-0.001  0.008  0.009]
+moved cover_opening_bottom_2 [ 0.236 -1.053  0.51 ] d [ 0.007 -0.009 -0.002]
+moved cover_opening_top_3 [ 0.472 -1.123  0.645] d [-0.014  0.005 -0.003]
+moved cover_opening_bottom_3 [ 0.481 -1.049  0.515] d [-0.001  0.007  0.008]
+moved cover_opening_top_4 [ 0.716 -1.123  0.612] d [-0.01   0.002  0.008]
+moved cover_opening_bottom_4 [ 0.624 -1.099  0.549] d [-0.028  0.016 -0.002]
+moved duvet_corner_foot_xneg [-0.244 -1.119  0.412] d [0.001 0.011 0.003]
+moved duvet_corner_foot_xpos [ 0.664 -1.106  0.41 ] d [-0.017  0.     0.01 ]
+{'thumb': [1.86, 0.07, -0.42, 0.06, 0.12], 'index': [1.13, 0.28, 0.64, 0.17]}
+pads {'thumb': array([ 0.706, -1.097,  0.47 ]), 'index': array([ 0.71 , -1.112,  0.477])}

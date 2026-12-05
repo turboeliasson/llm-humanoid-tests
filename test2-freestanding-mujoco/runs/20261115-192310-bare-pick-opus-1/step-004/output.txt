@@ -1,0 +1,5 @@
+[error]
+Traceback (most recent call last):
+  File "/srv/ai/20261115-192310-bare-pick-opus-1/programs/step_004.py", line 79, in <module>
+    import fk, numpy as np
+ModuleNotFoundError: No module named 'fk'

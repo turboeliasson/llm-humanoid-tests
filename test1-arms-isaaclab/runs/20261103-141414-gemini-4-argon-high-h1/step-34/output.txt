@@ -1,0 +1,12 @@
+Averaged cube_xyz : [-0.0602 -0.1488  1.0595] std: [0.0017 0.0022 0.0018]
+Averaged actual_hp: [-0.07   -0.15    1.1307]
+Model hp at q_cur : [-0.07   -0.15    1.1307]
+Bodies right now  :
+  right_hand_C_MC   : [-0.1895 -0.1978  1.1961]
+  right_thumb_DP    : [-0.0995 -0.1475  1.1251]
+  right_index_DP    : [-0.0331 -0.1592  1.1728]
+  right_middle_DP   : [-0.0148 -0.1886  1.203 ]
+  right_ring_DP     : [-0.0187 -0.2069  1.1931]
+  right_pinky_DP    : [-0.0226 -0.2253  1.182 ]
+
+IK at cube_xyz err=1.216mm

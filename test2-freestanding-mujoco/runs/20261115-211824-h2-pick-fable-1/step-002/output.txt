@@ -1,0 +1,6 @@
+cube: {'center': array([ 0.40331746, -0.16460154,  1.02538512]), 'top_z': 1.0503851187366988, 'pixels': 851, 'extent_min': array([ 0.37852915, -0.18940718,  1.04873541]), 'extent_max': array([ 0.42810578, -0.1397959 ,  1.05038574])}
+odo: {'x': -0.0662, 'y': 0.1001, 'yaw': -0.175}
+pick: {'ok': True, 'fingers_touching': ['thumb', 'index', 'middle', 'ring'], 'touch_N': {'thumb': 12.06, 'index': 1.68, 'middle': 3.67, 'ring': 6.04, 'pinky': 0.0}, 'touch_when_closed_N': {'thumb': 10.74, 'index': 3.45, 'middle': 4.58, 'ring': 3.63, 'pinky': 0.0}, 'jev_held': 0.79}
+status: {'upright': True, 'tilt_deg': [0.7, -3.8], 'odometry': {'x': -0.0828, 'y': 0.075, 'yaw': -0.1911}, 'speed_m_per_s': 0.07, 'holding': {'right': True}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 12.06, 'index': 1.68, 'middle': 3.67, 'ring': 6.04, 'pinky': 0.0}}}
+palm: [ 0.35097531 -0.20964085  1.29652772] thumb: [ 0.3769974  -0.1569326   1.17830084] index: [ 0.42314351 -0.14685879  1.18354155]
+cube after: {'center': array([ 0.40291688, -0.16083796,  1.16657541]), 'top_z': 1.1915754130455516, 'pixels': 907, 'extent_min': array([ 0.38031442, -0.17416728,  1.18558498]), 'extent_max': array([ 0.42551934, -0.14750864,  1.19553931])}

@@ -1,0 +1,18 @@
+With curled middle/ring/pinky (1.4), let's scan wrist_roll and wrist_yaw at cube_xyz:
+wr=-0.50, wy=-0.80 (err=1.1mm): min_z=1.0445 (right_pinky_DP), th_z=1.0531, in_z=1.0581, |th_z-in_z|=0.0049 | sp=-1.31, sr=-0.08, sy=-0.05, elb=+1.40, wp=+0.11
+wr=-0.50, wy=-0.60 (err=0.5mm): min_z=1.0461 (right_pinky_DP), th_z=1.0539, in_z=1.0573, |th_z-in_z|=0.0034 | sp=-1.21, sr=-0.12, sy=-0.01, elb=+1.15, wp=+0.19
+wr=-0.50, wy=-0.40 (err=0.4mm): min_z=1.0491 (right_pinky_DP), th_z=1.0563, in_z=1.0563, |th_z-in_z|=0.0001 | sp=-1.19, sr=-0.16, sy=-0.04, elb=+1.06, wp=+0.22
+wr=-0.50, wy=-0.20 (err=0.5mm): min_z=1.0524 (right_pinky_MP), th_z=1.0592, in_z=1.0552, |th_z-in_z|=0.0040 | sp=-1.23, sr=-0.20, sy=-0.08, elb=+1.08, wp=+0.23
+wr=-0.25, wy=-0.80 (err=1.0mm): min_z=1.0416 (right_pinky_DP), th_z=1.0580, in_z=1.0563, |th_z-in_z|=0.0017 | sp=-1.31, sr=-0.08, sy=-0.04, elb=+1.33, wp=+0.15
+wr=-0.25, wy=-0.60 (err=0.4mm): min_z=1.0422 (right_pinky_DP), th_z=1.0591, in_z=1.0555, |th_z-in_z|=0.0035 | sp=-1.21, sr=-0.13, sy=-0.02, elb=+1.11, wp=+0.23
+wr=-0.25, wy=-0.40 (err=0.4mm): min_z=1.0422 (right_pinky_MP), th_z=1.0614, in_z=1.0546, |th_z-in_z|=0.0068 | sp=-1.19, sr=-0.17, sy=-0.05, elb=+1.05, wp=+0.25
+wr=-0.25, wy=-0.20 (err=0.5mm): min_z=1.0417 (right_pinky_MP), th_z=1.0641, in_z=1.0536, |th_z-in_z|=0.0105 | sp=-1.24, sr=-0.22, sy=-0.10, elb=+1.11, wp=+0.24
+wr=+0.00, wy=-0.80 (err=0.9mm): min_z=1.0380 (right_pinky_MP), th_z=1.0630, in_z=1.0544, |th_z-in_z|=0.0086 | sp=-1.30, sr=-0.09, sy=-0.03, elb=+1.25, wp=+0.19
+wr=+0.00, wy=-0.60 (err=0.4mm): min_z=1.0356 (right_pinky_MP), th_z=1.0644, in_z=1.0537, |th_z-in_z|=0.0107 | sp=-1.21, sr=-0.14, sy=-0.03, elb=+1.07, wp=+0.25
+wr=+0.00, wy=-0.40 (err=0.4mm): min_z=1.0337 (right_pinky_MP), th_z=1.0664, in_z=1.0529, |th_z-in_z|=0.0135 | sp=-1.20, sr=-0.19, sy=-0.07, elb=+1.05, wp=+0.25
+wr=+0.00, wy=-0.20 (err=0.6mm): min_z=1.0326 (right_pinky_MP), th_z=1.0687, in_z=1.0521, |th_z-in_z|=0.0166 | sp=-1.25, sr=-0.25, sy=-0.12, elb=+1.17, wp=+0.22
+wr=+0.25, wy=-0.80 (err=0.7mm): min_z=1.0334 (right_pinky_MP), th_z=1.0680, in_z=1.0525, |th_z-in_z|=0.0155 | sp=-1.28, sr=-0.11, sy=-0.03, elb=+1.17, wp=+0.22
+wr=+0.50, wy=-0.80 (err=0.6mm): min_z=1.0307 (right_pinky_MP), th_z=1.0725, in_z=1.0507, |th_z-in_z|=0.0218 | sp=-1.27, sr=-0.13, sy=-0.04, elb=+1.13, wp=+0.21
+wr=+0.75, wy=-0.80 (err=0.6mm): min_z=1.0304 (right_pinky_MP), th_z=1.0762, in_z=1.0491, |th_z-in_z|=0.0270 | sp=-1.25, sr=-0.15, sy=-0.05, elb=+1.10, wp=+0.18
+wr=+1.00, wy=-0.80 (err=0.5mm): min_z=1.0319 (right_pinky_PP), th_z=1.0787, in_z=1.0479, |th_z-in_z|=0.0308 | sp=-1.24, sr=-0.16, sy=-0.06, elb=+1.10, wp=+0.14
+wr=+1.25, wy=-0.80 (err=0.5mm): min_z=1.0305 (right_pinky_PP), th_z=1.0800, in_z=1.0472, |th_z-in_z|=0.0328 | sp=-1.24, sr=-0.17, sy=-0.06, elb=+1.10, wp=+0.09

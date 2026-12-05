@@ -1,0 +1,15 @@
+cube median [-0.0624 -0.1498  1.0633]
+fk-obs right_index_DP 8e-05
+fk-obs right_wrist_yaw_link 2e-05
+fk-obs right_elbow_link 3e-05
+valid {'thumb': ['MC', 'PP', 'DP'], 'index': ['PP', 'MP', 'DP'], 'middle': ['PP', 'MP', 'DP'], 'ring': ['PP', 'MP', 'DP'], 'pinky': ['MC', 'PP', 'MP', 'DP']}
+sc 0.428 s -1 tilt 0.55 seed 2.6 perr 0.0015 rerr 0.132 minz 1.0637(ttip) pen 0.0053(middletip)
+sc 0.428 s -1 tilt 0.55 seed None perr 0.0015 rerr 0.132 minz 1.0637(ttip) pen 0.0053(middletip)
+sc 0.446 s -1 tilt 0.55 seed -0.5 perr 0.0003 rerr 0.145 minz 1.0629(ttip) pen 0.0059(middletip)
+sc 0.504 s -1 tilt 0.80 seed -0.5 perr 0.0006 rerr 0.211 minz 1.0624(itip) pen 0.0056(middletip)
+sc 0.507 s -1 tilt 0.80 seed None perr 0.0004 rerr 0.210 minz 1.0621(itip) pen 0.0058(middletip)
+sc 0.507 s -1 tilt 0.80 seed 2.6 perr 0.0004 rerr 0.210 minz 1.0621(itip) pen 0.0058(middletip)
+sc 0.555 s -1 tilt 0.30 seed -0.5 perr 0.0005 rerr 0.202 minz 1.0643(ttip) pen 0.0069(right_middle_DP)
+sc 0.569 s -1 tilt 0.30 seed None perr 0.0005 rerr 0.195 minz 1.0646(ttip) pen 0.0073(right_middle_DP)
+NOT MOVING: no feasible candidate
+CONST s None tilt None pg [-0.0624 -0.1498  1.07  ]

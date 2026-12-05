@@ -1,0 +1,18 @@
+limits/now {'shoulder_pitch': (-2.618, 1.833, -1.504), 'shoulder_roll_': (-2.494, 0.517, -0.317), 'shoulder_yaw_j': (-2.618, 2.618, -1.25), 'elbow_joint': (-0.986, 3.071, 1.419), 'wrist_roll_joi': (-2.618, 2.618, 1.969), 'wrist_pitch_jo': (-0.576, 0.576, -0.245), 'wrist_yaw_join': (-1.22, 1.22, -1.12), 'waist_pitch_jo': (-0.436, 0.524, 0.371)}
+cube [-0.0567 -0.161   1.0655] g0 [-0.0637 -0.1484  1.0695] rel0 [ 0.007  -0.0126 -0.004 ] sep 0.0447 inhand True
+CHAIN [(0.01, 0.0, 0.0, 0.01), (0.02, 0.0, 0.0, 0.01), (0.03, 0.0, 0.0, 0.01), (0.04, 0.0, 0.0, 0.01), (0.05, 0.0, 0.0, 0.01), (0.06, 0.0, 0.0, 0.01), (0.07, 0.0, 0.0, 0.01), (0.08, 0.0, 0.0, 0.01), (0.09, 0.0, 0.0, 0.01), (0.1, 0.0, 0.0, 0.01), (0.11, 0.0, 0.0, 0.01), (0.12, 0.0, 0.0, 0.01), (0.13, 0.0, 0.0, 0.01)]
+top 0.13 end joints {'shoulder_pitch': -1.697, 'shoulder_roll_': -0.392, 'shoulder_yaw_j': -1.223, 'elbow_joint': 1.478, 'wrist_roll_joi': 1.932, 'wrist_pitch_jo': -0.504, 'wrist_yaw_join': -1.154, 'waist_pitch_jo': 0.284}
+  go dz 0.010 g [-0.067  -0.149   1.0739] err [0.0033 0.0005 0.0057] waist 0.3611
+  go dz 0.020 g [-0.0638 -0.1485  1.0897] err [ 0.0001  0.0001 -0.0001] waist 0.3515
+  go dz 0.030 g [-0.0637 -0.1485  1.0997] err [ 0.      0.0001 -0.0001] waist 0.3426
+TEST3cm hand dz 0.0301 cube dz 0.0299 cube [-0.0561 -0.1617  1.0954] relerr 0.0009 sep 0.0436 bottom-above-table 0.0354 HELD True
+  go dz 0.050 g [-0.0638 -0.1485  1.1198] err [ 0.0001  0.0001 -0.0002] waist 0.3261
+  go dz 0.070 g [-0.0638 -0.1485  1.1397] err [ 0.0001  0.0001 -0.0002] waist 0.3121
+  go dz 0.090 g [-0.0637 -0.1485  1.1598] err [ 0.      0.     -0.0002] waist 0.3002
+  go dz 0.110 g [-0.0638 -0.1485  1.1797] err [ 0.0001  0.0001 -0.0001] waist 0.2907
+  go dz 0.130 g [-0.0637 -0.1485  1.1996] err [ 0.0001  0.0001 -0.0001] waist 0.2836
+TOP hand dz 0.1301 cube dz 0.1225 cube [-0.0585 -0.1625  1.188 ] relerr 0.0079 sep 0.0421 bottom-above-table 0.1280 HELD True
+AFTER_HOLD hand dz 0.1300 cube dz 0.1259 cube [-0.0566 -0.1659  1.1914] relerr 0.0064 sep 0.0418 bottom-above-table 0.1314 HELD True
+hold dt 2.50 h_before 0.1280 h_after 0.1314
+TASK_COMPLETE
+JOINTS_NOW {'shoulder_pitch': -1.6975, 'shoulder_roll_': -0.3918, 'shoulder_yaw_j': -1.2228, 'elbow_joint': 1.4778, 'wrist_roll_joi': 1.9325, 'wrist_pitch_jo': -0.504, 'wrist_yaw_join': -1.1539, 'waist_pitch_jo': 0.2837} off {'_pitch_joint': -0.0192, 'r_roll_joint': -0.0018, 'er_yaw_joint': -0.0001, '_elbow_joint': -0.0014, 't_roll_joint': 0.0035, 'st_yaw_joint': -0.0018}

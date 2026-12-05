@@ -1,0 +1,8 @@
+odo {'x': -0.7225, 'y': 0.1461, 'yaw': 0.1251} holding {}
+cube from afar: {'xy': [0.43331217765808105, -0.09550587832927704], 'size': (0.04810047894716263, 0.04988176003098488), 'yaw': -0.5216150879859924, 'top_z': 1.0503426700031258, 'n': 266}
+walking to stance -0.14 0.10449412167072297
+walk: {'ok': False, 'odometry': {'x': -0.239, 'y': -0.0031, 'yaw': 0.4312}, 'error_m': 0.146, 'yaw_error_rad': -0.431}
+odo {'x': -0.2582, 'y': -0.0043, 'yaw': 0.4794}
+cube at stance: None
+left tips [-0.14289261  0.32992655  0.90563315] right palm [0.26158956 0.06737127 1.3230649 ]
+{'upright': True, 'tilt_deg': [0.1, -3.1], 'odometry': {'x': -0.2786, 'y': -0.0117, 'yaw': 0.4929}, 'speed_m_per_s': 0.07, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}

@@ -1,0 +1,6 @@
+{'x': -0.0662, 'y': 0.1001, 'yaw': -0.175}
+cube: {'center': array([ 0.40302604, -0.17206341,  1.02532447]), 'top_z': 1.0503244708128159, 'pixels': 822, 'extent_min': array([ 0.37821325, -0.19685265,  1.04498744]), 'extent_max': array([ 0.42783884, -0.14727417,  1.05032498])}
+pick: {'ok': False, 'stopped_by': 'jev', 'p_stop': 0.73, 'facts': {'tilt_roll_deg': 0.1, 'tilt_pitch_deg': -1.9, 'body_speed_m_per_s': 0.07, 'walk_command': [0.0, 0.0, 0.0], 'feet_force_N': [419.9, 292.9], 'right_hand_touch_N': {'thumb': 0.0, 'index': 0.9, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right_hand_distance_from_its_target_mm': 41.2, 'phase': 'reach', 'expected': 'the open hand moves to a place above the object and then down around it; no fingertip touches anything yet', 'seconds_in_phase': 5.2}}
+touch: {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}
+cube now: None
+{'upright': True, 'tilt_deg': [0.8, -1.0], 'odometry': {'x': -0.1405, 'y': 0.0484, 'yaw': -0.0339}, 'speed_m_per_s': 0.08, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}

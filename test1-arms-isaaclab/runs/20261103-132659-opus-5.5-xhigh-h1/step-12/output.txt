@@ -1,0 +1,11 @@
+[watchdog] Jev stopped the move at 17% (p_stop=0.67): {"intent": "raise the right hand up and back, behind the table edge, rotating it toward palm-down", "expected": "hand stays behind x=-0.2 or above z=1.15 while over the table; nothing touches the table or the orange cube; cube stays at (-0.06,-0.15)", "move_progress_percent": 17, "hand_moved_mm": 18, "cube_moved_horizontally_mm": 6, "cube_moved_vertically_mm": -2, "cube_bottom_above_table_mm": -2, "pinch_point_to_cube_center_mm": 300, "lowest_fingertip_above_table_mm": null, "arm_tracking_error_deg": 1.0, "vision_noise_note": "cube positions from vision are noisy by about 2 mm per axis; changes under about 6 mm are noise"}
+R4 pinch [-0.336 -0.257  1.087] d [-0.29  0.17  0.94] err 0.0181
+STOPPED at R4 {'stopped': True, 'at_progress': 0.17, 'p_stop': 0.67, 'reason_state': {'intent': 'raise the right hand up and back, behind the table edge, rotating it toward palm-down', 'expected': 'hand stays behind x=-0.2 or above z=1.15 while over the table; nothing touches the table or the orange cube; cube stays at (-0.06,-0.15)', 'move_progress_percent': 17, 'hand_moved_mm': 18, 'cube_moved_horizontally_mm': 6, 'cube_moved_vertically_mm': -2, 'cube_bottom_above_table_mm': -2, 'pinch_point_to_cube_center_mm': 300, 'lowest_fingertip_above_table_mm': None, 'arm_tracking_error_deg': 1.0, 'vision_noise_note': 'cube positions from vision are noisy by about 2 mm per axis; changes under about 6 mm are noise'}}
+HOVER measured pinch [-0.3363 -0.2565  1.0875] commanded pinch [-0.0653 -0.1511  1.1298] sag(meas-cmd) [-271.1 -105.5  -42.4] mm  d [-0.292  0.174  0.94 ]
+arm joint errors {'right_shoulder_pitch_joint': 1.5165, 'right_shoulder_roll_joint': 0.1751, 'right_shoulder_yaw_joint': 0.1656, 'right_elbow_joint': -1.6437, 'right_wrist_roll_joint': 2.6199, 'right_wrist_pitch_joint': 0.2252, 'right_wrist_yaw_joint': -1.2626}
+cube [-0.0585 -0.15    1.0583] std [0.003  0.0016 0.0014]
+right_thumb_DP [-0.358 -0.253  1.114]
+right_index_DP [-0.344 -0.259  1.077]
+right_middle_DP [-0.352 -0.25   1.056]
+right_pinky_DP [-0.36  -0.217  1.04 ]
+track err 0.0181

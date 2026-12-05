@@ -1,0 +1,22 @@
+close wd {'stopped': False, 'checks': 4} lag {'thumb': 0.0148, 'index': 0.019, 'middle': 0.0017, 'ring': 0.0016, 'pinky': 0.0118}
+index joints [1.111, 0.253, 0.631, 0.19] thumb [ 0.456 -1.059  0.601] index tip [ 0.45  -1.073  0.594]
+pads {'thumb': array([ 0.454, -1.063,  0.594]), 'index': array([ 0.452, -1.078,  0.599])}
+test wd {'stopped': False, 'checks': 5} lag {'thumb': 0.0049, 'index': 0.0211, 'middle': 0.0012, 'ring': 0.0012, 'pinky': 0.0074}
+moved cover_corner_head_xneg [-0.361  0.844  0.404] d [ 0.022  0.007 -0.019]
+moved cover_corner_head_xpos [0.824 0.871 0.424] d [-0.005  0.001 -0.012]
+moved cover_opening_top_0 [-0.253 -1.123  0.612] d [-0.006  0.008 -0.004]
+moved cover_opening_bottom_0 [-0.173 -1.07   0.529] d [-0.009 -0.001  0.005]
+moved cover_opening_top_1 [-0.016 -1.135  0.654] d [ 0.001 -0.011  0.006]
+moved cover_opening_top_2 [ 0.231 -1.127  0.674] d [ 0.    -0.001  0.018]
+moved cover_opening_top_4 [ 0.712 -1.123  0.599] d [-0.008 -0.006 -0.004]
+moved duvet_corner_foot_xpos [ 0.696 -1.114  0.393] d [-0.011 -0.006 -0.005]
+moved duvet_corner_head_xneg [-0.382  0.806  0.444] d [-0.004  0.008 -0.005]
+moved duvet_corner_head_xpos [0.827 0.819 0.457] d [ 0.002 -0.001 -0.011]
+duvet_cover 0 [-0.382, -1.131, 0.353] [0.83, 0.885, 0.683] 
+  closed [-0.384, -1.131, 0.353] [0.829, 0.885, 0.684] 
+  pulled [-0.377, -1.131, 0.353] [0.829, 0.885, 0.686]
+duvet 0 [-0.376, -1.126, 0.394] [0.83, 0.826, 0.666] 
+  closed [-0.379, -1.126, 0.394] [0.828, 0.826, 0.667] 
+  pulled [-0.378, -1.126, 0.394] [0.827, 0.826, 0.676]
+thumb now [ 0.457 -1.092  0.628] index [ 0.451 -1.105  0.622]
+{'Rh': ('nothing', {'nothing': 0.44, 'bottom': 0.08, 'top': 0.19, 'duvet': 0.06, 'duvet_cover': 0.23})}

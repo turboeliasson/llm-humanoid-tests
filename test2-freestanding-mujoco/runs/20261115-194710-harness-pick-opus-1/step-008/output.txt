@@ -1,0 +1,7 @@
+foot total N mean/min/max: 732.4 732.2 732.6
+status: {'com_error_mm': [-0.0, -0.3], 'left_load_share': 0.51, 'foot': {'left': {'force_N': 374.5, 'cop_xy_in_sole': [0.0084, -0.0174]}, 'right': {'force_N': 357.8, 'cop_xy_in_sole': [0.0081, 0.0173]}}, 'tilt_deg': [-0.0, 0.4], 'pelvis': [-0.02, -0.002, 1.009], 'support': 'both', 'upright': True}
+touch: {'thumb': 11.5, 'index': 5.98, 'middle': 5.55, 'ring': 0.0, 'pinky': 0.0}
+cube: (array([ 0.389, -0.171,  1.172]), 1.197, 772)
+right-hand points over table, height above top: {'right_palm': 0.299, 'right_hand_c': 0.273, 'right_thumb_tip': 0.178, 'right_index_tip': 0.18, 'right_middle_tip': 0.177, 'right_ring_tip': 0.247, 'right_pinky_tip': 0.245}
+left hand x: {'left_hand_c': 0.013, 'left_palm': -0.003}
+jev: {'lifted': 0.96, 'held2s': 0.98, 'standing': 0.92, 'done': 0.89}

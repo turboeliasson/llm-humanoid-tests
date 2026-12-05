@@ -1,0 +1,28 @@
+start [-1.1502  0.4921] -0.0265 along 1.116 ct 0.257
+   0.5s p (-1.183, 0.573) yaw -0.033 along 1.155 ct 0.334 wz -0.60
+   1.0s p (-1.176, 0.594) yaw -0.147 along 1.150 ct 0.356 wz -0.60
+   1.5s p (-1.136, 0.594) yaw -0.296 along 1.111 ct 0.359 wz -0.47
+   2.0s p (-1.092, 0.611) yaw -0.379 along 1.068 ct 0.380 wz -0.30
+   2.5s p (-1.047, 0.626) yaw -0.442 along 1.024 ct 0.398 wz -0.18
+   3.0s p (-0.980, 0.634) yaw -0.418 along 0.958 ct 0.412 wz -0.22
+   3.5s p (-0.925, 0.632) yaw -0.420 along 0.903 ct 0.414 wz -0.22
+   4.0s p (-0.874, 0.624) yaw -0.420 along 0.852 ct 0.410 wz -0.22
+   4.5s p (-0.812, 0.616) yaw -0.449 along 0.790 ct 0.407 wz -0.16
+   5.0s p (-0.764, 0.603) yaw -0.479 along 0.741 ct 0.398 wz -0.10
+   5.5s p (-0.685, 0.609) yaw -0.471 along 0.662 ct 0.410 wz -0.12
+   6.0s p (-0.630, 0.613) yaw -0.449 along 0.608 ct 0.419 wz -0.16
+   6.5s p (-0.563, 0.624) yaw -0.428 along 0.542 ct 0.435 wz -0.20
+   7.0s p (-0.496, 0.602) yaw -0.431 along 0.473 ct 0.419 wz -0.20
+   7.5s p (-0.440, 0.607) yaw -0.443 along 0.417 ct 0.428 wz -0.17
+   8.0s p (-0.393, 0.601) yaw -0.468 along 0.370 ct 0.426 wz -0.12
+   8.5s p (-0.321, 0.598) yaw -0.478 along 0.298 ct 0.429 wz -0.10
+   9.0s p (-0.251, 0.597) yaw -0.448 along 0.228 ct 0.434 wz -0.16
+   9.5s p (-0.205, 0.608) yaw -0.437 along 0.183 ct 0.448 wz -0.19
+   10.0s p (-0.138, 0.589) yaw -0.410 along 0.115 ct 0.434 wz 0.60
+   10.5s p (-0.074, 0.588) yaw -0.304 along 0.051 ct 0.438 wz 0.45
+after final leg: pose [0.012  0.6156] -0.4004 cube(old) body-frame x_b 0.670 y_b -0.486 rel yaw -0.120
+{'upright': True, 'tilt_deg': [-1.3, -1.7], 'odometry': {'x': 0.012, 'y': 0.6156, 'yaw': -0.4004}, 'speed_m_per_s': 0.14, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+tips right [0.17747706 0.30368576 0.91362586] left [0.362279   0.73907748 0.89367435]
+leaned: pose [-0.0458  0.645 ] -0.3753 tilt [-1.1, -4.5] touch {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}
+cube: None
+tips right [0.09711318 0.34997963 0.86856996] left [0.26844888 0.79110588 0.85159515]

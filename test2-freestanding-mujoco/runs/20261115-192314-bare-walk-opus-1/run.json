@@ -1,0 +1,1523 @@
+{
+ "id": "20261115-192314-bare-walk-opus-1",
+ "name": "bare-walk-opus-1",
+ "pod": "zt2akbs468px7w",
+ "cond": "bare",
+ "scenario": "walk",
+ "task": "The robot stands about 1.3 m in front of a table. Walk forward 1.0 m so it stands directly in front of the table, then stand still on its own feet for at least 3 seconds.",
+ "model": "opus:xhigh",
+ "status": "complete",
+ "steps": [
+  {
+   "n": 1,
+   "status": "done",
+   "note": "Read initial sensors, joint states, gains, and model summary without moving.",
+   "llm_wall_s": 6.3,
+   "t_start": 1794767001.640125,
+   "exec_wall_s": 0.1,
+   "robot_time_before": 0.0,
+   "robot_time_after": 0.0,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.0,
+     0.0,
+     1.009
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.026
+    ],
+    "cube_bottom_above_table_m": 0.001,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 0,
+     "camera": 0,
+     "first_fall_t": null,
+     "max_cube_lift": -1.0
+    }
+   },
+   "output_chars": 3310
+  },
+  {
+   "n": 2,
+   "status": "done",
+   "note": "Print kinematic model details (links, joints, masses, sole points) for building forward kinematics.",
+   "llm_wall_s": 7.3,
+   "t_start": 1794767009.2301388,
+   "exec_wall_s": 0.1,
+   "robot_time_before": 0.0,
+   "robot_time_after": 0.0,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.0,
+     0.0,
+     1.009
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.026
+    ],
+    "cube_bottom_above_table_m": 0.001,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 0,
+     "camera": 0,
+     "first_fall_t": null,
+     "max_cube_lift": -1.0
+    }
+   },
+   "output_chars": 416
+  },
+  {
+   "n": 3,
+   "status": "done",
+   "note": "Print kinematic model details (links list format) for forward kinematics.",
+   "llm_wall_s": 4.6,
+   "t_start": 1794767014.1257138,
+   "exec_wall_s": 0.1,
+   "robot_time_before": 0.0,
+   "robot_time_after": 0.0,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.0,
+     0.0,
+     1.009
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.026
+    ],
+    "cube_bottom_above_table_m": 0.001,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 0,
+     "camera": 0,
+     "first_fall_t": null,
+     "max_cube_lift": -1.0
+    }
+   },
+   "output_chars": 7703
+  },
+  {
+   "n": 4,
+   "status": "done",
+   "note": "Write a forward-kinematics/CoM/leg-IK helper module to disk and validate it on the current posture (no motion).",
+   "llm_wall_s": 94.2,
+   "t_start": 1794767108.709662,
+   "exec_wall_s": 0.0,
+   "robot_time_before": 0.0,
+   "robot_time_after": 0.0,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.0,
+     0.0,
+     1.009
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.026
+    ],
+    "cube_bottom_above_table_m": 0.001,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 0,
+     "camera": 0,
+     "first_fall_t": null,
+     "max_cube_lift": -1.0
+    }
+   },
+   "output_chars": 205
+  },
+  {
+   "n": 5,
+   "status": "done",
+   "note": "Validate the FK/IK module on the current posture (no motion).",
+   "llm_wall_s": 4.7,
+   "t_start": 1794767113.7331688,
+   "exec_wall_s": 0.1,
+   "robot_time_before": 0.0,
+   "robot_time_after": 0.0,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.0,
+     0.0,
+     1.009
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.026
+    ],
+    "cube_bottom_above_table_m": 0.001,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 0,
+     "camera": 0,
+     "first_fall_t": null,
+     "max_cube_lift": -1.0
+    }
+   },
+   "output_chars": 896
+  },
+  {
+   "n": 6,
+   "status": "done",
+   "note": "Raise leg gains, hold the initial pose for 1.5 s, and log foot forces/IMU to verify stable standing.",
+   "llm_wall_s": 19.9,
+   "t_start": 1794767133.924191,
+   "exec_wall_s": 0.2,
+   "robot_time_before": 0.0,
+   "robot_time_after": 1.5,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.1452,
+     0.0079,
+     0.9929
+    ],
+    "pelvis_up": 0.981,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 75,
+     "camera": 0,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3218
+  },
+  {
+   "n": 7,
+   "status": "done",
+   "note": "Emergency recovery: stiffen leg gains and lean torso/arms forward with CoM feedback to stop the slow backward fall.",
+   "llm_wall_s": 79.3,
+   "t_start": 1794767213.641734,
+   "exec_wall_s": 0.3,
+   "robot_time_before": 1.5,
+   "robot_time_after": 3.5,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -2.1901,
+     0.0391,
+     0.0795
+    ],
+    "pelvis_up": -0.1054,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": true,
+    "leaning": [
+     "left_hip_roll_link on floor",
+     "pelvis on floor"
+    ],
+    "stats": {
+     "resets": 0,
+     "falls": 1,
+     "ticks": 175,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 2896
+  },
+  {
+   "n": 8,
+   "status": "done",
+   "note": "Write the walking controller module (gravity feedforward, IK, CoM feedback) and sanity-check feedforward torques offline without moving.",
+   "llm_wall_s": 235.9,
+   "t_start": 1794767450.0319412,
+   "exec_wall_s": 0.1,
+   "robot_time_before": 3.5,
+   "robot_time_after": 3.5,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -2.1901,
+     0.0391,
+     0.0795
+    ],
+    "pelvis_up": -0.1054,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": true,
+    "leaning": [
+     "left_hip_roll_link on floor",
+     "pelvis on floor"
+    ],
+    "stats": {
+     "resets": 0,
+     "falls": 1,
+     "ticks": 175,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1665
+  },
+  {
+   "n": 9,
+   "status": "done",
+   "note": "Reset after the fall, then run the new stance controller: settle, lower pelvis slightly, and test a 50% lateral weight shift to the left and back.",
+   "llm_wall_s": 14.2,
+   "t_start": 1794767464.54772,
+   "exec_wall_s": 2.0,
+   "robot_time_before": 3.5,
+   "robot_time_after": 6.36,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.2757,
+     -0.0119,
+     0.9819
+    ],
+    "pelvis_up": 0.9363,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 1,
+     "ticks": 318,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 4147
+  },
+  {
+   "n": 10,
+   "status": "done",
+   "note": "Reset, then retry standing with heavily damped stance gains, slower pose blend, gentler CoM integrator, and a 50% lateral weight-shift test.",
+   "llm_wall_s": 61.1,
+   "t_start": 1794767527.9797041,
+   "exec_wall_s": 7.5,
+   "robot_time_before": 6.36,
+   "robot_time_after": 18.36,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.0043,
+     -0.0005,
+     0.9896
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 2,
+     "falls": 1,
+     "ticks": 918,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 13713
+  },
+  {
+   "n": 11,
+   "status": "done",
+   "note": "Add a quasi-static step routine and execute one small 10 cm right-foot step, then recentre the CoM between the feet.",
+   "llm_wall_s": 49.5,
+   "t_start": 1794767585.229766,
+   "exec_wall_s": 2.9,
+   "robot_time_before": 18.36,
+   "robot_time_after": 22.4,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.0387,
+     0.3642,
+     0.9681
+    ],
+    "pelvis_up": 0.9381,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 2,
+     "falls": 1,
+     "ticks": 1120,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 2110
+  },
+  {
+   "n": 12,
+   "status": "done",
+   "note": "Add capture-point lateral CoP control on the stance ankle, reset, stand up, and retry one 10 cm right step.",
+   "llm_wall_s": 173.0,
+   "t_start": 1794767761.272178,
+   "exec_wall_s": 6.1,
+   "robot_time_before": 22.4,
+   "robot_time_after": 30.96,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.0288,
+     0.3582,
+     0.9703
+    ],
+    "pelvis_up": 0.9374,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 3,
+     "falls": 1,
+     "ticks": 1548,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 7606
+  },
+  {
+   "n": 13,
+   "status": "done",
+   "note": "Write a LIPM-based dynamic gait module (footstep plan, CoM trajectory, capture-point feedback) and check plan feasibility offline without moving.",
+   "llm_wall_s": 180.4,
+   "t_start": 1794767947.992521,
+   "exec_wall_s": 10.0,
+   "robot_time_before": 30.96,
+   "robot_time_after": 30.96,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.0288,
+     0.3582,
+     0.9703
+    ],
+    "pelvis_up": 0.9374,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 3,
+     "falls": 1,
+     "ticks": 1548,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 687
+  },
+  {
+   "n": 14,
+   "status": "done",
+   "note": "Reset, stand up at pelvis height 0.97, then test four dynamic in-place steps with the LIPM gait and capture-point feedback.",
+   "llm_wall_s": 24.0,
+   "t_start": 1794767982.233897,
+   "exec_wall_s": 8.4,
+   "robot_time_before": 30.96,
+   "robot_time_after": 40.48,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.9916,
+     0.2604,
+     0.972
+    ],
+    "pelvis_up": 0.9356,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 4,
+     "falls": 1,
+     "ticks": 2024,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 11928
+  },
+  {
+   "n": 15,
+   "status": "done",
+   "note": "Analyze saved logs from the earlier single-support attempt to see which leg joints deviate (no motion).",
+   "llm_wall_s": 29.9,
+   "t_start": 1794768020.8185658,
+   "exec_wall_s": 0.1,
+   "robot_time_before": 40.48,
+   "robot_time_after": 40.48,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.9916,
+     0.2604,
+     0.972
+    ],
+    "pelvis_up": 0.9356,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 4,
+     "falls": 1,
+     "ticks": 2024,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3738
+  },
+  {
+   "n": 16,
+   "status": "done",
+   "note": "Add foot-tilt compensation (measured stance-foot tilt fed into IK targets), reset, stand up, and retry four dynamic in-place steps.",
+   "llm_wall_s": 133.8,
+   "t_start": 1794768155.015907,
+   "exec_wall_s": 8.9,
+   "robot_time_before": 40.48,
+   "robot_time_after": 50.66,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.0358,
+     0.2664,
+     0.9705
+    ],
+    "pelvis_up": 0.9377,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 5,
+     "falls": 1,
+     "ticks": 2533,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 14946
+  },
+  {
+   "n": 17,
+   "status": "done",
+   "note": "Print the detailed gait log (planned vs measured CoM, roll, foot tilts, CoPs) to diagnose the lateral lag; no motion.",
+   "llm_wall_s": 46.8,
+   "t_start": 1794768210.883708,
+   "exec_wall_s": 0.1,
+   "robot_time_before": 50.66,
+   "robot_time_after": 50.66,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.0358,
+     0.2664,
+     0.9705
+    ],
+    "pelvis_up": 0.9377,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 5,
+     "falls": 1,
+     "ticks": 2533,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 15830
+  },
+  {
+   "n": 18,
+   "status": "done",
+   "note": "Print the middle portion of the gait log (first single-support phases) to see where the CoM lag starts; no motion.",
+   "llm_wall_s": 22.3,
+   "t_start": 1794768233.592443,
+   "exec_wall_s": 0.1,
+   "robot_time_before": 50.66,
+   "robot_time_after": 50.66,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.0358,
+     0.2664,
+     0.9705
+    ],
+    "pelvis_up": 0.9377,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 5,
+     "falls": 1,
+     "ticks": 2533,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 7924
+  },
+  {
+   "n": 19,
+   "status": "done",
+   "note": "Reset, stand up, and retry four in-place dynamic steps with the CoP feedback law and tilt compensation disabled (pure stiff kinematic tracking).",
+   "llm_wall_s": 30.1,
+   "t_start": 1794768264.0245812,
+   "exec_wall_s": 6.2,
+   "robot_time_before": 50.66,
+   "robot_time_after": 58.16,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.9997,
+     -0.2627,
+     0.9604
+    ],
+    "pelvis_up": 0.9375,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 6,
+     "falls": 1,
+     "ticks": 2908,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 8682
+  },
+  {
+   "n": 20,
+   "status": "done",
+   "note": "Add IMU attitude feedback on the loaded stance ankle (roll gain 2, pitch 0.5) with stiffer ankle roll, reset, and retry four in-place steps.",
+   "llm_wall_s": 69.9,
+   "t_start": 1794768340.418717,
+   "exec_wall_s": 9.5,
+   "robot_time_before": 58.16,
+   "robot_time_after": 68.3,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.9232,
+     -0.3345,
+     0.9443
+    ],
+    "pelvis_up": 0.9331,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 7,
+     "falls": 1,
+     "ticks": 3415,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 13265
+  },
+  {
+   "n": 21,
+   "status": "done",
+   "note": "Add a quasi-static gait planner (settled weight shift, then swing) using the attitude-feedback controller, check forward-plan IK offline, then reset and test two in-place steps.",
+   "llm_wall_s": 83.5,
+   "t_start": 1794768433.642896,
+   "exec_wall_s": 16.3,
+   "robot_time_before": 68.3,
+   "robot_time_after": 79.08,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.0384,
+     -0.3723,
+     0.9415
+    ],
+    "pelvis_up": 0.9339,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 8,
+     "falls": 1,
+     "ticks": 3954,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 10686
+  },
+  {
+   "n": 22,
+   "status": "done",
+   "note": "Add online quasi-static stepping with settle check and post-landing foot re-anchoring; reset and test two in-place steps followed by recentering.",
+   "llm_wall_s": 78.8,
+   "t_start": 1794768529.0316732,
+   "exec_wall_s": 11.6,
+   "robot_time_before": 79.08,
+   "robot_time_after": 89.1,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.9707,
+     -0.4326,
+     0.9313
+    ],
+    "pelvis_up": 0.9089,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 9,
+     "falls": 1,
+     "ticks": 4455,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 4631
+  },
+  {
+   "n": 23,
+   "status": "done",
+   "note": "Gate ankle attitude feedback by measured foot forces and add force-based touchdown seeking; reset and retest two in-place quasi-static steps.",
+   "llm_wall_s": 65.5,
+   "t_start": 1794768606.401095,
+   "exec_wall_s": 20.7,
+   "robot_time_before": 89.1,
+   "robot_time_after": 99.08,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.9194,
+     -0.4052,
+     0.9404
+    ],
+    "pelvis_up": 0.9285,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 10,
+     "falls": 1,
+     "ticks": 4954,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3861
+  },
+  {
+   "n": 24,
+   "status": "done",
+   "note": "Bias CoM 1.1 cm inward during single support and soften touchdown detection; reset and retest two in-place steps.",
+   "llm_wall_s": 42.1,
+   "t_start": 1794768669.4404101,
+   "exec_wall_s": 19.6,
+   "robot_time_before": 99.08,
+   "robot_time_after": 108.04,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.0593,
+     0.2844,
+     0.9681
+    ],
+    "pelvis_up": 0.9363,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 11,
+     "falls": 1,
+     "ticks": 5402,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3323
+  },
+  {
+   "n": 25,
+   "status": "done",
+   "note": "Replace gated ankle attitude feedback with continuous filtered pelvis-tilt correction inside IK, reduce inward bias, reset, and retest two in-place steps.",
+   "llm_wall_s": 60.6,
+   "t_start": 1794768749.942782,
+   "exec_wall_s": 6.8,
+   "robot_time_before": 108.04,
+   "robot_time_after": 116.04,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.0339,
+     0.3566,
+     0.9461
+    ],
+    "pelvis_up": 0.9756,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 12,
+     "falls": 1,
+     "ticks": 5802,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 2674
+  },
+  {
+   "n": 26,
+   "status": "done",
+   "note": "Restore ankle-angle attitude feedback with rate-limited force-based gating (no abrupt switch-off), reset, and retest two in-place steps.",
+   "llm_wall_s": 34.9,
+   "t_start": 1794768791.9506319,
+   "exec_wall_s": 8.3,
+   "robot_time_before": 116.04,
+   "robot_time_after": 125.8,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.9464,
+     -0.3713,
+     0.9457
+    ],
+    "pelvis_up": 0.9348,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 13,
+     "falls": 1,
+     "ticks": 6290,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3813
+  },
+  {
+   "n": 27,
+   "status": "done",
+   "note": "Use minimum-jerk 3 s weight shifts (zero initial acceleration) and stiffen the landed ankle at contact; reset and retest two in-place steps.",
+   "llm_wall_s": 64.5,
+   "t_start": 1794768865.1088362,
+   "exec_wall_s": 15.8,
+   "robot_time_before": 125.8,
+   "robot_time_after": 143.76,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.0077,
+     -0.0002,
+     0.9696
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 14,
+     "falls": 1,
+     "ticks": 7188,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 6429
+  },
+  {
+   "n": 28,
+   "status": "done",
+   "note": "Continue from the saved stable stance and take the first two forward quasi-static steps (right +0.2 m, left +0.4 m), saving state afterward.",
+   "llm_wall_s": 40.6,
+   "t_start": 1794768921.773841,
+   "exec_wall_s": 10.0,
+   "robot_time_before": 143.76,
+   "robot_time_after": 154.14,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.5622,
+     0.1278,
+     0.9515
+    ],
+    "pelvis_up": 0.897,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 14,
+     "falls": 1,
+     "ticks": 7707,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 4498
+  },
+  {
+   "n": 29,
+   "status": "done",
+   "note": "Apply CoM-behind-ankle targeting, stronger pitch feedback, slower shifts; reset, stand, and walk the first three forward steps, checkpointing state after each.",
+   "llm_wall_s": 52.0,
+   "t_start": 1794768984.0450659,
+   "exec_wall_s": 11.4,
+   "robot_time_before": 154.14,
+   "robot_time_after": 166.9,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.8456,
+     -0.3707,
+     0.9451
+    ],
+    "pelvis_up": 0.9334,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 15,
+     "falls": 1,
+     "ticks": 8345,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 4343
+  },
+  {
+   "n": 30,
+   "status": "done",
+   "note": "Add vertical force admittance on the newly landed foot during weight shifts (and a gentle 60 N preload after touchdown); reset, stand, and walk three forward steps with checkpoints.",
+   "llm_wall_s": 87.0,
+   "t_start": 1794769082.9514408,
+   "exec_wall_s": 13.1,
+   "robot_time_before": 166.9,
+   "robot_time_after": 181.02,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.8332,
+     -0.3705,
+     0.9457
+    ],
+    "pelvis_up": 0.9359,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 16,
+     "falls": 1,
+     "ticks": 9051,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3743
+  },
+  {
+   "n": 31,
+   "status": "done",
+   "note": "Enable ankle attitude feedback in double support (load fraction > 15%), shorten steps to 0.15 m; reset, stand, and walk three forward steps with checkpoints.",
+   "llm_wall_s": 63.1,
+   "t_start": 1794769159.3307,
+   "exec_wall_s": 23.9,
+   "robot_time_before": 181.02,
+   "robot_time_after": 207.5,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.7383,
+     0.1117,
+     0.9702
+    ],
+    "pelvis_up": 0.9999,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 17,
+     "falls": 1,
+     "ticks": 10375,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 7157
+  },
+  {
+   "n": 32,
+   "status": "done",
+   "note": "Resume from the checkpoint and take the remaining five forward steps, then recentre, hold still for 5 s, and report final odometry and stability.",
+   "llm_wall_s": 23.9,
+   "t_start": 1794769207.3433442,
+   "exec_wall_s": 33.1,
+   "robot_time_before": 207.5,
+   "robot_time_after": 237.96,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.3354,
+     -0.0056,
+     0.9697
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 17,
+     "falls": 1,
+     "ticks": 11898,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 6456
+  },
+  {
+   "n": 33,
+   "status": "done",
+   "note": "Resume from the centered stance, relax the settle tolerance slightly, take the last three steps to x\u22481.0 m, recenter, and hold still 5 s with verification.",
+   "llm_wall_s": 26.7,
+   "t_start": 1794769267.430336,
+   "exec_wall_s": 37.7,
+   "robot_time_before": 237.96,
+   "robot_time_after": 254.46,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.127,
+     0.3372,
+     0.9484
+    ],
+    "pelvis_up": 0.9346,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 17,
+     "falls": 1,
+     "ticks": 12723,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3349
+  },
+  {
+   "n": 34,
+   "status": "done",
+   "note": "Normalize/clip ankle attitude feedback by load share and make admittance press-only; reset, stand, and walk the first four forward steps with checkpoints.",
+   "llm_wall_s": 42.5,
+   "t_start": 1794769347.977422,
+   "exec_wall_s": 32.9,
+   "robot_time_before": 254.46,
+   "robot_time_after": 270.28,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.8852,
+     -0.3688,
+     0.9497
+    ],
+    "pelvis_up": 0.9351,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 18,
+     "falls": 1,
+     "ticks": 13514,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 2722
+  },
+  {
+   "n": 35,
+   "status": "done",
+   "note": "Apply double-support attitude feedback only about the feet-line hinge axis (full gain, smooth ramp to full feedback in single support); reset, stand, and walk four forward steps.",
+   "llm_wall_s": 38.3,
+   "t_start": 1794769419.329657,
+   "exec_wall_s": 34.4,
+   "robot_time_before": 270.28,
+   "robot_time_after": 286.18,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.8906,
+     -0.3596,
+     0.9518
+    ],
+    "pelvis_up": 0.9383,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 19,
+     "falls": 1,
+     "ticks": 14309,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 2704
+  },
+  {
+   "n": 36,
+   "status": "done",
+   "note": "Make full single-support attitude feedback engage instantly (fade out slowly), slightly larger inward bias; reset, stand, and walk four forward steps with checkpoints.",
+   "llm_wall_s": 33.3,
+   "t_start": 1794769487.2079418,
+   "exec_wall_s": 45.2,
+   "robot_time_before": 286.18,
+   "robot_time_after": 307.2,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.9544,
+     -0.0062,
+     0.9699
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 20,
+     "falls": 1,
+     "ticks": 15360,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3639
+  },
+  {
+   "n": 37,
+   "status": "done",
+   "note": "From the current standing state, end weight shifts 2 cm inside the new stance foot then creep in, add more attitude damping, and take the next three forward steps with checkpoints.",
+   "llm_wall_s": 27.8,
+   "t_start": 1794769560.548696,
+   "exec_wall_s": 43.7,
+   "robot_time_before": 307.2,
+   "robot_time_after": 326.52,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.8294,
+     0.3291,
+     0.9475
+    ],
+    "pelvis_up": 0.9325,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 20,
+     "falls": 1,
+     "ticks": 16326,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3675
+  },
+  {
+   "n": 38,
+   "status": "done",
+   "note": "Restore the 7-step-proven feedback (full double-support gains, damping 0.1, no creep) with roll feedback scaled by stance diagonality, add admittance to recentring; reset, stand, and walk four steps.",
+   "llm_wall_s": 73.5,
+   "t_start": 1794769677.999576,
+   "exec_wall_s": 34.1,
+   "robot_time_before": 326.52,
+   "robot_time_after": 342.36,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.8977,
+     -0.3913,
+     0.9488
+    ],
+    "pelvis_up": 0.9307,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 21,
+     "falls": 1,
+     "ticks": 17118,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 2731
+  },
+  {
+   "n": 39,
+   "status": "done",
+   "note": "Restore two-sided force admittance (press-only only in the first quarter of each shift); reset, stand, and walk the first four forward steps with checkpoints.",
+   "llm_wall_s": 28.5,
+   "t_start": 1794769740.848661,
+   "exec_wall_s": 72.4,
+   "robot_time_before": 342.36,
+   "robot_time_after": 376.66,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.584,
+     -0.1229,
+     0.971
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 22,
+     "falls": 1,
+     "ticks": 18833,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 5787
+  },
+  {
+   "n": 40,
+   "status": "done",
+   "note": "Resume mid-walk and take the final four steps to x\u22481.03 m, recenter, hold still 5 s, verify stability and position, and report completion if criteria pass.",
+   "llm_wall_s": 27.8,
+   "t_start": 1794769841.212041,
+   "exec_wall_s": 84.5,
+   "robot_time_before": 376.66,
+   "robot_time_after": 416.78,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.0224,
+     -0.0062,
+     0.9713
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 22,
+     "falls": 1,
+     "ticks": 20839,
+     "camera": 0,
+     "first_fall_t": 2.4,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 7272
+  }
+ ],
+ "started": 1794766995.311233,
+ "max_calls": 60,
+ "last_tool_return": 1794769925.921851,
+ "referee": {
+  "success": true,
+  "upright_at_end": true,
+  "falls": 1,
+  "resets": 22,
+  "first_fall_t": 2.4,
+  "max_cube_lift_m": -0.0,
+  "max_lift_hold_s": 0.0,
+  "leaning_at_end": [],
+  "pelvis_end": [
+   0.0224,
+   -0.0062,
+   0.9713
+  ],
+  "cube_end": [
+   0.4,
+   -0.17,
+   1.025
+  ],
+  "cube_in_bin": false,
+  "robot_time_s": 416.78,
+  "ai_claimed_complete": true,
+  "traj_frames": 20862
+ },
+ "finished": 1794769945.649306,
+ "llm_wall_s": 2282.1,
+ "exec_wall_s": 638.3
+}

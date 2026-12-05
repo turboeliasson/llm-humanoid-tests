@@ -1,0 +1,5 @@
+cur {'index': 0.0188, 'middle': 0.0005, 'ring': 0.0114, 'pinky': 0.0233, 'thumb': 0.0142, 'palm': 0.0484, 'wrist': 0.1686} minz 1.0510
+ringlike {'index': 0.0188, 'middle': 0.0086, 'ring': 0.0114, 'pinky': 0.0233, 'thumb': 0.0142, 'palm': 0.0484, 'wrist': 0.1686} minz 1.0510
+tight {'index': 0.0188, 'middle': 0.0106, 'ring': 0.0135, 'pinky': 0.0253, 'thumb': 0.0142, 'palm': 0.0484, 'wrist': 0.1686} minz 1.0510
+straight {'index': 0.0188, 'middle': 0.0453, 'ring': 0.0458, 'pinky': 0.0511, 'thumb': 0.0142, 'palm': 0.0484, 'wrist': 0.1686} minz 1.0510
+time 0.2418210506439209

@@ -1,0 +1,6 @@
+grids 2080 19500 10.4
+phi 0: F 1279 T 1146 combos 0
+phi 10: F 1137 T 1718 combos 0
+phi 20: F 933 T 2408 combos 0
+phi 30: F 777 T 3222 combos 0
+time 17.8

@@ -1,0 +1,10 @@
+straight elbow 1.5 reach 0.66
+shoulder pitch 0.05
+wrist roll 0.0 n.tau -0.993
+
+[error]
+Traceback (most recent call last):
+  File "/srv/ai/20261115-201514-bare-carry-opus-1/programs/step_044.py", line 42, in <module>
+    print('phi',round(phi,2),'pinch',pp.round(3),'land y for omega 3/4/5:',[round(land(pp,tg*om)[0],2) for om in [3,4,5]])
+                                                                                  ~~~~~~~~~~~~~~^^^
+TypeError: 'int' object is not subscriptable

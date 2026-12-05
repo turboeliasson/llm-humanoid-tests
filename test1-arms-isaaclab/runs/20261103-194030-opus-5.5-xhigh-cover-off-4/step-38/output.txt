@@ -1,0 +1,13 @@
+t 156.8833 base [0.23, -1.5, 0.66, 0.0, 0.0, 0.70711, 0.70711]
+left hand [ 0.073 -1.133  0.582]
+right hand [ 0.388 -1.14   0.57 ]
+knees [array([ 0.009, -1.201,  0.315]), array([ 0.451, -1.201,  0.315])]
+cover_corner_foot_xneg [-0.219 -1.133  0.367]
+cover_corner_foot_xpos [ 0.67  -1.121  0.367]
+duvet_corner_foot_xneg [-0.241 -1.121  0.41 ]
+duvet_corner_foot_xpos [ 0.698 -1.116  0.394]
+cover_opening_top_1 [-0.024 -1.122  0.66 ]
+cover_opening_top_3 [ 0.478 -1.126  0.651]
+cover_opening_bottom_1 [-0.015 -1.039  0.512]
+cover_opening_bottom_3 [ 0.483 -1.047  0.507]
+{'duvet_cover': {'center': [0.228, -0.139, 0.586], 'bbox_min': [-0.38, -1.129, 0.354], 'bbox_max': [0.83, 0.884, 0.683]}, 'duvet': {'center': [0.229, -0.138, 0.584], 'bbox_min': [-0.383, -1.123, 0.397], 'bbox_max': [0.83, 0.826, 0.654]}}

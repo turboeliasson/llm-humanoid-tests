@@ -1,0 +1,11 @@
+c0 [0.00923151 0.00132847] odom {'x': -0.0128, 'y': -0.018, 'yaw': -0.0013}
+('left', 'cmd', [-0.07, 0.102], 'moved', [-0.037, 0.067], 'resid', [-0.003, 0.035], 'yawerr', 0.029, 'k', 0.031, 'com', [-4.9, 5.0], 'tilt', [0.1, 0.1])
+('right', 'cmd', [-0.07, 0.1], 'moved', [-0.044, 0.102], 'resid', [0.005, -0.002], 'yawerr', -0.028, 'k', 0.029, 'com', [-1.4, 4.9], 'tilt', [0.2, 0.1])
+cycle 1 {'center': [-0.035, 0.094], 'pelvis_yaw': -0.004, 'width': 0.19, 'stagger': -0.001, 'yaws': [0.095, -0.093], 'odom': {'x': -0.0448, 'y': 0.0613, 'yaw': -0.0033}} t 25.4
+('left', 'cmd', [-0.024, 0.118], 'moved', [-0.009, 0.079], 'resid', [0.014, 0.039], 'yawerr', 0.009, 'k', 0.022, 'com', [-4.1, 5.1], 'tilt', [0.0, 0.2])
+('right', 'cmd', [-0.02, 0.103], 'moved', [0.182, 0.339], 'resid', [-0.18, -0.236], 'yawerr', -1.353, 'k', 0.1, 'com', [63.2, -1107.6], 'tilt', [151.7, 76.9])
+('UNSTABLE', {'com_error_mm': [-505.3, -977.7], 'left_load_share': 0.0, 'foot': {'left': {'force_N': 0.0, 'cop_xy_in_sole': None}, 'right': {'force_N': 159.6, 'cop_xy_in_sole': [0.1173, 0.0011]}}, 'tilt_deg': [163.9, 77.6], 'pelvis': [0.589, 1.167, -0.059], 'support': 'both', 'upright': False})
+cycle 2 {'center': [0.338, 0.245], 'pelvis_yaw': -0.004, 'width': 0.082, 'stagger': -0.76, 'yaws': [2.455, 0.574], 'odom': {'x': -0.7272, 'y': 1.2686, 'yaw': -1.4413}} t 51.1
+STOP
+status {'com_error_mm': [-489.3, -1007.3], 'left_load_share': 0.0, 'foot': {'left': {'force_N': 0.0, 'cop_xy_in_sole': None}, 'right': {'force_N': 127.4, 'cop_xy_in_sole': [0.1188, -0.0009]}}, 'tilt_deg': [159.4, 80.2], 'pelvis': [0.579, 1.199, -0.01], 'support': 'both', 'upright': False}
+pelvis kin [ 0.57910761  1.19897736 -0.01047374] odom {'x': -0.6992, 'y': 1.2738, 'yaw': -1.4387}

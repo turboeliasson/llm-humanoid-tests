@@ -1,0 +1,15 @@
+pos-only arm err 0.0030519423574097686 [-1.12 -0.17 -0.04  0.94  1.58  0.02 -0.72]
+R cols x,y,z
+ [[ 0.512  0.085  0.855]
+ [ 0.2   -0.979 -0.023]
+ [ 0.835  0.183 -0.518]]
+x -0.25 err 0.0015
+x -0.2 err 0.0019
+x -0.15 err 0.0024
+x -0.1 err 0.0028
+with waist err 0.004280883040772574 {'waist_yaw_joint': 0.409, 'waist_roll_joint': 0.288, 'waist_pitch_joint': 0.494}
+shoulder [-0.669 -0.11   1.388] dist shoulder->target 0.6905750802647923
+elbow -0.9 sh->wristyaw 0.20629229818669242 sh->elbow 0.28331815476581923
+elbow -0.5 sh->wristyaw 0.29153507163304904 sh->elbow 0.28331815476581923
+elbow 0.0 sh->wristyaw 0.38474921002014484 sh->elbow 0.28331815476581923
+elbow 0.5 sh->wristyaw 0.45571048571625417 sh->elbow 0.28331815476581923

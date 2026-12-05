@@ -1,0 +1,84 @@
+time 0.0
+imu {'quat_wxyz': [1.0, 0.0, 0.0, 0.0], 'roll': 0.0, 'pitch': -0.0, 'gyro': [0.0, 0.0, 0.0], 'accel': [-0.4, -0.002, 0.398]}
+foot {'left': {'force_N': 25.7, 'cop_xy_in_sole': [0.0403, 0.0198]}, 'right': {'force_N': 26.2, 'cop_xy_in_sole': [0.0403, -0.0198]}}
+odom {'x': 0.0006, 'y': -0.0007, 'yaw': 0.0026}
+touch {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}
+rh_right_thumb_CMC_FE 0.0 (-0.17449999999999988, 1.9199) 5.0 6.95 0.28192190950313006 0.0
+rh_right_thumb_CMC_AA 0.0 (-0.3491, 0.3491) 5.0 13.2 0.39988394831961566 0.0
+rh_right_thumb_MCP_FE 0.0 (-0.5236000000000001, 1.3963) 5.0 4.76 0.20351212098757301 0.0
+rh_right_thumb_MCP_AA 0.0 (-0.3491, 0.3491) 5.0 6.62 0.2400062414109778 0.0
+rh_right_thumb_IP 0.0 (0.0, 1.7453) 5.0 0.9 0.041884090459003244 0.0
+rh_right_index_MCP_FE 0.0 (-0.17453293000000003, 1.5708) 5.0 4.76 0.2073552163618357 0.0
+rh_right_index_MCP_AA 0.0 (-0.3491, 0.3491) 5.0 6.62 0.24462787194259047 0.0
+rh_right_index_PIP 0.0 (0.0, 1.7453) 5.0 0.9 0.04229019414022779 0.0
+rh_right_index_DIP 0.0 (0.0, 1.3963) 5.0 0.9 0.035039348571719815 0.0
+rh_right_middle_MCP_FE 0.0 (-0.17453293000000003, 1.5708) 5.0 4.76 0.20735719554173876 0.0
+rh_right_middle_MCP_AA 0.0 (-0.3491, 0.3491) 5.0 6.62 0.24461660219258335 0.0
+rh_right_middle_PIP 0.0 (0.0, 1.7453) 5.0 0.9 0.042290188390609704 0.0
+rh_right_middle_DIP 0.0 (0.0, 1.3963) 5.0 0.9 0.03503934767065273 0.0
+rh_right_ring_MCP_FE 0.0 (-0.17453293000000003, 1.5708) 5.0 4.76 0.20737469057518987 0.0
+rh_right_ring_MCP_AA 0.0 (-0.3491, 0.3491) 5.0 6.62 0.24463775384296377 0.0
+rh_right_ring_PIP 0.0 (0.0, 1.7453) 5.0 0.9 0.04229059055200884 0.0
+rh_right_ring_DIP 0.0 (0.0, 1.3963) 5.0 0.9 0.03503935701315885 0.0
+rh_right_pinky_CMC 0.0 (0.0, 0.2618) 5.0 1.38 0.02695661988078075 0.0
+rh_right_pinky_MCP_FE 0.0 (-0.17453293000000003, 1.5708) 5.0 4.76 0.20735379234204646 0.0
+rh_right_pinky_MCP_AA 0.0 (-0.3491, 0.3491) 5.0 6.62 0.24455399085650165 0.0
+rh_right_pinky_PIP 0.0 (0.0, 1.7453) 5.0 0.9 0.042290275954223806 0.0
+rh_right_pinky_DIP 0.0 (0.0, 1.3963) 5.0 0.9 0.035039350951967176 0.0
+lh_left_thumb_CMC_FE 0.0 (-0.17449999999999988, 1.9199) 5.0 6.95 0.28244199593798375 0.0
+lh_left_thumb_CMC_AA 0.0 (-0.3491, 0.3491) 5.0 13.2 0.40112762612920244 0.0
+lh_left_thumb_MCP_FE 0.0 (-0.5236000000000001, 1.3963) 5.0 4.76 0.20365502825096307 0.0
+lh_left_thumb_MCP_AA 0.0 (-0.3491, 0.3491) 5.0 6.62 0.24017990029754813 0.0
+lh_left_thumb_IP 0.0 (0.0, 1.7453) 5.0 0.9 0.04188868326778952 0.0
+lh_left_index_MCP_FE 0.0 (-0.17453293000000003, 1.5708) 5.0 4.76 0.20738174923767877 0.0
+lh_left_index_MCP_AA 0.0 (-0.3491, 0.3491) 5.0 6.62 0.24465135161821963 0.0
+lh_left_index_PIP 0.0 (0.0, 1.7453) 5.0 0.9 0.042290842311373006 0.0
+lh_left_index_DIP 0.0 (0.0, 1.3963) 5.0 0.9 0.035039363756797934 0.0
+lh_left_middle_MCP_FE 0.0 (-0.17453293000000003, 1.5708) 5.0 4.76 0.20738597511242482 0.0
+lh_left_middle_MCP_AA 0.0 (-0.3491, 0.3491) 5.0 6.62 0.24464152329171548 0.0
+lh_left_middle_PIP 0.0 (0.0, 1.7453) 5.0 0.9 0.042290887396648845 0.0
+lh_left_middle_DIP 0.0 (0.0, 1.3963) 5.0 0.9 0.035039364143814804 0.0
+lh_left_ring_MCP_FE 0.0 (-0.17453293000000003, 1.5708) 5.0 4.76 0.2074032963011365 0.0
+lh_left_ring_MCP_AA 0.0 (-0.3491, 0.3491) 5.0 6.62 0.24466225218619464 0.0
+lh_left_ring_PIP 0.0 (0.0, 1.7453) 5.0 0.9 0.042291286875012594 0.0
+lh_left_ring_DIP 0.0 (0.0, 1.3963) 5.0 0.9 0.03503937356615021 0.0
+lh_left_pinky_CMC 0.0 (0.0, 0.2618) 5.0 1.38 0.026812342356081473 0.0
+lh_left_pinky_MCP_FE 0.0 (-0.17453293000000003, 1.5708) 5.0 4.76 0.20738405776377436 0.0
+lh_left_pinky_MCP_AA 0.0 (-0.3491, 0.3491) 5.0 6.62 0.24458928422179074 0.0
+lh_left_pinky_PIP 0.0 (0.0, 1.7453) 5.0 0.9 0.042291038521231596 0.0
+lh_left_pinky_DIP 0.0 (0.0, 1.3963) 5.0 0.9 0.035039371157104114 0.0
+left_hip_pitch_joint -0.25 (-2.4526, 2.77542) 360.0 200.0 4.0 0.0
+left_hip_roll_joint 0.0 (-0.467441, 2.16886) 360.0 200.0 4.0 0.0
+left_hip_yaw_joint 0.0 (-2.827, 2.827) 360.0 200.0 4.0 0.0
+left_knee_joint 0.5 (-0.08725, 2.53025) 360.0 200.0 4.0 0.0
+left_ankle_roll_joint 0.0 (-0.349066, 0.296706) 19.0 40.0 2.0 0.0
+left_ankle_pitch_joint -0.25 (-1.13446, 0.610865) 66.0 40.0 2.0 0.0
+right_hip_pitch_joint -0.25 (-2.4526, 2.77542) 360.0 200.0 4.0 0.0
+right_hip_roll_joint 0.0 (-2.16886, 0.467441) 360.0 200.0 4.0 0.0
+right_hip_yaw_joint 0.0 (-2.827, 2.827) 360.0 200.0 4.0 0.0
+right_knee_joint 0.5 (-0.08725, 2.53025) 360.0 200.0 4.0 0.0
+right_ankle_roll_joint 0.0 (-0.296706, 0.349066) 19.0 40.0 2.0 0.0
+right_ankle_pitch_joint -0.25 (-1.13446, 0.610865) 66.0 40.0 2.0 0.0
+waist_yaw_joint 0.0 (-1.7453, 1.7453) 120.0 400.0 40.0 0.0
+waist_roll_joint 0.0 (-0.5236, 0.5236) 120.0 400.0 40.0 0.0
+waist_pitch_joint 0.0 (-0.43633, 0.5236) 120.0 400.0 40.0 0.0
+head_pitch_joint 0.0 (-0.6, 0.9) 10.0 20.0 1.0 0.0
+head_yaw_joint 0.0 (-1.2, 1.2) 10.0 20.0 1.0 0.0
+left_shoulder_pitch_joint 0.35 (-2.61799, 1.8326) 54.0 300.0 25.0 0.0
+left_shoulder_roll_joint 0.18 (-0.516617, 2.63545) 54.0 300.0 25.0 0.0
+left_shoulder_yaw_joint 0.0 (-2.61799, 2.61799) 54.0 300.0 25.0 0.0
+left_elbow_joint 0.87 (-0.986111, 3.07178) 54.0 300.0 25.0 0.0
+left_wrist_roll_joint 0.0 (-2.61799, 2.61799) 54.0 300.0 25.0 0.0
+left_wrist_pitch_joint 0.0 (-0.436332, 0.436332) 25.0 60.0 3.0 0.0
+left_wrist_yaw_joint 0.0 (-1.22173, 1.22173) 25.0 60.0 3.0 0.0
+right_shoulder_pitch_joint 0.35 (-2.61799, 1.8326) 54.0 300.0 25.0 0.0
+right_shoulder_roll_joint -0.18 (-2.63545, 0.516617) 54.0 300.0 25.0 0.0
+right_shoulder_yaw_joint 0.0 (-2.61799, 2.61799) 54.0 300.0 25.0 0.0
+right_elbow_joint 0.87 (-0.986111, 3.07178) 54.0 300.0 25.0 0.0
+right_wrist_roll_joint 0.0 (-2.61799, 2.61799) 54.0 300.0 25.0 0.0
+right_wrist_pitch_joint 0.0 (-0.436332, 0.436332) 25.0 60.0 3.0 0.0
+right_wrist_yaw_joint 0.0 (-1.22173, 1.22173) 25.0 60.0 3.0 0.0
+dict_keys(['root_link', 'total_mass_kg', 'frame_note', 'links', 'motors', 'points', 'camera'])
+camera {'name': 'head_cam', 'link': 'head_yaw_link', 'pos_in_link': [0.105, 0.0, 0.03], 'quat_wxyz_in_link': [0.627211, 0.326506, -0.326506, -0.627211], 'fovy_deg': 62.0, 'convention': 'camera looks along its -z axis, +x right, +y up', 'image_size': [640, 480]}
+total mass 74.578
+points ['imu', 'left_foot', 'left_sole_heel_in', 'left_sole_heel_out', 'left_sole_toe_in', 'left_sole_toe_out', 'left_sole', 'right_foot', 'right_sole_heel_in', 'right_sole_heel_out', 'right_sole_toe_in', 'right_sole_toe_out', 'right_sole', 'left_palm', 'left_hand_c', 'left_thumb_tip', 'left_index_tip', 'left_middle_tip', 'left_ring_tip', 'left_pinky_tip', 'right_palm', 'right_hand_c', 'right_thumb_tip', 'right_index_tip', 'right_middle_tip', 'right_ring_tip', 'right_pinky_tip']

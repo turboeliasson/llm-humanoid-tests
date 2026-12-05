@@ -1,0 +1,10 @@
+cube {'center': array([ 0.39501362, -0.16450056,  1.02527932]), 'top_z': 1.0502793204555594, 'pixels': 1140, 'extent_min': array([ 0.37061853, -0.18935993,  1.04949403]), 'extent_max': array([ 0.4194087 , -0.13964119,  1.05027952])}
+pick R {'ok': True, 'touch_N': {'thumb': 11.65, 'index': 6.04, 'middle': 5.62, 'ring': 0.0, 'pinky': 0.0}, 'touch_at_close_N': {'thumb': 12.62, 'index': 5.77, 'middle': 5.44, 'ring': 0.0, 'pinky': 0.0}}
+R carry/lower {'ok': True, 'error_mm': 2.8} {'ok': True, 'error_mm': 0.8}
+cube relayed {'center': array([ 3.98671981e-01, -7.16597837e-04,  1.02522398e+00]), 'top_z': 1.0502239832779652, 'pixels': 1115, 'extent_min': array([ 0.37409621, -0.02483844,  1.04936463]), 'extent_max': array([0.42324775, 0.02340525, 1.05022408])}
+pick L 0 {'ok': True, 'touch_N': {'thumb': 10.98, 'index': 6.12, 'middle': 5.86, 'ring': 0.0, 'pinky': 0.0}, 'touch_at_close_N': {'thumb': 11.06, 'index': 6.07, 'middle': 5.8, 'ring': 0.0, 'pinky': 0.0}}
+hover [0.37, 0.38] 0.3 {'ok': True, 'error_mm': 2.2}
+lower {'ok': True, 'error_mm': 0.9}
+stage corner
+cube {'center': array([0.36941741, 0.37992497, 1.02527376]), 'top_z': 1.0502737556064259, 'pixels': 809, 'extent_min': array([0.33875494, 0.35005311, 1.04610485]), 'extent_max': array([0.40007987, 0.40979684, 1.05027383])}
+status {'com_error_mm': [0.2, 0.2], 'left_load_share': 0.51, 'foot': {'left': {'force_N': 371.4, 'cop_xy_in_sole': [0.0052, -0.0168]}, 'right': {'force_N': 360.2, 'cop_xy_in_sole': [0.0109, 0.0169]}}, 'tilt_deg': [-0.0, 0.4], 'pelvis': [0.003, 0.004, 1.009], 'support': 'both', 'upright': True}

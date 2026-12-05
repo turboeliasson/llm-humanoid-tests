@@ -1,0 +1,8 @@
+pre-pose: {'ok': True, 'error_mm': 1.6}
+status: {'com_error_mm': [-0.1, 1.1], 'left_load_share': 0.49, 'foot': {'left': {'force_N': 361.6, 'cop_xy_in_sole': [0.008, -0.0175]}, 'right': {'force_N': 369.9, 'cop_xy_in_sole': [0.0084, 0.0164]}}, 'tilt_deg': [0.0, 0.4], 'pelvis': [0.006, -0.0, 1.009], 'support': 'both', 'upright': True}
+right_hand_c [ 0.165 -0.249  1.252]
+right_thumb_tip [ 0.139 -0.222  1.16 ]
+right_index_tip [ 0.221 -0.213  1.16 ]
+right_middle_tip [ 0.221 -0.231  1.16 ]
+touch: {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}
+cube: {'center': array([ 0.39843613, -0.17179441,  1.02525287]), 'top_z': 1.0502528725383937, 'pixels': 1079, 'extent_min': array([ 0.37357147, -0.19661189,  1.04817971]), 'extent_max': array([ 0.42330078, -0.14697694,  1.05025299])}

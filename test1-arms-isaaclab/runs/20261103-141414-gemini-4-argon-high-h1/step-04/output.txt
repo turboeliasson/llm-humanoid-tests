@@ -1,0 +1,33 @@
+PALM_POINT['right']: [0.0861 0.0067 0.1157]
+Base q0 thumb_DP: [0.085  0.0134 0.0887]
+Base q0 index_DP: [0.068  0.0091 0.1239]
+Thumb right_thumb_CMC_FE [-0.17, 1.92]:
+  at lo: [-0.0094  0.0996  0.0887]
+  at hi: [0.0834 0.006  0.0887]
+Thumb right_thumb_CMC_AA [-0.35, 0.35]:
+  at lo: [0.1071 0.0077 0.0448]
+  at hi: [0.0702 0.0172 0.1027]
+Thumb right_thumb_MCP_FE [-0.52, 1.40]:
+  at lo: [0.0855 0.0138 0.0877]
+  at hi: [ 0.0239 -0.0003  0.096 ]
+Thumb right_thumb_MCP_AA [-0.35, 0.35]:
+  at lo: [ 0.0859 -0.0019  0.0828]
+  at hi: [0.0812 0.0231 0.0908]
+Thumb right_thumb_IP [0.00, 1.75]:
+  at lo: [0.085  0.0134 0.0887]
+  at hi: [0.085  0.0134 0.0887]
+Index right_index_MCP_FE [-0.17, 1.57]:
+  at lo: [0.0048 0.0091 0.1685]
+  at hi: [0.0718 0.0091 0.0795]
+Index right_index_MCP_AA [-0.35, 0.35]:
+  at lo: [0.067  0.0556 0.1231]
+  at hi: [0.067  0.005  0.1231]
+Index right_index_PIP [0.00, 1.75]:
+  at lo: [0.0621 0.0077 0.1398]
+  at hi: [0.0514 0.0184 0.0939]
+Index right_index_DIP [0.00, 1.40]:
+  at lo: [0.068  0.0091 0.1239]
+  at hi: [0.068  0.0091 0.1239]
+
+Checking attributes of kin:
+['by_child', 'chain', 'chain_joints', 'fk', 'ik_position', 'limits', 'position']

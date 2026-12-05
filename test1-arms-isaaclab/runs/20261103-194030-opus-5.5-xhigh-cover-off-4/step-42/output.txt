@@ -1,0 +1,25 @@
+left M1 err 0.001 thumb tip [ 1.000e-03 -1.153e+00  5.490e-01] index tip [ 0.003 -1.183  0.48 ]
+left M2 err 0.0005 thumb tip [ 1.000e-03 -1.028e+00  5.480e-01] index tip [ 0.003 -1.058  0.48 ]
+left M3 err 0.0007 thumb tip [ 1.000e-03 -1.026e+00  5.920e-01] index tip [ 0.003 -1.056  0.523]
+right M1 err 0.0009 thumb tip [ 0.453 -1.151  0.55 ] index tip [ 0.455 -1.18   0.48 ]
+right M2 err 0.0005 thumb tip [ 0.453 -1.026  0.549] index tip [ 0.456 -1.055  0.48 ]
+right M3 err 0.0007 thumb tip [ 0.453 -1.024  0.593] index tip [ 0.456 -1.053  0.524]
+[watchdog] Jev stopped the move at 20% (p_stop=0.61): {"intent": "Bring both hands in an open pinch shape to just in front of the cover's foot opening, below the top layer's edge.", "expected": "no cloth moves; hands do not touch the bedding", "move_progress_percent": 20, "hand_moved_mm": 14, "largest_cover_point_move_mm": 12, "largest_duvet_point_move_mm": 11, "lowest_fingertip_height_m": 0.627, "arm_tracking_error_deg": 0.9, "vision_noise_note": "cloth points are noisy by about 3 mm; moves under about 10 mm are noise"}
+M1 wd {'stopped': True, 'at_progress': 0.2, 'p_stop': 0.61, 'reason_state': {'intent': "Bring both hands in an open pinch shape to just in front of the cover's foot opening, below the top layer's edge.", 'expected': 'no cloth moves; hands do not touch the bedding', 'move_progress_percent': 20, 'hand_moved_mm': 14, 'largest_cover_point_move_mm': 12, 'largest_duvet_point_move_mm': 11, 'lowest_fingertip_height_m': 0.627, 'arm_tracking_error_deg': 0.9, 'vision_noise_note': 'cloth points are noisy by about 3 mm; moves under about 10 mm are noise'}} lag {'thumb': 0.0699, 'index': 0.011, 'middle': 0.0119, 'ring': 0.0117, 'pinky': 0.0097}
+M2 wd {'stopped': False, 'checks': 7} lag {'thumb': 0.0519, 'index': 0.0204, 'middle': 0.0189, 'ring': 0.0187, 'pinky': 0.0319}
+M3 wd {'stopped': False, 'checks': 4} lag {'thumb': 0.0294, 'index': 0.0066, 'middle': 0.0075, 'ring': 0.0074, 'pinky': 0.0379}
+M4 wd {'stopped': False, 'checks': 4} lag {'thumb': 0.0074, 'index': 0.0241, 'middle': 0.0149, 'ring': 0.0145, 'pinky': 0.0165}
+moved cover_corner_foot_xpos [ 0.659 -1.117  0.364] d [-0.01   0.004 -0.003]
+moved cover_corner_head_xneg [-0.328  0.839  0.408] d [ 0.036 -0.012  0.006]
+moved cover_corner_head_xpos [0.827 0.868 0.423] d [ 0.006  0.007 -0.007]
+moved cover_opening_top_1 [-0.022 -1.116  0.673] d [-0.002  0.016  0.034]
+moved cover_opening_bottom_1 [-0.023 -1.018  0.509] d [-0.003  0.029 -0.002]
+moved cover_opening_top_2 [ 0.222 -1.115  0.705] d [-0.005  0.009  0.065]
+moved cover_opening_bottom_2 [ 0.228 -1.022  0.517] d [-0.002  0.017  0.011]
+moved cover_opening_top_3 [ 0.476 -1.122  0.674] d [-0.004 -0.002  0.03 ]
+moved cover_opening_bottom_3 [ 0.484 -1.016  0.507] d [0.    0.029 0.001]
+moved cover_opening_bottom_4 [ 0.629 -1.102  0.552] d [-0.003  0.01  -0.002]
+moved duvet_corner_foot_xpos [ 0.692 -1.113  0.401] d [-0.011 -0.004  0.002]
+left index [1.145, 0.282, 0.62, 0.178] thumb [0.191, 0.01, -0.309, -0.001, 0.102] tips [-0.105 -1.098  0.596] [ 0.017 -1.043  0.582]
+right index [1.132, 0.274, 0.622, 0.18] thumb [0.168, 0.018, -0.309, 0.008, 0.102] tips [ 0.566 -1.097  0.596] [ 0.443 -1.045  0.581]
+ARMS_M3 {'left_shoulder_pitch_joint': -0.0745, 'left_shoulder_roll_joint': -0.1549, 'left_shoulder_yaw_joint': 0.3253, 'left_elbow_joint': 0.0542, 'left_wrist_roll_joint': -1.2415, 'left_wrist_pitch_joint': 0.2814, 'left_wrist_yaw_joint': 0.8807, 'right_shoulder_pitch_joint': -0.0363, 'right_shoulder_roll_joint': -0.1315, 'right_shoulder_yaw_joint': 0.0691, 'right_elbow_joint': 0.0848, 'right_wrist_roll_joint': 1.5236, 'right_wrist_pitch_joint': -0.0407, 'right_wrist_yaw_joint': -0.891}

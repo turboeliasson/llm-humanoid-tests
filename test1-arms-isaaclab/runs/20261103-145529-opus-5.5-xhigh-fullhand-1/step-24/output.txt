@@ -1,0 +1,5 @@
+t 25.4175 cube [-0.0723 -0.1485  1.2056] touch {'index': 3.49, 'middle': 4.46, 'pinky': 0.0, 'ring': 1.92, 'thumb': 6.85, 'palm': 0.0}
+wd False None
+t 27.9175 cube [-0.0806 -0.1486  1.2041] touch {'index': 2.62, 'middle': 1.39, 'pinky': 13.65, 'ring': 0.0, 'thumb': 8.26, 'palm': 0.0}
+cube bottom above table: start 145.6 mm, end 144.2 mm, held 2.50 s
+TASK_COMPLETE

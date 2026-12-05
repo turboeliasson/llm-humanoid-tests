@@ -1,0 +1,881 @@
+# Task
+
+Pick up the orange cube from the table with the right hand, lift it at least 10 cm above the table top, and hold it there for 2 seconds. Then print TASK_COMPLETE.
+
+This is turn 7 of at most 20.
+
+# Your earlier turns
+
+## Turn 1
+
+```python
+obs = robot.observe()
+q0 = dict(obs["joint_pos"])
+cube_pos = np.array(obs["perceived_objects"]["orange_cube"]["position"])
+
+print("PALM_POINT right:", PALM_POINT["right"])
+print("Initial hand_point right:", np.round(hand_point(obs, "right"), 4))
+print("Cube pos:", np.round(cube_pos, 4))
+
+T_hand = kin.fk(q0, "right_hand_C_MC")
+print("T_hand initial:\n", np.round(T_hand, 4))
+
+for fname in ["thumb", "index", "middle", "ring", "pinky"]:
+    link = f"right_{fname}_DP"
+    p_world = kin.position(q0, link)
+    p_local = np.linalg.inv(T_hand) @ np.append(p_world, 1.0)
+    print(f"{link} world: {np.round(p_world, 4)}, local: {np.round(p_local[:3], 4)}")
+
+print("Arm & waist limits:")
+for j in WAIST_JOINTS + ARM_JOINTS["right"]:
+    print(f"  {j}: {np.round(kin.limits[j], 4)} (cur={q0[j]:.4f})")
+
+print("Thumb & index limits:")
+for f in ["thumb", "index", "middle", "ring", "pinky"]:
+    print(f"  {f}:", {j: (round(kin.limits[j][0], 3), round(kin.limits[j][1], 3), round(q0[j], 3)) for j in HAND_JOINTS["right"][f]})
+
+# Move right hand to a safe elevated staging position before the cube
+target_stage = np.array([-0.18, -0.16, 1.20])
+q_stage, err = kin.ik_position(
+    q0, "right_hand_C_MC", target_stage,
+    ARM_JOINTS["right"], offset=PALM_POINT["right"]
+)
+print("Stage IK err:", err)
+for fname in ["hand_C_MC", "thumb_DP", "index_DP", "middle_DP", "ring_DP", "pinky_DP"]:
+    print(f"Stage right_{fname}:", np.round(kin.position(q_stage, f"right_{fname}"), 4))
+
+arm_targets = {j: q_stage[j] for j in ARM_JOINTS["right"]}
+obs = robot.move_joints(arm_targets, duration=1.5)
+print("After stage move hand_point:", np.round(hand_point(obs, "right"), 4))
+print("Perceived cube:", obs["perceived_objects"]["orange_cube"])
+```
+
+Output:
+```
+PALM_POINT right: (0.08611175437468235, 0.006718550527126339, 0.1156889716558436)
+Initial hand_point right: [-0.351  -0.2473  1.0829]
+Cube pos: [-0.0579 -0.1448  1.0594]
+T_hand initial:
+ [[ 0.7425  0.021   0.6696 -0.4925]
+ [ 0.1731 -0.9716 -0.1614 -0.237 ]
+ [ 0.6471  0.2357 -0.725   1.1095]
+ [ 0.      0.      0.      1.    ]]
+right_thumb_DP world: [-0.3697 -0.2496  1.1034], local: [0.085  0.0134 0.0887]
+right_index_DP world: [-0.3588 -0.254   1.0658], local: [0.068  0.0091 0.1239]
+right_middle_DP world: [-0.3681 -0.2438  1.0453], local: [ 0.0497 -0.0059  0.131 ]
+right_ring_DP world: [-0.3748 -0.2287  1.0299], local: [ 0.0373 -0.0244  0.1351]
+right_pinky_DP world: [-0.3768 -0.2097  1.0321], local: [ 0.0405 -0.0424  0.1291]
+Arm & waist limits:
+  waist_yaw_joint: [-1.7453  1.7453] (cur=-0.0000)
+  waist_roll_joint: [-0.5236  0.5236] (cur=0.0002)
+  waist_pitch_joint: [-0.4363  0.5236] (cur=0.3651)
+  right_shoulder_pitch_joint: [-2.618  1.833] (cur=0.0914)
+  right_shoulder_roll_joint: [-2.494  0.517] (cur=-0.2207)
+  right_shoulder_yaw_joint: [-2.618  2.618] (cur=-0.0395)
+  right_elbow_joint: [-0.986  3.071] (cur=-0.4711)
+  right_wrist_roll_joint: [-2.618  2.618] (cur=1.5582)
+  right_wrist_pitch_joint: [-0.576  0.576] (cur=-0.0167)
+  right_wrist_yaw_joint: [-1.22  1.22] (cur=-0.8606)
+Thumb & index limits:
+  thumb: {'right_thumb_CMC_FE': (-0.175, 1.92, 1.821), 'right_thumb_CMC_AA': (-0.349, 0.349, 0.144), 'right_thumb_MCP_FE': (-0.524, 1.396, -0.493), 'right_thumb_MCP_AA': (-0.349, 0.349, 0.074), 'right_thumb_IP': (0.0, 1.745, 0.03)}
+  index: {'right_index_MCP_FE': (-0.175, 1.571, 0.948), 'right_index_MCP_AA': (-0.349, 0.349, 0.291), 'right_index_PIP': (0.0, 1.745, 0.547), 'right_index_DIP': (0.0, 1.396, 0.03)}
+  middle: {'right_middle_MCP_FE': (-0.175, 1.571, 0.446), 'right_middle_MCP_AA': (-0.349, 0.349, 0.306), 'right_middle_PIP': (0.0, 1.745, 1.385), 'right_middle_DIP': (0.0, 1.396, 1.35)}
+  ring: {'right_ring_MCP_FE': (-0.175, 1.571, 0.098), 'right_ring_MCP_AA': (-0.349, 0.349, 0.3), 'right_ring_PIP': (0.0, 1.745, 1.55), 'right_ring_DIP': (0.0, 1.396, 1.2)}
+  pinky: {'right_pinky_CMC': (0.0, 0.262, 0.099), 'right_pinky_MCP_FE': (-0.175, 1.571, 0.098), 'right_pinky_MCP_AA': (-0.349, 0.349, 0.3), 'right_pinky_PIP': (0.0, 1.745, 1.55), 'right_pinky_DIP': (0.0, 1.396, 1.2)}
+Stage IK err: 0.0024374299150900338
+Stage right_hand_C_MC: [-0.4008 -0.1754  1.3417]
+Stage right_thumb_DP: [-0.304  -0.2717  1.366 ]
+Stage right_index_DP: [-0.2267 -0.2019  1.3241]
+Stage right_middle_DP: [-0.2248 -0.1823  1.3183]
+Stage right_ring_DP: [-0.2315 -0.1622  1.3162]
+Stage right_pinky_DP: [-0.2382 -0.1417  1.314 ]
+After stage move hand_point: [-0.1819 -0.1609  1.1927]
+Perceived cube: {'position': [-0.0532, -0.1533, 1.0618], 'size_m': 0.05, 'source': 'vision estimate (noisy)'}
+```
+
+## Turn 2
+
+```python
+obs = robot.observe()
+q_cur = dict(obs["joint_pos"])
+cube_pos = np.array(obs["perceived_objects"]["orange_cube"]["position"])
+print("Current cube_pos:", np.round(cube_pos, 4))
+
+# 1. Explore finger kinematics in local right_hand_C_MC frame
+T_hand0 = np.linalg.inv(kin.fk(q_cur, "right_hand_C_MC"))
+def local_pos(q, link):
+    p_w = kin.position(q, link)
+    return (T_hand0 @ np.append(p_w, 1.0))[:3]
+
+for mcp_fe in [-0.49, 0.0, 0.4, 0.8]:
+    for ip in [0.0, 0.4, 0.8]:
+        qt = dict(q_cur)
+        qt["right_thumb_CMC_FE"] = 1.87
+        qt["right_thumb_CMC_AA"] = 0.27
+        qt["right_thumb_MCP_FE"] = mcp_fe
+        qt["right_thumb_MCP_AA"] = 0.0
+        qt["right_thumb_IP"] = ip
+        print(f"thumb(mcp={mcp_fe:.2f}, ip={ip:.2f}) -> local {np.round(local_pos(qt, 'right_thumb_DP'), 4)}")
+
+for mcp_fe in [0.2, 0.5, 0.8, 0.95, 1.2]:
+    for pip in [0.2, 0.55, 0.9]:
+        qi = dict(q_cur)
+        qi["right_index_MCP_FE"] = mcp_fe
+        qi["right_index_MCP_AA"] = 0.29
+        qi["right_index_PIP"] = pip
+        qi["right_index_DIP"] = 0.03
+        print(f"index(mcp={mcp_fe:.2f}, pip={pip:.2f}) -> local {np.round(local_pos(qi, 'right_index_DP'), 4)}")
+
+# Check tucked middle, ring, pinky in local frame
+q_tuck = dict(q_cur)
+for f in ["middle", "ring", "pinky"]:
+    q_tuck[f"right_{f}_MCP_FE"] = 1.45
+    q_tuck[f"right_{f}_PIP"] = 1.60
+    q_tuck[f"right_{f}_DIP"] = 1.25
+for f in ["middle", "ring", "pinky"]:
+    print(f"tucked {f}_DP local:", np.round(local_pos(q_tuck, f"right_{f}_DP"), 4))
+
+# Define open pre-grasp and closed grasp finger postures
+q_open_fingers = {
+    "right_thumb_CMC_FE": 1.60,
+    "right_thumb_CMC_AA": 0.20,
+    "right_thumb_MCP_FE": -0.50,
+    "right_thumb_MCP_AA": 0.0,
+    "right_thumb_IP": 0.0,
+    "right_index_MCP_FE": 0.35,
+    "right_index_MCP_AA": 0.25,
+    "right_index_PIP": 0.35,
+    "right_index_DIP": 0.03,
+}
+for f in ["middle", "ring", "pinky"]:
+    q_open_fingers[f"right_{f}_MCP_FE"] = 1.45
+    q_open_fingers[f"right_{f}_PIP"] = 1.60
+    q_open_fingers[f"right_{f}_DIP"] = 1.25
+
+q_test = dict(q_cur)
+q_test.update(q_open_fingers)
+p_th_open = local_pos(q_test, "right_thumb_DP")
+p_in_open = local_pos(q_test, "right_index_DP")
+mid_open_local = 0.5 * (p_th_open + p_in_open)
+print("Open thumb local:", np.round(p_th_open, 4))
+print("Open index local:", np.round(p_in_open, 4))
+print("Open gap (m):", round(float(np.linalg.norm(p_th_open - p_in_open)), 4))
+print("Open midpoint local:", np.round(mid_open_local, 4))
+
+# 2. Search wrist orientations for level thumb-index pinch at cube_pos with high table clearance
+upper_arm_joints = ARM_JOINTS["right"][:4]
+best_score = -1e9
+best_q_grasp = None
+best_info = None
+
+for w_roll in np.linspace(-0.4, 1.6, 9):
+    for w_pitch in np.linspace(-0.5, 0.5, 5):
+        for w_yaw in np.linspace(-1.1, 0.5, 7):
+            q_cand = dict(q_test)
+            q_cand["right_wrist_roll_joint"] = float(w_roll)
+            q_cand["right_wrist_pitch_joint"] = float(w_pitch)
+            q_cand["right_wrist_yaw_joint"] = float(w_yaw)
+            q_ik, err = kin.ik_position(
+                q_cand, "right_hand_C_MC", cube_pos,
+                upper_arm_joints, offset=tuple(mid_open_local)
+            )
+            if err > 0.008:
+                continue
+            q_full = dict(q_cand)
+            q_full.update(q_ik)
+            p_th = kin.position(q_full, "right_thumb_DP")
+            p_in = kin.position(q_full, "right_index_DP")
+            p_mid = kin.position(q_full, "right_middle_DP")
+            p_rng = kin.position(q_full, "right_ring_DP")
+            p_pnk = kin.position(q_full, "right_pinky_DP")
+            p_cmc = kin.position(q_full, "right_hand_C_MC")
+            p_wrs = kin.position(q_full, "right_wrist_yaw_link")
+
+            min_other_z = min(p_mid[2], p_rng[2], p_pnk[2], p_cmc[2], p_wrs[2])
+            z_diff = abs(p_th[2] - p_in[2])
+            # Prefer level thumb/index (small z_diff) and high clearance of other links
+            score = (min_other_z - 1.035) * 2.0 - z_diff * 5.0 - err * 10.0
+            if score > best_score:
+                best_score = score
+                best_q_grasp = q_full
+                best_info = (w_roll, w_pitch, w_yaw, err, p_th, p_in, min_other_z)
+
+print("Best wrist (roll, pitch, yaw):", np.round(best_info[:3], 3), "err:", round(best_info[3], 4))
+print("At cube_pos -> thumb_DP:", np.round(best_info[4], 4), "index_DP:", np.round(best_info[5], 4), "min_other_z:", round(best_info[6], 4))
+
+# 3. Solve IK for hover pose 7 cm above cube_pos with the selected wrist configuration
+hover_target = cube_pos + np.array([0.0, 0.0, 0.07])
+q_hover_ik, hover_err = kin.ik_position(
+    best_q_grasp, "right_hand_C_MC", hover_target,
+    upper_arm_joints, offset=tuple(mid_open_local)
+)
+q_hover = dict(best_q_grasp)
+q_hover.update(q_hover_ik)
+print("Hover IK err:", round(hover_err, 4))
+
+move_targets = {j: q_hover[j] for j in ARM_JOINTS["right"]}
+move_targets.update(q_open_fingers)
+obs = robot.move_joints(move_targets, duration=1.5)
+
+p_th_now = np.array(obs["bodies"]["right_thumb_DP"])
+p_in_now = np.array(obs["bodies"]["right_index_DP"])
+print("After hover move:")
+print("  thumb_DP:", np.round(p_th_now, 4))
+print("  index_DP:", np.round(p_in_now, 4))
+print("  pinch midpoint:", np.round(0.5 * (p_th_now + p_in_now), 4))
+print("  perceived cube:", obs["perceived_objects"]["orange_cube"]["position"])
+```
+
+Output:
+```
+Current cube_pos: [-0.0646 -0.1523  1.0612]
+thumb(mcp=-0.49, ip=0.00) -> local [0.0761 0.0096 0.0971]
+thumb(mcp=-0.49, ip=0.40) -> local [0.0761 0.0096 0.0971]
+thumb(mcp=-0.49, ip=0.80) -> local [0.0761 0.0096 0.0971]
+thumb(mcp=0.00, ip=0.00) -> local [0.0624 0.0042 0.1089]
+thumb(mcp=0.00, ip=0.40) -> local [0.0624 0.0042 0.1089]
+thumb(mcp=0.00, ip=0.80) -> local [0.0624 0.0042 0.1089]
+thumb(mcp=0.40, ip=0.00) -> local [0.0478 0.0008 0.1127]
+thumb(mcp=0.40, ip=0.40) -> local [0.0478 0.0008 0.1127]
+thumb(mcp=0.40, ip=0.80) -> local [0.0478 0.0008 0.1127]
+thumb(mcp=0.80, ip=0.00) -> local [ 0.0325 -0.0012  0.1106]
+thumb(mcp=0.80, ip=0.40) -> local [ 0.0325 -0.0012  0.1106]
+thumb(mcp=0.80, ip=0.80) -> local [ 0.0325 -0.0012  0.1106]
+index(mcp=0.20, pip=0.20) -> local [0.022  0.008  0.1678]
+index(mcp=0.20, pip=0.55) -> local [0.0312 0.0092 0.162 ]
+index(mcp=0.20, pip=0.90) -> local [0.0379 0.0113 0.1535]
+index(mcp=0.50, pip=0.20) -> local [0.0423 0.008  0.1584]
+index(mcp=0.50, pip=0.55) -> local [0.0494 0.0092 0.1501]
+index(mcp=0.50, pip=0.90) -> local [0.0532 0.0113 0.1401]
+index(mcp=0.80, pip=0.20) -> local [0.0589 0.008  0.1434]
+index(mcp=0.80, pip=0.55) -> local [0.0632 0.0092 0.1334]
+index(mcp=0.80, pip=0.90) -> local [0.064  0.0113 0.1226]
+index(mcp=0.95, pip=0.20) -> local [0.0653 0.008  0.1342]
+index(mcp=0.95, pip=0.55) -> local [0.0681 0.0092 0.1237]
+index(mcp=0.95, pip=0.90) -> local [0.0672 0.0113 0.1129]
+index(mcp=1.20, pip=0.20) -> local [0.0728 0.008  0.1171]
+index(mcp=1.20, pip=0.55) -> local [0.0729 0.0092 0.1062]
+index(mcp=1.20, pip=0.90) -> local [0.0694 0.0113 0.096 ]
+tucked middle_DP local: [ 0.0474 -0.0039  0.0729]
+tucked ring_DP local: [ 0.049  -0.0239  0.0669]
+tucked pinky_DP local: [ 0.0521 -0.0408  0.0609]
+Open thumb local: [0.0834 0.0278 0.0918]
+Open index local: [0.0366 0.0114 0.1619]
+Open gap (m): 0.0859
+Open midpoint local: [0.06   0.0196 0.1269]
+Best wrist (roll, pitch, yaw): [-0.4  0.5 -0.3] err: 0.0015
+At cube_pos -> thumb_DP: [-0.0925 -0.1191  1.0624] index_DP: [-0.039  -0.1863  1.0619] min_other_z: 1.0478
+Hover IK err: 0.0014
+After hover move:
+  thumb_DP: [-0.0955 -0.1202  1.1192]
+  index_DP: [-0.0411 -0.1862  1.1271]
+  pinch midpoint: [-0.0683 -0.1532  1.1231]
+  perceived cube: [-0.0625, -0.1484, 1.0588]
+```
+
+## Turn 3
+
+```python
+obs = robot.observe()
+q_cur = dict(obs["joint_pos"])
+
+# Average all perceived cube positions so far to reduce 5mm vision noise
+cube_obs_now = np.array(obs["perceived_objects"]["orange_cube"]["position"])
+cube_history = np.array([
+    [-0.0579, -0.1448, 1.0594],
+    [-0.0532, -0.1533, 1.0618],
+    [-0.0646, -0.1523, 1.0612],
+    [-0.0625, -0.1484, 1.0588],
+    [-0.0710, -0.1497, 1.0635],
+    cube_obs_now
+])
+cube_xy = np.mean(cube_history[:, :2], axis=0)
+# Table is at 1.035 and cube is 0.05m, so true cube center z is 1.060
+cube_pos = np.array([cube_xy[0], cube_xy[1], 1.060])
+print("Current cube obs:", np.round(cube_obs_now, 4), "Filtered cube_pos:", np.round(cube_pos, 4))
+
+# Define open pre-grasp finger posture centered around PALM_POINT
+q_open_fingers = {
+    "right_thumb_CMC_FE": 1.65,
+    "right_thumb_CMC_AA": 0.25,
+    "right_thumb_MCP_FE": -0.52,
+    "right_thumb_MCP_AA": 0.0,
+    "right_thumb_IP": 0.03,
+    "right_index_MCP_FE": 0.40,
+    "right_index_MCP_AA": 0.28,
+    "right_index_PIP": 0.40,
+    "right_index_DIP": 0.03,
+}
+for f in ["middle", "ring", "pinky"]:
+    q_open_fingers[f"right_{f}_MCP_FE"] = 1.45
+    q_open_fingers[f"right_{f}_PIP"] = 1.60
+    q_open_fingers[f"right_{f}_DIP"] = 1.25
+
+q_base = dict(q_cur)
+q_base.update(q_open_fingers)
+T_hand_inv = np.linalg.inv(kin.fk(q_base, "right_hand_C_MC"))
+p_th_local = (T_hand_inv @ np.append(kin.position(q_base, "right_thumb_DP"), 1.0))[:3]
+p_in_local = (T_hand_inv @ np.append(kin.position(q_base, "right_index_DP"), 1.0))[:3]
+palm_local = np.array(PALM_POINT["right"])
+# Use a grasp center point between DP midpoint and PALM_POINT so fingertip pads center on the cube
+grasp_offset_local = 0.4 * (0.5 * (p_th_local + p_in_local)) + 0.6 * palm_local
+print("p_th_local:", np.round(p_th_local, 4), "p_in_local:", np.round(p_in_local, 4))
+print("grasp_offset_local:", np.round(grasp_offset_local, 4), "open gap:", round(float(np.linalg.norm(p_th_local - p_in_local)), 4))
+
+upper_arm_joints = ARM_JOINTS["right"][:4]
+best_score = -1e9
+best_q_grasp = None
+best_info = None
+
+for w_roll in np.linspace(-1.8, 1.4, 17):
+    for w_pitch in np.linspace(-0.55, 0.55, 7):
+        for w_yaw in np.linspace(-1.1, 0.6, 9):
+            q_cand = dict(q_base)
+            q_cand["right_wrist_roll_joint"] = float(w_roll)
+            q_cand["right_wrist_pitch_joint"] = float(w_pitch)
+            q_cand["right_wrist_yaw_joint"] = float(w_yaw)
+            q_ik, err = kin.ik_position(
+                q_cand, "right_hand_C_MC", cube_pos,
+                upper_arm_joints, offset=tuple(grasp_offset_local)
+            )
+            if err > 0.004:
+                continue
+            q_full = dict(q_cand)
+            q_full.update(q_ik)
+            p_th = kin.position(q_full, "right_thumb_DP")
+            p_in = kin.position(q_full, "right_index_DP")
+            p_palm = kin.position(q_full, "right_hand_C_MC", PALM_POINT["right"])
+            p_mid = kin.position(q_full, "right_middle_DP")
+            p_rng = kin.position(q_full, "right_ring_DP")
+            p_pnk = kin.position(q_full, "right_pinky_DP")
+            p_cmc = kin.position(q_full, "right_hand_C_MC")
+            p_wrs = kin.position(q_full, "right_wrist_yaw_link")
+
+            min_other_z = min(p_mid[2], p_rng[2], p_pnk[2], p_cmc[2], p_wrs[2])
+            min_pinch_z = min(p_th[2], p_in[2], p_palm[2])
+            if min_other_z < 1.070 or min_pinch_z < 1.052:
+                continue
+            z_diff = abs(p_th[2] - p_in[2])
+            palm_z_diff = abs(p_palm[2] - 1.060)
+            joint_move = sum((q_full[j] - q_cur[j])**2 for j in ARM_JOINTS["right"])
+            score = (min_other_z - 1.035) * 3.0 - z_diff * 6.0 - palm_z_diff * 4.0 - 0.08 * joint_move
+            if score > best_score:
+                best_score = score
+                best_q_grasp = q_full
+                best_info = (w_roll, w_pitch, w_yaw, err, p_th, p_in, p_palm, min_other_z)
+
+print("Selected wrist (roll, pitch, yaw):", np.round(best_info[:3], 3), "IK err:", round(best_info[3], 5))
+print("Predicted at grasp -> thumb_DP:", np.round(best_info[4], 4), "index_DP:", np.round(best_info[5], 4))
+print("Predicted PALM_POINT:", np.round(best_info[6], 4), "min_other_z:", round(best_info[7], 4))
+
+# Step 1: Move to aligned hover (6 cm above cube) and measure actual tracking offset
+hover_target = cube_pos + np.array([0.0, 0.0, 0.06])
+q_hover_ik, hover_err = kin.ik_position(
+    best_q_grasp, "right_hand_C_MC", hover_target,
+    upper_arm_joints, offset=tuple(grasp_offset_local)
+)
+q_hover = dict(best_q_grasp)
+q_hover.update(q_hover_ik)
+
+cmd_hover = {j: q_hover[j] for j in ARM_JOINTS["right"]}
+cmd_hover.update(q_open_fingers)
+for j in WAIST_JOINTS:
+    cmd_hover[j] = q_cur[j]
+
+obs = robot.move_joints(cmd_hover, duration=1.2)
+q_after_hover = dict(obs["joint_pos"])
+actual_hover_pt = kin.position(q_after_hover, "right_hand_C_MC", tuple(grasp_offset_local))
+tracking_err = actual_hover_pt - hover_target
+print("Hover actual_pt:", np.round(actual_hover_pt, 4), "tracking_err:", np.round(tracking_err, 4))
+
+# Step 2: Compensate tracking offset and descend straight down to pre-grasp straddling the cube
+corrected_grasp_target = cube_pos - np.clip(tracking_err, -0.015, 0.015)
+q_desc_ik, desc_err = kin.ik_position(
+    best_q_grasp, "right_hand_C_MC", corrected_grasp_target,
+    upper_arm_joints, offset=tuple(grasp_offset_local)
+)
+q_desc = dict(best_q_grasp)
+q_desc.update(q_desc_ik)
+
+cmd_desc = {j: q_desc[j] for j in ARM_JOINTS["right"]}
+cmd_desc.update(q_open_fingers)
+for j in WAIST_JOINTS:
+    cmd_desc[j] = q_cur[j]
+
+obs = robot.move_joints(cmd_desc, duration=1.2)
+q_now = dict(obs["joint_pos"])
+p_th_now = np.array(obs["bodies"]["right_thumb_DP"])
+p_in_now = np.array(obs["bodies"]["right_index_DP"])
+p_palm_now = hand_point(obs, "right")
+p_grasp_now = kin.position(q_now, "right_hand_C_MC", tuple(grasp_offset_local))
+
+print("After descent to pre-grasp:")
+print("  thumb_DP:", np.round(p_th_now, 4))
+print("  index_DP:", np.round(p_in_now, 4))
+print("  DP midpoint:", np.round(0.5 * (p_th_now + p_in_now), 4))
+print("  hand_point (PALM_POINT):", np.round(p_palm_now, 4))
+print("  grasp_offset point:", np.round(p_grasp_now, 4))
+print("  min other finger z:", round(min(obs["bodies"][f"right_{f}_DP"][2] for f in ["middle", "ring", "pinky"]), 4))
+print("  perceived cube:", obs["perceived_objects"]["orange_cube"]["position"])
+```
+
+Output:
+```
+Current cube obs: [-0.0535 -0.1538  1.0685] Filtered cube_pos: [-0.0604 -0.1504  1.06  ]
+p_th_local: [0.0801 0.0247 0.0948] p_in_local: [0.0407 0.0093 0.1584]
+grasp_offset_local: [0.0758 0.0108 0.1201] open gap: 0.0764
+Selected wrist (roll, pitch, yaw): [-0.8    0.183  0.175] IK err: 0.00373
+Predicted at grasp -> thumb_DP: [-0.0855 -0.1339  1.0732] index_DP: [-0.015  -0.1632  1.0743]
+Predicted PALM_POINT: [-0.0723 -0.1496  1.0538] min_other_z: 1.0938
+Hover actual_pt: [-0.0614 -0.15    1.0996] tracking_err: [-0.0009  0.0003 -0.0204]
+After descent to pre-grasp:
+  thumb_DP: [-0.0879 -0.1265  1.0701]
+  index_DP: [-0.0101 -0.1616  1.0744]
+  DP midpoint: [-0.049  -0.144   1.0722]
+  hand_point (PALM_POINT): [-0.0669 -0.1488  1.0519]
+  grasp_offset point: [-0.0584 -0.1483  1.0602]
+  min other finger z: 1.0896
+  perceived cube: [-0.0626, -0.1527, 1.0668]
+```
+
+## Turn 4
+
+```python
+obs = robot.observe()
+q_now = dict(obs["joint_pos"])
+cube_now = np.array(obs["perceived_objects"]["orange_cube"]["position"])
+print("Pre-close cube obs:", np.round(cube_now, 4))
+print("Pre-close thumb_DP:", np.round(obs["bodies"]["right_thumb_DP"], 4))
+print("Pre-close index_DP:", np.round(obs["bodies"]["right_index_DP"], 4))
+
+# Stage 1: Bring index finger across onto the +x/-y face while holding thumb as backstop on -x/+y face
+q_stage1_fingers = {
+    "right_thumb_CMC_FE": 1.75,
+    "right_thumb_CMC_AA": 0.26,
+    "right_thumb_MCP_FE": -0.35,
+    "right_thumb_MCP_AA": 0.0,
+    "right_thumb_IP": 0.20,
+    "right_index_MCP_FE": 0.90,
+    "right_index_MCP_AA": 0.28,
+    "right_index_PIP": 0.55,
+    "right_index_DIP": 0.20,
+}
+for f in ["middle", "ring", "pinky"]:
+    q_stage1_fingers[f"right_{f}_MCP_FE"] = 1.45
+    q_stage1_fingers[f"right_{f}_PIP"] = 1.60
+    q_stage1_fingers[f"right_{f}_DIP"] = 1.25
+
+# Stage 2: Symmetric firm squeeze directly opposing across the cube center
+q_stage2_fingers = {
+    "right_thumb_CMC_FE": 1.87,
+    "right_thumb_CMC_AA": 0.27,
+    "right_thumb_MCP_FE": -0.15,
+    "right_thumb_MCP_AA": 0.0,
+    "right_thumb_IP": 0.40,
+    "right_index_MCP_FE": 1.10,
+    "right_index_MCP_AA": 0.29,
+    "right_index_PIP": 0.65,
+    "right_index_DIP": 0.25,
+}
+for f in ["middle", "ring", "pinky"]:
+    q_stage2_fingers[f"right_{f}_MCP_FE"] = 1.45
+    q_stage2_fingers[f"right_{f}_PIP"] = 1.60
+    q_stage2_fingers[f"right_{f}_DIP"] = 1.25
+
+# Check predicted FK positions for Stage 1 and Stage 2 (if unobstructed)
+for label, qf in [("Stage 1", q_stage1_fingers), ("Stage 2", q_stage2_fingers)]:
+    qt = dict(q_now)
+    qt.update(qf)
+    p_th = kin.position(qt, "right_thumb_DP")
+    p_in = kin.position(qt, "right_index_DP")
+    print(f"{label} unobstructed FK -> thumb_DP: {np.round(p_th, 4)}, index_DP: {np.round(p_in, 4)}, gap: { np.linalg.norm(p_th - p_in):.4f} m")
+
+# Execute Stage 1 closure (0.6 s)
+obs = robot.move_joints(q_stage1_fingers, duration=0.6)
+p_th_s1 = np.array(obs["bodies"]["right_thumb_DP"])
+p_in_s1 = np.array(obs["bodies"]["right_index_DP"])
+print("After Stage 1 -> thumb_DP:", np.round(p_th_s1, 4), "index_DP:", np.round(p_in_s1, 4), "DP gap:", round(float(np.linalg.norm(p_th_s1 - p_in_s1)), 4))
+
+# Execute Stage 2 squeeze (0.6 s)
+obs = robot.move_joints(q_stage2_fingers, duration=0.6)
+q_after = dict(obs["joint_pos"])
+p_th_s2 = np.array(obs["bodies"]["right_thumb_DP"])
+p_in_s2 = np.array(obs["bodies"]["right_index_DP"])
+p_palm_s2 = hand_point(obs, "right")
+
+print("After Stage 2:")
+print("  thumb_DP:", np.round(p_th_s2, 4))
+print("  index_DP:", np.round(p_in_s2, 4))
+print("  DP midpoint:", np.round(0.5 * (p_th_s2 + p_in_s2), 4))
+print("  DP gap (m):", round(float(np.linalg.norm(p_th_s2 - p_in_s2)), 4))
+print("  hand_point:", np.round(p_palm_s2, 4))
+print("  perceived cube:", obs["perceived_objects"]["orange_cube"]["position"])
+
+print("Finger joint tracking (cmd vs actual):")
+for j in ["right_thumb_CMC_FE", "right_thumb_CMC_AA", "right_thumb_MCP_FE", "right_thumb_IP",
+          "right_index_MCP_FE", "right_index_MCP_AA", "right_index_PIP", "right_index_DIP"]:
+    cmd_v = q_stage2_fingers[j]
+    act_v = q_after[j]
+    print(f"  {j}: cmd={cmd_v:.3f}, actual={act_v:.3f}, diff={cmd_v - act_v:+.3f}")
+```
+
+Output:
+```
+Pre-close cube obs: [-0.0522 -0.1404  1.0712]
+Pre-close thumb_DP: [-0.0879 -0.1265  1.0701]
+Pre-close index_DP: [-0.0101 -0.1616  1.0744]
+Stage 1 unobstructed FK -> thumb_DP: [-0.0754 -0.1439  1.07  ], index_DP: [-0.0486 -0.1522  1.0648], gap: 0.0285 m
+Stage 2 unobstructed FK -> thumb_DP: [-0.0686 -0.1558  1.0719], index_DP: [-0.0657 -0.1508  1.0679], gap: 0.0070 m
+After Stage 1 -> thumb_DP: [-0.0959 -0.1313  1.0659] index_DP: [-0.0256 -0.1499  1.0676] DP gap: 0.0727
+After Stage 2:
+  thumb_DP: [-0.0983 -0.1317  1.0649]
+  index_DP: [-0.0357 -0.1421  1.066 ]
+  DP midpoint: [-0.067  -0.1369  1.0654]
+  DP gap (m): 0.0635
+  hand_point: [-0.0663 -0.1431  1.0544]
+  perceived cube: [-0.0815, -0.1488, 1.0607]
+Finger joint tracking (cmd vs actual):
+  right_thumb_CMC_FE: cmd=1.870, actual=1.704, diff=+0.166
+  right_thumb_CMC_AA: cmd=0.270, actual=-0.005, diff=+0.275
+  right_thumb_MCP_FE: cmd=-0.150, actual=-0.308, diff=+0.158
+  right_thumb_IP: cmd=0.400, actual=0.351, diff=+0.049
+  right_index_MCP_FE: cmd=1.100, actual=0.927, diff=+0.173
+  right_index_MCP_AA: cmd=0.290, actual=0.194, diff=+0.096
+  right_index_PIP: cmd=0.650, actual=0.119, diff=+0.531
+  right_index_DIP: cmd=0.250, actual=0.240, diff=+0.010
+```
+
+## Turn 5
+
+```python
+obs = robot.observe()
+q_now = dict(obs["joint_pos"])
+
+T_now = kin.fk(q_now, "right_hand_C_MC")
+p_hand_0 = T_now[:3, 3].copy()
+R_hand_0 = T_now[:3, :3].copy()
+
+# 6-DoF damped least-squares IK over the 7 right arm joints to preserve hand orientation during lift
+arm_joints = ARM_JOINTS["right"]
+def solve_arm_pose_ik(q_seed, target_pos, target_rot, iters=25, damping=1e-2):
+    q = dict(q_seed)
+    eps = 1e-4
+    for _ in range(iters):
+        T = kin.fk(q, "right_hand_C_MC")
+        p = T[:3, 3]
+        R = T[:3, :3]
+        e_pos = target_pos - p
+        # Orientation error vector in world frame
+        R_err = target_rot @ R.T
+        e_rot = 0.5 * np.array([
+            R_err[2, 1] - R_err[1, 2],
+            R_err[0, 2] - R_err[2, 0],
+            R_err[1, 0] - R_err[0, 1]
+        ])
+        err6 = np.concatenate([e_pos, 0.35 * e_rot])
+        if np.linalg.norm(e_pos) < 5e-4 and np.linalg.norm(e_rot) < 5e-3:
+            break
+        J = np.zeros((6, len(arm_joints)))
+        for idx, jname in enumerate(arm_joints):
+            qp = dict(q)
+            qp[jname] += eps
+            Tp = kin.fk(qp, "right_hand_C_MC")
+            dp = (Tp[:3, 3] - p) / eps
+            Rp_err = Tp[:3, :3] @ R.T
+            dw = 0.5 * np.array([
+                Rp_err[2, 1] - Rp_err[1, 2],
+                Rp_err[0, 2] - Rp_err[2, 0],
+                Rp_err[1, 0] - Rp_err[0, 1]
+            ]) / eps
+            J[:, idx] = np.concatenate([dp, 0.35 * dw])
+        dq = J.T @ np.linalg.solve(J @ J.T + (damping ** 2) * np.eye(6), err6)
+        for idx, jname in enumerate(arm_joints):
+            lo, hi = kin.limits[jname]
+            q[jname] = float(np.clip(q[jname] + dq[idx], lo, hi))
+    T_final = kin.fk(q, "right_hand_C_MC")
+    pos_err = float(np.linalg.norm(target_pos - T_final[:3, 3]))
+    return {j: q[j] for j in arm_joints}, q, pos_err
+
+# Keep firm pinch targets on thumb and index, and keep other fingers tucked
+q_pinch_hold = {
+    "right_thumb_CMC_FE": 1.87,
+    "right_thumb_CMC_AA": 0.27,
+    "right_thumb_MCP_FE": -0.12,
+    "right_thumb_MCP_AA": 0.0,
+    "right_thumb_IP": 0.42,
+    "right_index_MCP_FE": 1.12,
+    "right_index_MCP_AA": 0.29,
+    "right_index_PIP": 0.65,
+    "right_index_DIP": 0.28,
+}
+for f in ["middle", "ring", "pinky"]:
+    q_pinch_hold[f"right_{f}_MCP_FE"] = 1.45
+    q_pinch_hold[f"right_{f}_PIP"] = 1.60
+    q_pinch_hold[f"right_{f}_DIP"] = 1.25
+
+# Phase 1: Lift straight up by +0.08 m (compensating ~0.015 m gravity sag) over 1.0 s
+target_p1 = p_hand_0 + np.array([0.0, 0.0, 0.095])
+arm_p1, q_seed1, err1 = solve_arm_pose_ik(q_now, target_p1, R_hand_0)
+cmd_p1 = dict(arm_p1)
+cmd_p1.update(q_pinch_hold)
+obs = robot.move_joints(cmd_p1, duration=1.0)
+
+p_th_1 = np.array(obs["bodies"]["right_thumb_DP"])
+p_in_1 = np.array(obs["bodies"]["right_index_DP"])
+cube_1 = np.array(obs["perceived_objects"]["orange_cube"]["position"])
+gap_1 = float(np.linalg.norm(p_th_1 - p_in_1))
+print("After Phase 1 lift (+8 cm):")
+print("  thumb_DP:", np.round(p_th_1, 4), "index_DP:", np.round(p_in_1, 4), "gap:", round(gap_1, 4))
+print("  perceived cube:", np.round(cube_1, 4))
+
+# Phase 2: Lift to +0.17 m above grasp (+0.185 m IK command) over 1.2 s so cube is ~16+ cm above table (1.035)
+target_p2 = p_hand_0 + np.array([0.0, 0.0, 0.185])
+arm_p2, q_seed2, err2 = solve_arm_pose_ik(q_seed1, target_p2, R_hand_0)
+cmd_p2 = dict(arm_p2)
+cmd_p2.update(q_pinch_hold)
+obs = robot.move_joints(cmd_p2, duration=1.2)
+
+p_th_2 = np.array(obs["bodies"]["right_thumb_DP"])
+p_in_2 = np.array(obs["bodies"]["right_index_DP"])
+cube_2 = np.array(obs["perceived_objects"]["orange_cube"]["position"])
+gap_2 = float(np.linalg.norm(p_th_2 - p_in_2))
+t_start_hold = obs["sim_time"]
+print("After Phase 2 lift (target height):")
+print("  sim_time:", t_start_hold)
+print("  thumb_DP:", np.round(p_th_2, 4), "index_DP:", np.round(p_in_2, 4), "gap:", round(gap_2, 4))
+print("  pinch midpoint:", np.round(0.5 * (p_th_2 + p_in_2), 4))
+print("  perceived cube:", np.round(cube_2, 4))
+print("  cube height above table (m):", round(float(cube_2[2] - 1.035), 4))
+
+# Hold stationary at the lifted pose for 2.3 seconds
+obs = robot.move_joints(cmd_p2, duration=2.3)
+t_end_hold = obs["sim_time"]
+p_th_3 = np.array(obs["bodies"]["right_thumb_DP"])
+p_in_3 = np.array(obs["bodies"]["right_index_DP"])
+cube_3 = np.array(obs["perceived_objects"]["orange_cube"]["position"])
+gap_3 = float(np.linalg.norm(p_th_3 - p_in_3))
+midpoint_3 = 0.5 * (p_th_3 + p_in_3)
+clearance_m = float(cube_3[2] - 1.035)
+
+print("After 2.3s hold:")
+print("  sim_time:", t_end_hold, "hold_duration:", round(t_end_hold - t_start_hold, 2))
+print("  thumb_DP:", np.round(p_th_3, 4), "index_DP:", np.round(p_in_3, 4), "gap:", round(gap_3, 4))
+print("  pinch midpoint:", np.round(midpoint_3, 4))
+print("  perceived cube:", np.round(cube_3, 4))
+print("  cube height above table (m):", round(clearance_m, 4))
+
+judgment = jev.ask(
+    state={
+        "table_z_m": 1.035,
+        "cube_position_xyz_m": [round(float(x), 4) for x in cube_3],
+        "cube_height_above_table_m": round(clearance_m, 4),
+        "pinch_midpoint_xyz_m": [round(float(x), 4) for x in midpoint_3],
+        "thumb_index_dp_gap_m": round(gap_3, 4),
+        "hold_duration_s": round(float(t_end_hold - t_start_hold), 2),
+    },
+    questions={
+        "task_succeeded": ("noul", "Is the orange cube securely held by the right hand at least 0.10 m above the table (z=1.035) after holding for 2 seconds?")
+    }
+)
+print("Jev judgment:", judgment)
+
+if clearance_m >= 0.10 and gap_3 > 0.025 and (t_end_hold - t_start_hold) >= 2.0 and judgment["task_succeeded"] > 0.5:
+    print("TASK_COMPLETE")
+```
+
+Output:
+```
+After Phase 1 lift (+8 cm):
+  thumb_DP: [-0.0881 -0.1484  1.1512] index_DP: [-0.0503 -0.1476  1.1495] gap: 0.0378
+  perceived cube: [-0.0664 -0.1794  1.1414]
+After Phase 2 lift (target height):
+  sim_time: 47.7
+  thumb_DP: [-0.0683 -0.1534  1.2491] index_DP: [-0.0674 -0.1476  1.2452] gap: 0.007
+  pinch midpoint: [-0.0678 -0.1505  1.2472]
+  perceived cube: [ 0.0644 -0.2921  1.0609]
+  cube height above table (m): 0.0259
+[watchdog] Jev stopped the move at 36% (p_stop=0.51): {"intent": "(not given)", "expected": "(not given)", "move_progress_percent": 36, "hand_moved_mm": 0, "cube_moved_horizontally_mm": 22, "cube_moved_vertically_mm": -17, "cube_bottom_above_table_mm": -10, "pinch_point_to_cube_center_mm": 271, "lowest_fingertip_above_table_mm": 210, "arm_tracking_error_deg": 0.0, "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"}
+After 2.3s hold:
+  sim_time: 56.9 hold_duration: 9.2
+  thumb_DP: [-0.0683 -0.1534  1.2491] index_DP: [-0.0674 -0.1476  1.2452] gap: 0.007
+  pinch midpoint: [-0.0678 -0.1505  1.2472]
+  perceived cube: [ 0.0757 -0.2901  1.05  ]
+  cube height above table (m): 0.015
+Jev judgment: {'task_succeeded': 0.4}
+```
+
+## Turn 6
+
+```python
+obs = robot.observe()
+q_cur = dict(obs["joint_pos"])
+
+# Average recent static observations of the cube at its new location
+cube_now = np.array(obs["perceived_objects"]["orange_cube"]["position"])
+recent_cubes = np.array([
+    [0.0644, -0.2921, 1.0609],
+    [0.0757, -0.2901, 1.0500],
+    [0.0572, -0.2863, 1.0576],
+    cube_now
+])
+cube_xy = np.mean(recent_cubes[:, :2], axis=0)
+cube_pos = np.array([cube_xy[0], cube_xy[1], 1.060])
+print("Latest cube obs:", np.round(cube_now, 4), "Filtered cube_pos:", np.round(cube_pos, 4))
+
+# Inspect NVIDIA reference pinch vs open pre-grasp in right_hand_C_MC local frame
+q_ref_fingers = {
+    "right_thumb_CMC_FE": 1.87, "right_thumb_CMC_AA": 0.27,
+    "right_thumb_MCP_FE": -0.49, "right_thumb_MCP_AA": 0.0, "right_thumb_IP": 0.03,
+    "right_index_MCP_FE": 0.95, "right_index_MCP_AA": 0.29,
+    "right_index_PIP": 0.55, "right_index_DIP": 0.03,
+}
+q_open_fingers = {
+    "right_thumb_CMC_FE": 1.55, "right_thumb_CMC_AA": 0.27,
+    "right_thumb_MCP_FE": -0.52, "right_thumb_MCP_AA": 0.0, "right_thumb_IP": 0.03,
+    "right_index_MCP_FE": 0.35, "right_index_MCP_AA": 0.29,
+    "right_index_PIP": 0.35, "right_index_DIP": 0.03,
+}
+for f in ["middle", "ring", "pinky"]:
+    q_ref_fingers[f"right_{f}_MCP_FE"] = 1.45
+    q_ref_fingers[f"right_{f}_PIP"] = 1.60
+    q_ref_fingers[f"right_{f}_DIP"] = 1.25
+    q_open_fingers[f"right_{f}_MCP_FE"] = 1.45
+    q_open_fingers[f"right_{f}_PIP"] = 1.60
+    q_open_fingers[f"right_{f}_DIP"] = 1.25
+
+T_hand_inv = np.linalg.inv(kin.fk(q_cur, "right_hand_C_MC"))
+def get_local(q_f, link):
+    qt = dict(q_cur)
+    qt.update(q_f)
+    return (T_hand_inv @ np.append(kin.position(qt, link), 1.0))[:3]
+
+th_ref_loc = get_local(q_ref_fingers, "right_thumb_DP")
+in_ref_loc = get_local(q_ref_fingers, "right_index_DP")
+th_open_loc = get_local(q_open_fingers, "right_thumb_DP")
+in_open_loc = get_local(q_open_fingers, "right_index_DP")
+palm_loc = np.array(PALM_POINT["right"])
+
+# Pad contact point is halfway between DP base and PALM_POINT tip
+grasp_center_loc = 0.5 * (0.5 * (th_ref_loc + in_ref_loc) + palm_loc)
+print("Ref local -> thumb_DP:", np.round(th_ref_loc, 4), "index_DP:", np.round(in_ref_loc, 4), "gap:", round(float(np.linalg.norm(th_ref_loc - in_ref_loc)), 4))
+print("Open local -> thumb_DP:", np.round(th_open_loc, 4), "index_DP:", np.round(in_open_loc, 4), "gap:", round(float(np.linalg.norm(th_open_loc - in_open_loc)), 4))
+print("PALM_POINT local:", np.round(palm_loc, 4), "grasp_center_loc:", np.round(grasp_center_loc, 4))
+
+# Search waist + wrist configurations that cleanly reach both cube_pos (z=1.06) and lift_pos (z=1.20)
+upper_arm = ARM_JOINTS["right"][:4]
+arm_joints = ARM_JOINTS["right"]
+lift_pos = cube_pos + np.array([0.0, 0.0, 0.14])
+
+best_score = -1e9
+best_cfg = None
+
+for wyaw in [-0.35, -0.20, -0.05, 0.10, 0.25]:
+    for wpitch in [0.38, 0.46]:
+        for w_roll in np.linspace(-1.2, 1.4, 14):
+            for w_pitch in [-0.25, 0.0, 0.25]:
+                for w_yaw in [-0.6, -0.2, 0.2]:
+                    q_cand = dict(q_cur)
+                    q_cand.update(q_open_fingers)
+                    q_cand["waist_yaw_joint"] = float(wyaw)
+                    q_cand["waist_roll_joint"] = 0.0
+                    q_cand["waist_pitch_joint"] = float(wpitch)
+                    q_cand["right_wrist_roll_joint"] = float(w_roll)
+                    q_cand["right_wrist_pitch_joint"] = float(w_pitch)
+                    q_cand["right_wrist_yaw_joint"] = float(w_yaw)
+
+                    q_ik_g, err_g = kin.ik_position(
+                        q_cand, "right_hand_C_MC", cube_pos,
+                        upper_arm, offset=tuple(grasp_center_loc)
+                    )
+                    if err_g > 0.003:
+                        continue
+                    q_g = dict(q_cand)
+                    q_g.update(q_ik_g)
+
+                    # Also check if lift_pos is reachable with the same wrist/waist angles
+                    q_ik_l, err_l = kin.ik_position(
+                        q_g, "right_hand_C_MC", lift_pos,
+                        upper_arm, offset=tuple(grasp_center_loc)
+                    )
+                    if err_l > 0.004:
+                        continue
+
+                    p_th = kin.position(q_g, "right_thumb_DP")
+                    p_in = kin.position(q_g, "right_index_DP")
+                    p_palm = kin.position(q_g, "right_hand_C_MC", PALM_POINT["right"])
+                    p_mid = kin.position(q_g, "right_middle_DP")
+                    p_rng = kin.position(q_g, "right_ring_DP")
+                    p_pnk = kin.position(q_g, "right_pinky_DP")
+                    p_cmc = kin.position(q_g, "right_hand_C_MC")
+                    p_wrs = kin.position(q_g, "right_wrist_yaw_link")
+
+                    min_other_z = min(p_mid[2], p_rng[2], p_pnk[2], p_cmc[2], p_wrs[2])
+                    min_pinch_z = min(p_th[2], p_in[2], p_palm[2])
+                    if min_other_z < 1.070 or min_pinch_z < 1.050:
+                        continue
+
+                    # Check joint margin from limits for both grasp and lift
+                    margin = 10.0
+                    for j in upper_arm:
+                        lo, hi = kin.limits[j]
+                        margin = min(margin, q_g[j] - lo, hi - q_g[j], q_ik_l[j] - lo, hi - q_ik_l[j])
+                    if margin < 0.15:
+                        continue
+
+                    z_diff = abs(p_th[2] - p_in[2])
+                    palm_z_diff = abs(p_palm[2] - 1.058)
+                    score = (min_other_z - 1.035) * 2.5 - z_diff * 6.0 - palm_z_diff * 4.0 + margin * 0.5
+                    if score > best_score:
+                        best_score = score
+                        best_cfg = (wyaw, wpitch, w_roll, w_pitch, w_yaw, err_g, err_l, q_g, p_th, p_in, p_palm, min_other_z, margin)
+
+wyaw, wpitch, w_roll, w_pitch, w_yaw, err_g, err_l, best_q_g, p_th, p_in, p_palm, min_other_z, margin = best_cfg
+print(f"Best cfg: waist=({wyaw:.2f}, {wpitch:.2f}), wrist=({w_roll:.2f}, {w_pitch:.2f}, {w_yaw:.2f})")
+print(f"  err_g={err_g:.4f}, err_l={err_l:.4f}, min_other_z={min_other_z:.4f}, joint_margin={margin:.3f} rad")
+print(f"  Grasp FK -> thumb_DP: {np.round(p_th, 4)}, index_DP: {np.round(p_in, 4)}, PALM_POINT: {np.round(p_palm, 4)}")
+
+# Solve IK for hover pose 8 cm above cube_pos
+hover_target = cube_pos + np.array([0.0, 0.0, 0.08])
+q_ik_h, err_h = kin.ik_position(
+    best_q_g, "right_hand_C_MC", hover_target,
+    upper_arm, offset=tuple(grasp_center_loc)
+)
+q_hover = dict(best_q_g)
+q_hover.update(q_ik_h)
+print("Hover IK err:", round(err_h, 4))
+
+cmd_hover = {j: q_hover[j] for j in WAIST_JOINTS + ARM_JOINTS["right"]}
+cmd_hover.update(q_open_fingers)
+obs = robot.move_joints(cmd_hover, duration=1.6)
+
+q_after = dict(obs["joint_pos"])
+actual_hover_center = kin.position(q_after, "right_hand_C_MC", tuple(grasp_center_loc))
+print("After hover move:")
+print("  actual_hover_center:", np.round(actual_hover_center, 4), "target:", np.round(hover_target, 4))
+print("  tracking_err:", np.round(actual_hover_center - hover_target, 4))
+print("  thumb_DP:", np.round(obs["bodies"]["right_thumb_DP"], 4))
+print("  index_DP:", np.round(obs["bodies"]["right_index_DP"], 4))
+print("  hand_point:", np.round(hand_point(obs, "right"), 4))
+print("  perceived cube:", obs["perceived_objects"]["orange_cube"]["position"])
+```
+
+Output:
+```
+Latest cube obs: [ 0.0672 -0.2847  1.0593] Filtered cube_pos: [ 0.0661 -0.2883  1.06  ]
+Ref local -> thumb_DP: [0.0761 0.0096 0.0971] index_DP: [0.0681 0.0092 0.1237] gap: 0.0277
+Open local -> thumb_DP: [0.0784 0.0317 0.0962] index_DP: [0.0363 0.0084 0.1611] gap: 0.0809
+PALM_POINT local: [0.0861 0.0067 0.1157] grasp_center_loc: [0.0791 0.008  0.113 ]
+
+[stderr]
+Traceback (most recent call last):
+  File "~/projects/h2-sharpa-sim/runs/20261103-125650-gemini-4-argon-high-1v/step-06/code.py", line 126, in <module>
+    wyaw, wpitch, w_roll, w_pitch, w_yaw, err_g, err_l, best_q_g, p_th, p_in, p_palm, min_other_z, margin = best_cfg
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object
+```
+
+# Latest observation
+
+```json
+{"sim_time": 56.9, "perceived_objects": {"orange_cube": {"position": [0.058, -0.2947, 1.0566], "size_m": 0.05, "source": "vision estimate (noisy)"}}, "bodies": {"left_hand_C_MC": [-0.4905, 0.2309, 1.0999], "right_hand_C_MC": [-0.1388, -0.1808, 1.3494], "left_thumb_DP": [-0.3689, 0.2501, 1.0888], "left_index_DP": [-0.3589, 0.2536, 1.0534], "left_middle_DP": [-0.3669, 0.242, 1.0359], "left_ring_DP": [-0.374, 0.2275, 1.0182], "left_pinky_DP": [-0.3767, 0.2087, 1.0225], "right_thumb_DP": [-0.0683, -0.1534, 1.2491], "right_index_DP": [-0.0674, -0.1476, 1.2452], "right_middle_DP": [-0.0922, -0.1685, 1.2768], "right_ring_DP": [-0.1011, -0.1869, 1.2719], "right_pinky_DP": [-0.1102, -0.2016, 1.2667], "pelvis": [-0.8, 0.0, 0.9297], "torso_link": [-0.8, 0.0, 1.0527], "head_pitch_link": [-0.6389, -0.0182, 1.4426], "left_elbow_link": [-0.7631, 0.1782, 1.1492], "right_elbow_link": [-0.4059, -0.2281, 1.3038], "left_wrist_yaw_link": [-0.5277, 0.2205, 1.1427], "right_wrist_yaw_link": [-0.1915, -0.1807, 1.3742]}, "hand_quat_xyzw": {"left_hand_C_MC": [-0.9329, 0.0224, -0.3434, 0.1059], "right_hand_C_MC": [0.1431, 0.8317, 0.0918, 0.5286]}, "joint_pos": {"waist_yaw_joint": 0.0, "waist_roll_joint": -0.0017, "waist_pitch_joint": 0.3921, "head_pitch_joint": 0.0005, "head_yaw_joint": 0.0, "left_shoulder_pitch_joint": 0.033, "left_shoulder_roll_joint": -0.1297, "left_shoulder_yaw_joint": 0.3301, "left_elbow_joint": -0.4946, "left_wrist_roll_joint": -1.3848, "left_wrist_pitch_joint": 0.3315, "left_wrist_yaw_joint": 0.8451, "left_index_MCP_FE": 0.9626, "left_index_MCP_AA": 0.3024, "left_index_PIP": 0.523, "left_index_DIP": 0.0299, "left_middle_MCP_FE": 0.5166, "left_middle_MCP_AA": 0.3085, "left_middle_PIP": 1.3205, "left_middle_DIP": 1.342, "left_pinky_CMC": 0.0991, "left_pinky_MCP_FE": 0.0982, "left_pinky_MCP_AA": 0.2999, "left_pinky_PIP": 1.6298, "left_pinky_DIP": 1.2, "left_ring_MCP_FE": 0.0982, "left_ring_MCP_AA": 0.3, "left_ring_PIP": 1.5497, "left_ring_DIP": 1.2, "left_thumb_CMC_FE": 1.8326, "left_thumb_CMC_AA": 0.1646, "left_thumb_MCP_FE": -0.4925, "left_thumb_MCP_AA": 0.0682, "left_thumb_IP": 0.0301, "right_shoulder_pitch_joint": -1.4741, "right_shoulder_roll_joint": -0.4385, "right_shoulder_yaw_joint": 0.2292, "right_elbow_joint": 0.5577, "right_wrist_roll_joint": -0.8736, "right_wrist_pitch_joint": 0.5625, "right_wrist_yaw_joint": 0.7864, "right_index_MCP_FE": 1.1197, "right_index_MCP_AA": 0.29, "right_index_PIP": 0.6498, "right_index_DIP": 0.28, "right_middle_MCP_FE": 1.4489, "right_middle_MCP_AA": 0.3054, "right_middle_PIP": 1.5996, "right_middle_DIP": 1.25, "right_pinky_CMC": 0.1013, "right_pinky_MCP_FE": 1.4489, "right_pinky_MCP_AA": 0.3002, "right_pinky_PIP": 1.5996, "right_pinky_DIP": 1.25, "right_ring_MCP_FE": 1.4489, "right_ring_MCP_AA": 0.3, "right_ring_PIP": 1.5996, "right_ring_DIP": 1.25, "right_thumb_CMC_FE": 1.8701, "right_thumb_CMC_AA": 0.2666, "right_thumb_MCP_FE": -0.1204, "right_thumb_MCP_AA": -0.0003, "right_thumb_IP": 0.42}}
+```

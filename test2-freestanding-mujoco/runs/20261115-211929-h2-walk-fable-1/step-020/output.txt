@@ -1,0 +1,6 @@
+before: {'x': -0.8325, 'y': -0.8007, 'yaw': -2.933}
+turn: True {'x': -0.5962, 'y': -0.0286, 'yaw': 0.0197}
+after turn: {'x': -0.6311, 'y': -0.0232, 'yaw': -0.1177}
+forward command 0.5895294117647059
+forward: {'ok': True, 'odometry': {'x': -0.171, 'y': 0.014, 'yaw': -0.0595}, 'error_m': 0.155, 'yaw_error_rad': -0.047}
+after forward: {'upright': True, 'tilt_deg': [0.5, -5.4], 'odometry': {'x': -0.1592, 'y': 0.0067, 'yaw': -0.123}, 'speed_m_per_s': 0.08, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}

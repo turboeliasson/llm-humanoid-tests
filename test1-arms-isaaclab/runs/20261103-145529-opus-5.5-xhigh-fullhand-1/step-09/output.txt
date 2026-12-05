@@ -1,0 +1,8 @@
+grid sizes 1950 6303 9.1
+t=0.03: fingers 244 thumbs 22 | no combo
+t=0.035: fingers 311 thumbs 40 | no combo
+t=0.04: fingers 339 thumbs 70 | no combo
+t=0.045: fingers 364 thumbs 119 | no combo
+t=0.05: fingers 350 thumbs 181 | best thumb n_z 0.26 q [ 1.8  -0.15  0.58  0.    0.  ] pad [ 0.075 -0.015  0.109] | mid q [0.5  0.3  0.75] pad [0.062 0.01  0.156] n [ 0.02  0.   -1.  ] zf 0.158
+t=0.055: fingers 318 thumbs 251 | best thumb n_z 0.29 q [ 1.8  -0.3   0.7   0.15  0.  ] pad [ 0.079 -0.01   0.102] | mid q [0.6  0.3  0.75] pad [0.068 0.01  0.149] n [-0.08  0.   -1.  ] zf 0.151
+time 9.1

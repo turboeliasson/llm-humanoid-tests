@@ -1,0 +1,26 @@
+/srv/ai/20261115-192310-bare-pick-opus-1 ['programs', 'model.json', 'fk.py', 'attach']
+left sole in pelvis [ 0.01252981  0.10435976 -1.00845211] right sole [ 0.01181045 -0.10381306 -1.00853178]
+com in pelvis [ 0.0145238   0.00224436 -0.00564337] 74.57795000000003
+right palm [ 0.01686241 -0.28034862 -0.05137145] hand_c [ 0.03337959 -0.28925285 -0.09581361]
+thumb [ 0.15739306 -0.2761852  -0.09135801] pad normal [ 0.26895968  0.22100208 -0.93745012]
+index [ 0.1040821  -0.30742479 -0.19834629] pad normal [ 0.16330013  0.83229371 -0.52973432]
+middle [ 0.0860472  -0.30968097 -0.20792451] pad normal [ 0.16329982  0.83229074 -0.52973806]
+cam pos [0.104885 0.001809 0.707347] cam look(-z) [ 0.81915262 -0.         -0.57357533] cam up [5.73574941e-01 3.86886000e-07 8.19152619e-01]
+right arm chain ['waist_yaw_joint', 'waist_roll_joint', 'waist_pitch_joint', 'right_shoulder_pitch_joint', 'right_shoulder_roll_joint', 'right_shoulder_yaw_joint', 'right_elbow_joint', 'right_wrist_roll_joint', 'right_wrist_pitch_joint', 'right_wrist_yaw_joint']
+thumb chain ['waist_yaw_joint', 'waist_roll_joint', 'waist_pitch_joint', 'right_shoulder_pitch_joint', 'right_shoulder_roll_joint', 'right_shoulder_yaw_joint', 'right_elbow_joint', 'right_wrist_roll_joint', 'right_wrist_pitch_joint', 'right_wrist_yaw_joint', 'rh_right_thumb_CMC_FE', 'rh_right_thumb_CMC_AA', 'rh_right_thumb_MCP_FE', 'rh_right_thumb_MCP_AA', 'rh_right_thumb_IP']
+index chain ['waist_yaw_joint', 'waist_roll_joint', 'waist_pitch_joint', 'right_shoulder_pitch_joint', 'right_shoulder_roll_joint', 'right_shoulder_yaw_joint', 'right_elbow_joint', 'right_wrist_roll_joint', 'right_wrist_pitch_joint', 'right_wrist_yaw_joint', 'rh_right_index_MCP_FE', 'rh_right_index_MCP_AA', 'rh_right_index_PIP', 'rh_right_index_DIP']
+cam chain ['waist_yaw_joint', 'waist_roll_joint', 'waist_pitch_joint', 'head_pitch_joint', 'head_yaw_joint']
+torso_link waist_roll_link [0.0, 0.0, 0.0] [1.0, 0.0, 0.0, 0.0] [0.0, 1.0, 0.0] 15.8703
+waist_yaw_link pelvis [0.0, 0.00151, 0.090537] [1.0, 0.0, 0.0, 0.0] [0.0, 0.0, 1.0] 0.27976
+waist_roll_link waist_yaw_link [0.0, -0.00151, 0.0325] [1.0, 0.0, 0.0, 0.0] [1.0, 0.0, 0.0] 0.06585
+right_shoulder_pitch_link torso_link [0.001971, -0.11185, 0.35789] [0.990959, -0.134164, 0.0, 0.0] [0.0, 1.0, 0.0] 1.06056
+right_shoulder_roll_link right_shoulder_pitch_link [-0.000826, -0.060403, -0.040059] [0.990959, 0.134164, 0.0, 0.0] [1.0, 0.0, 0.0] 1.34511
+right_shoulder_yaw_link right_shoulder_roll_link [-0.002595, -0.003781, -0.096231] [1.0, 0.0, 0.0, 0.0] [0.0, 0.0, 1.0] 0.91572
+right_elbow_link right_shoulder_yaw_link [0.015346, -0.020599, -0.13363] [1.0, 0.0, 0.0, 0.0] [0.0, 1.0, 0.0] 1.69432
+right_wrist_roll_link right_elbow_link [0.13177, 0.021197, -0.013782] [1.0, 0.0, 0.0, 0.0] [1.0, 0.0, 0.0] 0.96984
+right_wrist_pitch_link right_wrist_roll_link [0.076351, -0.000159, 0.001146] [1.0, 0.0, 0.0, 0.0] [0.0, 1.0, 0.0] 0.94695
+right_wrist_yaw_link right_wrist_pitch_link [0.028195, 5.8e-05, -0.001218] [1.0, 0.0, 0.0, 0.0] [0.0, 0.0, 1.0] 0.60575
+rh_right_hand_C_MC right_wrist_yaw_link [0.058241, 0.0, -0.000172] [0.500398, 0.5, 0.499602, 0.5] None 0.6506
+head_yaw_link head_pitch_link [0.0, -0.0189, 0.1325] [1.0, 0.0, 0.0, 0.0] [0.0, 0.0, 1.0] 1.3
+head_pitch_link torso_link [-0.000115, 0.020709, 0.42181] [1.0, 0.0, 0.0, 0.0] [0.0, 1.0, 0.0] 1.82
+['pelvis', 'left_hip_pitch_link', 'left_hip_roll_link', 'left_hip_yaw_link', 'left_knee_link', 'left_ankle_roll_link', 'left_ankle_pitch_link', 'right_hip_pitch_link', 'right_hip_roll_link', 'right_hip_yaw_link', 'right_knee_link', 'right_ankle_roll_link', 'right_ankle_pitch_link', 'waist_yaw_link', 'waist_roll_link', 'torso_link', 'head_pitch_link', 'head_yaw_link', 'left_shoulder_pitch_link', 'left_shoulder_roll_link', 'left_shoulder_yaw_link', 'left_elbow_link', 'left_wrist_roll_link', 'left_wrist_pitch_link', 'left_wrist_yaw_link', 'right_shoulder_pitch_link', 'right_shoulder_roll_link', 'right_shoulder_yaw_link', 'right_elbow_link', 'right_wrist_roll_link', 'right_wrist_pitch_link', 'right_wrist_yaw_link']

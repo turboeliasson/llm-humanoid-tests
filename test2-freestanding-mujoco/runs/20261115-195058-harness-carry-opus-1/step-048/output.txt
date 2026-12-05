@@ -1,0 +1,10 @@
+waist roll lim (np.float64(-0.5236), np.float64(0.5236)) pitch lim (np.float64(-0.43633), np.float64(0.5236))
+yrel 0.62 z 1.1 arm only err 0.0 with waist err 0.0 roll 0.024 yaw 0.018
+yrel 0.62 z 1.15 arm only err 0.0 with waist err 0.0 roll 0.101 yaw 0.026
+yrel 0.68 z 1.1 arm only err 0.015 with waist err 0.0 roll -0.089 yaw 0.018
+yrel 0.68 z 1.15 arm only err 0.0 with waist err 0.0 roll -0.018 yaw 0.024
+yrel 0.74 z 1.1 arm only err 0.063 with waist err 0.0 roll -0.209 yaw 0.022
+yrel 0.74 z 1.15 arm only err 0.037 with waist err 0.0 roll -0.143 yaw 0.028
+yrel 0.8 z 1.1 arm only err 0.114 with waist err 0.0 roll -0.339 yaw 0.032
+yrel 0.8 z 1.15 arm only err 0.09 with waist err 0.0 roll -0.278 yaw 0.037
+shoulder? [0.02167982 0.29020439 0.95379711] [0.03767544 0.29887748 0.90968699]

@@ -1,0 +1,23 @@
+import sys, os; sys.path.insert(0, os.getcwd())
+from h2 import body, hand, eyes, kin, robot, jev
+import inspect, numpy as np, cv2, math
+body.start()
+hand["right"].free(); hand["right"].open(); body.rest_arms(); body.settle()
+print(body.status()["odometry"])
+H = type(hand["right"])
+src = inspect.getsource(H.pick)
+i = src.find("for _ in range(250)")
+print(src[i:])
+print("=====REACH"); print(inspect.getsource(H.reach))
+print("=====REST"); print(inspect.getsource(type(body).rest_arms))
+eyes.look(pitch=0.75); body.wait(0.4)
+s = eyes.snap(); robot.show(s["rgb"], "cube_now")
+c = eyes.find_cube(s); print(c)
+P = s["points"].reshape(-1,3)
+m = (np.abs(P[:,2]-c["top_z"])<0.004) & (np.linalg.norm(P[:,:2]-c["center"][:2],axis=1)<0.06)
+rgb = s["rgb"].reshape(-1,3).astype(int)
+m &= (rgb[:,0]>150)&(rgb[:,2]<120)
+pts = P[m][:,:2].astype(np.float32)
+print("top pts", len(pts))
+rect = cv2.minAreaRect(pts); print("rect", rect)
+

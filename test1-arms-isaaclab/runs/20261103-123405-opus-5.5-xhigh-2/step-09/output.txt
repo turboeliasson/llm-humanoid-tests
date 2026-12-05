@@ -1,0 +1,15 @@
+start sim 63.825 G [-0.0669 -0.1513  1.066 ] cube [-0.0816 -0.1782  1.0689] sd 0.0054 lags {'thumb_CMC_FE': 0.03, 'thumb_CMC_AA': 0.181, 'thumb_MCP_FE': 0.034, 'thumb_MCP_AA': 0.015, 'thumb_IP': 0.01, 'index_MCP_FE': 0.148, 'index_MCP_AA': 0.013, 'index_PIP': 0.15, 'index_DIP': 0.013}
+chain heights [0.0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12, 0.14, 0.16]
+TEST +0.04 sim 80.1375 G [-0.0702 -0.151   1.1004] hand rise 0.0345 cube [-0.0848 -0.1783  1.104 ] cube rise 0.0351 rel xy drift 0.0005 lags {'thumb_CMC_FE': 0.022, 'thumb_CMC_AA': 0.186, 'thumb_MCP_FE': 0.034, 'thumb_MCP_AA': 0.022, 'thumb_IP': 0.01, 'index_MCP_FE': 0.148, 'index_MCP_AA': 0.017, 'index_PIP': 0.125, 'index_DIP': 0.012}
+LIFT_TEST_OK
+LIFT +0.08 sim 92.1375 G [-0.0699 -0.1511  1.1404] hand rise 0.0744 cube [-0.0798 -0.1789  1.1366] cube rise 0.0677 rel xy drift 0.005 lags {'thumb_CMC_FE': 0.026, 'thumb_CMC_AA': 0.183, 'thumb_MCP_FE': 0.034, 'thumb_MCP_AA': 0.021, 'thumb_IP': 0.01, 'index_MCP_FE': 0.145, 'index_MCP_AA': 0.013, 'index_PIP': 0.14, 'index_DIP': 0.014}
+LIFT +0.16 sim 104.1375 G [-0.0692 -0.1514  1.2204] hand rise 0.1545 cube [-0.0795 -0.1819  1.2155] cube rise 0.1465 rel xy drift 0.0057 lags {'thumb_CMC_FE': 0.024, 'thumb_CMC_AA': 0.179, 'thumb_MCP_FE': 0.034, 'thumb_MCP_AA': 0.023, 'thumb_IP': 0.009, 'index_MCP_FE': 0.141, 'index_MCP_AA': 0.014, 'index_PIP': 0.162, 'index_DIP': 0.012}
+HOLD 0 sim 109.1375 cube [-0.0819 -0.1851  1.2174] lags {'thumb_CMC_FE': 0.027, 'thumb_CMC_AA': 0.177, 'thumb_MCP_FE': 0.034, 'thumb_MCP_AA': 0.022, 'thumb_IP': 0.01, 'index_MCP_FE': 0.139, 'index_MCP_AA': 0.01, 'index_PIP': 0.163, 'index_DIP': 0.011}
+HOLD 1 sim 114.1375 cube [-0.0783 -0.1866  1.2104] lags {'thumb_CMC_FE': 0.03, 'thumb_CMC_AA': 0.174, 'thumb_MCP_FE': 0.034, 'thumb_MCP_AA': 0.019, 'thumb_IP': 0.01, 'index_MCP_FE': 0.137, 'index_MCP_AA': 0.006, 'index_PIP': 0.17, 'index_DIP': 0.011}
+hold time 10.0 cube z during hold [1.2173666666666667, 1.2103833333333334] required center z >= 1.16 (bottom >= 1.135)
+TASK_COMPLETE
+arm {'right_shoulder_pitch_joint': -1.9183, 'right_shoulder_roll_joint': -0.5581, 'right_shoulder_yaw_joint': -1.5999, 'right_elbow_joint': 2.1494, 'right_wrist_roll_joint': 2.5994, 'right_wrist_pitch_joint': -0.1726, 'right_wrist_yaw_joint': 0.6128}
+right_thumb_DP [-0.1055 -0.1872  1.245 ]
+right_index_DP [-0.0525 -0.1646  1.225 ]
+right_middle_DP [-0.0348 -0.1508  1.244 ]
+right_hand_C_MC [-0.1387 -0.1209  1.3415]

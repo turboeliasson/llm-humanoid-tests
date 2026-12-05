@@ -1,0 +1,8 @@
+base [ 0.23   1.42   0.66   0.     0.    -0.707  0.707] sim_time 64.3
+left pinch [0.478 0.97  0.754] hand [0.461 1.107 0.798]
+right pinch [-0.018  0.97   0.754] hand [-0.007  1.107  0.799]
+cover_corner_head_xneg [-0.363  0.86   0.399]
+cover_corner_head_xpos [0.84  0.878 0.453]
+duvet_corner_head_xneg [-0.384  0.813  0.451]
+duvet_corner_head_xpos [0.844 0.829 0.484]
+extent {'duvet_cover': {'center': [0.228, -0.127, 0.587], 'bbox_min': [-0.378, -1.119, 0.354], 'bbox_max': [0.845, 0.899, 0.682]}, 'duvet': {'center': [0.228, -0.128, 0.585], 'bbox_min': [-0.379, -1.113, 0.396], 'bbox_max': [0.843, 0.842, 0.654]}}

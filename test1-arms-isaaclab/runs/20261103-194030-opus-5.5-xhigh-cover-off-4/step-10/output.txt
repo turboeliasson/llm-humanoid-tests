@@ -1,0 +1,12 @@
+def pad_normal(obs: dict, finger: str, side: str = "right") -> np.ndarray:
+    """World direction the pad of ``finger`` faces (unit vector)."""
+    return kin.fk(obs["joint_pos"], f"right_{finger}_DP")[:3, 1]
+
+def hand_point(obs: dict, side: str) -> np.ndarray:
+    """World position of the thumb-index pinch point of one hand."""
+    return kin.position(obs["joint_pos"], f"{side}_hand_C_MC", PALM_POINT[side])
+
+def finger_pads(obs: dict, side: str = "right") -> dict:
+    """World position of every fingertip pad centre, {finger: np.array([x, y, z])}. Right hand only."""
+    assert side == "right", "pad geometry is defined for the right hand"
+    return {f: kin.position(obs["joint_pos"], f"right_{f}_DP", PAD_POINT[f]) for f in FINGERS}

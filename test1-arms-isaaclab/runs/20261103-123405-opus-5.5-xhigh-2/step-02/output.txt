@@ -1,0 +1,15 @@
+cube [-0.0615 -0.1532  1.0596]
+closed DP dist 0.0277 contact dist 0.0777
+A open d 0.0903 contact s 0.225 d 0.0775 mid_l [0.0594 0.0264 0.1272] axis_l [-0.418 -0.469  0.778] openmid_l [0.0523 0.0311 0.1305]
+B open d 0.1066 contact s 0.425 d 0.0778 mid_l [0.0593 0.0276 0.127 ] axis_l [-0.399 -0.499  0.769] openmid_l [0.0381 0.0396 0.1334]
+C open d 0.0695 contact s 0.0 d 0.0695 mid_l [0.0626 0.0214 0.1256] axis_l [-0.432 -0.379  0.818] openmid_l [0.0626 0.0214 0.1256]
+chosen B s_c 0.425 G_l [np.float64(0.0593), np.float64(0.0276), np.float64(0.127)] ax_l [np.float64(-0.3992), np.float64(-0.4994), np.float64(0.769)] app_l [np.float64(0.7895), np.float64(0.2393), np.float64(0.5652)]
+sgn -1.0 th 85 pe 0.0023 ae 37.3 xe 17.6 clr 1.0529 jd 3.17
+sgn -1.0 th 70 pe 0.0024 ae 22.4 xe 18.8 clr 1.0559 jd 3.23
+sgn -1.0 th 55 pe 0.0042 ae 14.4 xe 16.3 clr 1.0536 jd 3.16
+sgn -1.0 th 40 pe 0.0047 ae 13.3 xe 14.2 clr 1.0455 jd 3.08
+sgn 1.0 th 85 pe 0.0077 ae 44.2 xe 26.3 clr 1.0658 jd 2.93
+sgn 1.0 th 70 pe 0.007 ae 34.5 xe 21.0 clr 1.067 jd 2.99
+sgn 1.0 th 55 pe 0.0061 ae 25.4 xe 16.4 clr 1.0665 jd 3.07
+sgn 1.0 th 40 pe 0.005 ae 17.2 xe 12.9 clr 1.0645 jd 3.19
+NO valid grasp orientation; not moving

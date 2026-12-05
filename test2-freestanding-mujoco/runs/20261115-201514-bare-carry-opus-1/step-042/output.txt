@@ -1,0 +1,7 @@
+ready t 345.52 touch {'thumb': 7.97, 'index': 7.32, 'middle': 7.11, 'ring': 0.0, 'pinky': 0.0} pitch -0.0012
+L1 not ready; recentre
+L1 retry
+ABORT tilt
+L1r not ready; recentre
+ABORT tilt
+== L1 ok False feet {'left_': array([0.012, 0.104]), 'right_': array([ 0.012, -0.104])} yaw 0.174 odom -0.053 -0.276 touch 8.6 t 358.8

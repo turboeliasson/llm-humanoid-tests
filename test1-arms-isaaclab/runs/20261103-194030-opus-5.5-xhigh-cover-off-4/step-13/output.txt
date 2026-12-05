@@ -1,0 +1,6 @@
+[stderr]
+Traceback (most recent call last):
+  File "~/projects/h2-sharpa-sim/runs/20261103-194030-opus-5.5-xhigh-cover-off-4/step-13/code.py", line 37, in <module>
+    kin.set_base([0.23, base_y, 0.66], [0,0,0.70711,0.70711]) if True else None
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Kinematics.set_base() takes 2 positional arguments but 3 were given

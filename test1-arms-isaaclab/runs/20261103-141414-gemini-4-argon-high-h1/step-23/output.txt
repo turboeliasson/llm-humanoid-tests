@@ -1,0 +1,2 @@
+Max y_local of thumb pad: 0.13933184031318357
+Index pad y_local range: 0.0006437650604567691 to 0.05995605599303461

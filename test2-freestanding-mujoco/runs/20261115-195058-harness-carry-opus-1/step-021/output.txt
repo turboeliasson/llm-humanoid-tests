@@ -1,0 +1,5 @@
+status {'com_error_mm': [2.1, -0.5], 'left_load_share': 0.51, 'foot': {'left': {'force_N': 370.9, 'cop_xy_in_sole': [0.0107, -0.0164]}, 'right': {'force_N': 356.2, 'cop_xy_in_sole': [0.0115, 0.016]}}, 'tilt_deg': [-0.0, 0.4], 'pelvis': [0.002, 0.008, 1.009], 'support': 'both', 'upright': True}
+stance {'center': [0.009, 0.009], 'pelvis_yaw': 0.0, 'width': 0.211, 'stagger': 0.001, 'yaws': [0.124, -0.125], 'odom': {'x': -0.0001, 'y': 0.001, 'yaw': 0.0041}}
+cube {'center': array([ 0.3941295 , -0.16140087,  1.02527862]), 'top_z': 1.050278617544602, 'pixels': 1139, 'extent_min': array([ 0.36973467, -0.18625713,  1.04963074]), 'extent_max': array([ 0.41852432, -0.1365446 ,  1.0502788 ])}
+reach {'ok': True, 'error_mm': 0.3} [ 0.12029831 -0.23987998  1.1199993 ]
+status {'com_error_mm': [0.8, -1.1], 'left_load_share': 0.52, 'foot': {'left': {'force_N': 378.9, 'cop_xy_in_sole': [0.0075, -0.0168]}, 'right': {'force_N': 352.6, 'cop_xy_in_sole': [0.0067, 0.0169]}}, 'tilt_deg': [-0.0, 0.4], 'pelvis': [0.005, 0.006, 1.009], 'support': 'both', 'upright': True}

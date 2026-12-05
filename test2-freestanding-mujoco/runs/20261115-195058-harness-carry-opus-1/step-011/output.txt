@@ -1,0 +1,81 @@
+def step(self, side, dx=0.0, dy=0.0, dyaw=0.0, lift=0.04, swing_s=2.0, world=None):
+        """Take one step with `side` foot: move it by (dx forward, dy left, dyaw) in the robot's own heading frame.
+        Shifts the weight to the other foot first, and back to both feet afterwards."""
+        other = "right" if side == "left" else "left"
+        st = self.shift(other)
+        for _ in range(150):                             # wait until the body is still and centred over the stance foot
+            e = self.com_target - kin.com()[:2]
+            if np.linalg.norm(e) < 0.004 and np.linalg.norm(self.com_v) < 0.01:
+                break
+            self.tick()
+        load = self.obs["foot"][side]["force_N"]
+        if load > 0.25 * kin.mass * 9.81:
+            self.shift("both")
+            return {"ok": False, "why": f"could not unload the {side} foot ({load:.0f} N still on it)", "status": st}
+        kin.anchor, kin.anchor_pos = other, self.feet[other][0].copy()
+        self.swing = side
+        p0, y0 = self.feet[side]
+        d = yaw_R(self.pelvis_yaw) @ np.array([dx, dy, 0.0]) if world is None else np.array([world[0], world[1], 0.0])
+        p1, y1 = p0 + d, y0 + dyaw
+        n = int(swing_s / DT)
+        for i in range(1, n + 1):
+            s = i / n
+            z = lift * math.sin(math.pi * min(1.0, s / 0.85)) if s < 0.85 else 0.0
+            a = smooth(min(1.0, s / 0.8))
+            self.feet[side] = (np.array([p0[0] + a * d[0], p0[1] + a * d[1], max(z, 0.0)]), y0 + a * dyaw)
+            self.tick()
+            if s > 0.5 and self.obs["foot"][side]["force_N"] > 40:
+                break
+        fp = kin.point(f"{side}_sole")
+        self.swing = None
+        for sd in SIDES:                                 # re-read where both soles really are (a foot can twist a little)
+            q, Rf = kin.point(f"{sd}_sole"), kin.frame(f"{sd}_sole")
+            self.feet[sd] = (np.array([q[0], q[1], 0.0]), math.atan2(Rf[1, 0], Rf[0, 0]))
+        kin.anchor_pos = self.feet[other][0].copy()
+        self.ik.qpos[:] = kin.d.qpos
+        p, _ = kin.pelvis_pose()
+        self.pelvis_des[:2] = p[:2]
+        self.wait(0.3)
+        self.pelvis_yaw = 0.5 * (self.feet["left"][1] + self.feet["right"][1])
+        st = self.shift("both")
+        return {"ok": st["upright"], "moved": [round(float(fp[0] - p0[0]), 3), round(float(fp[1] - p0[1]), 3)], "status": st}
+
+    def walk(self, forward=0.0, left=0.0, turn=0.0, step_len=0.10, max_steps=60, tol=0.04):
+        """Walk slowly, one foot at a time: `forward` and `left` in metres in the robot's heading frame at the start,
+        `turn` in rad (positive = to the left). Each cycle moves the leading foot one short step and brings the other
+        foot up beside it, then checks the robot's odometry and corrects. Stops at the first step that fails."""
+        o = self.obs["odometry"]
+        yaw0 = o["yaw"]
+        goal = np.array([o["x"], o["y"]]) + yaw_R(yaw0)[:2, :2] @ np.array([forward, left])
+        yaw_goal = yaw0 + turn
+        steps = 0
+        while steps < max_steps:
+            o = self.obs["odometry"]
+            rem_xy = yaw_R(o["yaw"])[:2, :2].T @ (goal - np.array([o["x"], o["y"]]))
+            rem_yaw = (yaw_goal - o["yaw"] + math.pi) % (2 * math.pi) - math.pi
+            # every step also creeps about 2.5 cm forward (the body rocks on the stance foot), so a cycle of two
+            # steps advances about 5 cm more than commanded; aim short by that much and stop inside the tolerance
+            fx = rem_xy[0] - CREEP
+            d = np.array([np.clip(fx, -step_len, step_len), np.clip(0.7 * rem_xy[1], -0.05, 0.05), np.clip(0.8 * rem_yaw, -0.20, 0.20)])
+            if abs(rem_xy[0]) < tol + CREEP and rem_xy[0] > -tol:
+                d[0] = min(d[0], 0.0) if rem_xy[0] < CREEP else d[0]
+            if abs(rem_xy[1]) < 0.05 and abs(left) < 1e-6:      # small sideways and heading errors are left alone
+                d[1] = 0.0
+            if abs(rem_yaw) < 0.08:
+                d[2] = 0.0
+            if abs(rem_xy[0]) < tol + CREEP and abs(d[1]) < 1e-3 and abs(d[2]) < 1e-3:
+                break
+            lead = "left" if (d[1] > 5e-3 or d[2] > 0.02) else "right"
+            trail = "right" if lead == "left" else "left"
+            mid = 0.5 * (self.feet["left"][0][:2] + self.feet["right"][0][:2])
+            lin = yaw_R(o["yaw"])[:2, :2] @ d[:2]
+            rot = yaw_R(d[2])[:2, :2]
+            moves = {sd: lin + rot @ (self.feet[sd][0][:2] - mid) - (self.feet[sd][0][:2] - mid) for sd in SIDES}   # a turn swings both feet around the point between them
+            for side in (lead, trail):
+                r = self.step(side, dyaw=float(d[2]), world=moves[side])
+                steps += 1
+                if not r["ok"]:
+                    return {"ok": False, "steps": steps, "why": r.get("why", "lost balance"),
+                            "left_to_go": [round(float(x), 3) for x in (*rem_xy, rem_yaw)], "status": self.status()}
+        o = self.obs["odometry"]
+        return {"ok": True, "steps": steps, "odometry": o, "status": self.status()}

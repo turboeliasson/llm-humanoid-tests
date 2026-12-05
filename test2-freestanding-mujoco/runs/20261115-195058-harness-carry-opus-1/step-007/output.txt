@@ -1,0 +1,9 @@
+pick {'ok': True, 'touch_N': {'thumb': 11.65, 'index': 6.04, 'middle': 5.62, 'ring': 0.0, 'pinky': 0.0}, 'touch_at_close_N': {'thumb': 12.62, 'index': 5.77, 'middle': 5.44, 'ring': 0.0, 'pinky': 0.0}}
+{'ok': True, 'error_mm': 3.0}
+{'ok': True, 'error_mm': 0.6}
+touch {'thumb': 2.73, 'index': 1.25, 'middle': 1.52, 'ring': 0.0, 'pinky': 0.0}
+close {'thumb': {'touch_N': 17.49, 'stopped_by': 'touch'}, 'index': {'touch_N': 9.3, 'stopped_by': 'touch'}, 'middle': {'touch_N': 8.23, 'stopped_by': 'touch'}}
+touch {'thumb': 17.28, 'index': 9.25, 'middle': 8.08, 'ring': 0.67, 'pinky': 0.0}
+status {'com_error_mm': [1.5, -0.7], 'left_load_share': 0.51, 'foot': {'left': {'force_N': 375.8, 'cop_xy_in_sole': [0.0088, -0.0168]}, 'right': {'force_N': 356.5, 'cop_xy_in_sole': [0.0049, 0.0169]}}, 'tilt_deg': [-0.0, 0.5], 'pelvis': [0.006, 0.003, 1.009], 'support': 'both', 'upright': True}
+rhand [ 0.12576815 -0.2874361   1.11222629]
+cube {'center': array([ 0.13121293, -0.25769333,  1.00750807]), 'top_z': 1.0325080654580847, 'pixels': 563, 'extent_min': array([ 0.11291551, -0.27826713,  1.02989294]), 'extent_max': array([ 0.14951034, -0.23711954,  1.10478179])}

@@ -1,0 +1,80 @@
+def walk(self, forward=0.0, left=0.0, turn=0.0, **kw):
+        """Relative walk in the robot's current heading frame: metres forward and left, then `turn` radians (positive
+        to the left)."""
+        o = self.obs["odometry"]
+        g = kin.xy + yaw_R(o["yaw"])[:2, :2] @ np.array([forward, left])
+        return self.walk_to(float(g[0]), float(g[1]), yaw=o["yaw"] + turn, **kw)
+
+---
+    def walk_to(self, x, y, yaw=None, tol=0.15, yaw_tol=0.3, timeout=90.0):
+        """Walk to a place on the floor (world x, y of the pelvis) and, if given, end facing `yaw` (rad, 0 = +x,
+        positive to the left): turn toward the goal, walk at it, turn to the final heading. The built-in walker is
+        robust but imprecise: expect to arrive within about 0.2 m and 0.3 rad, and check the returned odometry.
+        Jev watches the walk and stops it if the grip or the balance is lost.
+        Returns {"ok", "odometry", "error_m", "yaw_error_rad"}."""
+        carrying = [s for s in SIDES if s in self.holding]
+        expect = "walking across the floor; the robot stays upright" + (
+            f"; the {' and '.join(carrying)} hand keeps holding its object (thumb and at least one finger keep feeling it)" if carrying else "")
+        goal = np.array([x, y], float)
+        self.stay_here(False)
+        self.watch("walk", expect)
+        try:
+            self._go(goal, yaw, tol, timeout)
+            self.unwatch()
+            self.settle()
+        except Stopped as s:
+            self.vel = (0.0, 0.0, 0.0)
+            self.settle()
+            return {"ok": False, "stopped_by": "jev", "p_stop": s.p, "facts": s.facts, "odometry": self.obs["odometry"]}
+        o = self.obs["odometry"]
+        err = float(np.linalg.norm(goal - kin.xy))
+        ye = ((yaw - o["yaw"] + math.pi) % (2 * math.pi) - math.pi) if yaw is not None else 0.0
+        return {"ok": bool(err < tol + 0.08 and abs(ye) < yaw_tol + 0.08), "odometry": o, "error_m": round(err, 3), "yaw_error_rad": round(ye, 3)}
+
+---
+    def turn_to(self, yaw, tol=0.10, timeout=25.0):
+        """Turn on the spot to face world heading `yaw` (rad)."""
+        w = 0.6                           # this walker turns sluggishly below that
+        ye = lambda: (yaw - self.obs["odometry"]["yaw"] + math.pi) % (2 * math.pi) - math.pi
+        for _ in range(3):
+            if abs(ye()) < tol:
+                break
+            sgn = 1.0 if ye() > 0 else -1.0
+            self._run([0.0, 0.0, sgn * w], lambda: sgn * ye() < 0.10, timeout)
+        return abs(ye()) < tol + 0.05
+
+---
+<class 'dict'>
+left_hip_pitch_joint -0.26
+left_hip_roll_joint 0.006
+left_hip_yaw_joint -0.02
+left_knee_joint 0.547
+left_ankle_roll_joint 0.02
+left_ankle_pitch_joint -0.305
+right_hip_pitch_joint -0.265
+right_hip_roll_joint -0.021
+right_hip_yaw_joint -0.006
+right_knee_joint 0.492
+right_ankle_roll_joint 0.026
+right_ankle_pitch_joint -0.238
+waist_yaw_joint -0.0
+waist_roll_joint -0.001
+waist_pitch_joint -0.0
+head_pitch_joint 0.75
+head_yaw_joint 0.0
+left_shoulder_pitch_joint 0.25
+left_shoulder_roll_joint 0.16
+left_shoulder_yaw_joint 0.0
+left_elbow_joint 0.55
+left_wrist_roll_joint -0.0
+left_wrist_pitch_joint 0.0
+left_wrist_yaw_joint 0.0
+right_shoulder_pitch_joint 0.251
+right_shoulder_roll_joint -0.16
+right_shoulder_yaw_joint 0.0
+right_elbow_joint 0.55
+right_wrist_roll_joint 0.0
+right_wrist_pitch_joint 0.0
+right_wrist_yaw_joint 0.0
+{'quat_wxyz': [0.94728, -0.01061, -0.01508, 0.31989], 'roll': -0.02977, 'pitch': -0.02179, 'gyro': [-0.0038, -0.0451, 0.0114], 'accel': [0.323, -0.37, 9.772]} {'left': {'force_N': 463.8, 'cop_xy_in_sole': [0.0054, 0.0183]}, 'right': {'force_N': 266.3, 'cop_xy_in_sole': [-0.0086, 0.0084]}} {'x': -0.9743, 'y': 1.9777, 'yaw': 0.6533}
+['_err', '_go', '_guard_tick', '_last_xy', '_run', '_save', '_servo', '_stepping', 'carry_pose', 'facts', 'fin_int', 'gc', 'guard', 'hold', 'holding', 'jev_log', 'jev_on', 'move', 'obs', 'on_tick', 'rest_arms', 'settle', 'speed', 'start', 'started', 'station', 'status', 'stay_here', 'target', 'tick', 'tickn', 'turn_to', 'unwatch', 'upper', 'vel', 'verify', 'wait', 'walk', 'walk_to', 'watch']

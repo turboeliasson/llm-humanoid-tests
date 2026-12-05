@@ -1,0 +1,19 @@
+=== wr=-1.00, wp=+0.00, wy=-0.10 ===
+  hover(+8cm) : err=0.94mm, min_margin=0.576 | sp=-1.044, sr=-0.229, sy=-0.092, elb=+0.649 | th_z-hp_z=-0.0099, in_z-hp_z=+0.0037
+  grasp(+0cm) : err=0.47mm, min_margin=0.576 | sp=-1.218, sr=-0.224, sy=-0.108, elb=+1.098 | th_z-hp_z=-0.0045, in_z-hp_z=+0.0013
+  lift(+14cm) : err=1.22mm, min_margin=0.576 | sp=-1.026, sr=-0.254, sy=-0.082, elb=+0.487 | th_z-hp_z=-0.0128, in_z-hp_z=+0.0049
+
+=== wr=-0.80, wp=+0.00, wy=-0.10 ===
+  hover(+8cm) : err=1.56mm, min_margin=0.576 | sp=-1.043, sr=-0.241, sy=-0.104, elb=+0.671 | th_z-hp_z=-0.0069, in_z-hp_z=+0.0029
+  grasp(+0cm) : err=0.51mm, min_margin=0.576 | sp=-1.226, sr=-0.238, sy=-0.119, elb=+1.137 | th_z-hp_z=-0.0013, in_z-hp_z=+0.0004
+  lift(+14cm) : err=1.20mm, min_margin=0.576 | sp=-1.026, sr=-0.265, sy=-0.095, elb=+0.511 | th_z-hp_z=-0.0098, in_z-hp_z=+0.0042
+
+=== wr=-0.60, wp=+0.20, wy=-0.35 ===
+  hover(+8cm) : err=0.70mm, min_margin=0.376 | sp=-1.023, sr=-0.171, sy=-0.027, elb=+0.625 | th_z-hp_z=-0.0047, in_z-hp_z=+0.0025
+  grasp(+0cm) : err=0.34mm, min_margin=0.376 | sp=-1.161, sr=-0.156, sy=-0.040, elb=+1.011 | th_z-hp_z=-0.0013, in_z-hp_z=+0.0007
+  lift(+14cm) : err=0.92mm, min_margin=0.376 | sp=-1.001, sr=-0.197, sy=-0.016, elb=+0.459 | th_z-hp_z=-0.0070, in_z-hp_z=+0.0036
+
+=== wr=-0.40, wp=+0.20, wy=-0.35 ===
+  hover(+8cm) : err=0.70mm, min_margin=0.376 | sp=-1.022, sr=-0.182, sy=-0.040, elb=+0.624 | th_z-hp_z=-0.0007, in_z-hp_z=+0.0012
+  grasp(+0cm) : err=0.34mm, min_margin=0.376 | sp=-1.160, sr=-0.168, sy=-0.052, elb=+1.009 | th_z-hp_z=+0.0026, in_z-hp_z=-0.0005
+  lift(+14cm) : err=0.94mm, min_margin=0.376 | sp=-1.001, sr=-0.207, sy=-0.029, elb=+0.457 | th_z-hp_z=-0.0030, in_z-hp_z=+0.0023

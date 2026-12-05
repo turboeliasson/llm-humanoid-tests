@@ -1,0 +1,7 @@
+straight leg sole z [ 0.061676    0.11562202 -1.03252291]
+in-place Pz 0.99 Tss 0.8 Tds 0.6 min CoM inside-stance margin 0.017 max 0.047 max|A| [0.002 0.507] vmax [0.001 0.234]
+walk Pz 0.99 ik worst 9.889345838873126e-08 knee range 0.449 0.876 N 625 maxA [0.468 0.507]
+in-place Pz 0.97 Tss 0.8 Tds 0.6 min CoM inside-stance margin 0.017 max 0.047 max|A| [0.002 0.507] vmax [0.001 0.234]
+walk Pz 0.97 ik worst 9.936737182420406e-08 knee range 0.631 0.977 N 625 maxA [0.468 0.507]
+in-place Pz 0.96 Tss 0.8 Tds 0.6 min CoM inside-stance margin 0.017 max 0.047 max|A| [0.002 0.507] vmax [0.001 0.234]
+walk Pz 0.96 ik worst 9.831437986750114e-08 knee range 0.703 1.025 N 625 maxA [0.468 0.507]

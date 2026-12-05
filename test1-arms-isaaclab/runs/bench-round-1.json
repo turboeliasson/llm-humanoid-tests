@@ -1,0 +1,27 @@
+{
+ "opus-5.5-xhigh": {
+  "run": "20261103-114356-opus-5.5-xhigh-1",
+  "status": "complete",
+  "steps": 9,
+  "referee": {
+   "lift_end_m": 0.1282,
+   "lift_after_hold_m": 0.1273,
+   "success": true,
+   "ai_claimed_complete": true
+  }
+ },
+ "astra-xhigh": {
+  "run": "20261103-114358-astra-xhigh-1",
+  "status": "failed",
+  "steps": 20,
+  "referee": {
+   "lift_end_m": -0.0001,
+   "lift_after_hold_m": -0.0001,
+   "success": false,
+   "ai_claimed_complete": false
+  }
+ },
+ "gemini-4-argon-high": {
+  "error": ""
+ }
+}

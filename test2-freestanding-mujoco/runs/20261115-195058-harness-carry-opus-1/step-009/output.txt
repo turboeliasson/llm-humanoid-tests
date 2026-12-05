@@ -1,0 +1,6 @@
+status {'com_error_mm': [3.3, -6.5], 'left_load_share': 0.56, 'foot': {'left': {'force_N': 406.7, 'cop_xy_in_sole': [0.0702, -0.0109]}, 'right': {'force_N': 325.7, 'cop_xy_in_sole': [-0.0513, 0.0192]}}, 'tilt_deg': [-1.1, 0.1], 'pelvis': [-0.195, 0.027, 1.009], 'support': 'both', 'upright': True}
+odom {'x': -0.1475, 'y': 0.0483, 'yaw': 0.5976}
+left_sole [-0.265  0.016  0.   ] yaw 0.647
+right_sole [-0.106  0.018  0.001] yaw 0.545
+pelvis [-0.195  0.027  1.009] yaw 0.598
+com [-0.183  0.031  1.015]

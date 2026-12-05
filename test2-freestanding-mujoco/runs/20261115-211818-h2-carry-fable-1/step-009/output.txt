@@ -1,0 +1,4 @@
+{'upright': True, 'tilt_deg': [-0.8, -1.1], 'odometry': {'x': -0.0799, 'y': 0.0816, 'yaw': -0.0341}, 'speed_m_per_s': 0.06, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+pitch 0.75 cube: None
+pitch 1.1 cube: None
+right-down cube: None

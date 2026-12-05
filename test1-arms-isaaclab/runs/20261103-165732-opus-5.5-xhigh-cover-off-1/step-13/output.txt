@@ -1,0 +1,10 @@
+dt 1.0
+cover_corner_head_xneg [-0.401  0.576  0.684] d [ 0.056 -0.092  0.05 ]
+cover_corner_head_xpos [0.922 0.601 0.766] d [ 0.007 -0.082  0.054]
+duvet_corner_head_xneg [-0.42   0.569  0.753] d [ 0.021 -0.06   0.045]
+duvet_corner_head_xpos [0.89  0.566 0.792] d [ 0.002 -0.073  0.041]
+cover_opening_top_3 [ 0.489 -1.332  0.676] d [-0.011  0.001 -0.021]
+cover_opening_bottom_2 [ 0.262 -1.3    0.444] d [ 0.007 -0.098 -0.029]
+duvet_corner_foot_xneg [-0.354 -1.346  0.545] d [ 0.046 -0.056 -0.028]
+lag {'thumb': 0.0384, 'index': 0.011, 'middle': 0.0077, 'ring': 0.0902, 'pinky': 0.0242}
+{'touch': ('none', {'none': 0.46, 'fingers_front': 0.18, 'fingers_inside': 0.32, 'other': 0.04})}

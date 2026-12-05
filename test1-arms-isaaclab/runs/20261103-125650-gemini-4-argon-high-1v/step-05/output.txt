@@ -1,0 +1,17 @@
+After Phase 1 lift (+8 cm):
+  thumb_DP: [-0.0881 -0.1484  1.1512] index_DP: [-0.0503 -0.1476  1.1495] gap: 0.0378
+  perceived cube: [-0.0664 -0.1794  1.1414]
+After Phase 2 lift (target height):
+  sim_time: 47.7
+  thumb_DP: [-0.0683 -0.1534  1.2491] index_DP: [-0.0674 -0.1476  1.2452] gap: 0.007
+  pinch midpoint: [-0.0678 -0.1505  1.2472]
+  perceived cube: [ 0.0644 -0.2921  1.0609]
+  cube height above table (m): 0.0259
+[watchdog] Jev stopped the move at 36% (p_stop=0.51): {"intent": "(not given)", "expected": "(not given)", "move_progress_percent": 36, "hand_moved_mm": 0, "cube_moved_horizontally_mm": 22, "cube_moved_vertically_mm": -17, "cube_bottom_above_table_mm": -10, "pinch_point_to_cube_center_mm": 271, "lowest_fingertip_above_table_mm": 210, "arm_tracking_error_deg": 0.0, "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"}
+After 2.3s hold:
+  sim_time: 56.9 hold_duration: 9.2
+  thumb_DP: [-0.0683 -0.1534  1.2491] index_DP: [-0.0674 -0.1476  1.2452] gap: 0.007
+  pinch midpoint: [-0.0678 -0.1505  1.2472]
+  perceived cube: [ 0.0757 -0.2901  1.05  ]
+  cube height above table (m): 0.015
+Jev judgment: {'task_succeeded': 0.4}

@@ -1,0 +1,6 @@
+yaw +0.0: pre (0.18,-0.22,1.16): 0.2mm | hover: 0.2mm | grasp: 0.2mm | lift12: 0.2mm | lift15: 0.2mm
+yaw +0.3: pre (0.18,-0.22,1.16): 0.2mm | hover: 0.2mm | grasp: 0.2mm | lift12: 0.1mm | lift15: 0.2mm
+yaw -0.3: pre (0.18,-0.22,1.16): 0.2mm | hover: 0.4mm | grasp: 0.2mm | lift12: 0.4mm | lift15: 0.3mm
+yaw +0.6: pre (0.18,-0.22,1.16): 0.8mm | hover: 2.3mm | grasp: 4.4mm | lift12: 2.2mm | lift15: 2.2mm
+{'right_shoulder_pitch_joint': -0.184, 'right_shoulder_roll_joint': -0.553, 'right_shoulder_yaw_joint': 0.486, 'right_elbow_joint': 0.251, 'right_wrist_roll_joint': -0.798, 'right_wrist_pitch_joint': 0.009, 'right_wrist_yaw_joint': 0.267}
+limits elbow: (np.float64(-0.986111), np.float64(3.07178))

@@ -1,0 +1,5 @@
+between_R ('nothing', {'nothing': 0.57, 'duvet': 0.09, 'cover_top': 0.1, 'cover_bottom': 0.02, 'several': 0.22})
+between_L ('nothing', {'nothing': 0.51, 'duvet': 0.12, 'cover_top': 0.12, 'cover_bottom': 0.03, 'several': 0.22})
+duvet_edge_h ('z40', {'none': 0.06, 'z55': 0.07, 'z50': 0.08, 'z45': 0.17, 'z40': 0.62})
+duvet_vs_bottom ('bottom_lower', {'duvet_lower': 0.26, 'same': 0.08, 'bottom_lower': 0.66})
+corner_xpos ('outside', {'inside': 0.24, 'outside': 0.67, 'beside': 0.09})

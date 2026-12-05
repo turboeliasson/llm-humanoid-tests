@@ -1,0 +1,4 @@
+before: {'x': -0.0145, 'y': -0.4053, 'yaw': -2.3105}
+walk: {'ok': True, 'odometry': {'x': -0.3472, 'y': -0.9423, 'yaw': -2.9145}, 'error_m': 0.168, 'yaw_error_rad': 0.0}
+after settle: {'upright': True, 'tilt_deg': [-0.7, -1.9], 'odometry': {'x': -0.3369, 'y': -0.9355, 'yaw': -2.9181}, 'speed_m_per_s': 0.08, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+predicted after turn: -0.11820347017520322 -0.21095923213883538

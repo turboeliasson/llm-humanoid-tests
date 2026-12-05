@@ -1,0 +1,11 @@
+torso_link                  : [-0.8     0.      1.0527]
+right_shoulder_pitch_link   : [-0.6686 -0.1101  1.388 ]
+right_shoulder_roll_link    : [-0.6828 -0.1783  1.3698]
+right_elbow_link            : [-0.7693 -0.2549  1.1663]
+right_wrist_yaw_link        : [-0.5315 -0.2278  1.1517]
+right_hand_C_MC             : [-0.4925 -0.237   1.1095]
+iter 0: err=0.003029
+iter 1: err=0.000370
+iter 2: err=0.000370
+iter 3: err=0.000370
+iter 4: err=0.000370

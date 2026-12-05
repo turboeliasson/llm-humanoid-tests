@@ -1,0 +1,14 @@
+left carry err 0.001
+right carry err 0.001
+watchdog {'stopped': False, 'checks': 7}
+left [ 0.078 -1.249  0.702]
+right [ 0.38  -1.239  0.707]
+base [0.5, -1.4, 0.66, 0.0, 0.0, 0.70711, 0.70711]
+left hand [ 0.35  -1.23   0.701]
+right hand [ 0.65  -1.229  0.702]
+cover_corner_foot_xpos [ 0.752 -1.118  0.379]
+duvet_corner_foot_xpos [ 0.782 -1.099  0.416]
+cover_opening_top_4 [ 0.715 -1.119  0.591]
+cover_opening_bottom_4 [ 0.656 -1.111  0.552]
+cover_opening_top_3 [ 0.485 -1.125  0.644]
+ARMS {'left_shoulder_pitch_joint': 0.9488, 'left_shoulder_roll_joint': -0.3631, 'left_shoulder_yaw_joint': 0.0529, 'left_elbow_joint': -0.3971, 'left_wrist_roll_joint': -1.2218, 'left_wrist_pitch_joint': 0.4187, 'left_wrist_yaw_joint': 0.2087, 'right_shoulder_pitch_joint': 0.9466, 'right_shoulder_roll_joint': 0.2087, 'right_shoulder_yaw_joint': 0.0911, 'right_elbow_joint': -0.3846, 'right_wrist_roll_joint': 1.3446, 'right_wrist_pitch_joint': 0.2451, 'right_wrist_yaw_joint': -0.2576}

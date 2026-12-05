@@ -1,0 +1,65 @@
+left_hip_pitch_joint         -0.276 tau=+5.7
+left_hip_roll_joint          +0.013 tau=-2.7
+left_hip_yaw_joint           -0.018 tau=+3.7
+left_knee_joint              +0.740 tau=-47.9
+left_ankle_roll_joint        -0.004 tau=+0.1
+left_ankle_pitch_joint       -0.647 tau=+15.8
+right_hip_pitch_joint        -0.267 tau=+3.9
+right_hip_roll_joint         -0.007 tau=+1.4
+right_hip_yaw_joint          +0.024 tau=-4.9
+right_knee_joint             +0.724 tau=-44.7
+right_ankle_roll_joint       +0.024 tau=-0.9
+right_ankle_pitch_joint      -0.636 tau=+15.4
+waist_yaw_joint              -0.001 tau=+0.4
+waist_roll_joint             -0.007 tau=+3.0
+waist_pitch_joint            +0.024 tau=-15.3
+head_pitch_joint             +0.559 tau=-2.3
+head_yaw_joint               +0.000 tau=-0.0
+left_shoulder_pitch_joint    +0.331 tau=+6.5
+left_shoulder_roll_joint     +0.166 tau=+4.0
+left_shoulder_yaw_joint      -0.004 tau=+1.2
+left_elbow_joint             +0.876 tau=-1.6
+left_wrist_roll_joint        -0.000 tau=+0.1
+left_wrist_pitch_joint       +0.010 tau=-0.6
+left_wrist_yaw_joint         -0.004 tau=+0.2
+right_shoulder_pitch_joint   +0.331 tau=+6.4
+right_shoulder_roll_joint    -0.164 tau=-4.8
+right_shoulder_yaw_joint     +0.005 tau=-1.5
+right_elbow_joint            +0.876 tau=-1.6
+right_wrist_roll_joint       +0.000 tau=-0.0
+right_wrist_pitch_joint      +0.009 tau=-0.5
+right_wrist_yaw_joint        +0.005 tau=-0.3
+left_sole [1.09568564e-02 9.72805743e-02 6.93889390e-18]
+right_sole [ 9.26222632e-03 -1.14197160e-01  1.60778487e-05]
+left_sole_toe_in [1.34673185e-01 7.32697334e-02 8.17545433e-06]
+left_sole_heel_in [-0.10363618  0.04483416 -0.00024663]
+COM world [0.23484501 0.00387665 0.93578572]
+imu {'quat_wxyz': [0.99738, -0.00632, 0.07213, -0.00034], 'roll': -0.01278, 'pitch': 0.14438, 'gyro': [-0.0094, 0.1133, -0.0094], 'accel': [-1.37, -0.127, 9.626]}
+after hold 0.11963 431.0 425.6
+t=2.22 pitch=+0.120 roll=-0.015 Fl=431 Fr=426 copL=[0.017, -0.0023] odom=(0.235,0.004)
+t=2.42 pitch=+0.123 roll=-0.014 Fl=455 Fr=458 copL=[0.0191, -0.0036] odom=(0.234,0.016)
+t=2.62 pitch=+0.126 roll=-0.014 Fl=524 Fr=524 copL=[0.0271, -0.0042] odom=(0.231,0.007)
+t=2.82 pitch=+0.131 roll=-0.014 Fl=630 Fr=628 copL=[0.0357, -0.0049] odom=(0.227,0.005)
+t=3.02 pitch=+0.138 roll=-0.014 Fl=749 Fr=749 copL=[0.0371, -0.0057] odom=(0.227,0.007)
+t=3.22 pitch=+0.140 roll=-0.014 Fl=840 Fr=837 copL=[0.0269, -0.0058] odom=(0.219,0.010)
+t=3.42 pitch=+0.147 roll=-0.013 Fl=693 Fr=675 copL=[0.0462, -0.0033] odom=(0.220,0.016)
+t=3.62 pitch=+0.183 roll=-0.013 Fl=364 Fr=328 copL=[0.1053, -0.0001] odom=(0.225,0.007)
+t=3.82 pitch=+0.195 roll=-0.016 Fl=439 Fr=416 copL=[0.1056, -0.0005] odom=(0.226,0.005)
+t=4.02 pitch=+0.204 roll=-0.015 Fl=439 Fr=392 copL=[0.1068, 0.0005] odom=(0.222,0.009)
+t=4.22 pitch=+0.213 roll=-0.014 Fl=442 Fr=388 copL=[0.1073, 0.0001] odom=(0.211,0.013)
+t=4.42 pitch=+0.222 roll=-0.015 Fl=442 Fr=392 copL=[0.1078, 0.0003] odom=(0.217,0.023)
+t=4.62 pitch=+0.228 roll=-0.015 Fl=443 Fr=387 copL=[0.1082, 0.0007] odom=(0.221,0.013)
+t=4.82 pitch=+0.234 roll=-0.015 Fl=446 Fr=388 copL=[0.1085, 0.0005] odom=(0.216,0.011)
+t=5.02 pitch=+0.237 roll=-0.015 Fl=446 Fr=388 copL=[0.1087, 0.0004] odom=(0.216,0.003)
+t=5.22 pitch=+0.239 roll=-0.015 Fl=447 Fr=389 copL=[0.1087, 0.0005] odom=(0.209,0.016)
+t=5.42 pitch=+0.239 roll=-0.015 Fl=447 Fr=388 copL=[0.1087, 0.0005] copR=[0.1088, 0.0034] odom=(0.220,0.023)
+t=5.62 pitch=+0.239 roll=-0.015 Fl=447 Fr=386 copL=[0.1088, 0.0005] copR=[0.1088, 0.0034] odom=(0.217,0.022)
+t=5.82 pitch=+0.238 roll=-0.015 Fl=447 Fr=384 copL=[0.1088, 0.0005] copR=[0.1088, 0.0034] odom=(0.225,0.014)
+t=6.02 pitch=+0.238 roll=-0.015 Fl=447 Fr=383 copL=[0.1088, 0.0005] copR=[0.1088, 0.0034] odom=(0.217,0.012)
+t=6.22 pitch=+0.238 roll=-0.015 Fl=448 Fr=381 copL=[0.1088, 0.0006] copR=[0.1088, 0.0034] odom=(0.217,0.019)
+t=6.42 pitch=+0.238 roll=-0.015 Fl=448 Fr=380 copL=[0.1088, 0.0006] copR=[0.1088, 0.0034] odom=(0.212,0.012)
+t=6.62 pitch=+0.238 roll=-0.015 Fl=448 Fr=378 copL=[0.1088, 0.0006] copR=[0.1089, 0.0034] odom=(0.219,0.021)
+t=6.82 pitch=+0.238 roll=-0.015 Fl=448 Fr=376 copL=[0.1089, 0.0006] copR=[0.1089, 0.0034] odom=(0.222,0.015)
+t=7.02 pitch=+0.238 roll=-0.015 Fl=448 Fr=375 copL=[0.1089, 0.0006] copR=[0.1089, 0.0034] odom=(0.222,0.010)
+t=7.22 pitch=+0.238 roll=-0.015 Fl=448 Fr=373 copL=[0.1089, 0.0006] copR=[0.1089, 0.0034] odom=(0.227,0.017)
+{'left_hip_pitch_joint': -0.268, 'right_hip_pitch_joint': -0.271, 'left_knee_joint': 0.508, 'right_knee_joint': 0.502, 'left_ankle_pitch_joint': -0.347, 'right_ankle_pitch_joint': -0.329, 'left_hip_roll_joint': -0.003, 'right_hip_roll_joint': -0.004, 'left_hip_yaw_joint': 0.0, 'right_hip_yaw_joint': 0.0, 'left_ankle_roll_joint': 0.001, 'right_ankle_roll_joint': 0.008, 'waist_yaw_joint': -0.0, 'waist_roll_joint': -0.003, 'waist_pitch_joint': 0.02}

@@ -1,0 +1,11 @@
+pick {'ok': True, 'touch_N': {'thumb': 11.65, 'index': 6.04, 'middle': 5.62, 'ring': 0.0, 'pinky': 0.0}, 'touch_at_close_N': {'thumb': 12.63, 'index': 5.77, 'middle': 5.43, 'ring': 0.0, 'pinky': 0.0}}
+{'ok': True, 'error_mm': 3.3}
+{'ok': True, 'error_mm': 1.4}
+close {'thumb': {'touch_N': 20.91, 'stopped_by': 'touch'}, 'index': {'touch_N': 10.64, 'stopped_by': 'touch'}, 'middle': {'touch_N': 10.33, 'stopped_by': 'touch'}}
+touch {'thumb': 20.53, 'index': 10.24, 'middle': 10.23, 'ring': 0.5, 'pinky': 0.0}
+back {'ok': True, 'steps': 4, 'odometry': {'x': -0.1327, 'y': 0.02, 'yaw': 0.0223}}
+touch {'thumb': 19.15, 'index': 10.01, 'middle': 10.08, 'ring': 0.47, 'pinky': 0.0}
+status {'com_error_mm': [-0.5, -8.6], 'left_load_share': 0.61, 'foot': {'left': {'force_N': 444.4, 'cop_xy_in_sole': [0.0287, -0.0119]}, 'right': {'force_N': 288.1, 'cop_xy_in_sole': [-0.013, 0.0198]}}, 'tilt_deg': [-0.2, 0.1], 'pelvis': [-0.15, 0.029, 1.008], 'support': 'both', 'upright': True}
+left [-0.159  0.105 -0.   ] 0.117
+right [-0.115 -0.073 -0.   ] -0.075
+pelvis_yaw 0.02864595360918821 odom {'x': -0.1358, 'y': 0.0212, 'yaw': 0.018}

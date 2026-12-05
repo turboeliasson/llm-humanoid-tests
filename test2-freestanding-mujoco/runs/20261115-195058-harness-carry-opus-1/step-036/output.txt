@@ -1,0 +1,9 @@
+pick R {'ok': True, 'touch_N': {'thumb': 11.54, 'index': 5.96, 'middle': 5.63, 'ring': 0.0, 'pinky': 0.0}, 'touch_at_close_N': {'thumb': 12.61, 'index': 5.77, 'middle': 5.43, 'ring': 0.0, 'pinky': 0.0}}
+carry {'ok': True, 'error_mm': 2.9} {'thumb': 2.67, 'index': 1.06, 'middle': 1.66, 'ring': 0.0, 'pinky': 0.0}
+lower {'ok': True, 'error_mm': 0.7}
+up {'ok': True, 'error_mm': 0.3}
+tuck {'ok': False, 'error_mm': 31.0}
+cube relayed {'center': array([0.39872842, 0.00476275, 1.02505199]), 'top_z': 1.050051987870685, 'pixels': 1141, 'extent_min': array([ 0.3740254 , -0.02001299,  1.04897881]), 'extent_max': array([0.42343144, 0.02953849, 1.05005842])}
+pick L {'ok': False, 'stage': 'hover', 'error_mm': 12.8}
+touch L {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}
+status {'com_error_mm': [-0.2, 4.4], 'left_load_share': 0.42, 'foot': {'left': {'force_N': 309.7, 'cop_xy_in_sole': [0.0056, -0.0182]}, 'right': {'force_N': 421.9, 'cop_xy_in_sole': [0.0101, 0.0143]}}, 'tilt_deg': [0.1, 0.3], 'pelvis': [-0.022, 0.009, 1.009], 'support': 'both', 'upright': True}

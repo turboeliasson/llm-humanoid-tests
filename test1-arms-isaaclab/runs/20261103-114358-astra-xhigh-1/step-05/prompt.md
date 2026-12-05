@@ -1,0 +1,543 @@
+# Task
+
+Pick up the orange cube from the table with the right hand, lift it at least 10 cm above the table top, and hold it there for 2 seconds. Then print TASK_COMPLETE.
+
+This is turn 5 of at most 20.
+
+# Your earlier turns
+
+## Turn 1
+
+```python
+import json
+
+obs = robot.observe()
+q0 = obs["joint_pos"]
+cube = np.array(obs["perceived_objects"]["orange_cube"]["position"])
+target = np.array([-0.18, cube[1], 1.23])
+link = "right_hand_C_MC"
+arm = ARM_JOINTS["right"]
+
+targets, ik_error = kin.ik_position(
+    q0, link, target, arm, offset=PALM_POINT["right"]
+)
+
+checked_links = [
+    "right_hand_C_MC", "right_wrist_yaw_link",
+    "right_thumb_DP", "right_index_DP", "right_middle_DP",
+    "right_ring_DP", "right_pinky_DP"
+]
+clearance_ok = True
+minimum_z = float("inf")
+for fraction in np.linspace(0.0, 1.0, 31):
+    q = dict(q0)
+    for name, value in targets.items():
+        q[name] = q0[name] + fraction * (value - q0[name])
+    for body in checked_links:
+        p = kin.position(q, body)
+        if -0.24 <= p[0] <= 0.32 and abs(p[1]) <= 0.46:
+            minimum_z = min(minimum_z, float(p[2]))
+            if p[2] < 1.095:
+                clearance_ok = False
+
+print("approach_check", {
+    "ik_error_m": float(ik_error),
+    "clearance_ok": clearance_ok,
+    "minimum_link_z_over_table": (
+        minimum_z if np.isfinite(minimum_z) else None
+    )
+})
+
+if ik_error <= 0.015 and clearance_ok:
+    obs = robot.move_joints(targets, duration=2.5)
+    actual = np.array(hand_point(obs, "right"))
+    print("actual_pinch", actual.tolist())
+    print("target_error_m", (actual - target).tolist())
+else:
+    print("No motion: approach needs adjustment.")
+
+print(json.dumps({
+    "sim_time": obs["sim_time"],
+    "cube": obs["perceived_objects"].get("orange_cube"),
+    "pinch": np.asarray(hand_point(obs, "right")).tolist(),
+    "palm_offset": np.asarray(PALM_POINT["right"]).tolist(),
+    "right_bodies": {
+        k: np.asarray(v).tolist()
+        for k, v in obs["bodies"].items() if k.startswith("right_")
+    },
+    "hand_rotation": kin.fk(
+        obs["joint_pos"], link
+    )[:3, :3].tolist(),
+    "joints": {
+        k: float(v) for k, v in obs["joint_pos"].items()
+        if k.startswith("right_") or k in WAIST_JOINTS
+    }
+}))
+```
+
+Output:
+```
+approach_check {'ik_error_m': 0.0026627484224434764, 'clearance_ok': True, 'minimum_link_z_over_table': 1.1157947780851072}
+actual_pinch [-0.18125050308011484, -0.14634845018754883, 1.222339075576369]
+target_error_m [-0.0012505030801148453, -0.0010484501875488161, -0.007660924423630977]
+{"sim_time": 4.0, "cube": {"position": [-0.0663, -0.1531, 1.0603], "size_m": 0.05, "source": "vision estimate (noisy)"}, "pinch": [-0.18125050308011484, -0.14634845018754883, 1.222339075576369], "palm_offset": [0.08611175437468235, 0.006718550527126339, 0.1156889716558436], "right_bodies": {"right_hand_C_MC": [-0.3219, -0.1649, 1.1957], "right_thumb_DP": [-0.2051, -0.1544, 1.2345], "right_index_DP": [-0.1811, -0.1522, 1.2033], "right_middle_DP": [-0.1845, -0.1415, 1.1813], "right_ring_DP": [-0.1885, -0.126, 1.1653], "right_pinky_DP": [-0.1951, -0.1081, 1.1675], "right_elbow_link": [-0.5927, -0.2334, 1.1462], "right_wrist_yaw_link": [-0.3742, -0.1681, 1.221]}, "hand_rotation": [[0.4152032010780307, 0.14206650817012645, 0.898567458816403], [0.2240473361718995, -0.9732767504424574, 0.05035229996039022], [0.881708142660724, 0.1804151602149205, -0.4359372943927728]], "joints": {"right_hip_pitch_joint": -0.4967, "right_hip_roll_joint": -0.0013, "right_hip_yaw_joint": 0.0003, "right_knee_joint": 0.998, "right_ankle_roll_joint": -0.063, "right_ankle_pitch_joint": -0.5702, "waist_yaw_joint": 0.0001, "waist_roll_joint": -0.0007, "waist_pitch_joint": 0.3682, "right_shoulder_pitch_joint": -0.5693, "right_shoulder_roll_joint": -0.1866, "right_shoulder_yaw_joint": 0.0159, "right_elbow_joint": -0.2171, "right_wrist_roll_joint": 1.5693, "right_wrist_pitch_joint": 0.0167, "right_wrist_yaw_joint": -0.8555, "right_index_MCP_FE": 0.948, "right_index_MCP_AA": 0.2916, "right_index_PIP": 0.5467, "right_index_DIP": 0.03, "right_middle_MCP_FE": 0.4461, "right_middle_MCP_AA": 0.3057, "right_middle_PIP": 1.3855, "right_middle_DIP": 1.3497, "right_pinky_CMC": 0.0986, "right_pinky_MCP_FE": 0.0979, "right_pinky_MCP_AA": 0.3, "right_pinky_PIP": 1.5499, "right_pinky_DIP": 1.2, "right_ring_MCP_FE": 0.0979, "right_ring_MCP_AA": 0.3002, "right_ring_PIP": 1.5499, "right_ring_DIP": 1.2, "right_thumb_CMC_FE": 1.8206, "right_thumb_CMC_AA": 0.1431, "right_thumb_MCP_FE": -0.4928, "right_thumb_MCP_AA": 0.0745, "right_thumb_IP": 0.03}}
+```
+
+## Turn 2
+
+```python
+import json
+
+obs = robot.observe()
+q0 = dict(obs["joint_pos"])
+targets = {
+    "right_thumb_CMC_FE": 1.40,
+    "right_index_MCP_FE": 0.55,
+    "right_index_PIP": 0.25,
+}
+for name in targets:
+    lo, hi = kin.limits[name]
+    targets[name] = float(np.clip(targets[name], lo, hi))
+
+links = [
+    "right_hand_C_MC", "right_thumb_DP", "right_index_DP",
+    "right_middle_DP", "right_ring_DP", "right_pinky_DP",
+]
+minimum_z = float("inf")
+for fraction in np.linspace(0.0, 1.0, 25):
+    q = dict(q0)
+    for name, value in targets.items():
+        q[name] = q0[name] + fraction * (value - q0[name])
+    for link in links:
+        minimum_z = min(minimum_z, float(kin.position(q, link)[2]))
+
+q_expected = dict(q0)
+q_expected.update(targets)
+expected = {
+    link: kin.position(q_expected, link)
+    for link in links
+}
+print("opening_check", {
+    "minimum_link_z": minimum_z,
+    "predicted_tip_separation_m": float(np.linalg.norm(
+        expected["right_thumb_DP"] - expected["right_index_DP"]
+    )),
+})
+
+if minimum_z >= 1.10:
+    obs = robot.move_joints(targets, duration=1.0)
+    print("opening_tracking", {
+        name: {
+            "target": value,
+            "actual": float(obs["joint_pos"][name]),
+        }
+        for name, value in targets.items()
+    })
+    print("fingertip_position_errors_m", {
+        link: (
+            np.asarray(obs["bodies"][link]) - expected[link]
+        ).tolist()
+        for link in ["right_thumb_DP", "right_index_DP"]
+    })
+else:
+    print("No motion: opening would reduce table clearance too far.")
+
+thumb = np.asarray(obs["bodies"]["right_thumb_DP"])
+index = np.asarray(obs["bodies"]["right_index_DP"])
+pose = kin.fk(obs["joint_pos"], "right_hand_C_MC")
+
+print(json.dumps({
+    "sim_time": obs["sim_time"],
+    "cube": obs["perceived_objects"].get("orange_cube"),
+    "pinch_reference": np.asarray(hand_point(obs, "right")).tolist(),
+    "fingertip_midpoint": ((thumb + index) / 2).tolist(),
+    "thumb_to_index": (index - thumb).tolist(),
+    "tip_separation_m": float(np.linalg.norm(index - thumb)),
+    "hand_rotation": pose[:3, :3].tolist(),
+    "right_bodies": {
+        k: np.asarray(v).tolist()
+        for k, v in obs["bodies"].items() if k.startswith("right_")
+    },
+    "right_arm_and_hand_joints": {
+        k: float(obs["joint_pos"][k])
+        for k in list(ARM_JOINTS["right"]) + [
+            name for names in HAND_JOINTS["right"].values()
+            for name in names
+        ]
+    },
+}))
+```
+
+Output:
+```
+opening_check {'minimum_link_z': 1.1652061179430049, 'predicted_tip_separation_m': 0.08477896039974656}
+opening_tracking {'right_thumb_CMC_FE': {'target': 1.4, 'actual': 1.4005}, 'right_index_MCP_FE': {'target': 0.55, 'actual': 0.5479}, 'right_index_PIP': {'target': 0.25, 'actual': 0.2499}}
+fingertip_position_errors_m {'right_thumb_DP': [0.0001315838053090601, 3.4736043234923075e-05, 6.698019480744222e-05], 'right_index_DP': [9.711799856529368e-05, 9.151163469667267e-06, -1.3091524899699891e-05]}
+{"sim_time": 5.0, "cube": {"position": [-0.0579, -0.1448, 1.0594], "size_m": 0.05, "source": "vision estimate (noisy)"}, "pinch_reference": [-0.18118023372141076, -0.1463639878770472, 1.2224219598770232], "fingertip_midpoint": [-0.1815, -0.17004999999999998, 1.2047], "thumb_to_index": [0.03900000000000001, 0.03109999999999999, -0.0686], "tip_separation_m": 0.0848184531808969, "hand_rotation": [[0.41514102887256704, 0.14203887751805125, 0.8986005521953425], [0.2239629366827137, -0.9732948519482836, 0.050377872760132184], [0.8817588587616647, 0.18033924746224408, -0.435866119729142]], "right_bodies": {"right_hand_C_MC": [-0.3218, -0.1649, 1.1957], "right_thumb_DP": [-0.201, -0.1856, 1.239], "right_index_DP": [-0.162, -0.1545, 1.1704], "right_middle_DP": [-0.1844, -0.1415, 1.1814], "right_ring_DP": [-0.1884, -0.126, 1.1653], "right_pinky_DP": [-0.195, -0.1081, 1.1675], "right_elbow_link": [-0.5926, -0.2334, 1.1462], "right_wrist_yaw_link": [-0.3742, -0.1681, 1.2211]}, "right_arm_and_hand_joints": {"right_shoulder_pitch_joint": -0.5697, "right_shoulder_roll_joint": -0.1866, "right_shoulder_yaw_joint": 0.0159, "right_elbow_joint": -0.2169, "right_wrist_roll_joint": 1.5694, "right_wrist_pitch_joint": 0.0167, "right_wrist_yaw_joint": -0.8556, "right_thumb_CMC_FE": 1.4005, "right_thumb_CMC_AA": 0.1437, "right_thumb_MCP_FE": -0.4929, "right_thumb_MCP_AA": 0.0749, "right_thumb_IP": 0.03, "right_index_MCP_FE": 0.5479, "right_index_MCP_AA": 0.2913, "right_index_PIP": 0.2499, "right_index_DIP": 0.0299, "right_middle_MCP_FE": 0.4461, "right_middle_MCP_AA": 0.3057, "right_middle_PIP": 1.3855, "right_middle_DIP": 1.3497, "right_ring_MCP_FE": 0.0979, "right_ring_MCP_AA": 0.3002, "right_ring_PIP": 1.5499, "right_ring_DIP": 1.2, "right_pinky_CMC": 0.0985, "right_pinky_MCP_FE": 0.0978, "right_pinky_MCP_AA": 0.3, "right_pinky_PIP": 1.5499, "right_pinky_DIP": 1.2}}
+```
+
+## Turn 3
+
+```python
+import json
+
+obs = robot.observe()
+q0 = dict(obs["joint_pos"])
+arm = list(ARM_JOINTS["right"])
+link = "right_hand_C_MC"
+
+cube = np.asarray(obs["perceived_objects"]["orange_cube"]["position"])
+cube_xy = np.median(np.array([
+    [-0.0663, -0.1531],
+    [-0.0579, -0.1448],
+    [-0.0532, -0.1533],
+    cube[:2].tolist(),
+]), axis=0)
+goal = np.array([cube_xy[0], cube_xy[1], 1.22])
+
+# Use the reference pinch only to define the desired hand orientation.
+q_ref = dict(q0)
+reference = {
+    "right_thumb_CMC_FE": 1.87,
+    "right_thumb_CMC_AA": 0.27,
+    "right_thumb_MCP_FE": -0.49,
+    "right_thumb_MCP_AA": 0.0,
+    "right_thumb_IP": 0.03,
+    "right_index_MCP_FE": 0.95,
+    "right_index_MCP_AA": 0.29,
+    "right_index_PIP": 0.55,
+    "right_index_DIP": 0.03,
+}
+for name, value in reference.items():
+    q_ref[name] = float(np.clip(value, *kin.limits[name]))
+
+pose0 = kin.fk(q0, link)
+thumb_ref = kin.position(q_ref, "right_thumb_DP")
+index_ref = kin.position(q_ref, "right_index_DP")
+mid_ref = (thumb_ref + index_ref) / 2
+mid_local = pose0[:3, :3].T @ (mid_ref - pose0[:3, 3])
+
+across = index_ref - thumb_ref
+across /= np.linalg.norm(across)
+forward = mid_ref - pose0[:3, 3]
+forward -= across * np.dot(forward, across)
+forward /= np.linalg.norm(forward)
+normal = np.cross(forward, across)
+local_basis = pose0[:3, :3].T @ np.column_stack(
+    [forward, across, normal]
+)
+
+angle = np.deg2rad(30.0)
+world_basis = np.column_stack([
+    [np.cos(angle), 0.0, -np.sin(angle)],
+    [0.0, 1.0, 0.0],
+    [np.sin(angle), 0.0, np.cos(angle)],
+])
+rotation_goal = world_basis @ local_basis.T
+base_goal = goal - rotation_goal @ mid_local
+
+# Geometric pose IK using three fixed points on the hand base.
+offsets = [
+    np.array([0.0, 0.0, 0.0]),
+    np.array([0.08, 0.0, 0.0]),
+    np.array([0.0, 0.08, 0.0]),
+]
+desired = np.concatenate([
+    base_goal + rotation_goal @ offset for offset in offsets
+])
+
+def landmarks(q):
+    return np.concatenate([
+        kin.position(q, link, offset=offset) for offset in offsets
+    ])
+
+q = dict(q0)
+best_q = dict(q)
+best_error = float("inf")
+
+for iteration in range(120):
+    current = landmarks(q)
+    error = desired - current
+    error_norm = float(np.linalg.norm(error))
+    if error_norm < best_error:
+        best_error = error_norm
+        best_q = dict(q)
+    if np.max(np.linalg.norm(error.reshape(3, 3), axis=1)) < 0.002:
+        break
+
+    jacobian = np.empty((9, len(arm)))
+    for column, name in enumerate(arm):
+        perturbed = dict(q)
+        perturbed[name] += 1e-4
+        jacobian[:, column] = (landmarks(perturbed) - current) / 1e-4
+
+    step = np.linalg.solve(
+        jacobian.T @ jacobian + 0.015**2 * np.eye(len(arm)),
+        jacobian.T @ error,
+    )
+    step *= min(1.0, 0.10 / max(float(np.max(np.abs(step))), 1e-9))
+    for name, change in zip(arm, step):
+        q[name] = float(np.clip(q[name] + change, *kin.limits[name]))
+
+q = best_q
+targets = {name: q[name] for name in arm}
+predicted_center = kin.position(q, link, offset=mid_local)
+center_error = float(np.linalg.norm(predicted_center - goal))
+anchor_error = float(np.max(np.linalg.norm(
+    (desired - landmarks(q)).reshape(3, 3), axis=1
+)))
+largest_change = max(abs(targets[name] - q0[name]) for name in arm)
+
+checked_links = [
+    link, "right_wrist_yaw_link", "right_elbow_link",
+    "right_thumb_DP", "right_index_DP", "right_middle_DP",
+    "right_ring_DP", "right_pinky_DP",
+]
+minimum_z = float("inf")
+for fraction in np.linspace(0.0, 1.0, 51):
+    sample = dict(q0)
+    for name in arm:
+        sample[name] += fraction * (targets[name] - q0[name])
+    for body in checked_links:
+        point = kin.position(sample, body)
+        if -0.25 <= point[0] <= 0.33 and abs(point[1]) <= 0.47:
+            minimum_z = min(minimum_z, float(point[2]))
+
+safe = (
+    center_error <= 0.008
+    and anchor_error <= 0.006
+    and minimum_z >= 1.11
+    and largest_change <= 1.7
+)
+print("hover_check", {
+    "reference_center_goal": goal.tolist(),
+    "center_error_m": center_error,
+    "maximum_anchor_error_m": anchor_error,
+    "minimum_link_z_over_table": (
+        minimum_z if np.isfinite(minimum_z) else None
+    ),
+    "largest_joint_change_rad": float(largest_change),
+    "safe_to_move": bool(safe),
+})
+
+if safe:
+    obs = robot.move_joints(targets, duration=3.0)
+else:
+    print("No motion: pose or clearance needs adjustment.")
+
+actual_center = kin.position(
+    obs["joint_pos"], link, offset=mid_local
+)
+print(json.dumps({
+    "sim_time": obs["sim_time"],
+    "moved": bool(safe),
+    "cube": obs["perceived_objects"].get("orange_cube"),
+    "reference_center_local": mid_local.tolist(),
+    "actual_reference_center": actual_center.tolist(),
+    "actual_center_error_m": (actual_center - goal).tolist(),
+    "reference_tip_separation_m": float(
+        np.linalg.norm(index_ref - thumb_ref)
+    ),
+    "hand_rotation": kin.fk(obs["joint_pos"], link)[:3, :3].tolist(),
+    "right_bodies": {
+        name: np.asarray(position).tolist()
+        for name, position in obs["bodies"].items()
+        if name.startswith("right_")
+    },
+    "right_arm_and_hand_joints": {
+        name: float(obs["joint_pos"][name])
+        for name in arm + [
+            joint for finger in HAND_JOINTS["right"].values()
+            for joint in finger
+        ]
+    },
+    "proposed_arm_targets": targets,
+}))
+```
+
+Output:
+```
+hover_check {'reference_center_goal': [-0.0567, -0.1513, 1.22], 'center_error_m': 0.03463091511543822, 'maximum_anchor_error_m': 0.02131959422651537, 'minimum_link_z_over_table': 1.107585314398663, 'largest_joint_change_rad': 1.7196517575506027, 'safe_to_move': False}
+No motion: pose or clearance needs adjustment.
+{"sim_time": 5.0, "moved": false, "cube": {"position": [-0.0555, -0.1495, 1.0564], "size_m": 0.05, "source": "vision estimate (noisy)"}, "reference_center_local": [0.07214242856396627, 0.009370128385552474, 0.11038932109871323], "actual_reference_center": [-0.1913651157855447, -0.15234035130967932, 1.2128925047723291], "actual_center_error_m": [-0.1346651157855447, -0.0010403513096793326, -0.007107495227670846], "reference_tip_separation_m": 0.027749170910412683, "hand_rotation": [[0.41514102887256704, 0.14203887751805125, 0.8986005521953425], [0.2239629366827137, -0.9732948519482836, 0.050377872760132184], [0.8817588587616647, 0.18033924746224408, -0.435866119729142]], "right_bodies": {"right_hand_C_MC": [-0.3218, -0.1649, 1.1957], "right_thumb_DP": [-0.201, -0.1856, 1.239], "right_index_DP": [-0.162, -0.1545, 1.1704], "right_middle_DP": [-0.1844, -0.1415, 1.1814], "right_ring_DP": [-0.1884, -0.126, 1.1653], "right_pinky_DP": [-0.195, -0.1081, 1.1675], "right_elbow_link": [-0.5926, -0.2334, 1.1462], "right_wrist_yaw_link": [-0.3742, -0.1681, 1.2211]}, "right_arm_and_hand_joints": {"right_shoulder_pitch_joint": -0.5697, "right_shoulder_roll_joint": -0.1866, "right_shoulder_yaw_joint": 0.0159, "right_elbow_joint": -0.2169, "right_wrist_roll_joint": 1.5694, "right_wrist_pitch_joint": 0.0167, "right_wrist_yaw_joint": -0.8556, "right_thumb_CMC_FE": 1.4005, "right_thumb_CMC_AA": 0.1437, "right_thumb_MCP_FE": -0.4929, "right_thumb_MCP_AA": 0.0749, "right_thumb_IP": 0.03, "right_index_MCP_FE": 0.5479, "right_index_MCP_AA": 0.2913, "right_index_PIP": 0.2499, "right_index_DIP": 0.0299, "right_middle_MCP_FE": 0.4461, "right_middle_MCP_AA": 0.3057, "right_middle_PIP": 1.3855, "right_middle_DIP": 1.3497, "right_ring_MCP_FE": 0.0979, "right_ring_MCP_AA": 0.3002, "right_ring_PIP": 1.5499, "right_ring_DIP": 1.2, "right_pinky_CMC": 0.0985, "right_pinky_MCP_FE": 0.0978, "right_pinky_MCP_AA": 0.3, "right_pinky_PIP": 1.5499, "right_pinky_DIP": 1.2}, "proposed_arm_targets": {"right_shoulder_pitch_joint": -1.6415334264859878, "right_shoulder_roll_joint": -0.497150548111634, "right_shoulder_yaw_joint": -0.8155206061610731, "right_elbow_joint": 1.5027517575506026, "right_wrist_roll_joint": 2.4854540316659075, "right_wrist_pitch_joint": -0.14712160861946874, "right_wrist_yaw_joint": -1.21999990940094}}
+```
+
+## Turn 4
+
+```python
+import json
+
+obs = robot.observe()
+q0 = dict(obs["joint_pos"])
+arm = list(ARM_JOINTS["right"])
+link = "right_hand_C_MC"
+
+cube = np.asarray(obs["perceived_objects"]["orange_cube"]["position"])
+cube_xy = np.median(np.array([
+    [-0.0663, -0.1531],
+    [-0.0579, -0.1448],
+    [-0.0555, -0.1495],
+    [-0.0646, -0.1523],
+    cube[:2].tolist(),
+]), axis=0)
+goal = np.array([cube_xy[0], cube_xy[1], 1.20])
+
+reference = {
+    "right_thumb_CMC_FE": 1.87,
+    "right_thumb_CMC_AA": 0.27,
+    "right_thumb_MCP_FE": -0.49,
+    "right_thumb_MCP_AA": 0.0,
+    "right_thumb_IP": 0.03,
+    "right_index_MCP_FE": 0.95,
+    "right_index_MCP_AA": 0.29,
+    "right_index_PIP": 0.55,
+    "right_index_DIP": 0.03,
+}
+q_ref = dict(q0)
+for name, value in reference.items():
+    q_ref[name] = float(np.clip(value, *kin.limits[name]))
+
+pose0 = kin.fk(q0, link)
+thumb_ref = kin.position(q_ref, "right_thumb_DP")
+index_ref = kin.position(q_ref, "right_index_DP")
+mid_local = pose0[:3, :3].T @ (
+    (thumb_ref + index_ref) / 2 - pose0[:3, 3]
+)
+across_local = pose0[:3, :3].T @ (index_ref - thumb_ref)
+across_local /= np.linalg.norm(across_local)
+
+# Position plus two orientation constraints; horizontal heading remains free.
+def features(q):
+    pose = kin.fk(q, link)
+    reach = pose[:3, :3] @ mid_local
+    center = pose[:3, 3] + reach
+    across = pose[:3, :3] @ across_local
+    return np.r_[center, 0.08 * across[2], 0.5 * reach[2]]
+
+desired = np.r_[goal, 0.0, -0.015]
+q = dict(q0)
+best_q = dict(q)
+best_error = float("inf")
+
+for iteration in range(160):
+    current = features(q)
+    error = desired - current
+    error_norm = float(np.linalg.norm(error))
+    if error_norm < best_error:
+        best_error = error_norm
+        best_q = dict(q)
+    if error_norm < 0.0015:
+        break
+
+    jacobian = np.empty((5, len(arm)))
+    for column, name in enumerate(arm):
+        perturbed = dict(q)
+        perturbed[name] += 1e-4
+        jacobian[:, column] = (
+            features(perturbed) - current
+        ) / 1e-4
+
+    step = np.linalg.solve(
+        jacobian.T @ jacobian + 0.008**2 * np.eye(len(arm)),
+        jacobian.T @ error,
+    )
+    step *= min(1.0, 0.10 / max(float(np.max(np.abs(step))), 1e-9))
+    for name, change in zip(arm, step):
+        q[name] = float(np.clip(q[name] + change, *kin.limits[name]))
+
+q = best_q
+targets = {name: float(q[name]) for name in arm}
+predicted = features(q)
+center_error = float(np.linalg.norm(predicted[:3] - goal))
+across_vertical = float(predicted[3] / 0.08)
+center_above_base = float(predicted[4] / 0.5)
+largest_change = max(abs(targets[n] - q0[n]) for n in arm)
+
+checked_links = [
+    link, "right_wrist_yaw_link", "right_elbow_link",
+    "right_thumb_DP", "right_index_DP", "right_middle_DP",
+    "right_ring_DP", "right_pinky_DP",
+]
+minimum_z = float("inf")
+for fraction in np.linspace(0.0, 1.0, 61):
+    sample = dict(q0)
+    for name in arm:
+        sample[name] += fraction * (targets[name] - q0[name])
+    for body in checked_links:
+        point = kin.position(sample, body)
+        if -0.25 <= point[0] <= 0.33 and abs(point[1]) <= 0.47:
+            minimum_z = min(minimum_z, float(point[2]))
+
+safe = (
+    center_error <= 0.008
+    and abs(across_vertical) <= 0.20
+    and -0.060 <= center_above_base <= -0.005
+    and minimum_z >= 1.10
+    and largest_change <= 2.0
+)
+print("hover_check", {
+    "goal": goal.tolist(),
+    "center_error_m": center_error,
+    "pinch_axis_vertical_component": across_vertical,
+    "center_above_hand_base_m": center_above_base,
+    "minimum_link_z_over_table": (
+        minimum_z if np.isfinite(minimum_z) else None
+    ),
+    "largest_joint_change_rad": float(largest_change),
+    "safe_to_move": bool(safe),
+})
+
+if safe:
+    obs = robot.move_joints(targets, duration=4.0)
+else:
+    print("No motion: hover constraints were not satisfied.")
+
+actual_center = kin.position(
+    obs["joint_pos"], link, offset=mid_local
+)
+actual_ref = dict(obs["joint_pos"])
+for name in reference:
+    actual_ref[name] = q_ref[name]
+
+print(json.dumps({
+    "sim_time": obs["sim_time"],
+    "moved": bool(safe),
+    "cube": obs["perceived_objects"].get("orange_cube"),
+    "reference_center_local": mid_local.tolist(),
+    "reference_across_local": across_local.tolist(),
+    "actual_reference_center": actual_center.tolist(),
+    "actual_center_error_m": (actual_center - goal).tolist(),
+    "reference_fingertips": {
+        name: kin.position(actual_ref, name).tolist()
+        for name in ["right_thumb_DP", "right_index_DP"]
+    },
+    "hand_rotation": kin.fk(
+        obs["joint_pos"], link
+    )[:3, :3].tolist(),
+    "right_bodies": {
+        name: np.asarray(position).tolist()
+        for name, position in obs["bodies"].items()
+        if name.startswith("right_")
+    },
+    "right_arm_and_hand_joints": {
+        name: float(obs["joint_pos"][name])
+        for name in arm + [
+            joint for finger in HAND_JOINTS["right"].values()
+            for joint in finger
+        ]
+    },
+    "proposed_arm_targets": targets,
+}))
+```
+
+Output:
+```
+hover_check {'goal': [-0.0646, -0.151, 1.2], 'center_error_m': 1.8387082112772845e-05, 'pinch_axis_vertical_component': 2.2829861672096774e-06, 'center_above_hand_base_m': -0.03000432135066313, 'minimum_link_z_over_table': 1.1340799836627464, 'largest_joint_change_rad': 0.8667753162196753, 'safe_to_move': True}
+{"sim_time": 9.0, "moved": true, "cube": {"position": [-0.0573, -0.1489, 1.0619], "size_m": 0.05, "source": "vision estimate (noisy)"}, "reference_center_local": [0.07214242856396627, 0.009370128385552474, 0.11038932109871323], "reference_across_local": [-0.288252607358621, -0.013633415395163889, 0.9574573433504072], "actual_reference_center": [-0.06615529247096306, -0.15117714078060351, 1.1915730507263862], "actual_center_error_m": [-0.00155529247096306, -0.00017714078060351857, -0.00842694927361376], "reference_fingertips": {"right_thumb_DP": [-0.07731922480894858, -0.14294155133052766, 1.1917877201428826], "right_index_DP": [-0.05499137532129171, -0.159412717502044, 1.1913584089083291]}, "hand_rotation": [[0.28229351255038837, 0.2401240546558578, 0.9287900090058318], [0.8783466530570546, 0.3246286780117402, -0.35088966312513836], [-0.38576895360987656, 0.9148534396794068, -0.1192716220967765]], "right_bodies": {"right_hand_C_MC": [-0.1913, -0.1789, 1.224], "right_thumb_DP": [-0.075, -0.1212, 1.2219], "right_index_DP": [-0.0322, -0.1899, 1.1948], "right_middle_DP": [-0.0572, -0.183, 1.1838], "right_ring_DP": [-0.0612, -0.2013, 1.1711], "right_pinky_DP": [-0.0702, -0.2022, 1.1542], "right_elbow_link": [-0.4506, -0.2724, 1.268], "right_wrist_yaw_link": [-0.2453, -0.1584, 1.2312]}, "right_arm_and_hand_joints": {"right_shoulder_pitch_joint": -1.193, "right_shoulder_roll_joint": -0.604, "right_shoulder_yaw_joint": 0.6094, "right_elbow_joint": 0.3938, "right_wrist_roll_joint": 0.7068, "right_wrist_pitch_joint": 0.4583, "right_wrist_yaw_joint": -0.8058, "right_thumb_CMC_FE": 1.4063, "right_thumb_CMC_AA": 0.1357, "right_thumb_MCP_FE": -0.4931, "right_thumb_MCP_AA": 0.0734, "right_thumb_IP": 0.03, "right_index_MCP_FE": 0.5506, "right_index_MCP_AA": 0.2929, "right_index_PIP": 0.2501, "right_index_DIP": 0.03, "right_middle_MCP_FE": 0.4488, "right_middle_MCP_AA": 0.3072, "right_middle_PIP": 1.3853, "right_middle_DIP": 1.3496, "right_ring_MCP_FE": 0.1007, "right_ring_MCP_AA": 0.3019, "right_ring_PIP": 1.5498, "right_ring_DIP": 1.2, "right_pinky_CMC": 0.1017, "right_pinky_MCP_FE": 0.1005, "right_pinky_MCP_AA": 0.302, "right_pinky_PIP": 1.5498, "right_pinky_DIP": 1.2}, "proposed_arm_targets": {"right_shoulder_pitch_joint": -1.1989857876877383, "right_shoulder_roll_joint": -0.605859824046036, "right_shoulder_yaw_joint": 0.6077118148667727, "right_elbow_joint": 0.39234130936806416, "right_wrist_roll_joint": 0.7026246837803246, "right_wrist_pitch_joint": 0.4508007798703186, "right_wrist_yaw_joint": -0.807616210992326}}
+```
+
+# Latest observation
+
+```json
+{"sim_time": 9.0, "perceived_objects": {"orange_cube": {"position": [-0.0633, -0.1506, 1.064], "size_m": 0.05, "source": "vision estimate (noisy)"}}, "bodies": {"left_hand_C_MC": [-0.4916, 0.2309, 1.1068], "right_hand_C_MC": [-0.1913, -0.1789, 1.224], "left_thumb_DP": [-0.3698, 0.2501, 1.0984], "left_index_DP": [-0.3591, 0.2536, 1.0632], "left_middle_DP": [-0.3667, 0.242, 1.0455], "left_ring_DP": [-0.3734, 0.2275, 1.0276], "left_pinky_DP": [-0.3762, 0.2088, 1.0319], "right_thumb_DP": [-0.075, -0.1212, 1.2219], "right_index_DP": [-0.0322, -0.1899, 1.1948], "right_middle_DP": [-0.0572, -0.183, 1.1838], "right_ring_DP": [-0.0612, -0.2013, 1.1711], "right_pinky_DP": [-0.0702, -0.2022, 1.1542], "pelvis": [-0.8, 0.0, 0.9297], "torso_link": [-0.8, 0.0, 1.0527], "head_pitch_link": [-0.6473, -0.0188, 1.446], "left_elbow_link": [-0.7652, 0.1781, 1.1503], "right_elbow_link": [-0.4506, -0.2724, 1.268], "left_wrist_yaw_link": [-0.5297, 0.2204, 1.1489], "right_wrist_yaw_link": [-0.2453, -0.1584, 1.2312]}, "hand_quat_xyzw": {"left_hand_C_MC": [-0.9291, 0.0215, -0.3534, 0.1069], "right_hand_C_MC": [0.5189, 0.5389, 0.2616, 0.6098]}, "joint_pos": {"waist_yaw_joint": -0.0, "waist_roll_joint": -0.0003, "waist_pitch_joint": 0.3706, "head_pitch_joint": 0.0005, "head_yaw_joint": 0.0, "left_shoulder_pitch_joint": 0.0331, "left_shoulder_roll_joint": -0.1297, "left_shoulder_yaw_joint": 0.3301, "left_elbow_joint": -0.4946, "left_wrist_roll_joint": -1.3848, "left_wrist_pitch_joint": 0.3315, "left_wrist_yaw_joint": 0.8452, "left_index_MCP_FE": 0.9626, "left_index_MCP_AA": 0.3024, "left_index_PIP": 0.523, "left_index_DIP": 0.0299, "left_middle_MCP_FE": 0.5166, "left_middle_MCP_AA": 0.3085, "left_middle_PIP": 1.3205, "left_middle_DIP": 1.342, "left_pinky_CMC": 0.099, "left_pinky_MCP_FE": 0.0981, "left_pinky_MCP_AA": 0.2999, "left_pinky_PIP": 1.6298, "left_pinky_DIP": 1.2, "left_ring_MCP_FE": 0.0982, "left_ring_MCP_AA": 0.3, "left_ring_PIP": 1.5497, "left_ring_DIP": 1.2, "left_thumb_CMC_FE": 1.8326, "left_thumb_CMC_AA": 0.1646, "left_thumb_MCP_FE": -0.4925, "left_thumb_MCP_AA": 0.0682, "left_thumb_IP": 0.0301, "right_shoulder_pitch_joint": -1.193, "right_shoulder_roll_joint": -0.604, "right_shoulder_yaw_joint": 0.6094, "right_elbow_joint": 0.3938, "right_wrist_roll_joint": 0.7068, "right_wrist_pitch_joint": 0.4583, "right_wrist_yaw_joint": -0.8058, "right_index_MCP_FE": 0.5506, "right_index_MCP_AA": 0.2929, "right_index_PIP": 0.2501, "right_index_DIP": 0.03, "right_middle_MCP_FE": 0.4488, "right_middle_MCP_AA": 0.3072, "right_middle_PIP": 1.3853, "right_middle_DIP": 1.3496, "right_pinky_CMC": 0.1017, "right_pinky_MCP_FE": 0.1005, "right_pinky_MCP_AA": 0.302, "right_pinky_PIP": 1.5498, "right_pinky_DIP": 1.2, "right_ring_MCP_FE": 0.1007, "right_ring_MCP_AA": 0.3019, "right_ring_PIP": 1.5498, "right_ring_DIP": 1.2, "right_thumb_CMC_FE": 1.4063, "right_thumb_CMC_AA": 0.1357, "right_thumb_MCP_FE": -0.4931, "right_thumb_MCP_AA": 0.0734, "right_thumb_IP": 0.03}}
+```

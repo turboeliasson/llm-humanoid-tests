@@ -1,0 +1,16 @@
+start pelvis [-0.13273563  0.15993194] yaw 0.1527
+ready reach: {'ok': True, 'error_mm': 3.6}
+right tips [ 0.2187966  -0.09864434  1.25005119] palm [ 0.12158846 -0.14468165  1.36833157]
+left tips [-0.17244267  0.31261687  0.86096737]
+  it0 pelvis (-0.226, 0.024) yaw 0.340  d 0.190 ye -0.340
+  it1 pelvis (-0.534, 0.082) yaw 0.054  d 0.484 ye -0.054
+  it2 pelvis (-0.180, 0.072) yaw -0.013  d 0.132 ye 0.013
+  it3 pelvis (-0.073, 0.354) yaw 0.310  d 0.258 ye -0.310
+  it4 pelvis (-0.385, 0.630) yaw 0.274  d 0.629 ye -0.274
+  it5 pelvis (-0.475, 0.577) yaw 0.031  d 0.641 ye -0.031
+  it6 pelvis (-0.392, 0.406) yaw 0.258  d 0.461 ye -0.258
+  it7 pelvis (-0.396, 0.366) yaw 0.148  d 0.438 ye -0.148
+position: {'pelvis': [-0.565, 0.468], 'yaw': 0.1, 'err_m': 0.635, 'yaw_err': -0.099}
+{'upright': True, 'tilt_deg': [2.0, -5.2], 'odometry': {'x': -0.5624, 'y': 0.4662, 'yaw': 0.0995}, 'speed_m_per_s': 0.08, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+left tips [-0.42380313  0.73857611  0.88446731] right tips [-0.14570783  0.20934526  1.24098291]
+cube: None

@@ -1,0 +1,25 @@
+(forward=0.0, left=0.0, turn=0.0, **kw)
+Relative walk in the robot's current heading frame: metres forward and left, then `turn` radians (positive
+to the left).
+---
+(x, y, yaw=None, tol=0.15, yaw_tol=0.3, timeout=90.0)
+Walk to a place on the floor (world x, y of the pelvis) and, if given, end facing `yaw` (rad, 0 = +x,
+positive to the left): turn toward the goal, walk at it, turn to the final heading. The built-in walker is
+robust but imprecise: expect to arrive within about 0.2 m and 0.3 rad, and check the returned odometry.
+Jev watches the walk and stops it if the grip or the balance is lost.
+Returns {"ok", "odometry", "error_m", "yaw_error_rad"}.
+---
+(yaw, tol=0.1, timeout=25.0)
+Turn on the spot to face world heading `yaw` (rad).
+---
+(max_s=3.0)
+Stand until the body is quiet (after walking or a big arm move).
+---
+{'tilt_roll_deg': -0.9, 'tilt_pitch_deg': -2.9, 'body_speed_m_per_s': 0.0, 'walk_command': [0.0, 0.0, 0.0], 'feet_force_N': [400.7, 329.7], 'note_on_feet': 'the built-in walker sometimes takes a small balancing step while an arm reaches out; one foot briefly unloaded is normal'}
+{'upright': True, 'tilt_deg': [-0.9, -2.9], 'odometry': {'x': -0.8536, 'y': 1.0807, 'yaw': 0.4667}, 'speed_m_per_s': 0.0, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+cmd f=0.3 l=0 t=0 -> f=0.228 l=0.464 t=0.264 r={'ok': False, 'error_m': 0.473, 'yaw_error_rad': -0.255}
+cmd f=0 l=0 t=-0.4 -> f=-0.044 l=0.134 t=-0.200 r={'ok': True, 'error_m': 0.136, 'yaw_error_rad': -0.194}
+cmd f=0.3 l=0 t=0 -> f=0.202 l=0.108 t=-0.090 r={'ok': True, 'error_m': 0.127, 'yaw_error_rad': 0.089}
+cmd f=0 l=-0.2 t=0 -> f=-0.054 l=0.051 t=0.031 r={'ok': False, 'error_m': 0.295, 'yaw_error_rad': -0.034}
+cmd f=0 l=0.2 t=0 -> f=-0.004 l=0.100 t=0.173 r={'ok': True, 'error_m': 0.091, 'yaw_error_rad': -0.181}
+(-0.9808, 1.9736, 0.6449)

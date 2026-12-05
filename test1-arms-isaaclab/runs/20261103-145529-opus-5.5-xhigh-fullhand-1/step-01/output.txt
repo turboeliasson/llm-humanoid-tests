@@ -1,0 +1,48 @@
+time 5.5
+keys ['sim_time', 'arm_tracking_error_max_rad', 'right_finger_lag_rad', 'right_hand_touch_N', 'joint_pos', 'bodies', 'hand_quat_xyzw', 'perceived_objects']
+bodies {'left_hand_C_MC': [-0.492, 0.231, 1.109], 'right_hand_C_MC': [-0.492, -0.237, 1.11], 'left_thumb_DP': [-0.378, 0.305, 1.103], 'left_index_DP': [-0.359, 0.288, 1.014], 'left_middle_DP': [-0.357, 0.268, 1.006], 'left_ring_DP': [-0.359, 0.247, 1.008], 'left_pinky_DP': [-0.361, 0.227, 1.009], 'right_thumb_DP': [-0.374, -0.304, 1.105], 'right_index_DP': [-0.357, -0.288, 1.015], 'right_middle_DP': [-0.356, -0.269, 1.007], 'right_ring_DP': [-0.36, -0.248, 1.008], 'right_pinky_DP': [-0.363, -0.228, 1.008], 'pelvis': [-0.8, 0.0, 0.93], 'torso_link': [-0.8, 0.0, 1.053], 'head_pitch_link': [-0.65, -0.019, 1.447], 'left_elbow_link': [-0.766, 0.178, 1.151], 'right_elbow_link': [-0.769, -0.255, 1.166], 'left_wrist_yaw_link': [-0.53, 0.22, 1.15], 'right_wrist_yaw_link': [-0.532, -0.228, 1.152]}
+hand_quat {'left_hand_C_MC': [-0.9281, 0.0213, -0.3559, 0.107], 'right_hand_C_MC': [0.9273, 0.0523, 0.355, 0.1069]}
+objects {'orange_cube': {'position': [-0.058, -0.1498, 1.0585], 'size_m': 0.05, 'source': 'vision estimate (noisy)'}}
+touch {'index': 0.0, 'middle': 0.0, 'pinky': 0.0, 'ring': 0.0, 'thumb': 0.0, 'palm': 0.0}
+lag {'thumb': 0.0082, 'index': 0.0023, 'middle': 0.0023, 'ring': 0.0023, 'pinky': 0.0023}
+arm err 0.0038
+ARM_JOINTS {'left': ['left_shoulder_pitch_joint', 'left_shoulder_roll_joint', 'left_shoulder_yaw_joint', 'left_elbow_joint', 'left_wrist_roll_joint', 'left_wrist_pitch_joint', 'left_wrist_yaw_joint'], 'right': ['right_shoulder_pitch_joint', 'right_shoulder_roll_joint', 'right_shoulder_yaw_joint', 'right_elbow_joint', 'right_wrist_roll_joint', 'right_wrist_pitch_joint', 'right_wrist_yaw_joint']}
+WAIST ['waist_yaw_joint', 'waist_roll_joint', 'waist_pitch_joint']
+right_shoulder_pitch_joint 0.091 (-2.618000030517578, 1.8329998254776)
+right_shoulder_roll_joint -0.221 (-2.493999719619751, 0.5170000195503235)
+right_shoulder_yaw_joint -0.039 (-2.618000030517578, 2.618000030517578)
+right_elbow_joint -0.471 (-0.9860000014305115, 3.07099986076355)
+right_wrist_roll_joint 1.558 (-2.618000030517578, 2.618000030517578)
+right_wrist_pitch_joint -0.017 (-0.575999915599823, 0.575999915599823)
+right_wrist_yaw_joint -0.861 (-1.21999990940094, 1.21999990940094)
+waist_yaw_joint 0.0 (-1.7452999353408813, 1.7452999353408813)
+waist_roll_joint 0.0 (-0.5235999226570129, 0.5235999226570129)
+waist_pitch_joint 0.365 (-0.43632999062538147, 0.5235999226570129)
+HAND right {'thumb': ['right_thumb_CMC_FE', 'right_thumb_CMC_AA', 'right_thumb_MCP_FE', 'right_thumb_MCP_AA', 'right_thumb_IP'], 'index': ['right_index_MCP_FE', 'right_index_MCP_AA', 'right_index_PIP', 'right_index_DIP'], 'middle': ['right_middle_MCP_FE', 'right_middle_MCP_AA', 'right_middle_PIP', 'right_middle_DIP'], 'ring': ['right_ring_MCP_FE', 'right_ring_MCP_AA', 'right_ring_PIP', 'right_ring_DIP'], 'pinky': ['right_pinky_CMC', 'right_pinky_MCP_FE', 'right_pinky_MCP_AA', 'right_pinky_PIP', 'right_pinky_DIP']}
+right_thumb_CMC_FE 0.899 (-0.1745000034570694, 1.919899821281433)
+right_thumb_CMC_AA 0.008 (-0.3490999639034271, 0.3490999639034271)
+right_thumb_MCP_FE 0.101 (-0.5235999226570129, 1.3962998390197754)
+right_thumb_MCP_AA 0.001 (-0.3490999639034271, 0.3490999639034271)
+right_thumb_IP 0.15 (0.0, 1.7452999353408813)
+right_index_MCP_FE 0.248 (-0.1745329201221466, 1.5707999467849731)
+right_index_MCP_AA 0.001 (-0.3490999639034271, 0.3490999639034271)
+right_index_PIP 0.35 (0.0, 1.7452999353408813)
+right_index_DIP 0.25 (0.0, 1.3962998390197754)
+right_middle_MCP_FE 0.248 (-0.1745329201221466, 1.5707999467849731)
+right_middle_MCP_AA 0.001 (-0.3490999639034271, 0.3490999639034271)
+right_middle_PIP 0.35 (0.0, 1.7452999353408813)
+right_middle_DIP 0.25 (0.0, 1.3962998390197754)
+right_ring_MCP_FE 0.248 (-0.1745329201221466, 1.5707999467849731)
+right_ring_MCP_AA 0.001 (-0.3490999639034271, 0.3490999639034271)
+right_ring_PIP 0.35 (0.0, 1.7452999353408813)
+right_ring_DIP 0.25 (0.0, 1.3962998390197754)
+right_pinky_CMC 0.05 (0.0, 0.26179996132850647)
+right_pinky_MCP_FE 0.248 (-0.1745329201221466, 1.5707999467849731)
+right_pinky_MCP_AA 0.001 (-0.3490999639034271, 0.3490999639034271)
+right_pinky_PIP 0.35 (0.0, 1.7452999353408813)
+right_pinky_DIP 0.25 (0.0, 1.3962998390197754)
+palm {'center': [-0.444, -0.25, 1.095], 'normal': [0.742, 0.173, 0.647], 'fingers': [0.67, -0.161, -0.725], 'across': [0.021, -0.972, 0.235]}
+pads {'thumb': [-0.355, -0.304, 1.094], 'index': [-0.34, -0.286, 1.022], 'middle': [-0.339, -0.267, 1.014], 'ring': [-0.343, -0.246, 1.014], 'pinky': [-0.346, -0.226, 1.015]}
+PAD_POINT {'thumb': (0.02, 0.0078, 0.0), 'index': (0.017, 0.0069, 0.0), 'middle': (0.017, 0.0069, 0.0), 'ring': (0.017, 0.0069, 0.0), 'pinky': (0.017, 0.0069, 0.0)}
+PALM_CENTER (0.025, 0.01, 0.045) PALM_POINT {'left': (0.08611124818088065, -0.005675509582575613, 0.11567062942496234), 'right': (0.08611175437468235, 0.006718550527126339, 0.1156889716558436)}
+FINGERS ('thumb', 'index', 'middle', 'ring', 'pinky')

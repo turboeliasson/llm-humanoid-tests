@@ -1,0 +1,83 @@
+=== Test wrist (wr=-0.95, wp=-0.05, wy=-0.1) grasp err=0.66mm ===
+  right_shoulder_pitch_joint  : -1.2596 (margin=1.358)
+  right_shoulder_roll_joint   : -0.2565 (margin=0.773)
+  right_shoulder_yaw_joint    : -0.1250 (margin=2.493)
+  right_elbow_joint           : +1.1978 (margin=1.873)
+  right_wrist_roll_joint      : -0.9500 (margin=1.668)
+  right_wrist_pitch_joint     : -0.0500 (margin=0.526)
+  right_wrist_yaw_joint       : -0.1000 (margin=1.120)
+  Open (th_fe=1.75, th_aa=-0.10):
+    thumb_DP rel: base=[-0.0489  0.0148  0.0011], mid=[-0.0473  0.0229 -0.0114], tip=[-0.0459  0.0298 -0.0223]
+    index_DP rel: base=[ 0.0447 -0.0177  0.0292], mid=[ 0.0518 -0.0164  0.016 ], tip=[ 0.0579 -0.0153  0.0046]
+  Open (th_fe=1.75, th_aa=+0.00):
+    thumb_DP rel: base=[-0.0394  0.0132  0.0043], mid=[-0.0364  0.0211 -0.0081], tip=[-0.0337  0.0279 -0.0189]
+    index_DP rel: base=[ 0.0447 -0.0177  0.0292], mid=[ 0.0518 -0.0164  0.016 ], tip=[ 0.0579 -0.0153  0.0046]
+  Open (th_fe=1.75, th_aa=+0.05):
+    thumb_DP rel: base=[-0.0348  0.0123  0.0062], mid=[-0.0311  0.0201 -0.006 ], tip=[-0.0278  0.0268 -0.0167]
+    index_DP rel: base=[ 0.0447 -0.0177  0.0292], mid=[ 0.0518 -0.0164  0.016 ], tip=[ 0.0579 -0.0153  0.0046]
+  Open (th_fe=1.82, th_aa=-0.10):
+    thumb_DP rel: base=[-0.0494  0.0088 -0.0008], mid=[-0.0479  0.016  -0.0139], tip=[-0.0466  0.0222 -0.0252]
+    index_DP rel: base=[ 0.0447 -0.0177  0.0292], mid=[ 0.0518 -0.0164  0.016 ], tip=[ 0.0579 -0.0153  0.0046]
+  Open (th_fe=1.82, th_aa=+0.00):
+    thumb_DP rel: base=[-0.0399  0.0075  0.0024], mid=[-0.0369  0.0146 -0.0105], tip=[-0.0344  0.0207 -0.0217]
+    index_DP rel: base=[ 0.0447 -0.0177  0.0292], mid=[ 0.0518 -0.0164  0.016 ], tip=[ 0.0579 -0.0153  0.0046]
+  Open (th_fe=1.82, th_aa=+0.05):
+    thumb_DP rel: base=[-0.0353  0.0068  0.0044], mid=[-0.0316  0.0138 -0.0084], tip=[-0.0285  0.0198 -0.0194]
+    index_DP rel: base=[ 0.0447 -0.0177  0.0292], mid=[ 0.0518 -0.0164  0.016 ], tip=[ 0.0579 -0.0153  0.0046]
+  Closed demo: th_mid=[-0.0102  0.0034  0.0014], in_mid=[ 0.008  -0.0027  0.0013], gap=[ 0.0182 -0.0062 -0.0001]
+
+=== Test wrist (wr=-1.0, wp=-0.08, wy=-0.08) grasp err=0.83mm ===
+  right_shoulder_pitch_joint  : -1.2829 (margin=1.335)
+  right_shoulder_roll_joint   : -0.2684 (margin=0.785)
+  right_shoulder_yaw_joint    : -0.1274 (margin=2.491)
+  right_elbow_joint           : +1.2331 (margin=1.838)
+  right_wrist_roll_joint      : -1.0000 (margin=1.618)
+  right_wrist_pitch_joint     : -0.0800 (margin=0.496)
+  right_wrist_yaw_joint       : -0.0800 (margin=1.140)
+  Open (th_fe=1.75, th_aa=-0.10):
+    thumb_DP rel: base=[-0.0496  0.013   0.0014], mid=[-0.0485  0.0205 -0.0115], tip=[-0.0475  0.027  -0.0227]
+    index_DP rel: base=[ 0.0456 -0.0146  0.0292], mid=[ 0.0525 -0.0137  0.0159], tip=[ 0.0584 -0.0128  0.0044]
+  Open (th_fe=1.75, th_aa=+0.00):
+    thumb_DP rel: base=[-0.04    0.0118  0.0045], mid=[-0.0375  0.0193 -0.0083], tip=[-0.0352  0.0257 -0.0194]
+    index_DP rel: base=[ 0.0456 -0.0146  0.0292], mid=[ 0.0525 -0.0137  0.0159], tip=[ 0.0584 -0.0128  0.0044]
+  Open (th_fe=1.75, th_aa=+0.05):
+    thumb_DP rel: base=[-0.0353  0.0112  0.0063], mid=[-0.0321  0.0186 -0.0063], tip=[-0.0293  0.025  -0.0173]
+    index_DP rel: base=[ 0.0456 -0.0146  0.0292], mid=[ 0.0525 -0.0137  0.0159], tip=[ 0.0584 -0.0128  0.0044]
+  Open (th_fe=1.82, th_aa=-0.10):
+    thumb_DP rel: base=[-0.0499  0.0069 -0.0003], mid=[-0.0488  0.0135 -0.0137], tip=[-0.0479  0.0193 -0.0253]
+    index_DP rel: base=[ 0.0456 -0.0146  0.0292], mid=[ 0.0525 -0.0137  0.0159], tip=[ 0.0584 -0.0128  0.0044]
+  Open (th_fe=1.82, th_aa=+0.00):
+    thumb_DP rel: base=[-0.0403  0.0061  0.0028], mid=[-0.0378  0.0127 -0.0104], tip=[-0.0357  0.0184 -0.0219]
+    index_DP rel: base=[ 0.0456 -0.0146  0.0292], mid=[ 0.0525 -0.0137  0.0159], tip=[ 0.0584 -0.0128  0.0044]
+  Open (th_fe=1.82, th_aa=+0.05):
+    thumb_DP rel: base=[-0.0356  0.0056  0.0048], mid=[-0.0324  0.0122 -0.0084], tip=[-0.0297  0.0179 -0.0197]
+    index_DP rel: base=[ 0.0456 -0.0146  0.0292], mid=[ 0.0525 -0.0137  0.0159], tip=[ 0.0584 -0.0128  0.0044]
+  Closed demo: th_mid=[-0.0105  0.0031  0.0015], in_mid=[ 0.008  -0.0023  0.0013], gap=[ 0.0184 -0.0054 -0.0002]
+
+=== Test wrist (wr=-0.85, wp=0.0, wy=-0.15) grasp err=0.51mm ===
+  right_shoulder_pitch_joint  : -1.2246 (margin=1.393)
+  right_shoulder_roll_joint   : -0.2367 (margin=0.754)
+  right_shoulder_yaw_joint    : -0.1123 (margin=2.506)
+  right_elbow_joint           : +1.1482 (margin=1.923)
+  right_wrist_roll_joint      : -0.8500 (margin=1.768)
+  right_wrist_pitch_joint     : +0.0000 (margin=0.576)
+  right_wrist_yaw_joint       : -0.1500 (margin=1.070)
+  Open (th_fe=1.75, th_aa=-0.10):
+    thumb_DP rel: base=[-0.0476  0.0183  0.001 ], mid=[-0.045   0.0271 -0.0109], tip=[-0.0427  0.0348 -0.0211]
+    index_DP rel: base=[ 0.0425 -0.0232  0.0288], mid=[ 0.0501 -0.0214  0.0159], tip=[ 0.0566 -0.0199  0.0048]
+  Open (th_fe=1.75, th_aa=+0.00):
+    thumb_DP rel: base=[-0.0384  0.0157  0.0043], mid=[-0.0343  0.0243 -0.0074], tip=[-0.0309  0.0317 -0.0175]
+    index_DP rel: base=[ 0.0425 -0.0232  0.0288], mid=[ 0.0501 -0.0214  0.0159], tip=[ 0.0566 -0.0199  0.0048]
+  Open (th_fe=1.75, th_aa=+0.05):
+    thumb_DP rel: base=[-0.0339  0.0143  0.0062], mid=[-0.0292  0.0227 -0.0053], tip=[-0.0251  0.03   -0.0153]
+    index_DP rel: base=[ 0.0425 -0.0232  0.0288], mid=[ 0.0501 -0.0214  0.0159], tip=[ 0.0566 -0.0199  0.0048]
+  Open (th_fe=1.82, th_aa=-0.10):
+    thumb_DP rel: base=[-0.0484  0.0125 -0.0014], mid=[-0.046   0.0205 -0.0139], tip=[-0.0439  0.0275 -0.0247]
+    index_DP rel: base=[ 0.0425 -0.0232  0.0288], mid=[ 0.0501 -0.0214  0.0159], tip=[ 0.0566 -0.0199  0.0048]
+  Open (th_fe=1.82, th_aa=+0.00):
+    thumb_DP rel: base=[-0.0392  0.0103  0.0019], mid=[-0.0353  0.018  -0.0103], tip=[-0.032   0.0248 -0.0209]
+    index_DP rel: base=[ 0.0425 -0.0232  0.0288], mid=[ 0.0501 -0.0214  0.0159], tip=[ 0.0566 -0.0199  0.0048]
+  Open (th_fe=1.82, th_aa=+0.05):
+    thumb_DP rel: base=[-0.0347  0.0091  0.004 ], mid=[-0.0301  0.0167 -0.0081], tip=[-0.0262  0.0233 -0.0186]
+    index_DP rel: base=[ 0.0425 -0.0232  0.0288], mid=[ 0.0501 -0.0214  0.0159], tip=[ 0.0566 -0.0199  0.0048]
+  Closed demo: th_mid=[-0.0098  0.0041  0.0013], in_mid=[ 0.0079 -0.0034  0.0012], gap=[ 0.0177 -0.0075 -0.0002]

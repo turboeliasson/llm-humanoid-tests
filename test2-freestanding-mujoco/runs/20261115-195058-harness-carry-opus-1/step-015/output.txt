@@ -1,0 +1,5 @@
+status {'com_error_mm': [2.1, -0.5], 'left_load_share': 0.51, 'foot': {'left': {'force_N': 370.9, 'cop_xy_in_sole': [0.0107, -0.0164]}, 'right': {'force_N': 356.2, 'cop_xy_in_sole': [0.0115, 0.016]}}, 'tilt_deg': [-0.0, 0.4], 'pelvis': [0.003, -0.005, 1.009], 'support': 'both', 'upright': True}
+odom {'x': 0.0119, 'y': 0.0115, 'yaw': -0.0041}
+left [0.01  0.101 0.   ] 0.124
+right [ 0.009 -0.11   0.   ] -0.125
+cube {'center': array([ 0.3950295 , -0.17480087,  1.02527859]), 'top_z': 1.0502785917934496, 'pixels': 1139, 'extent_min': array([ 0.37063467, -0.19965713,  1.04963074]), 'extent_max': array([ 0.41942432, -0.1499446 ,  1.05027878])}

@@ -1,0 +1,14 @@
+path to pre: min tip z 1.131 min box dist 0.049
+reached pre: True
+hand base actual [-0.1509 -0.148   1.2533] cmd [-0.15   -0.1477  1.2576] off [0.0009 0.0003 0.0044] joint err 0.0059
+cube [-0.0597 -0.1511  1.0602]
+grasp IK err 0.04 0.0 {"right_shoulder_pitch_joint": -1.2638049396351076, "right_shoulder_roll_joint": -0.17796521038006788, "right_shoulder_yaw_joint": -0.027467167729370197, "right_elbow_joint": 0.9607787744215465, "right_wrist_roll_joint": -1.3855701781636145, "right_wrist_pitch_joint": 0.137360915308611, "right_wrist_yaw_joint": 0.2571365406686564}
+[watchdog] Jev stopped the move at 25% (p_stop=0.79): {"intent": "lower the open hand straight down so the fingertips pass beyond the cube's far face and the thumb behind its near face, palm about 5 cm above the cube top", "expected": "hand descends about 8 cm; fingers and thumb straddle the cube without touching it; no table contact; cube stays still (vision jitter of a few mm is noise).", "move_progress_percent": 25, "hand_moved_mm": 10, "cube_moved_horizontally_mm": 7, "cube_moved_vertically_mm": 9, "cube_bottom_above_table_mm": 3, "pinch_point_to_cube_center_mm": 60, "lowest_fingertip_above_table_mm": 88, "arm_tracking_error_deg": 0.5, "vision_noise_note": "cube positions from vision are noisy by about 2 mm per axis; changes under about 6 mm are noise"}
+  stopped at 0.25; touch 0.00; cube shift 0.9 mm
+descended: True
+cube [-0.0607 -0.1517  1.0596]
+hand base [-0.1552 -0.1511  1.1792]
+touch {'index': 0.0, 'middle': 0.0, 'pinky': 0.0, 'ring': 0.0, 'thumb': 0.0, 'palm': 0.0} lag {'thumb': 0.0006, 'index': 0.0025, 'middle': 0.0025, 'ring': 0.0025, 'pinky': 0.0025} arm err 0.0063
+pads {'thumb': [-0.1097, -0.1486, 1.0615], 'index': [0.0085, -0.1296, 1.0905], 'middle': [0.012, -0.1438, 1.0902], 'ring': [0.0059, -0.1589, 1.0909], 'pinky': [-0.0005, -0.1721, 1.0922]}
+palm center [-0.122  -0.1411  1.1399]
+arm joints {"right_shoulder_pitch_joint": -1.2575, "right_shoulder_roll_joint": -0.1766, "right_shoulder_yaw_joint": -0.0273, "right_elbow_joint": 0.9632, "right_wrist_roll_joint": -1.3845, "right_wrist_pitch_joint": 0.1374, "right_wrist_yaw_joint": 0.2622}

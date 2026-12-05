@@ -1,0 +1,11 @@
+pinch_at small {'ok': True, 'error_mm': 3.5}
+touch {'thumb': 2.7, 'index': 1.14, 'middle': 1.61, 'ring': 0.0, 'pinky': 0.0}
+pinch_at carry {'ok': True, 'error_mm': 1.9}
+touch {'thumb': 2.76, 'index': 1.19, 'middle': 1.61, 'ring': 0.0, 'pinky': 0.0}
+status {'com_error_mm': [2.1, 0.5], 'left_load_share': 0.5, 'foot': {'left': {'force_N': 364.6, 'cop_xy_in_sole': [0.0082, -0.0173]}, 'right': {'force_N': 367.6, 'cop_xy_in_sole': [0.0042, 0.0165]}}, 'tilt_deg': [0.0, 0.5], 'pelvis': [-0.001, 0.004, 1.009], 'support': 'both', 'upright': True}
+odom {'x': 0.0016, 'y': -0.0004, 'yaw': -0.0052}
+walk {'ok': True, 'steps': 2, 'odometry': {'x': -0.0627, 'y': 0.0238, 'yaw': -0.0195}, 'status': {'com_error_mm': [-2.5, -4.2], 'left_load_share': 0.59, 'foot': {'left': {'force_N': 433.8, 'cop_xy_in_sole': [0.0236, -0.0134]}, 'right': {'force_N': 298.7, 'cop_xy_in_sole': [-0.004, 0.0187]}}, 'tilt_deg': [-0.2, 0.1], 'pelvis': [-0.069, 0.018, 1.008], 'support': 'both', 'upright': True}}
+touch {'thumb': 2.56, 'index': 1.18, 'middle': 1.38, 'ring': 0.0, 'pinky': 0.0}
+status {'com_error_mm': [-0.7, 3.2], 'left_load_share': 0.48, 'foot': {'left': {'force_N': 354.0, 'cop_xy_in_sole': [0.0066, -0.0176]}, 'right': {'force_N': 378.3, 'cop_xy_in_sole': [0.013, 0.0139]}}, 'tilt_deg': [0.0, 0.2], 'pelvis': [-0.071, 0.01, 1.008], 'support': 'both', 'upright': True}
+odom {'x': -0.0715, 'y': 0.0114, 'yaw': -0.0194}
+rhand [ 0.11001804 -0.26561458  1.19250351]

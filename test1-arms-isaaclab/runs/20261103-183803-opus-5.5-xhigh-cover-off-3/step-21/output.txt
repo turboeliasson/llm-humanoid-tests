@@ -1,0 +1,11 @@
+ik left perr 0.000 rerr 1.285
+ik right perr 0.000 rerr 1.305
+[watchdog] Jev stopped the move at 60% (p_stop=0.75): {"intent": "lift the cover's head end higher so the duvet's weight pulls it out of the pinch and it slides back down", "expected": "the duvet slips down inside the cover back onto the bed while the cover's head edge stays in the hands", "move_progress_percent": 60, "hand_moved_mm": 120, "largest_cover_point_move_mm": 58, "largest_duvet_point_move_mm": 71, "lowest_fingertip_height_m": 0.859, "arm_tracking_error_deg": 10.4, "vision_noise_note": "cloth points are noisy by about 3 mm; moves under about 10 mm are noise"}
+lift high hands [[0.436, 0.99, 1.044], [-0.003, 0.938, 1.003]] lag {'thumb': 0.002, 'index': 0.495, 'middle': 0.002, 'ring': 0.002, 'pinky': 0.007}
+   cover min [-0.374 -1.037  0.381] max [0.792 1.009 1.007]
+   duvet min [-0.384 -1.029  0.423] max [0.781 0.963 1.   ] center [ 0.233 -0.038  0.71 ]
+   duvet head [-0.383  0.862  0.629] [0.768 0.952 0.65 ] cover head [-0.329  0.903  0.579] [0.76  1.001 0.617]
+after shake hands [[0.435, 0.992, 1.048], [-0.029, 0.946, 0.996]] lag {'thumb': 0.024, 'index': 0.358, 'middle': 0.054, 'ring': 0.054, 'pinky': 0.05}
+   cover min [-0.396 -0.999  0.43 ] max [0.821 1.037 1.033]
+   duvet min [-0.408 -1.013  0.46 ] max [0.812 0.983 1.018] center [ 0.236 -0.007  0.74 ]
+   duvet head [-0.405  0.853  0.687] [0.808 0.947 0.729] cover head [-0.386  0.916  0.642] [0.819 1.001 0.708]

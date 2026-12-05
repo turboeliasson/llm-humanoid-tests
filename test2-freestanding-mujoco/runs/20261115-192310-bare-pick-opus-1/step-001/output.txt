@@ -1,0 +1,63 @@
+time 0.0
+imu {'quat_wxyz': [1.0, 0.0, 0.0, 0.0], 'roll': 0.0, 'pitch': -0.0, 'gyro': [0.0, 0.0, 0.0], 'accel': [-0.4, -0.002, 0.398]}
+foot {'left': {'force_N': 25.7, 'cop_xy_in_sole': [0.0403, 0.0198]}, 'right': {'force_N': 26.2, 'cop_xy_in_sole': [0.0403, -0.0198]}}
+odom {'x': 0.0006, 'y': -0.0007, 'yaw': 0.0026}
+touch {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}
+N joints 75
+left_hip_pitch_joint             pos=-0.250 tau=+0.00 lim=(-2.45,+2.78) maxT=360.0 kp=200.0 kd=4.0
+left_hip_roll_joint              pos=+0.000 tau=+0.00 lim=(-0.47,+2.17) maxT=360.0 kp=200.0 kd=4.0
+left_hip_yaw_joint               pos=+0.000 tau=+0.00 lim=(-2.83,+2.83) maxT=360.0 kp=200.0 kd=4.0
+left_knee_joint                  pos=+0.500 tau=+0.00 lim=(-0.09,+2.53) maxT=360.0 kp=200.0 kd=4.0
+left_ankle_roll_joint            pos=+0.000 tau=+0.00 lim=(-0.35,+0.30) maxT=19.0 kp=40.0 kd=2.0
+left_ankle_pitch_joint           pos=-0.250 tau=+0.00 lim=(-1.13,+0.61) maxT=66.0 kp=40.0 kd=2.0
+right_hip_pitch_joint            pos=-0.250 tau=+0.00 lim=(-2.45,+2.78) maxT=360.0 kp=200.0 kd=4.0
+right_hip_roll_joint             pos=+0.000 tau=+0.00 lim=(-2.17,+0.47) maxT=360.0 kp=200.0 kd=4.0
+right_hip_yaw_joint              pos=+0.000 tau=+0.00 lim=(-2.83,+2.83) maxT=360.0 kp=200.0 kd=4.0
+right_knee_joint                 pos=+0.500 tau=+0.00 lim=(-0.09,+2.53) maxT=360.0 kp=200.0 kd=4.0
+right_ankle_roll_joint           pos=+0.000 tau=+0.00 lim=(-0.30,+0.35) maxT=19.0 kp=40.0 kd=2.0
+right_ankle_pitch_joint          pos=-0.250 tau=+0.00 lim=(-1.13,+0.61) maxT=66.0 kp=40.0 kd=2.0
+waist_yaw_joint                  pos=+0.000 tau=+0.00 lim=(-1.75,+1.75) maxT=120.0 kp=400.0 kd=40.0
+waist_roll_joint                 pos=+0.000 tau=+0.00 lim=(-0.52,+0.52) maxT=120.0 kp=400.0 kd=40.0
+waist_pitch_joint                pos=+0.000 tau=+0.00 lim=(-0.44,+0.52) maxT=120.0 kp=400.0 kd=40.0
+head_pitch_joint                 pos=+0.000 tau=+0.00 lim=(-0.60,+0.90) maxT=10.0 kp=20.0 kd=1.0
+head_yaw_joint                   pos=+0.000 tau=+0.00 lim=(-1.20,+1.20) maxT=10.0 kp=20.0 kd=1.0
+left_shoulder_pitch_joint        pos=+0.350 tau=+0.00 lim=(-2.62,+1.83) maxT=54.0 kp=300.0 kd=25.0
+left_shoulder_roll_joint         pos=+0.180 tau=+0.00 lim=(-0.52,+2.64) maxT=54.0 kp=300.0 kd=25.0
+left_shoulder_yaw_joint          pos=+0.000 tau=+0.00 lim=(-2.62,+2.62) maxT=54.0 kp=300.0 kd=25.0
+left_elbow_joint                 pos=+0.870 tau=+0.00 lim=(-0.99,+3.07) maxT=54.0 kp=300.0 kd=25.0
+left_wrist_roll_joint            pos=+0.000 tau=+0.00 lim=(-2.62,+2.62) maxT=54.0 kp=300.0 kd=25.0
+left_wrist_pitch_joint           pos=+0.000 tau=+0.00 lim=(-0.44,+0.44) maxT=25.0 kp=60.0 kd=3.0
+left_wrist_yaw_joint             pos=+0.000 tau=+0.00 lim=(-1.22,+1.22) maxT=25.0 kp=60.0 kd=3.0
+right_shoulder_pitch_joint       pos=+0.350 tau=+0.00 lim=(-2.62,+1.83) maxT=54.0 kp=300.0 kd=25.0
+right_shoulder_roll_joint        pos=-0.180 tau=+0.00 lim=(-2.64,+0.52) maxT=54.0 kp=300.0 kd=25.0
+right_shoulder_yaw_joint         pos=+0.000 tau=+0.00 lim=(-2.62,+2.62) maxT=54.0 kp=300.0 kd=25.0
+right_elbow_joint                pos=+0.870 tau=+0.00 lim=(-0.99,+3.07) maxT=54.0 kp=300.0 kd=25.0
+right_wrist_roll_joint           pos=+0.000 tau=+0.00 lim=(-2.62,+2.62) maxT=54.0 kp=300.0 kd=25.0
+right_wrist_pitch_joint          pos=+0.000 tau=+0.00 lim=(-0.44,+0.44) maxT=25.0 kp=60.0 kd=3.0
+right_wrist_yaw_joint            pos=+0.000 tau=+0.00 lim=(-1.22,+1.22) maxT=25.0 kp=60.0 kd=3.0
+rh_right_thumb_CMC_FE            pos=+0.000 lim=(-0.17,+1.92) maxT=5.0 kp=6.95 kd=0.28192190950313006
+rh_right_thumb_CMC_AA            pos=+0.000 lim=(-0.35,+0.35) maxT=5.0 kp=13.2 kd=0.39988394831961566
+rh_right_thumb_MCP_FE            pos=+0.000 lim=(-0.52,+1.40) maxT=5.0 kp=4.76 kd=0.20351212098757301
+rh_right_thumb_MCP_AA            pos=+0.000 lim=(-0.35,+0.35) maxT=5.0 kp=6.62 kd=0.2400062414109778
+rh_right_thumb_IP                pos=+0.000 lim=(+0.00,+1.75) maxT=5.0 kp=0.9 kd=0.041884090459003244
+rh_right_index_MCP_FE            pos=+0.000 lim=(-0.17,+1.57) maxT=5.0 kp=4.76 kd=0.2073552163618357
+rh_right_index_MCP_AA            pos=+0.000 lim=(-0.35,+0.35) maxT=5.0 kp=6.62 kd=0.24462787194259047
+rh_right_index_PIP               pos=+0.000 lim=(+0.00,+1.75) maxT=5.0 kp=0.9 kd=0.04229019414022779
+rh_right_index_DIP               pos=+0.000 lim=(+0.00,+1.40) maxT=5.0 kp=0.9 kd=0.035039348571719815
+rh_right_middle_MCP_FE           pos=+0.000 lim=(-0.17,+1.57) maxT=5.0 kp=4.76 kd=0.20735719554173876
+rh_right_middle_MCP_AA           pos=+0.000 lim=(-0.35,+0.35) maxT=5.0 kp=6.62 kd=0.24461660219258335
+rh_right_middle_PIP              pos=+0.000 lim=(+0.00,+1.75) maxT=5.0 kp=0.9 kd=0.042290188390609704
+rh_right_middle_DIP              pos=+0.000 lim=(+0.00,+1.40) maxT=5.0 kp=0.9 kd=0.03503934767065273
+rh_right_ring_MCP_FE             pos=+0.000 lim=(-0.17,+1.57) maxT=5.0 kp=4.76 kd=0.20737469057518987
+rh_right_ring_MCP_AA             pos=+0.000 lim=(-0.35,+0.35) maxT=5.0 kp=6.62 kd=0.24463775384296377
+rh_right_ring_PIP                pos=+0.000 lim=(+0.00,+1.75) maxT=5.0 kp=0.9 kd=0.04229059055200884
+rh_right_ring_DIP                pos=+0.000 lim=(+0.00,+1.40) maxT=5.0 kp=0.9 kd=0.03503935701315885
+rh_right_pinky_CMC               pos=+0.000 lim=(+0.00,+0.26) maxT=5.0 kp=1.38 kd=0.02695661988078075
+rh_right_pinky_MCP_FE            pos=+0.000 lim=(-0.17,+1.57) maxT=5.0 kp=4.76 kd=0.20735379234204646
+rh_right_pinky_MCP_AA            pos=+0.000 lim=(-0.35,+0.35) maxT=5.0 kp=6.62 kd=0.24455399085650165
+rh_right_pinky_PIP               pos=+0.000 lim=(+0.00,+1.75) maxT=5.0 kp=0.9 kd=0.042290275954223806
+rh_right_pinky_DIP               pos=+0.000 lim=(+0.00,+1.40) maxT=5.0 kp=0.9 kd=0.035039350951967176
+dict_keys(['root_link', 'total_mass_kg', 'frame_note', 'links', 'motors', 'points', 'camera'])
+camera {'name': 'head_cam', 'link': 'head_yaw_link', 'pos_in_link': [0.105, 0.0, 0.03], 'quat_wxyz_in_link': [0.627211, 0.326506, -0.326506, -0.627211], 'fovy_deg': 62.0, 'convention': 'camera looks along its -z axis, +x right, +y up', 'image_size': [640, 480]}
+total mass 74.578
+points ['imu', 'left_foot', 'left_sole_heel_in', 'left_sole_heel_out', 'left_sole_toe_in', 'left_sole_toe_out', 'left_sole', 'right_foot', 'right_sole_heel_in', 'right_sole_heel_out', 'right_sole_toe_in', 'right_sole_toe_out', 'right_sole', 'left_palm', 'left_hand_c', 'left_thumb_tip', 'left_index_tip', 'left_middle_tip', 'left_ring_tip', 'left_pinky_tip', 'right_palm', 'right_hand_c', 'right_thumb_tip', 'right_index_tip', 'right_middle_tip', 'right_ring_tip', 'right_pinky_tip']

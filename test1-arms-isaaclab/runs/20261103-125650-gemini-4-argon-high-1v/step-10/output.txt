@@ -1,0 +1,25 @@
+Latest cube obs: [ 0.0672 -0.3069  1.0526] Filtered cube_pos: [ 0.0643 -0.2929  1.06  ]
+Local open -> thumb_DP: [0.0871 0.0084 0.0851] index_DP: [0.0351 0.0083 0.1621] middle_DP: [0.0571 0.0207 0.0927] open_gap: 0.0929
+grasp_offset_local: [0.0793 0.0081 0.1125]
+After finger open at hover:
+  thumb_DP: [ 0.0496 -0.2915  1.0931] index_DP: [ 0.1117 -0.2504  1.0982] middle_DP: [ 0.041  -0.2668  1.0849]
+  thumb tracking (CMC_FE, CMC_AA, MCP_FE, MCP_AA): [1.92, 0.264, -0.372, -0.146]
+[watchdog] Jev stopped the move at 40% (p_stop=0.65): {"intent": "(not given)", "expected": "(not given)", "move_progress_percent": 40, "hand_moved_mm": 7, "cube_moved_horizontally_mm": 21, "cube_moved_vertically_mm": -5, "cube_bottom_above_table_mm": -3, "pinch_point_to_cube_center_mm": 30, "lowest_fingertip_above_table_mm": 44, "arm_tracking_error_deg": 0.0, "vision_noise_note": "cube positions from vision are noisy by about 2 mm per axis; changes under about 6 mm are noise"}
+After descent 1 -> actual_pt: [ 0.0663 -0.294   1.0755] grasp_target: [ 0.0643 -0.2929  1.059 ] pos_err: [ 0.0019 -0.0012  0.0165]
+After fine correction -> actual_pt: [ 0.0644 -0.2982  1.0665] thumb_DP: [ 0.0385 -0.3112  1.0834] index_DP: [ 0.1139 -0.2579  1.0854]
+After Close Stage 1 -> thumb_DP: [ 0.0427 -0.3081  1.0842] index_DP: [ 0.0844 -0.2827  1.0699] gap: 0.0509
+After Close Stage 2:
+  thumb_DP: [ 0.05   -0.2996  1.0847]
+  index_DP: [ 0.0812 -0.2826  1.0652]
+  DP midpoint: [ 0.0656 -0.2911  1.0749]
+  DP gap (m): 0.0405
+  hand_point: [ 0.0683 -0.3003  1.0595]
+  perceived cube: [0.053, -0.3113, 1.0568]
+  right_thumb_CMC_FE: cmd=1.870, actual=1.920, diff=-0.050
+  right_thumb_CMC_AA: cmd=0.270, actual=0.170, diff=+0.100
+  right_thumb_MCP_FE: cmd=-0.150, actual=-0.102, diff=-0.048
+  right_thumb_IP: cmd=0.380, actual=0.380, diff=+0.001
+  right_index_MCP_FE: cmd=1.100, actual=0.979, diff=+0.121
+  right_index_MCP_AA: cmd=0.290, actual=0.268, diff=+0.022
+  right_index_PIP: cmd=0.650, actual=0.323, diff=+0.327
+  right_index_DIP: cmd=0.250, actual=-0.000, diff=+0.250

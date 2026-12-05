@@ -1,0 +1,9 @@
+back {'ok': True, 'steps': 4, 'odometry': {'x': -0.1346, 'y': 0.0173, 'yaw': 0.0108}}
+status {'com_error_mm': [-0.9, 4.3], 'left_load_share': 0.46, 'foot': {'left': {'force_N': 334.6, 'cop_xy_in_sole': [-0.0005, -0.0185]}, 'right': {'force_N': 398.0, 'cop_xy_in_sole': [0.0148, 0.0151]}}, 'tilt_deg': [0.1, 0.2], 'pelvis': [-0.146, 0.009, 1.008], 'support': 'both', 'upright': True}
+odom {'x': -0.127, 'y': 0.0249, 'yaw': 0.0042} touch {'thumb': 15.96, 'index': 8.83, 'middle': 7.62, 'ring': 0.73, 'pinky': 0.0}
+turn 0 {'ok': True, 'steps': 4, 'odometry': {'x': -0.1581, 'y': 0.0564, 'yaw': 0.2927}}
+status {'com_error_mm': [-1.1, 4.8], 'left_load_share': 0.4, 'foot': {'left': {'force_N': 296.0, 'cop_xy_in_sole': [0.053, -0.0212]}, 'right': {'force_N': 436.1, 'cop_xy_in_sole': [-0.0431, 0.0143]}}, 'tilt_deg': [0.3, -0.0], 'pelvis': [-0.172, 0.019, 1.008], 'support': 'both', 'upright': True}
+odom {'x': -0.1543, 'y': 0.0389, 'yaw': 0.3008} touch {'thumb': 17.46, 'index': 9.32, 'middle': 8.15, 'ring': 0.73, 'pinky': 0.0}
+turn 1 {'ok': True, 'steps': 4, 'odometry': {'x': -0.1356, 'y': 0.0398, 'yaw': 0.5956}}
+status {'com_error_mm': [-8.4, 10.2], 'left_load_share': 0.44, 'foot': {'left': {'force_N': 325.7, 'cop_xy_in_sole': [0.066, -0.0191]}, 'right': {'force_N': 406.6, 'cop_xy_in_sole': [-0.0446, -0.0106]}}, 'tilt_deg': [-0.2, 0.1], 'pelvis': [-0.183, 0.01, 1.009], 'support': 'both', 'upright': True}
+odom {'x': -0.1373, 'y': 0.0279, 'yaw': 0.6009} touch {'thumb': 17.07, 'index': 9.15, 'middle': 7.93, 'ring': 0.74, 'pinky': 0.0}

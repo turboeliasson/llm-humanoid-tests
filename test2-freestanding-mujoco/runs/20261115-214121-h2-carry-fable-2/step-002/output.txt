@@ -1,0 +1,3 @@
+{'center': array([ 0.39577634, -0.17423434,  1.02536167]), 'top_z': 1.0503616715743345, 'surface_z': 1.0003616715743344, 'pixels': 990, 'extent_min': array([ 0.37092206, -0.19907267,  1.04885978]), 'extent_max': array([ 0.42063062, -0.14939601,  1.05036174])}
+pick {'ok': False, 'stage': 'hover', 'error_mm': 86.6}
+{'upright': True, 'tilt_deg': [3.7, -3.7], 'odometry': {'x': -0.3034, 'y': -0.2301, 'yaw': 0.3288}, 'speed_m_per_s': 0.16, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}

@@ -1,0 +1,15 @@
+Initial cube_xyz: [-0.0683 -0.1494  1.06  ]
+OPEN_FINGERS at grasp rel to cube:
+  thumb_DP: [-0.0298  0.0035  0.0024] [-0.0218  0.0061 -0.01  ] [-0.0148  0.0083 -0.0208]
+  index_DP: [ 0.0456 -0.011   0.0319] [ 0.0532 -0.0092  0.0191] [ 0.0598 -0.0077  0.008 ]
+Stage hover : err=0.15mm, min_margin=0.496 rad
+Stage grasp : err=234.31mm, min_margin=0.030 rad
+Stage check : err=218.26mm, min_margin=0.030 rad
+Stage lift  : err=157.71mm, min_margin=0.030 rad
+Min link z along interpolation from q0 to hover: 1.0299 (table=1.035)
+Watchdog: {'stopped': False, 'checks': 14}
+Commanded hover_target: [-0.0683 -0.1494  1.14  ]
+Actual hand_point     : [-0.07   -0.15    1.1307]
+Offset (actual - cmd) : [-0.0017 -0.0006 -0.0093]
+Cube after hover      : [-0.0555 -0.1509  1.0582]
+Max tracking error rad: 0.0061

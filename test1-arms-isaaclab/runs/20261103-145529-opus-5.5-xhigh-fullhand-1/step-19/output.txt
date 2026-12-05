@@ -1,0 +1,11 @@
+[watchdog] Jev stopped the move at 20% (p_stop=0.61): {"intent": "finish moving the open palm-down hand to the pre-grasp pose 8 cm above the grasp pose over the cube", "expected": "hand moves forward in free air well above the table; no contact; cube untouched. The cube is more than 8 cm from the hand; apparent cube shifts of a few mm are vision noise, not motion.", "move_progress_percent": 20, "hand_moved_mm": 13, "cube_moved_horizontally_mm": 8, "cube_moved_vertically_mm": -3, "cube_bottom_above_table_mm": -1, "pinch_point_to_cube_center_mm": 131, "lowest_fingertip_above_table_mm": 164, "arm_tracking_error_deg": 0.6, "vision_noise_note": "cube positions from vision are noisy by about 2 mm per axis; changes under about 6 mm are noise"}
+wd True
+cube samples [[-0.061, -0.1523, 1.0593], [-0.06, -0.1483, 1.0587], [-0.0604, -0.1531, 1.0583], [-0.0539, -0.1477, 1.0584], [-0.0629, -0.1521, 1.06]] mean [-0.0596 -0.1507  1.0589]
+actual hand base [-0.2344 -0.1759  1.2684] commanded [-0.1503 -0.1478  1.2585] offset(cmd-act) [ 0.0841  0.0281 -0.0099] rot err 0.0717
+grasp IK err 125.38 0.394 {"right_shoulder_pitch_joint": -1.7509247726128438, "right_shoulder_roll_joint": -0.19125772306868963, "right_shoulder_yaw_joint": -0.2951195427667734, "right_elbow_joint": 1.5950621425064213, "right_wrist_roll_joint": -1.4558654088892578, "right_wrist_pitch_joint": 0.07360772517077327, "right_wrist_yaw_joint": -0.2704814775220351}
+wd {'stopped': False, 'checks': 11}
+cube [-0.062, -0.1485, 1.0609]
+hand base [-0.1094 -0.1185  1.2807] desired [-0.1543 -0.1507  1.1778]
+touch {'index': 0.0, 'middle': 0.0, 'pinky': 0.0, 'ring': 0.0, 'thumb': 0.0, 'palm': 0.0} lag {'thumb': 0.0031, 'index': 0.0026, 'middle': 0.0027, 'ring': 0.0027, 'pinky': 0.0026} arm err 0.0077
+pads {'thumb': [-0.0255, -0.1016, 1.188], 'index': [0.0749, -0.0914, 1.2592], 'middle': [0.0784, -0.1056, 1.2582], 'ring': [0.0726, -0.1204, 1.2545], 'pinky': [0.0664, -0.1334, 1.2515]}
+palm center [-0.0646 -0.1045  1.2574]

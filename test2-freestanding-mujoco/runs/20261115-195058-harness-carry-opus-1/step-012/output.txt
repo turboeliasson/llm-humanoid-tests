@@ -1,0 +1,3 @@
+attrs {'started': True, 'pelvis_des': [-0.187, 0.01, 1.008], 'pelvis_yaw': 0.5891587897350639, 'pelvis_pitch': 0.0, 'height': 1.0084519500665083, 'com_target': [-0.18, 0.024], 'k_com': 0.6, 'k_dcm': 2.0, 'com_v': [0.0, 0.0]}
+feet {'left': ([-0.265, 0.016, 0.0], 0.645), 'right': ([-0.111, 0.021, 0.0], 0.533)}
+module consts {'CREEP': 0.05, 'DT': 0.02, 'OMEGA': 3.13}

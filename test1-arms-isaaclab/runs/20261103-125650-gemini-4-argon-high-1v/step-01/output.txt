@@ -1,0 +1,39 @@
+PALM_POINT right: (0.08611175437468235, 0.006718550527126339, 0.1156889716558436)
+Initial hand_point right: [-0.351  -0.2473  1.0829]
+Cube pos: [-0.0579 -0.1448  1.0594]
+T_hand initial:
+ [[ 0.7425  0.021   0.6696 -0.4925]
+ [ 0.1731 -0.9716 -0.1614 -0.237 ]
+ [ 0.6471  0.2357 -0.725   1.1095]
+ [ 0.      0.      0.      1.    ]]
+right_thumb_DP world: [-0.3697 -0.2496  1.1034], local: [0.085  0.0134 0.0887]
+right_index_DP world: [-0.3588 -0.254   1.0658], local: [0.068  0.0091 0.1239]
+right_middle_DP world: [-0.3681 -0.2438  1.0453], local: [ 0.0497 -0.0059  0.131 ]
+right_ring_DP world: [-0.3748 -0.2287  1.0299], local: [ 0.0373 -0.0244  0.1351]
+right_pinky_DP world: [-0.3768 -0.2097  1.0321], local: [ 0.0405 -0.0424  0.1291]
+Arm & waist limits:
+  waist_yaw_joint: [-1.7453  1.7453] (cur=-0.0000)
+  waist_roll_joint: [-0.5236  0.5236] (cur=0.0002)
+  waist_pitch_joint: [-0.4363  0.5236] (cur=0.3651)
+  right_shoulder_pitch_joint: [-2.618  1.833] (cur=0.0914)
+  right_shoulder_roll_joint: [-2.494  0.517] (cur=-0.2207)
+  right_shoulder_yaw_joint: [-2.618  2.618] (cur=-0.0395)
+  right_elbow_joint: [-0.986  3.071] (cur=-0.4711)
+  right_wrist_roll_joint: [-2.618  2.618] (cur=1.5582)
+  right_wrist_pitch_joint: [-0.576  0.576] (cur=-0.0167)
+  right_wrist_yaw_joint: [-1.22  1.22] (cur=-0.8606)
+Thumb & index limits:
+  thumb: {'right_thumb_CMC_FE': (-0.175, 1.92, 1.821), 'right_thumb_CMC_AA': (-0.349, 0.349, 0.144), 'right_thumb_MCP_FE': (-0.524, 1.396, -0.493), 'right_thumb_MCP_AA': (-0.349, 0.349, 0.074), 'right_thumb_IP': (0.0, 1.745, 0.03)}
+  index: {'right_index_MCP_FE': (-0.175, 1.571, 0.948), 'right_index_MCP_AA': (-0.349, 0.349, 0.291), 'right_index_PIP': (0.0, 1.745, 0.547), 'right_index_DIP': (0.0, 1.396, 0.03)}
+  middle: {'right_middle_MCP_FE': (-0.175, 1.571, 0.446), 'right_middle_MCP_AA': (-0.349, 0.349, 0.306), 'right_middle_PIP': (0.0, 1.745, 1.385), 'right_middle_DIP': (0.0, 1.396, 1.35)}
+  ring: {'right_ring_MCP_FE': (-0.175, 1.571, 0.098), 'right_ring_MCP_AA': (-0.349, 0.349, 0.3), 'right_ring_PIP': (0.0, 1.745, 1.55), 'right_ring_DIP': (0.0, 1.396, 1.2)}
+  pinky: {'right_pinky_CMC': (0.0, 0.262, 0.099), 'right_pinky_MCP_FE': (-0.175, 1.571, 0.098), 'right_pinky_MCP_AA': (-0.349, 0.349, 0.3), 'right_pinky_PIP': (0.0, 1.745, 1.55), 'right_pinky_DIP': (0.0, 1.396, 1.2)}
+Stage IK err: 0.0024374299150900338
+Stage right_hand_C_MC: [-0.4008 -0.1754  1.3417]
+Stage right_thumb_DP: [-0.304  -0.2717  1.366 ]
+Stage right_index_DP: [-0.2267 -0.2019  1.3241]
+Stage right_middle_DP: [-0.2248 -0.1823  1.3183]
+Stage right_ring_DP: [-0.2315 -0.1622  1.3162]
+Stage right_pinky_DP: [-0.2382 -0.1417  1.314 ]
+After stage move hand_point: [-0.1819 -0.1609  1.1927]
+Perceived cube: {'position': [-0.0532, -0.1533, 1.0618], 'size_m': 0.05, 'source': 'vision estimate (noisy)'}

@@ -1,0 +1,8 @@
+{"t": 1793712658.819, "kind": "move_intent", "intent": "tighten thumb and index pinch on cube"}
+{"t": 1793712661.44, "kind": "move_joints", "n_joints": 22, "duration": 0.5, "wall_s": 2.62, "error": null, "sim_time": 106.0, "cube": [0.0676, -0.3439, 1.0503]}
+{"t": 1793712661.551, "kind": "move_intent", "intent": "test lift orange cube 7 cm straight up"}
+{"t": 1793712666.36, "kind": "move_joints", "n_joints": 32, "duration": 1.0, "wall_s": 4.81, "error": null, "sim_time": 107.0, "cube": [0.0653, -0.3503, 1.1337]}
+{"t": 1793712666.484, "kind": "move_intent", "intent": "lift orange cube to 15.5 cm above table"}
+{"t": 1793712672.205, "kind": "move_joints", "n_joints": 32, "duration": 1.2, "wall_s": 5.72, "error": null, "sim_time": 108.2, "cube": [0.0504, -0.326, 1.2065]}
+{"t": 1793712672.216, "kind": "move_intent", "intent": "hold orange cube stationary for 2.2 seconds"}
+{"t": 1793712682.852, "kind": "move_joints", "n_joints": 32, "duration": 2.2, "wall_s": 10.64, "error": null, "sim_time": 110.4, "cube": [0.0472, -0.3542, 1.2103]}

@@ -1,0 +1,21 @@
+t 1.5 com rel sole-mid (world) [-0.1487  0.0096  0.9875] pitch -0.19492 gyro [-0.01  -0.272  0.001]
+t=1.52 relx=-0.149 rely=0.010 v=0.00 lean=0.03 arm=0.06 ank=0.01 pitch=-0.205 roll=-0.008 FL=559 FR=474 copL=[-0.1079, 0.009] copR=[-0.1081, -0.0061]
+t=1.62 relx=-0.181 rely=0.010 v=-0.33 lean=0.18 arm=0.36 ank=0.06 pitch=-0.211 roll=-0.008 FL=261 FR=186 copL=[-0.1102, 0.0087] copR=[-0.111, -0.0053]
+t=1.72 relx=-0.214 rely=0.011 v=-0.34 lean=0.33 arm=0.66 ank=0.11 pitch=-0.286 roll=-0.008 FL=406 FR=325 copL=[-0.1113, 0.0076] copR=[-0.1119, -0.0051]
+t=1.82 relx=-0.253 rely=0.012 v=-0.43 lean=0.48 arm=0.96 ank=0.15 pitch=-0.356 roll=-0.009 FL=349 FR=269 copL=[-0.1129, 0.0065] copR=[-0.1134, -0.0047]
+t=1.92 relx=-0.304 rely=0.013 v=-0.52 lean=0.50 arm=1.26 ank=0.15 pitch=-0.422 roll=-0.009 FL=383 FR=301 copL=[-0.1135, 0.0066] copR=[-0.114, -0.005]
+t=2.02 relx=-0.368 rely=0.013 v=-0.71 lean=0.50 arm=1.50 ank=0.15 pitch=-0.516 roll=-0.010 FL=367 FR=289 copL=[-0.1143, 0.0061] copR=[-0.1147, -0.0047]
+t=2.12 relx=-0.450 rely=0.014 v=-0.90 lean=0.50 arm=1.50 ank=0.15 pitch=-0.617 roll=-0.011 FL=283 FR=209 copL=[-0.1154, 0.0053] copR=[-0.1158, -0.0035]
+t=2.22 relx=-0.552 rely=0.014 v=-1.10 lean=0.50 arm=1.50 ank=0.15 pitch=-0.738 roll=-0.013 FL=248 FR=182 copL=[-0.1165, 0.0047] copR=[-0.1168, -0.0033]
+t=2.32 relx=-0.673 rely=0.014 v=-1.28 lean=0.50 arm=1.50 ank=0.15 pitch=-0.895 roll=-0.018 FL=190 FR=133 copL=[-0.1176, 0.0046] copR=[-0.1182, -0.0014]
+t=2.42 relx=-0.808 rely=0.014 v=-1.37 lean=0.50 arm=1.50 ank=0.15 pitch=-1.106 roll=-0.031 FL=77 FR=45 copL=[-0.1192, 0.0018] copR=[-0.1193, -0.0016]
+t=2.52 relx=-0.936 rely=0.013 v=-1.16 lean=0.50 arm=1.50 ank=0.15 pitch=-1.374 roll=-0.083 FL=42 FR=42 copL=[-0.1198, 0.0019] copR=[-0.1199, -0.0016]
+t=2.62 relx=-1.017 rely=0.012 v=-0.70 lean=0.50 arm=1.50 ank=0.15 pitch=-1.531 roll=-2.695 FL=0 FR=177 copL=None copR=[-0.1194, -0.0013]
+t=2.72 relx=-1.051 rely=0.013 v=-0.20 lean=0.50 arm=1.50 ank=0.15 pitch=-1.448 roll=-2.836 FL=0 FR=0 copL=None copR=None
+t=2.82 relx=-1.021 rely=0.004 v=0.38 lean=0.50 arm=1.50 ank=0.15 pitch=-1.264 roll=-2.939 FL=0 FR=0 copL=None copR=None
+t=2.92 relx=-0.988 rely=-0.006 v=0.12 lean=0.50 arm=1.50 ank=0.15 pitch=-1.225 roll=-2.868 FL=0 FR=0 copL=None copR=None
+t=3.02 relx=-1.002 rely=-0.013 v=-0.22 lean=0.50 arm=1.50 ank=0.15 pitch=-1.285 roll=-2.626 FL=0 FR=0 copL=None copR=None
+t=3.12 relx=-1.020 rely=-0.016 v=-0.12 lean=0.50 arm=1.50 ank=0.15 pitch=-1.336 roll=-2.013 FL=0 FR=0 copL=None copR=None
+t=3.22 relx=-1.009 rely=-0.017 v=0.18 lean=0.50 arm=1.50 ank=0.15 pitch=-1.300 roll=-1.665 FL=81 FR=0 copL=[-0.1145, 0.0204] copR=None
+t=3.32 relx=-0.999 rely=-0.007 v=0.02 lean=0.50 arm=1.50 ank=0.15 pitch=-1.294 roll=-1.709 FL=48 FR=0 copL=[-0.1142, 0.0214] copR=None
+t=3.42 relx=-1.005 rely=0.002 v=-0.09 lean=0.50 arm=1.50 ank=0.15 pitch=-1.275 roll=-1.793 FL=0 FR=0 copL=None copR=None

@@ -1,0 +1,12 @@
+left_hip_pitch_link [ 0.15  -1.4    0.614]
+left_knee_link [ 0.009 -1.101  0.315]
+left_ankle_pitch_link [ 0.292 -1.439  0.073]
+right_knee_link [ 0.451 -1.101  0.315]
+right_ankle_roll_link [ 0.203 -1.446  0.054]
+left_ankle_roll_link [ 0.257 -1.446  0.054]
+torso_link [ 0.23  -1.4    0.783]
+duvet_corner_foot_xneg [-0.353 -1.344  0.539]
+duvet_corner_foot_xpos [ 0.861 -1.29   0.696]
+cover_corner_foot_xneg [-0.364 -1.347  0.477]
+cover_corner_foot_xpos [ 0.905 -1.306  0.656]
+{'dneg_out': 0.29, 'dpos_out': 0.31, 'legs': 0.35, 'hands_hold_top': 0.38, 'duvet_edge_vis': 0.55}

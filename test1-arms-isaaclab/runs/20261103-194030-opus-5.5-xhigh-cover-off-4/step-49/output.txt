@@ -1,0 +1,13 @@
+back wd {'stopped': False, 'checks': 5}
+left pre err 0.001 thumb [ 0.003 -1.172  0.563] index [ 0.006 -1.202  0.495]
+right pre err 0.0009 thumb [ 0.455 -1.172  0.566] index [ 0.458 -1.201  0.496]
+pre wd {'stopped': False, 'checks': 9}
+cover_opening_top_1 [-0.02  -1.124  0.644]
+cover_opening_top_2 [ 0.228 -1.126  0.641]
+cover_opening_top_3 [ 0.48  -1.122  0.646]
+cover_opening_bottom_1 [-0.019 -1.079  0.527]
+cover_opening_bottom_2 [ 0.235 -1.067  0.512]
+cover_opening_bottom_3 [ 0.489 -1.048  0.511]
+{'center': [0.231, -0.138, 0.585], 'bbox_min': [-0.384, -1.127, 0.394], 'bbox_max': [0.863, 0.827, 0.654]}
+left thumb [-0.017 -1.155  0.58 ] index [ 0.002 -1.179  0.506] thumbCMC 1.58
+right thumb [ 0.487 -1.162  0.583] index [ 0.488 -1.188  0.505] thumbCMC 1.6

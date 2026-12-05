@@ -1,0 +1,19 @@
+Latest cube obs: [ 0.058  -0.2809  1.0611] Filtered cube_pos: [ 0.0623 -0.2895  1.06  ]
+grasp_offset_local: [0.0793 0.0081 0.1125] open_gap: 0.0806
+Found 93 valid 10-DoF grasp+hover+lift configurations.
+Best cfg: score=0.215, err_g=0.0001, err_h=0.0002, err_l=0.0002, min_other_z=1.0913, margin=0.413
+  waist (yaw, roll, pitch): [0.3023, 0.2123, 0.5014]
+  grasp arm: [-1.463, -0.9559, 1.0764, 1.2376, -1.1935, 0.1634, -0.1784]
+  Open FK -> thumb_DP: [ 0.043  -0.2744  1.0395] index_DP: [ 0.1117 -0.2504  1.0741] PALM: [ 0.0655 -0.2956  1.0549]
+  Closed FK -> thumb_DP: [ 0.047  -0.2869  1.0608] index_DP: [ 0.0712 -0.2796  1.0614] mid: [ 0.0591 -0.2833  1.0611]
+[watchdog] Jev stopped the move at 50% (p_stop=0.62): {"intent": "(not given)", "expected": "(not given)", "move_progress_percent": 50, "hand_moved_mm": 235, "cube_moved_horizontally_mm": 7, "cube_moved_vertically_mm": -3, "cube_bottom_above_table_mm": -5, "pinch_point_to_cube_center_mm": 51, "lowest_fingertip_above_table_mm": 68, "arm_tracking_error_deg": 0.0, "vision_noise_note": "cube positions from vision are noisy by about 2 mm per axis; changes under about 6 mm are noise"}
+After hover -> actual_pt: [ 0.065  -0.2853  1.1083] tracking_err: [ 0.0027  0.0041 -0.0147]
+Descent IK err: 0.0001 corrected_target: [ 0.0596 -0.2936  1.0727]
+After descent to pre-grasp:
+  thumb_DP: [ 0.0534 -0.2882  1.0923]
+  index_DP: [ 0.1103 -0.2568  1.1018]
+  DP midpoint: [ 0.0819 -0.2725  1.097 ]
+  hand_point (PALM_POINT): [ 0.0646 -0.3022  1.0819]
+  grasp_offset point: [ 0.0613 -0.2959  1.0848]
+  min other finger z: 1.1167
+  perceived cube: [0.0737, -0.2993, 1.0557]

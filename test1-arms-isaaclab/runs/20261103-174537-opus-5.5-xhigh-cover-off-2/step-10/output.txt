@@ -1,0 +1,70 @@
+ik left [-0.021 -1.077  0.723] err 0.002
+   ik right [ 0.499 -1.077  0.719] err 0.002
+== lift t= 17.7
+   cover_opening_top_0 [-0.22  -1.122  0.6  ] d [ 0.04  -0.006 -0.016]
+   cover_opening_top_1 [-0.024 -1.118  0.745] d [-0.009  0.002  0.097]
+   cover_opening_top_2 [ 0.242 -1.121  0.741] d [ 0.003 -0.012  0.102]
+   cover_opening_top_3 [ 0.499 -1.111  0.735] d [0.006 0.004 0.088]
+   cover_opening_top_4 [ 0.69  -1.121  0.581] d [-0.023 -0.003 -0.014]
+   cover_opening_bottom_2 [ 0.235 -1.036  0.517] d [ 0.003 -0.004  0.008]
+   duvet_corner_foot_xneg [-0.244 -1.113  0.415] d [ 0.006 -0.002  0.004]
+   duvet_corner_foot_xpos [ 0.706 -1.107  0.395] d [-0.002 -0.001 -0.006]
+   left index pad [-0.026 -1.078  0.729]
+   right index pad [ 0.504 -1.078  0.723]
+  lag {'thumb': 0.0229, 'index': 0.0185, 'middle': 0.0105, 'ring': 0.0083, 'pinky': 0.0135}
+dz top1/top3 [0.097 0.088]
+   ik left [-0.021 -1.03   0.84 ] err 0.001
+   ik right [ 0.499 -1.03   0.84 ] err 0.000
+== W3 t= 19.2
+   cover_opening_top_0 [-0.186 -1.104  0.665] d [0.074 0.012 0.049]
+   cover_opening_top_1 [-0.04  -1.082  0.863] d [-0.025  0.038  0.215]
+   cover_opening_top_2 [ 0.233 -1.098  0.832] d [-0.006  0.011  0.193]
+   cover_opening_top_3 [ 0.514 -1.086  0.859] d [0.021 0.029 0.212]
+   cover_opening_top_4 [ 0.628 -1.101  0.641] d [-0.085  0.017  0.046]
+   cover_opening_bottom_2 [ 0.235 -1.026  0.513] d [0.003 0.006 0.004]
+   duvet_corner_foot_xneg [-0.271 -1.122  0.477] d [-0.021 -0.011  0.066]
+   duvet_corner_foot_xpos [ 0.671 -1.104  0.425] d [-0.037  0.002  0.024]
+   left index pad [-0.04  -1.035  0.848]
+   right index pad [ 0.515 -1.036  0.844]
+  lag {'thumb': 0.0634, 'index': 0.066, 'middle': 0.0082, 'ring': 0.0073, 'pinky': 0.008}
+   ik left [-0.021 -0.86   0.84 ] err 0.034
+   ik right [ 0.499 -0.86   0.84 ] err 0.019
+== W4 t= 20.7
+   cover_opening_top_0 [-0.132 -1.042  0.747] d [0.128 0.074 0.131]
+   cover_opening_top_1 [-0.023 -0.958  0.874] d [-0.008  0.162  0.226]
+   cover_opening_top_2 [ 0.236 -1.002  0.836] d [-0.003  0.107  0.197]
+   cover_opening_top_3 [ 0.504 -0.986  0.844] d [0.011 0.129 0.197]
+   cover_opening_top_4 [ 0.617 -1.063  0.677] d [-0.096  0.055  0.082]
+   cover_opening_bottom_2 [ 0.227 -1.063  0.552] d [-0.005 -0.031  0.043]
+   duvet_corner_foot_xneg [-0.244 -1.107  0.565] d [0.006 0.004 0.154]
+   duvet_corner_foot_xpos [ 0.687 -1.109  0.47 ] d [-0.021 -0.003  0.069]
+   left index pad [-0.022 -0.901  0.901]
+   right index pad [ 0.488 -0.904  0.867]
+  lag {'thumb': 0.0674, 'index': 0.4132, 'middle': 0.0217, 'ring': 0.0264, 'pinky': 0.0247}
+   ik left [-0.021 -0.79   0.73 ] err 0.002
+   ik right [ 0.499 -0.79   0.73 ] err 0.000
+== W5 t= 21.9
+   cover_opening_top_0 [-0.104 -0.938  0.832] d [0.156 0.178 0.216]
+   cover_opening_top_1 [-0.028 -0.815  0.92 ] d [-0.013  0.305  0.272]
+   cover_opening_top_2 [ 0.24  -0.859  0.945] d [0.001 0.25  0.306]
+   cover_opening_top_3 [ 0.521 -0.867  0.905] d [0.028 0.248 0.258]
+   cover_opening_top_4 [ 0.627 -0.947  0.752] d [-0.086  0.171  0.157]
+   cover_opening_bottom_2 [ 0.223 -1.023  0.542] d [-0.009  0.009  0.033]
+   duvet_corner_foot_xneg [-0.204 -1.066  0.685] d [0.046 0.045 0.274]
+   duvet_corner_foot_xpos [ 0.69  -1.067  0.549] d [-0.018  0.039  0.148]
+   left index pad [-0.036 -0.794  0.843]
+   right index pad [ 0.523 -0.811  0.842]
+  lag {'thumb': 0.0571, 'index': 0.4314, 'middle': 0.0054, 'ring': 0.0064, 'pinky': 0.0119}
+== released t= 22.7
+   cover_opening_top_0 [-0.129 -0.928  0.834] d [0.131 0.188 0.218]
+   cover_opening_top_1 [ 0.019 -0.823  0.882] d [0.034 0.297 0.234]
+   cover_opening_top_2 [ 0.254 -0.816  0.904] d [0.015 0.293 0.265]
+   cover_opening_top_3 [ 0.509 -0.861  0.911] d [0.016 0.254 0.264]
+   cover_opening_top_4 [ 0.619 -0.943  0.736] d [-0.094  0.175  0.141]
+   cover_opening_bottom_2 [ 0.213 -1.034  0.577] d [-0.019 -0.002  0.068]
+   duvet_corner_foot_xneg [-0.255 -1.063  0.724] d [-0.005  0.048  0.313]
+   duvet_corner_foot_xpos [ 0.699 -1.064  0.555] d [-0.009  0.042  0.154]
+   left index pad [-0.014 -0.798  0.756]
+   right index pad [ 0.503 -0.801  0.782]
+  lag {'thumb': 0.1612, 'index': 0.247, 'middle': 0.0263, 'ring': 0.0244, 'pinky': 0.035}
+{'exposed': 0.54, 'folded': 0.57}

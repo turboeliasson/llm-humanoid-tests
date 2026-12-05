@@ -1,0 +1,26 @@
+left ik err 0.0093
+right ik err 0.0147
+[watchdog] Jev stopped the move at 25% (p_stop=0.66): {"intent": "lift both hands straight up 9 cm, away from the hanging cover edge", "expected": "hands rise; the cover and duvet stay where they are and are not lifted", "move_progress_percent": 25, "hand_moved_mm": 14, "largest_cover_point_move_mm": 57, "largest_duvet_point_move_mm": 53, "lowest_fingertip_height_m": 0.675, "arm_tracking_error_deg": 2.2, "vision_noise_note": "cloth points are noisy by about 3 mm; moves under about 10 mm are noise"}
+wd {'stopped': True, 'at_progress': 0.25, 'p_stop': 0.66, 'reason_state': {'intent': 'lift both hands straight up 9 cm, away from the hanging cover edge', 'expected': 'hands rise; the cover and duvet stay where they are and are not lifted', 'move_progress_percent': 25, 'hand_moved_mm': 14, 'largest_cover_point_move_mm': 57, 'largest_duvet_point_move_mm': 53, 'lowest_fingertip_height_m': 0.675, 'arm_tracking_error_deg': 2.2, 'vision_noise_note': 'cloth points are noisy by about 3 mm; moves under about 10 mm are noise'}}
+max landmark move 0.06
+cover_corner_foot_xneg [-0.42  -1.304  0.52 ] d [ 0.013 -0.038 -0.014]
+cover_corner_foot_xpos [ 0.853 -1.266  0.595] d [-0.008 -0.035  0.026]
+cover_corner_head_xneg [-0.458  0.665  0.637] d [ 0.01  -0.022  0.014]
+cover_corner_head_xpos [0.914 0.681 0.713] d [ 0.009 -0.055  0.021]
+cover_opening_top_0 [-0.234 -1.265  0.621] d [ 0.014 -0.009 -0.021]
+cover_opening_bottom_0 [-0.238 -1.253  0.467] d [ 0.008 -0.03  -0.027]
+cover_opening_top_1 [ 0.012 -1.233  0.645] d [ 0.007  0.008 -0.004]
+cover_opening_bottom_1 [ 0.006 -1.203  0.471] d [ 0.004 -0.016 -0.008]
+cover_opening_top_2 [ 0.267 -1.268  0.641] d [ 0.013 -0.005 -0.007]
+cover_opening_bottom_2 [ 0.255 -1.203  0.476] d [-0.001 -0.042 -0.005]
+cover_opening_top_3 [ 0.503 -1.33   0.693] d [-0.001 -0.018 -0.017]
+cover_opening_bottom_3 [ 0.501 -1.183  0.488] d [ 0.005 -0.028 -0.006]
+cover_opening_top_4 [ 0.665 -1.248  0.655] d [ 0.    -0.019 -0.004]
+cover_opening_bottom_4 [ 0.7   -1.273  0.541] d [-0.005 -0.035 -0.011]
+duvet_corner_foot_xneg [-0.402 -1.292  0.574] d [ 0.009 -0.038 -0.012]
+duvet_corner_foot_xpos [ 0.836 -1.259  0.651] d [-0.01  -0.028  0.03 ]
+duvet_corner_head_xneg [-0.442  0.632  0.708] d [ 0.014 -0.03   0.006]
+duvet_corner_head_xpos [0.88  0.636 0.745] d [ 0.008 -0.049  0.017]
+left thumb pad [-0.02  -1.195  0.788] [array([-0.033, -1.195,  0.725]), array([-0.035, -1.243,  0.654]), array([-0.015, -1.246,  0.653]), array([ 0.007, -1.248,  0.652])]
+right thumb pad [ 0.488 -1.213  0.785] [array([ 0.502, -1.216,  0.726]), array([ 0.507, -1.272,  0.658]), array([ 0.483, -1.292,  0.653]), array([ 0.462, -1.278,  0.655])]
+lag {'thumb': 0.0226, 'index': 0.0258, 'middle': 0.0318, 'ring': 0.1278, 'pinky': 0.0317}

@@ -1,0 +1,5 @@
+R_holds ('nothing', {'nothing': 0.56, 'cover_top': 0.24, 'duvet': 0.05, 'both': 0.13, 'other': 0.02})
+L_holds ('nothing', {'nothing': 0.52, 'cover_top': 0.26, 'duvet': 0.05, 'both': 0.15, 'other': 0.02})
+opening_open 0.55
+duvet_lifted 0.46
+pads R {'thumb': array([ 0.461, -0.976,  0.764]), 'index': array([ 0.488, -0.978,  0.693]), 'middle': array([ 0.479, -1.018,  0.714]), 'ring': array([ 0.463, -1.025,  0.703]), 'pinky': array([ 0.444, -1.027,  0.705])}

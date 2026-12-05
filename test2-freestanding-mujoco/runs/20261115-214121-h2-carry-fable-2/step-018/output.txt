@@ -1,0 +1,13 @@
+hold {'center': array([ 0.40283773, -0.16434092,  1.12624553]), 'yaw': 0.0, 'width': 0.09, 'lat': 0.01, 'posture': '...', 'err': 0.04389430389079858}
+right_thumb_tip [ 0.333 -0.133  1.134]
+right_index_tip [ 0.425 -0.124  1.163]
+right_pinky_tip [ 0.442 -0.165  1.178]
+right_hand_c [ 0.338 -0.156  1.233]
+raise {'ok': True, 'error_mm': 3.5}
+fine_to attempt 0: pose [-0.135 -0.034  0.109] err [0.035 0.034] yaw_err -0.109
+fine {'ok': True, 'pose': [-0.135, -0.034, 0.109], 'error_m': 0.049, 'yaw_error': -0.109} hold err 0.009240594369650613
+quiet False ticks 499 err 0.0029995121184972773 speed 0.06303436807191182 pose [-0.123 -0.016  0.192]
+right_thumb_tip [ 0.354 -0.154  1.167]
+right_index_tip [ 0.451 -0.142  1.166]
+right_hand_c [ 0.39  -0.17   1.262]
+cube {'center': array([ 0.40267809, -0.17029786,  1.02538827]), 'top_z': 1.050388272352157, 'surface_z': 1.0003882723521569, 'pixels': 925, 'extent_min': array([ 0.37775114, -0.19529353,  1.0497026 ]), 'extent_max': array([ 0.42760504, -0.1453022 ,  1.05038853])}

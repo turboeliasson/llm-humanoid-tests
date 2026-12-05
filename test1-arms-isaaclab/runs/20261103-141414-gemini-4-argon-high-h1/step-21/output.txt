@@ -1,0 +1,4 @@
+offset=0.000: open_dist=3.94cm (diff=[-0.017  -0.0043  0.0352]), closed_dist=2.77cm (diff=[-0.008  -0.0004  0.0266]), midpoint_open=[0.0765 0.0112 0.1063]
+offset=0.015: open_dist=3.32cm (diff=[-0.0153 -0.0091  0.028 ]), closed_dist=1.92cm (diff=[-0.0055 -0.0037  0.018 ]), midpoint_open=[0.0903 0.01   0.1103]
+offset=0.030: open_dist=2.85cm (diff=[-0.0136 -0.0139  0.0208]), closed_dist=1.22cm (diff=[-0.0031 -0.0071  0.0095]), midpoint_open=[0.104  0.0088 0.1143]
+PP(0.02) vs MP(0.015): open_dist=4.65cm, diff=[-0.0164  0.0014  0.0435]

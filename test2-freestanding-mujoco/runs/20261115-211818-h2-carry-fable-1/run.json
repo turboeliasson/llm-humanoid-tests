@@ -1,0 +1,985 @@
+{
+ "id": "20261115-211818-h2-carry-fable-1",
+ "name": "h2-carry-fable-1",
+ "pod": "zt2akbs468px7w",
+ "cond": "harness2",
+ "scenario": "carry",
+ "task": "Pick up the orange cube from the table, carry it to the blue bin that stands 1.3 m to the robot's left, and drop the cube into the bin. The robot must still be standing at the end.",
+ "model": "claude-fable-5-2:high",
+ "status": "stopped_by_operator",
+ "steps": [
+  {
+   "n": 1,
+   "status": "done",
+   "note": "Start the robot, look down at the table, take a picture and locate the orange cube.",
+   "llm_wall_s": 5.2,
+   "t_start": 1794773904.115662,
+   "exec_wall_s": 1.7,
+   "robot_time_before": 0.0,
+   "robot_time_after": 4.5,
+   "images": [
+    "1_table.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0762,
+     0.0828,
+     1.0041
+    ],
+    "pelvis_up": 0.9992,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 225,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 746
+  },
+  {
+   "n": 2,
+   "status": "done",
+   "note": "Re-locate the cube and pick it with the right hand from the current stance, then check grip.",
+   "llm_wall_s": 7.8,
+   "t_start": 1794773913.865802,
+   "exec_wall_s": 7.3,
+   "robot_time_before": 4.5,
+   "robot_time_after": 14.5,
+   "images": [
+    "1_after_pick.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.1397,
+     0.0515,
+     1.0013
+    ],
+    "pelvis_up": 0.9997,
+    "cube": [
+     0.4021,
+     -0.1677,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 725,
+     "camera": 3,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0047,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1192
+  },
+  {
+   "n": 3,
+   "status": "done",
+   "note": "Retract the right arm to rest and re-observe where the cube is after the interrupted reach.",
+   "llm_wall_s": 6.8,
+   "t_start": 1794773928.205269,
+   "exec_wall_s": 2.4,
+   "robot_time_before": 14.5,
+   "robot_time_after": 21.3,
+   "images": [
+    "1_after_retract.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0916,
+     0.1079,
+     1.003
+    ],
+    "pelvis_up": 0.9986,
+    "cube": [
+     0.3919,
+     -0.1189,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 1065,
+     "camera": 4,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0094,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 418
+  },
+  {
+   "n": 4,
+   "status": "done",
+   "note": "Measure the cube's position and rotation on the table from the depth points so the grasp can be aligned to its faces.",
+   "llm_wall_s": 14.3,
+   "t_start": 1794773945.121535,
+   "exec_wall_s": 1.4,
+   "robot_time_before": 21.3,
+   "robot_time_after": 25.7,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0818,
+     0.0855,
+     1.003
+    ],
+    "pelvis_up": 0.9999,
+    "cube": [
+     0.3919,
+     -0.1189,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 1285,
+     "camera": 5,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0094,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 586
+  },
+  {
+   "n": 5,
+   "status": "done",
+   "note": "Pick the cube with the right hand, grasp aligned to the cube's measured rotation and opened slightly wider, then check grip.",
+   "llm_wall_s": 11.0,
+   "t_start": 1794773957.75804,
+   "exec_wall_s": 8.0,
+   "robot_time_before": 25.7,
+   "robot_time_after": 38.9,
+   "images": [
+    "1_after_pick.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.1162,
+     0.076,
+     1.001
+    ],
+    "pelvis_up": 0.9979,
+    "cube": [
+     0.3696,
+     -0.1478,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 1945,
+     "camera": 7,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0094,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1542
+  },
+  {
+   "n": 6,
+   "status": "done",
+   "note": "Release the empty hand, re-measure the cube pose, and hover the open right hand above it to check how accurately the hand tracks the target.",
+   "llm_wall_s": 46.8,
+   "t_start": 1794774012.759973,
+   "exec_wall_s": 5.2,
+   "robot_time_before": 38.9,
+   "robot_time_after": 50.4,
+   "images": [
+    "1_before.png",
+    "2_hover.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.1057,
+     0.094,
+     1.0024
+    ],
+    "pelvis_up": 0.9992,
+    "cube": [
+     0.3696,
+     -0.1478,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 2520,
+     "camera": 9,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0094,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 605
+  },
+  {
+   "n": 7,
+   "status": "done",
+   "note": "From the hover, pick the cube with a small sideways correction so the fingers sit squarely on its faces, then bring it to the carry pose and check the grip.",
+   "llm_wall_s": 30.9,
+   "t_start": 1794774049.1089652,
+   "exec_wall_s": 0.7,
+   "robot_time_before": 50.4,
+   "robot_time_after": 50.4,
+   "images": [
+    "1_after_pick.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.1057,
+     0.094,
+     1.0024
+    ],
+    "pelvis_up": 0.9992,
+    "cube": [
+     0.3696,
+     -0.1478,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 2520,
+     "camera": 10,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0094,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 789
+  },
+  {
+   "n": 8,
+   "status": "done",
+   "note": "Rest the arm, sidestep a few centimetres right so the cube is within comfortable reach, re-measure, pick with the right hand and bring the cube to the carry pose.",
+   "llm_wall_s": 32.4,
+   "t_start": 1794774082.4825559,
+   "exec_wall_s": 4.2,
+   "robot_time_before": 50.4,
+   "robot_time_after": 64.0,
+   "images": [
+    "1_before.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0814,
+     0.0803,
+     1.0049
+    ],
+    "pelvis_up": 0.9998,
+    "cube": [
+     0.0988,
+     -0.1544,
+     0.025
+    ],
+    "cube_bottom_above_table_m": -1.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 3200,
+     "camera": 11,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0094,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 469
+  },
+  {
+   "n": 9,
+   "status": "done",
+   "note": "Look down at the floor and table to find where the cube ended up.",
+   "llm_wall_s": 13.2,
+   "t_start": 1794774100.1309,
+   "exec_wall_s": 2.3,
+   "robot_time_before": 64.0,
+   "robot_time_after": 71.5,
+   "images": [
+    "1_look_0.75.png",
+    "2_look_1.1.png",
+    "3_look_right_down.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0875,
+     0.0838,
+     1.0045
+    ],
+    "pelvis_up": 0.9995,
+    "cube": [
+     0.0988,
+     -0.1544,
+     0.025
+    ],
+    "cube_bottom_above_table_m": -1.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 3575,
+     "camera": 14,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0094,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 375
+  },
+  {
+   "n": 10,
+   "status": "done",
+   "note": "Measure where the fallen cube lies and print the harness source of the hand skills to understand hover height, grip force and how reach/carry behave.",
+   "llm_wall_s": 38.7,
+   "t_start": 1794774141.323725,
+   "exec_wall_s": 0.9,
+   "robot_time_before": 71.5,
+   "robot_time_after": 74.0,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0813,
+     0.0803,
+     1.0049
+    ],
+    "pelvis_up": 0.9998,
+    "cube": [
+     0.0988,
+     -0.1544,
+     0.025
+    ],
+    "cube_bottom_above_table_m": -1.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 3700,
+     "camera": 15,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0094,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 11817
+  },
+  {
+   "n": 11,
+   "status": "done",
+   "note": "Ask the operator to reset the scene (cube fell to the floor out of reach), restart the robot and observe the restored scene.",
+   "llm_wall_s": 25.9,
+   "t_start": 1794774168.353662,
+   "exec_wall_s": 6.3,
+   "robot_time_before": 74.0,
+   "robot_time_after": 83.1,
+   "images": [
+    "1_after_reset.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0894,
+     0.0413,
+     1.0055
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 0,
+     "ticks": 4155,
+     "camera": 16,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0094,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 7597
+  },
+  {
+   "n": 12,
+   "status": "done",
+   "note": "Read the harness source for reach, grasp IK, place and walk_to (no robot motion) to plan a reliable grasp and approach.",
+   "llm_wall_s": 19.8,
+   "t_start": 1794774194.728842,
+   "exec_wall_s": 0.3,
+   "robot_time_before": 83.1,
+   "robot_time_after": 83.1,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0894,
+     0.0413,
+     1.0055
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 0,
+     "ticks": 4155,
+     "camera": 16,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0094,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 9671
+  },
+  {
+   "n": 13,
+   "status": "done",
+   "note": "Lean the trunk slightly toward the table, hover the open right hand over the cube to let the body balance, then pick with a wider opening and firmer squeeze and bring the cube to the carry pose (with a safe upward retreat on any failure).",
+   "llm_wall_s": 52.9,
+   "t_start": 1794774248.063043,
+   "exec_wall_s": 14.7,
+   "robot_time_before": 83.1,
+   "robot_time_after": 107.38,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0436,
+     0.1493,
+     1.0043
+    ],
+    "pelvis_up": 0.9968,
+    "cube": [
+     0.3992,
+     -0.0497,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 0,
+     "ticks": 5369,
+     "camera": 17,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0178,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 877
+  },
+  {
+   "n": 14,
+   "status": "done",
+   "note": "Inspect the robot's posture, waist and right-arm joints, the pinky contact and the scene after the retreat.",
+   "llm_wall_s": 11.7,
+   "t_start": 1794774274.7676108,
+   "exec_wall_s": 1.9,
+   "robot_time_before": 107.38,
+   "robot_time_after": 111.18,
+   "images": [
+    "1_now.png",
+    "2_right_side.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0459,
+     0.1468,
+     1.0046
+    ],
+    "pelvis_up": 0.9967,
+    "cube": [
+     0.3992,
+     -0.0497,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 0,
+     "ticks": 5559,
+     "camera": 19,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0178,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1884
+  },
+  {
+   "n": 15,
+   "status": "done",
+   "note": "Swing the right arm back so the hand comes off the table edge, verify contact is gone, and read the walker's goal-seeking code.",
+   "llm_wall_s": 35.3,
+   "t_start": 1794774312.343484,
+   "exec_wall_s": 2.0,
+   "robot_time_before": 111.18,
+   "robot_time_after": 118.08,
+   "images": [
+    "1_hand_off_table.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.1249,
+     -0.0796,
+     0.9951
+    ],
+    "pelvis_up": 0.9999,
+    "cube": [
+     0.4214,
+     -0.0363,
+     1.0365
+    ],
+    "cube_bottom_above_table_m": 0.0115,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 0,
+     "ticks": 5904,
+     "camera": 20,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0178,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 4495
+  },
+  {
+   "n": 16,
+   "status": "done",
+   "note": "Lift the right forearm clear of the table, fold the arm into the carry pose, turn back to face the table squarely and re-observe.",
+   "llm_wall_s": 54.0,
+   "t_start": 1794774368.508884,
+   "exec_wall_s": 4.8,
+   "robot_time_before": 118.08,
+   "robot_time_after": 139.92,
+   "images": [
+    "1_squared_up.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.729,
+     0.1553,
+     0.9984
+    ],
+    "pelvis_up": 0.9989,
+    "cube": [
+     0.4367,
+     -0.0931,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 0,
+     "ticks": 6996,
+     "camera": 21,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0182,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1032
+  },
+  {
+   "n": 17,
+   "status": "done",
+   "note": "Find the cube from where the robot now stands, walk back to a pick stance in front of it, and re-measure the cube relative to the body.",
+   "llm_wall_s": 40.1,
+   "t_start": 1794774413.697694,
+   "exec_wall_s": 13.1,
+   "robot_time_before": 139.92,
+   "robot_time_after": 162.28,
+   "images": [
+    "1_far_view.png",
+    "2_at_stance.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.2788,
+     -0.0166,
+     0.9975
+    ],
+    "pelvis_up": 0.9986,
+    "cube": [
+     0.4367,
+     -0.0931,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 0,
+     "ticks": 8114,
+     "camera": 23,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0182,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 880
+  },
+  {
+   "n": 18,
+   "status": "done",
+   "note": "Read the harness code for turning, short runs and the servo tick (no robot motion) to plan a precise approach to the table.",
+   "llm_wall_s": 43.8,
+   "t_start": 1794774470.812727,
+   "exec_wall_s": 0.2,
+   "robot_time_before": 162.28,
+   "robot_time_after": 162.28,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.2788,
+     -0.0166,
+     0.9975
+    ],
+    "pelvis_up": 0.9986,
+    "cube": [
+     0.4367,
+     -0.0931,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 0,
+     "ticks": 8114,
+     "camera": 23,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0182,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 6994
+  },
+  {
+   "n": 19,
+   "status": "done",
+   "note": "Let both arms hang, step in small closed-loop moves to a stance facing the cube about 0.36 m from the table edge, then measure the cube relative to the body.",
+   "llm_wall_s": 70.8,
+   "t_start": 1794774542.076158,
+   "exec_wall_s": 41.2,
+   "robot_time_before": 162.28,
+   "robot_time_after": 202.18,
+   "images": [
+    "1_at_stance.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.1364,
+     0.1609,
+     1.0054
+    ],
+    "pelvis_up": 0.9996,
+    "cube": [
+     0.4367,
+     -0.0931,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 0,
+     "ticks": 10109,
+     "camera": 24,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0182,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3803
+  },
+  {
+   "n": 20,
+   "status": "done",
+   "note": "Raise the right hand to a ready pose clear of the table, move the left arm slightly back, and step in short pulses to a stance facing the cube with the pelvis about 0.35 m from the table edge.",
+   "llm_wall_s": 83.8,
+   "t_start": 1794774667.281187,
+   "exec_wall_s": 22.0,
+   "robot_time_before": 202.18,
+   "robot_time_after": 230.6,
+   "images": [
+    "1_at_stance.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.5812,
+     0.5386,
+     1.0082
+    ],
+    "pelvis_up": 0.9998,
+    "cube": [
+     0.4367,
+     -0.0931,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 0,
+     "ticks": 11530,
+     "camera": 25,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0182,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1198
+  },
+  {
+   "n": 21,
+   "status": "done",
+   "note": "With arms hanging and no walking, compute which body-relative cube positions and grasp angles each hand can reach (upright and with a slight forward lean), and test that the lean is stable.",
+   "llm_wall_s": 69.8,
+   "t_start": 1794774759.308213,
+   "exec_wall_s": 28.8,
+   "robot_time_before": 230.6,
+   "robot_time_after": 245.2,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.5449,
+     0.5486,
+     1.0032
+    ],
+    "pelvis_up": 0.9984,
+    "cube": [
+     0.4367,
+     -0.0931,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 0,
+     "ticks": 12260,
+     "camera": 25,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0182,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3828
+  },
+  {
+   "n": 22,
+   "status": "done",
+   "note": "Walk with arms hanging to a staging point behind the pick stance, then walk a slow straight final leg toward the table, stopping at the stance by an along-track condition, and look at the cube.",
+   "llm_wall_s": 100.9,
+   "t_start": 1794774889.274785,
+   "exec_wall_s": 34.9,
+   "robot_time_before": 245.2,
+   "robot_time_after": 278.14,
+   "images": [
+    "1_view.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -1.1488,
+     0.4942,
+     1.0052
+    ],
+    "pelvis_up": 0.9993,
+    "cube": [
+     0.4367,
+     -0.0931,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 0,
+     "ticks": 13907,
+     "camera": 26,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0182,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 765
+  },
+  {
+   "n": 23,
+   "status": "done",
+   "note": "Walk the slow straight final leg to the pick stance, lean slightly toward the table, re-measure the cube and check by IK that hover, grasp and lift are within the right hand's reach.",
+   "llm_wall_s": 23.5,
+   "t_start": 1794774947.988137,
+   "exec_wall_s": 17.3,
+   "robot_time_before": 278.14,
+   "robot_time_after": 298.98,
+   "images": [
+    "1_at_stance_leaning.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0335,
+     0.6524,
+     1.0015
+    ],
+    "pelvis_up": 0.9976,
+    "cube": [
+     0.4367,
+     -0.0931,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 0,
+     "ticks": 14949,
+     "camera": 27,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0182,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 2279
+  },
+  {
+   "n": 24,
+   "status": "done",
+   "note": "Straighten up, back away from the table, re-approach a stance in front of the cube with course-based steering (up to three tries), then lean, re-measure the cube and check by IK which hand and grasp angle can reach it.",
+   "llm_wall_s": 109.0,
+   "t_start": 1794775074.540158,
+   "exec_wall_s": 57.6,
+   "robot_time_before": 298.98,
+   "robot_time_after": 373.24,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.1051,
+     2.5422,
+     1.0042
+    ],
+    "pelvis_up": 0.999,
+    "cube": [
+     0.4367,
+     -0.0931,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 0,
+     "ticks": 18662,
+     "camera": 27,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0182,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3026
+  },
+  {
+   "n": 25,
+   "status": "done",
+   "note": "Stand still and look toward the bin and table from the robot's current position to check whether the bin or cube were disturbed.",
+   "llm_wall_s": 24.8,
+   "t_start": 1794775157.3497071,
+   "exec_wall_s": 2.5,
+   "robot_time_before": 373.24,
+   "robot_time_after": 382.04,
+   "images": [
+    "1_view_yaw-1.2_pitch0.45.png",
+    "2_view_yaw-0.6_pitch0.45.png",
+    "3_view_yaw-1.2_pitch0.20.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0969,
+     2.5484,
+     1.0035
+    ],
+    "pelvis_up": 0.999,
+    "cube": [
+     0.4367,
+     -0.0931,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 0,
+     "ticks": 19102,
+     "camera": 30,
+     "first_fall_t": null,
+     "max_cube_lift": 0.0182,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1326
+  }
+ ],
+ "started": 1794773898.907394,
+ "max_calls": 60,
+ "last_tool_return": 1794775160.145752,
+ "finished": 1794775265.273537,
+ "note": "stopped at call 25 to restart on the fixed harness (reach path, open hand); cube not yet picked, 1 reset, 0 falls"
+}

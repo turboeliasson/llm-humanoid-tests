@@ -1,0 +1,4 @@
+roll0 -1.59 perr 0.1539 cos 0.406 0.447 {'shoulder_pitch_joint': 0.4, 'shoulder_roll_joint': -0.12, 'shoulder_yaw_joint': -0.1, 'elbow_joint': 0.43, 'wrist_roll_joint': -1.73, 'wrist_pitch_joint': 0.08, 'wrist_yaw_joint': -1.07}
+roll0 -1.0 perr 0.1618 cos 0.379 0.469 {'shoulder_pitch_joint': 0.37, 'shoulder_roll_joint': -0.01, 'shoulder_yaw_joint': -0.14, 'elbow_joint': 0.46, 'wrist_roll_joint': -1.61, 'wrist_pitch_joint': 0.17, 'wrist_yaw_joint': -1.07}
+roll0 0.0 perr 0.1658 cos 0.409 0.327 {'shoulder_pitch_joint': 0.38, 'shoulder_roll_joint': -0.04, 'shoulder_yaw_joint': -0.11, 'elbow_joint': 0.5, 'wrist_roll_joint': -1.45, 'wrist_pitch_joint': -0.17, 'wrist_yaw_joint': -1.07}
+roll0 1.55 perr 0.1338 cos 0.832 -0.669 {'shoulder_pitch_joint': 0.41, 'shoulder_roll_joint': -0.54, 'shoulder_yaw_joint': -0.3, 'elbow_joint': 0.11, 'wrist_roll_joint': 2.47, 'wrist_pitch_joint': 0.43, 'wrist_yaw_joint': -1.07}

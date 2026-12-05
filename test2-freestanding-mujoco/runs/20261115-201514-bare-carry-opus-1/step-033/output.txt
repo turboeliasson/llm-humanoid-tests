@@ -1,0 +1,7 @@
+lowered t 175.6 touch {'thumb': 1.02, 'index': 0.13, 'middle': 0.46, 'ring': 0.0, 'pinky': 0.0}
+L1 pre-lift F_slider 63.6 stance cop [0.0126, -0.0188] ok True
+L1 touchdown z 0.0035 F 84.2 ok True
+L1 measured rel [-0.0245  0.336  -0.0006] yaws 0.03 -0.007
+ABORT tilt
+== L1 ok False feet {'left_': array([-0.013,  0.232,  0.   ]), 'right_': array([ 0.012, -0.104,  0.   ])} roll 0.05 touch {'thumb': 0.97, 'index': 0.59, 'middle': 0.56} t 184.12
+allok False odom {'x': -0.0374, 'y': -0.1646, 'yaw': 0.1427} t 184.12

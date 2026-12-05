@@ -1,0 +1,7 @@
+base [1.08  1.45  0.66  0.    0.    0.707 0.707] sim_time 61.3
+left pinch [0.832 1.9   0.754]
+right pinch [1.328 1.9   0.754]
+cover_corner_head_xneg [-0.365  0.861  0.408]
+cover_corner_head_xpos [0.857 0.87  0.456]
+duvet_corner_head_xneg [-0.385  0.806  0.458]
+duvet_corner_head_xpos [0.845 0.826 0.491]

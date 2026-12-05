@@ -1,0 +1,16 @@
+samples 10 unique 10 cube mean [-0.061  -0.1506  1.0603]
+s_c 0.425 G_l [0.0593 0.0276 0.127 ] ax_l [-0.399 -0.499  0.769] middle_open_l [ 0.036 -0.004  0.141]
+n x start 0 {'pe': 0.005, 'tilt': 5.5991, 'yaw': 1.063, 'clr': 1.064, 'intr': 0.0, 'apz': -0.9899}
+n x start 1 {'pe': 0.0026, 'tilt': 6.2215, 'yaw': 1.7033, 'clr': 1.0599, 'intr': 0.0, 'apz': -0.9665}
+n y start 0 {'pe': 0.0037, 'tilt': 6.6778, 'yaw': 20.3721, 'clr': 1.0506, 'intr': 0.0, 'apz': -0.1749}
+n y start 1 {'pe': 0.0037, 'tilt': 4.7244, 'yaw': 8.7279, 'clr': 1.0539, 'intr': 0.0, 'apz': -0.5459}
+CHOSEN x 1 xg [-1.62176, -0.10008, -1.48298, 1.37938, 2.598, -0.24235, 0.16371]
+xP [-2.03684, 0.07399, -1.98299, 0.77736, 2.00131, -0.556, -0.01452] pe 0.0066 rot 1.48
+descent check {'minz': np.float64(1.06), 'cube': 0.0, 'bodyx': np.float64(-0.186), 'elby': np.float64(-0.078), 'headd': np.float64(0.489)} cube-contact intr 0.0
+fail B [-0.3  -0.22  1.24] {'minz': 9.0, 'cube': 0.0, 'bodyx': np.float64(-0.544), 'elby': np.float64(0.019), 'headd': np.float64(0.291)} {'minz': np.float64(1.182), 'cube': 0.0, 'bodyx': np.float64(-0.423), 'elby': np.float64(0.019), 'headd': np.float64(0.291)}
+fail B [-0.26 -0.22  1.24] {'minz': np.float64(1.223), 'cube': 0.0, 'bodyx': np.float64(-0.544), 'elby': np.float64(0.006), 'headd': np.float64(0.323)} {'minz': np.float64(1.182), 'cube': 0.0, 'bodyx': np.float64(-0.383), 'elby': np.float64(0.006), 'headd': np.float64(0.323)}
+fail B [-0.34 -0.22  1.24] {'minz': 9.0, 'cube': 0.0, 'bodyx': np.float64(-0.544), 'elby': np.float64(0.03), 'headd': np.float64(0.262)} {'minz': np.float64(1.182), 'cube': 0.0, 'bodyx': np.float64(-0.457), 'elby': np.float64(0.03), 'headd': np.float64(0.262)}
+fail B [-0.22  -0.151  1.24 ] {'minz': np.float64(1.211), 'cube': 0.0, 'bodyx': np.float64(-0.544), 'elby': np.float64(0.031), 'headd': np.float64(0.329)} {'minz': np.float64(1.182), 'cube': 0.0, 'bodyx': np.float64(-0.343), 'elby': np.float64(0.031), 'headd': np.float64(0.329)}
+fail B [-0.22 -0.22  1.24] {'minz': np.float64(1.212), 'cube': 0.0, 'bodyx': np.float64(-0.544), 'elby': np.float64(-0.009), 'headd': np.float64(0.337)} {'minz': np.float64(1.182), 'cube': 0.0, 'bodyx': np.float64(-0.343), 'elby': np.float64(-0.009), 'headd': np.float64(0.357)}
+NO safe transit plan; not moving
+tgt [-0.061, -0.1506, 1.072]

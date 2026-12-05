@@ -1,0 +1,13 @@
+left_thumb_CMC_FE 1.794 (-0.1745000034570694, 1.919899821281433)
+left_thumb_CMC_AA 0.15 (-0.3490999639034271, 0.3490999639034271)
+left_thumb_MCP_FE -0.205 (-0.5235999226570129, 1.3962998390197754)
+left_thumb_MCP_AA 0.123 (-0.3490999639034271, 0.3490999639034271)
+left_thumb_IP 0.2 (0.0, 1.7452999353408813)
+left_index_MCP_FE 0.918 (-0.1745329201221466, 1.5707999467849731)
+left_index_PIP 0.508 (0.0, 1.7452999353408813)
+left_index_DIP 0.247 (0.0, 1.3962998390197754)
+{'left_thumb_CMC_AA': 0.147, 'left_index_MCP_FE': 0.909, 'left_index_PIP': 0.497, 'left_thumb_MCP_FE': -0.169, 'left_thumb_IP': 0.226}
+left thumb [0.485 0.974 0.745] index [0.487 0.972 0.746]
+right thumb [-0.005  0.965  0.8  ] index [-0.03   0.961  0.713]
+bodies {'left_hand_C_MC': [0.465, 1.111, 0.791], 'left_thumb_DP': [0.488, 0.987, 0.749], 'left_index_DP': [0.495, 0.988, 0.73], 'left_middle_DP': [0.471, 1.009, 0.758], 'left_ring_DP': [0.45, 1.011, 0.759], 'left_pinky_DP': [0.434, 1.012, 0.763], 'left_elbow_link': [0.409, 1.374, 0.873], 'left_wrist_yaw_link': [0.454, 1.142, 0.839]}
+cover max [0.873, 0.949, 0.89] duvet max [0.851, 0.93, 0.876]

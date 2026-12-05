@@ -1,0 +1,6 @@
+odom start {'x': -0.0689, 'y': 0.0183, 'yaw': -0.0209}
+turn {'ok': False, 'steps': 16, 'why': 'lost balance', 'left_to_go': [0.032, -0.051, 0.379], 'status': {'com_error_mm': [1055.7, -252.5], 'left_load_share': 0.0, 'foot': {'left': {'force_N': 0.0, 'cop_xy_in_sole': None}, 'right': {'force_N': 165.9, 'cop_xy_in_sole': [0.1194, 0.0009]}}, 'tilt_deg': [-157.7, 81.3], 'pelvis': [-1.132, 0.317, -0.063], 'support': 'both', 'upright': False}}
+touch {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.53, 'pinky': 0.0}
+odom {'x': -1.1604, 'y': 0.5108, 'yaw': 1.1389}
+status {'com_error_mm': [1062.7, -320.4], 'left_load_share': 1.0, 'foot': {'left': {'force_N': 106.2, 'cop_xy_in_sole': [0.119, 0.0031]}, 'right': {'force_N': 0.0, 'cop_xy_in_sole': None}}, 'tilt_deg': [-111.7, 64.2], 'pelvis': [-1.135, 0.386, -0.017], 'support': 'both', 'upright': False}
+rhand [-1.29657008  0.73841132 -0.05213714]

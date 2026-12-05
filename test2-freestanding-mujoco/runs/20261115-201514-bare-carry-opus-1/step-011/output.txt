@@ -1,0 +1,30 @@
+lh_left_hand_C_MC parent left_wrist_yaw_link pos [ 0.0577  0.     -0.0001] quat [ 0.5 -0.5  0.5 -0.5] joint None
+lh_left_thumb_CMC_VL parent lh_left_hand_C_MC pos [ 0.01   -0.026   0.0214] quat [ 0.707  0.     0.    -0.707] joint ('lh_left_thumb_CMC_FE', [0.0, 0.0, 1.0], array([-0.17,  1.92]))
+lh_left_thumb_MC parent lh_left_thumb_CMC_VL pos [ 0.    -0.005  0.   ] quat [ 0.653  0.653 -0.271  0.271] joint ('lh_left_thumb_CMC_AA', [0.0, 0.0, 1.0], array([-0.35,  0.35]))
+lh_left_thumb_MCP_VL parent lh_left_thumb_MC pos [ 0.065  -0.006  -0.0104] quat [ 0.966 -0.259  0.     0.   ] joint ('lh_left_thumb_MCP_FE', [0.0, 0.0, 1.0], array([-0.52,  1.4 ]))
+lh_left_thumb_PP parent lh_left_thumb_MCP_VL pos [0. 0. 0.] quat [0.707 0.707 0.    0.   ] joint ('lh_left_thumb_MCP_AA', [0.0, 0.0, 1.0], array([-0.35,  0.35]))
+lh_left_thumb_DP parent lh_left_thumb_PP pos [0.039 0.    0.   ] quat [ 0.707 -0.707  0.     0.   ] joint ('lh_left_thumb_IP', [0.0, 0.0, 1.0], array([0.  , 1.75]))
+lh_left_index_MCP_VL parent lh_left_hand_C_MC pos [ 0.001  -0.0303  0.0959] quat [ 0.5 -0.5 -0.5 -0.5] joint ('lh_left_index_MCP_FE', [0.0, 0.0, 1.0], array([-0.17,  1.57]))
+lh_left_index_PP parent lh_left_index_MCP_VL pos [0. 0. 0.] quat [0.707 0.707 0.    0.   ] joint ('lh_left_index_MCP_AA', [0.0, 0.0, 1.0], array([-0.35,  0.35]))
+lh_left_index_MP parent lh_left_index_PP pos [0.047 0.    0.   ] quat [ 0.707 -0.707  0.     0.   ] joint ('lh_left_index_PIP', [0.0, 0.0, 1.0], array([0.  , 1.75]))
+lh_left_index_DP parent lh_left_index_MP pos [0.0315 0.     0.    ] quat [1. 0. 0. 0.] joint ('lh_left_index_DIP', [0.0, 0.0, 1.0], array([0. , 1.4]))
+lh_left_middle_MCP_VL parent lh_left_hand_C_MC pos [ 0.     -0.01    0.0989] quat [ 0.5 -0.5 -0.5 -0.5] joint ('lh_left_middle_MCP_FE', [0.0, 0.0, 1.0], array([-0.17,  1.57]))
+lh_left_middle_PP parent lh_left_middle_MCP_VL pos [0. 0. 0.] quat [0.707 0.707 0.    0.   ] joint ('lh_left_middle_MCP_AA', [0.0, 0.0, 1.0], array([-0.35,  0.35]))
+lh_left_middle_MP parent lh_left_middle_PP pos [0.047 0.    0.   ] quat [ 0.707 -0.707  0.     0.   ] joint ('lh_left_middle_PIP', [0.0, 0.0, 1.0], array([0.  , 1.75]))
+lh_left_middle_DP parent lh_left_middle_MP pos [0.0315 0.     0.    ] quat [1. 0. 0. 0.] joint ('lh_left_middle_DIP', [0.0, 0.0, 1.0], array([0. , 1.4]))
+lh_left_ring_MCP_VL parent lh_left_hand_C_MC pos [0.0015 0.0103 0.0929] quat [ 0.5 -0.5 -0.5 -0.5] joint ('lh_left_ring_MCP_FE', [0.0, 0.0, 1.0], array([-0.17,  1.57]))
+lh_left_ring_PP parent lh_left_ring_MCP_VL pos [0. 0. 0.] quat [0.707 0.707 0.    0.   ] joint ('lh_left_ring_MCP_AA', [0.0, 0.0, 1.0], array([-0.35,  0.35]))
+lh_left_ring_MP parent lh_left_ring_PP pos [0.047 0.    0.   ] quat [ 0.707 -0.707  0.     0.   ] joint ('lh_left_ring_PIP', [0.0, 0.0, 1.0], array([0.  , 1.75]))
+lh_left_ring_DP parent lh_left_ring_MP pos [0.0315 0.     0.    ] quat [1. 0. 0. 0.] joint ('lh_left_ring_DIP', [0.0, 0.0, 1.0], array([0. , 1.4]))
+lh_left_pinky_MC parent lh_left_hand_C_MC pos [0.0114 0.0263 0.0869] quat [ 0.  0. -1. -0.] joint ('lh_left_pinky_CMC', [0.0, 0.0, 1.0], array([0.  , 0.26]))
+lh_left_pinky_MCP_VL parent lh_left_pinky_MC pos [0.0084 0.0048 0.    ] quat [ 0.5 -0.5  0.5  0.5] joint ('lh_left_pinky_MCP_FE', [0.0, 0.0, 1.0], array([-0.17,  1.57]))
+lh_left_pinky_PP parent lh_left_pinky_MCP_VL pos [0. 0. 0.] quat [0.707 0.707 0.    0.   ] joint ('lh_left_pinky_MCP_AA', [0.0, 0.0, 1.0], array([-0.35,  0.35]))
+lh_left_pinky_MP parent lh_left_pinky_PP pos [0.047 0.    0.   ] quat [ 0.707 -0.707  0.     0.   ] joint ('lh_left_pinky_PIP', [0.0, 0.0, 1.0], array([0.  , 1.75]))
+lh_left_pinky_DP parent lh_left_pinky_MP pos [0.0315 0.     0.    ] quat [1. 0. 0. 0.] joint ('lh_left_pinky_DIP', [0.0, 0.0, 1.0], array([0. , 1.4]))
+open palm [0.08 0.   0.  ] normal [ 0. -0.  1.]
+open hand_c [ 0.128 -0.    -0.   ] normal [ 1. -0. -0.]
+open thumb_tip [ 0.164 -0.016  0.118] normal [ 0.91 -0.4  -0.06]
+open index_tip [ 0.25  -0.003  0.03 ] normal [ 0.39 -0.92 -0.  ]
+open middle_tip [ 0.253 -0.002  0.01 ] normal [ 0.39 -0.92 -0.  ]
+open ring_tip [ 0.247 -0.004 -0.011] normal [ 0.39 -0.92 -0.  ]
+open pinky_tip [ 0.241 -0.005 -0.031] normal [ 0.39 -0.92 -0.  ]

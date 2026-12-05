@@ -1,0 +1,27 @@
+left M2 err 0.0004 M3 err 0.0007
+right M2 err 0.0003 M3 err 0.0007
+N1 wd {'stopped': False, 'checks': 5} lag {'thumb': 0.0139, 'index': 0.018, 'middle': 0.0053, 'ring': 0.0053, 'pinky': 0.0216}
+N2 wd {'stopped': False, 'checks': 5} lag {'thumb': 0.1368, 'index': 0.0105, 'middle': 0.0094, 'ring': 0.0093, 'pinky': 0.02}
+left thumb [1.84, 0.13, -0.4, 0.04, 0.13] tips [ 0.012 -1.031  0.544] [ 1.000e-03 -1.059e+00  4.780e-01]
+right thumb [1.88, 0.11, -0.4, 0.04, 0.12] tips [ 0.442 -1.031  0.546] [ 0.459 -1.057  0.479]
+N3 wd {'stopped': False, 'checks': 4} lag {'thumb': 0.0588, 'index': 0.0123, 'middle': 0.0137, 'ring': 0.0136, 'pinky': 0.0283}
+N4 wd {'stopped': False, 'checks': 4} lag {'thumb': 0.0297, 'index': 0.027, 'middle': 0.0074, 'ring': 0.0074, 'pinky': 0.0199}
+left index [1.126, 0.285, 0.605, 0.169] thumb [1.738, 0.054, -0.443, 0.049, 0.125] tips [ 0.006 -1.022  0.599] [ 0.016 -1.039  0.586]
+right index [1.081, 0.265, 0.609, 0.173] thumb [1.778, 0.124, -0.412, 0.057, 0.129] tips [ 0.454 -1.029  0.59 ] [ 0.449 -1.04   0.582]
+moved cover_corner_foot_xneg [-0.293 -1.127  0.405] d [-0.069 -0.003  0.044]
+moved cover_corner_foot_xpos [ 0.713 -1.119  0.384] d [ 0.053 -0.003  0.021]
+moved cover_corner_head_xneg [-0.363  0.842  0.41 ] d [-0.038  0.004  0.004]
+moved cover_opening_top_0 [-0.237 -1.124  0.639] d [0.021 0.005 0.035]
+moved cover_opening_bottom_0 [-0.203 -1.11   0.544] d [-0.023 -0.026 -0.003]
+moved cover_opening_top_1 [-0.012 -1.109  0.752] d [0.012 0.009 0.075]
+moved cover_opening_bottom_1 [ 0.015 -1.04   0.601] d [ 0.034 -0.016  0.092]
+moved cover_opening_top_2 [ 0.239 -1.103  0.752] d [0.009 0.01  0.047]
+moved cover_opening_bottom_2 [ 0.247 -1.083  0.611] d [ 0.016 -0.064  0.101]
+moved cover_opening_top_3 [ 0.481 -1.111  0.701] d [0.    0.009 0.03 ]
+moved cover_opening_bottom_3 [ 0.466 -1.024  0.555] d [-0.014 -0.002  0.046]
+moved cover_opening_top_4 [ 0.711 -1.119  0.623] d [-0.001  0.001  0.022]
+moved cover_opening_bottom_4 [ 0.662 -1.113  0.566] d [ 0.041 -0.012  0.018]
+moved duvet_corner_foot_xneg [-0.297 -1.122  0.46 ] d [-0.057 -0.001  0.059]
+moved duvet_corner_foot_xpos [ 0.732 -1.119  0.424] d [ 0.034 -0.005  0.024]
+moved duvet_corner_head_xneg [-0.39   0.795  0.471] d [-0.008 -0.006  0.013]
+moved duvet_corner_head_xpos [0.821 0.821 0.464] d [-0.009  0.001  0.001]

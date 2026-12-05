@@ -1,0 +1,23 @@
+left target [-0.017 -1.178  0.559] err 0.001 0.1
+right target [ 0.478 -1.179  0.559] err 0.001 0.2
+watchdog {'stopped': False, 'checks': 9}
+moved cover_corner_foot_xneg [-0.224 -1.132  0.371] d [ 0.045 -0.004 -0.012]
+moved cover_corner_foot_xpos [ 0.678 -1.121  0.366] d [-0.039  0.007 -0.018]
+moved cover_corner_head_xneg [-0.342  0.816  0.437] d [ 0.018 -0.032  0.025]
+moved cover_corner_head_xpos [0.89  0.856 0.493] d [ 0.041 -0.001  0.052]
+moved cover_opening_top_0 [-0.265 -1.128  0.612] d [-0.016 -0.004 -0.019]
+moved cover_opening_bottom_0 [-0.206 -1.107  0.57 ] d [-0.01  -0.003 -0.002]
+moved cover_opening_top_1 [-0.017 -1.129  0.629] d [ 0.004 -0.02  -0.098]
+moved cover_opening_bottom_1 [-0.017 -1.049  0.507] d [-0.002 -0.004 -0.012]
+moved cover_opening_top_2 [ 0.226 -1.124  0.613] d [-0.006 -0.009 -0.105]
+moved cover_opening_bottom_2 [ 0.239 -1.034  0.506] d [-0.002  0.012 -0.013]
+moved cover_opening_top_3 [ 0.473 -1.117  0.61 ] d [-0.004 -0.008 -0.124]
+moved cover_opening_bottom_3 [ 0.485 -1.034  0.505] d [ 0.001  0.026 -0.016]
+moved cover_opening_top_4 [ 0.714 -1.124  0.602] d [ 0.016 -0.007 -0.028]
+moved cover_opening_bottom_4 [ 0.642 -1.105  0.549] d [ 0.006  0.005 -0.015]
+moved duvet_corner_foot_xneg [-0.251 -1.13   0.417] d [ 0.038  0.    -0.023]
+moved duvet_corner_foot_xpos [ 0.7   -1.114  0.4  ] d [-0.032 -0.003 -0.03 ]
+moved duvet_corner_head_xpos [0.878 0.81  0.529] d [ 0.038 -0.002  0.041]
+left palm pt [-0.018 -1.18   0.559] thumb [-0.102, -1.2213, 0.5757] index [-0.0198, -1.234, 0.4996]
+right palm pt [ 0.479 -1.181  0.558] thumb [0.5605, -1.2219, 0.5749] index [0.479, -1.2366, 0.4986]
+lag {'thumb': 0.0578, 'index': 0.009, 'middle': 0.0073, 'ring': 0.0056, 'pinky': 0.004}

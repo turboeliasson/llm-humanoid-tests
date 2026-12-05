@@ -1,0 +1,4 @@
+waist -0.3 left hand_c [0.38262512 0.02876337 1.2246473 ]
+pick L {'ok': True, 'touch_N': {'thumb': 10.99, 'index': 6.13, 'middle': 5.82, 'ring': 0.0, 'pinky': 0.0}, 'touch_at_close_N': {'thumb': 11.17, 'index': 5.96, 'middle': 5.71, 'ring': 0.0, 'pinky': 0.0}}
+touch L {'thumb': 10.98, 'index': 6.12, 'middle': 5.84, 'ring': 0.0, 'pinky': 0.0}
+status {'com_error_mm': [-0.2, -0.6], 'left_load_share': 0.5, 'foot': {'left': {'force_N': 363.3, 'cop_xy_in_sole': [0.0076, -0.0159]}, 'right': {'force_N': 369.1, 'cop_xy_in_sole': [0.0105, 0.0162]}}, 'tilt_deg': [-0.0, 0.3], 'pelvis': [-0.022, 0.013, 1.009], 'support': 'both', 'upright': True}

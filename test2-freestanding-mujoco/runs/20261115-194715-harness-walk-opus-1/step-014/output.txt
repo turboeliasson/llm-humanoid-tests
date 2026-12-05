@@ -1,0 +1,11 @@
+status: {'com_error_mm': [0.7, -0.5], 'left_load_share': 0.51, 'foot': {'left': {'force_N': 374.6, 'cop_xy_in_sole': [0.0073, -0.0163]}, 'right': {'force_N': 356.9, 'cop_xy_in_sole': [0.0066, 0.0162]}}, 'tilt_deg': [-0.0, 0.5], 'pelvis': [-0.98, -0.003, 1.009], 'support': 'both', 'upright': True} {'x': -0.9804, 'y': 0.0035, 'yaw': -0.0079}
+left {'hip_pitch': -0.237, 'hip_roll': 0.002, 'hip_yaw': 0.013, 'knee': 0.483, 'ankle_pitch': -0.287, 'ankle_roll': 0.027}
+  knee limits (np.float64(-0.08725), np.float64(2.53025)) hip_pitch limits (np.float64(-2.4526), np.float64(2.77542)) ankle_pitch limits (np.float64(-1.13446), np.float64(0.610865))
+right {'hip_pitch': -0.237, 'hip_roll': -0.001, 'hip_yaw': -0.013, 'knee': 0.483, 'ankle_pitch': -0.287, 'ankle_roll': -0.027}
+  knee limits (np.float64(-0.08725), np.float64(2.53025)) hip_pitch limits (np.float64(-2.4526), np.float64(2.77542)) ankle_pitch limits (np.float64(-1.13446), np.float64(0.610865))
+waist: {'waist_yaw_joint': -0.0, 'waist_roll_joint': -0.0, 'waist_pitch_joint': 0.0}
+arms: {'left_shoulder_pitch_joint': 0.35, 'left_shoulder_roll_joint': 0.18, 'left_shoulder_yaw_joint': 0.0, 'left_elbow_joint': 0.87, 'right_shoulder_pitch_joint': 0.35, 'right_shoulder_roll_joint': -0.18, 'right_shoulder_yaw_joint': 0.0, 'right_elbow_joint': 0.87}
+left hip z 0.965 knee z 0.53 ankle z 0.047 thigh 0.446 shank 0.499 hip-ankle 0.918
+right hip z 0.962 knee z 0.53 ankle z 0.047 thigh 0.443 shank 0.499 hip-ankle 0.915
+set_height doc: Raise or lower the pelvis (crouch) to height z above the floor.
+feet: {'left': (array([-0.97547047,  0.10255975,  0.        ]), 0.12357282175231536), 'right': (array([-0.97618954, -0.10561329,  0.        ]), -0.12357282175231536)}

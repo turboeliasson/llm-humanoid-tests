@@ -1,0 +1,12 @@
+fist depth along palm normal 0.058
+closed [np.float64(0.0), np.float64(0.07), 1.5, 0.0, 0.1, 1.0, 0.8, 1.0, array([0.073, 0.015, 0.109]), array([0.077, 0.016, 0.107])]
+open [np.float64(0.04), np.float64(0.07), 1.5, 0.0, 0.1, 1.0, 0.8, 0.2, array([0.073, 0.015, 0.109]), array([0.078, 0.01 , 0.144])]
+pinch depth 0.073
+[watchdog] Jev stopped the move at 20% (p_stop=0.88): {"intent": "curl middle/ring/pinky into a fist to slip them out from under the cover's top layer", "expected": "fingers curl; the cover's top layer may drop slightly; nothing is dragged", "move_progress_percent": 20, "hand_moved_mm": 13, "largest_cover_point_move_mm": 34, "largest_duvet_point_move_mm": 20, "lowest_fingertip_height_m": 0.665, "arm_tracking_error_deg": 13.4, "vision_noise_note": "cloth points are noisy by about 3 mm; moves under about 10 mm are noise"}
+M0 stopped True {'cover_opening_top_1': array([ 0.004,  0.01 , -0.008]), 'cover_opening_top_3': array([-0.02 ,  0.015, -0.003]), 'duvet_corner_foot_xneg': array([ 0.   ,  0.009, -0.003]), 'duvet_corner_foot_xpos': array([-0.019,  0.004,  0.007]), 'cover_opening_bottom_1': array([ 0.008, -0.001, -0.002]), 'cover_corner_head_xneg': array([0.004, 0.   , 0.001])}
+left lift err 0.0
+right lift err 0.0
+lag {'thumb': 0.0347, 'index': 0.0713, 'middle': 0.3149, 'ring': 0.5552, 'pinky': 0.1011}
+left thumb pad [-0.018 -0.965  0.77 ] index pad [-0.03  -0.984  0.719]
+right thumb pad [ 0.449 -0.978  0.769] index pad [ 0.469 -0.998  0.711]
+F_closed {'right_thumb_CMC_FE': 1.5, 'right_thumb_CMC_AA': 0.0, 'right_thumb_MCP_FE': 0.1, 'right_thumb_IP': 1.0, 'right_index_MCP_FE': 0.8, 'right_index_PIP': 1.0, 'right_index_DIP': 0.2}

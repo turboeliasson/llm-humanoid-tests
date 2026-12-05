@@ -1,0 +1,87 @@
+before: {'x': -0.0462, 'y': 0.1516, 'yaw': 0.0985} {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 11.57}
+after pull-back: {'x': -0.0305, 'y': 0.1564, 'yaw': 0.2167} {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0} tilt [0.9, 0.1]
+pinky tip [0.44824893 0.07994286 1.01670137] middle tip [0.48535868 0.08018825 1.0489981 ]
+cube: {'center': array([ 0.40816208, -0.040322  ,  1.02524421]), 'top_z': 1.0502442143622552, 'pixels': 699, 'extent_min': array([ 0.38028023, -0.0695395 ,  1.04517793]), 'extent_max': array([ 0.43604393, -0.01110449,  1.05025339])}
+def _go(self, goal, final_yaw, tol, timeout):
+        # Measured on this walker: it follows "forward" and "turn left" well, "turn right" weakly, and it drifts
+        # sideways while walking (more with an arm held out). So the walk is steered on the course actually travelled
+        # over the last second, not on the heading, the way a boat is steered with leeway.
+        t_end = self.obs["time"] + timeout
+        v = 0.30
+        hist, best, worse = [], 1e9, 0
+        while self.obs["time"] < t_end:
+            e, eb, yaw = self._err(goal)
+            dist = float(np.linalg.norm(e))
+            if dist < tol:
+                break
+            hist.append(kin.xy.copy())
+            if len(hist) > 50:
+                hist.pop(0)
+            d = hist[-1] - hist[0]
+            course = math.atan2(d[1], d[0]) if (len(hist) >= 25 and np.linalg.norm(d) > 0.06) else yaw
+            bearing = math.atan2(e[1], e[0])
+            ce = (bearing - course + math.pi) % (2 * math.pi) - math.pi
+            he = (bearing - yaw + math.pi) % (2 * math.pi) - math.pi
+            if abs(he) > 1.3:                     # facing away: turn on the spot first
+                cmd = np.array([0.0, 0.0, 0.6 if he > 0 else -0.6])
+                hist = []
+            else:
+                cmd = np.array([v, 0.0, float(np.clip(1.6 * ce, -0.8, 0.6))])
+            cur = np.asarray(self.vel, float)
+            self.vel = tuple(float(x) for x in cur + np.clip(cmd - cur, -0.03, 0.03))
+            self.tick()
+            if dist < best - 0.004:
+                best, worse = dist, 0
+            else:
+                worse += 1
+            if best < 0.40 and worse > 40:        # passed the closest point
+                break
+        self.vel = (0.0, 0.0, 0.0)
+        self.wait(0.8)
+        if final_yaw is not None:
+            self.turn_to(final_yaw, tol=0.2, timeout=18.0)
+            e, eb, yaw = self._err(goal)          # a turn drifts the body back: step forward or back to trim
+            if abs(eb[0]) > 0.12:
+                sx = 1.0 if eb[0] > 0 else -1.0
+                self._run([sx * 0.25, 0.0, 0.0], lambda: sx * self._err(goal)[1][0] < 0.05, 8.0)
+
+    def walk_to(self, x, y, yaw=None, tol=0.15, yaw_tol=0.3, timeout=90.0):
+        """Walk to a place on the floor (world x, y of the pelvis) and, if given, end facing `yaw` (rad, 0 = +x,
+        positive to the left): turn toward the goal, walk at it, turn to the final heading. The built-in walker is
+        robust but imprecise: expect to arrive within about 0.2 m and 0.3 rad, and check the returned odometry.
+        Jev watches the walk and stops it if the grip or the balance is lost.
+        Returns {"ok", "odometry", "error_m", "yaw_error_rad"}."""
+        carrying = [s for s in SIDES if s in self.holding]
+        expect = "walking across the floor; the robot stays upright" + (
+            f"; the {' and '.join(carrying)} hand keeps holding its object (thumb and at least one finger keep feeling it)" if carrying else "")
+        goal = np.array([x, y], float)
+        self.watch("walk", expect)
+        try:
+            self._go(goal, yaw, tol, timeout)
+            self.unwatch()
+            self.settle()
+        except Stopp
+def arm_pose(side, pose):
+    s = 1.0 if side == "left" else -1.0
+    return {f"{side}_{k}_joint": (s * v if k in MIRROR else v) for k, v in pose.items()}
+
+
+def is_leg(n):
+    return "hip_" in n or "knee" in n or "ankle_" in n
+
+
+class Stopped(Exception):
+    """Jev judged that the running skill should stop."""
+
+    def __init__(self, p, facts):
+        super().__init__(f"Jev stopped the skill (p={p})")
+        self.p, self.facts = p, facts
+
+
+class Fell(Exception):
+    """The robot is no longer upright."""
+
+
+class Body:
+    """The whole body. Legs and balance belong to the robot's built-in trained locomotion (velocity commands, like the
+    remote). This class steers it, moves the upper body

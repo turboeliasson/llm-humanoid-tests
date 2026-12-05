@@ -1,0 +1,11 @@
+odo before {'x': -0.101, 'y': 0.0866, 'yaw': -0.0375}
+walk: {'ok': True, 'odometry': {'x': -0.082, 'y': 0.0792, 'yaw': -0.0273}, 'error_m': 0.074, 'yaw_error_rad': -0.01}
+odo after {'x': -0.0809, 'y': 0.0862, 'yaw': -0.0371}
+measure: None
+
+[error]
+Traceback (most recent call last):
+  File "/srv/ai/20261115-211818-h2-carry-fable-1/programs/step_008.py", line 34, in <module>
+    yaw = mres["yaw"]
+          ~~~~^^^^^^^
+TypeError: 'NoneType' object is not subscriptable

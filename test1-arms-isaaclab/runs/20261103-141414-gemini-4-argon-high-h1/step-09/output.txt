@@ -1,0 +1,12 @@
+Joint right_shoulder_pitch_joint  : parent=torso_link             -> child=right_shoulder_pitch_link | X_p=[ 0.0031 -0.11    0.3601 -0.1342  0.      0.      0.991 ] | axis=[0.0, 1.0, 0.0]
+Joint right_shoulder_roll_joint   : parent=right_shoulder_pitch_link -> child=right_shoulder_roll_link | X_p=[-0.0032 -0.0599 -0.0399  0.1342  0.      0.      0.991 ] | axis=[1.0, 0.0, 0.0]
+Joint right_shoulder_yaw_joint    : parent=right_shoulder_roll_link -> child=right_shoulder_yaw_link | X_p=[-0.0026 -0.0037 -0.1042  0.      0.      0.      1.    ] | axis=[0.0, 0.0, 1.0]
+Joint right_elbow_joint           : parent=right_shoulder_yaw_link -> child=right_elbow_link       | X_p=[ 0.0167 -0.0221 -0.1279  0.      0.      0.      1.    ] | axis=[0.0, 1.0, 0.0]
+Joint right_wrist_roll_joint      : parent=right_elbow_link       -> child=right_wrist_roll_link  | X_p=[ 0.1312  0.0215 -0.0138  0.      0.      0.      1.    ] | axis=[1.0, 0.0, 0.0]
+Joint right_wrist_pitch_joint     : parent=right_wrist_roll_link  -> child=right_wrist_pitch_link | X_p=[ 3.80e-02 -3.11e-02  5.00e-04  0.00e+00  0.00e+00  0.00e+00  1.00e+00] | axis=[0.0, 1.0, 0.0]
+Joint right_wrist_yaw_joint       : parent=right_wrist_pitch_link -> child=right_wrist_yaw_link   | X_p=[ 6.93e-02  3.10e-02 -6.00e-04  0.00e+00  0.00e+00  0.00e+00  1.00e+00] | axis=[0.0, 0.0, 1.0]
+Link right_wrist_roll_link   : joint=right_wrist_roll_joint   parent=right_elbow_link       X_p=[ 0.1312  0.0215 -0.0138  0.      0.      0.      1.    ]
+Link right_wrist_pitch_link  : joint=right_wrist_pitch_joint  parent=right_wrist_roll_link  X_p=[ 3.80e-02 -3.11e-02  5.00e-04  0.00e+00  0.00e+00  0.00e+00  1.00e+00]
+Link right_wrist_yaw_link    : joint=right_wrist_yaw_joint    parent=right_wrist_pitch_link X_p=[ 6.93e-02  3.10e-02 -6.00e-04  0.00e+00  0.00e+00  0.00e+00  1.00e+00]
+Link right_hand_C_MC         : joint=right_hand_joint         parent=right_wrist_yaw_link   X_p=[ 5.820e-02  0.000e+00 -2.000e-04  5.000e-01  4.996e-01  5.000e-01
+  5.004e-01]

@@ -1,0 +1,1851 @@
+{
+ "id": "20261115-201514-bare-carry-opus-1",
+ "name": "bare-carry-opus-1",
+ "pod": "zt2akbs468px7w",
+ "cond": "bare",
+ "scenario": "carry",
+ "task": "Pick up the orange cube from the table, carry it to the blue bin that stands 1.3 m to the robot's left, and drop the cube into the bin. The robot must still be standing at the end.",
+ "model": "opus:xhigh",
+ "status": "complete",
+ "steps": [
+  {
+   "n": 1,
+   "status": "done",
+   "note": "Read initial sensors, joint list, limits, gains and model summary.",
+   "llm_wall_s": 8.0,
+   "t_start": 1794770123.426229,
+   "exec_wall_s": 0.2,
+   "robot_time_before": 0.0,
+   "robot_time_after": 0.0,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.0,
+     0.0,
+     1.009
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.026
+    ],
+    "cube_bottom_above_table_m": 0.001,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 0,
+     "camera": 0,
+     "first_fall_t": null,
+     "max_cube_lift": -1.0
+    }
+   },
+   "output_chars": 6711
+  },
+  {
+   "n": 2,
+   "status": "done",
+   "note": "Dump the kinematic model to a file and print non-finger links and named points.",
+   "llm_wall_s": 6.2,
+   "t_start": 1794770130.124747,
+   "exec_wall_s": 0.3,
+   "robot_time_before": 0.0,
+   "robot_time_after": 0.0,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.0,
+     0.0,
+     1.009
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.026
+    ],
+    "cube_bottom_above_table_m": 0.001,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 0,
+     "camera": 0,
+     "first_fall_t": null,
+     "max_cube_lift": -1.0
+    }
+   },
+   "output_chars": 15509
+  },
+  {
+   "n": 3,
+   "status": "done",
+   "note": "Write a forward-kinematics/COM/IK module to disk, check foot and hand positions, then step 0.5 s to see the robot settle.",
+   "llm_wall_s": 52.0,
+   "t_start": 1794770182.5932748,
+   "exec_wall_s": 0.0,
+   "robot_time_before": 0.0,
+   "robot_time_after": 0.0,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.0,
+     0.0,
+     1.009
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.026
+    ],
+    "cube_bottom_above_table_m": 0.001,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 0,
+     "camera": 0,
+     "first_fall_t": null,
+     "max_cube_lift": -1.0
+    }
+   },
+   "output_chars": 208
+  },
+  {
+   "n": 4,
+   "status": "done",
+   "note": "Import the kinematics module (fixing sys.path), check FK positions, then step 0.5 s to observe settling.",
+   "llm_wall_s": 4.6,
+   "t_start": 1794770187.617284,
+   "exec_wall_s": 0.4,
+   "robot_time_before": 0.0,
+   "robot_time_after": 0.0,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.0,
+     0.0,
+     1.009
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.026
+    ],
+    "cube_bottom_above_table_m": 0.001,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 0,
+     "camera": 0,
+     "first_fall_t": null,
+     "max_cube_lift": -1.0
+    }
+   },
+   "output_chars": 544
+  },
+  {
+   "n": 5,
+   "status": "done",
+   "note": "Fix link-list handling in kin.py, check FK positions, then step 0.5 s to observe settling.",
+   "llm_wall_s": 5.2,
+   "t_start": 1794770193.3985019,
+   "exec_wall_s": 0.4,
+   "robot_time_before": 0.0,
+   "robot_time_after": 0.5,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.0874,
+     0.0006,
+     0.9385
+    ],
+    "pelvis_up": 0.983,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 25,
+     "camera": 0,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1923
+  },
+  {
+   "n": 6,
+   "status": "done",
+   "note": "Stiffen leg and waist gains, hold the nominal standing pose, and monitor IMU/foot forces for 2 s.",
+   "llm_wall_s": 25.7,
+   "t_start": 1794770219.7008052,
+   "exec_wall_s": 0.5,
+   "robot_time_before": 0.5,
+   "robot_time_after": 2.5,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.2202,
+     0.0058,
+     0.9847
+    ],
+    "pelvis_up": 0.9493,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [
+     "pelvis on table_top"
+    ],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 125,
+     "camera": 0,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 4258
+  },
+  {
+   "n": 7,
+   "status": "done",
+   "note": "Compute the current body geometry (feet, hands, COM) from joint angles and IMU, and take a camera image, without advancing time.",
+   "llm_wall_s": 23.7,
+   "t_start": 1794770244.2150478,
+   "exec_wall_s": 1.2,
+   "robot_time_before": 2.5,
+   "robot_time_after": 2.5,
+   "images": [
+    "1_cam.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     0.2202,
+     0.0058,
+     0.9847
+    ],
+    "pelvis_up": 0.9493,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [
+     "pelvis on table_top"
+    ],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 125,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1035
+  },
+  {
+   "n": 8,
+   "status": "done",
+   "note": "Reset the robot, immediately stiffen leg/waist gains before time advances, hold the start pose for 3 s while logging balance.",
+   "llm_wall_s": 85.3,
+   "t_start": 1794770331.597225,
+   "exec_wall_s": 0.2,
+   "robot_time_before": 2.5,
+   "robot_time_after": 5.5,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.224,
+     0.0311,
+     0.0824
+    ],
+    "pelvis_up": 0.0229,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": true,
+    "leaning": [
+     "left_elbow_link on floor",
+     "right_elbow_link on floor",
+     "torso_link on floor"
+    ],
+    "stats": {
+     "resets": 1,
+     "falls": 1,
+     "ticks": 275,
+     "camera": 1,
+     "first_fall_t": 4.98,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3979
+  },
+  {
+   "n": 9,
+   "status": "done",
+   "note": "Write a balance-control module (leg IK, COM estimate, ankle feedback), reset the robot, and test standing in place for 4 s with feedback.",
+   "llm_wall_s": 160.2,
+   "t_start": 1794770492.395357,
+   "exec_wall_s": 0.7,
+   "robot_time_before": 5.5,
+   "robot_time_after": 9.5,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0085,
+     0.0015,
+     1.0035
+    ],
+    "pelvis_up": 0.9997,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 2,
+     "falls": 1,
+     "ticks": 475,
+     "camera": 1,
+     "first_fall_t": 4.98,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3025
+  },
+  {
+   "n": 10,
+   "status": "done",
+   "note": "Add camera geometry helpers, tilt the head down toward the table while balancing, take a picture, and locate orange pixels in 3D.",
+   "llm_wall_s": 39.7,
+   "t_start": 1794770533.072384,
+   "exec_wall_s": 0.5,
+   "robot_time_before": 9.5,
+   "robot_time_after": 10.7,
+   "images": [
+    "1_table.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0075,
+     0.0026,
+     1.0036
+    ],
+    "pelvis_up": 0.9998,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 2,
+     "falls": 1,
+     "ticks": 535,
+     "camera": 2,
+     "first_fall_t": 4.98,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 660
+  },
+  {
+   "n": 11,
+   "status": "done",
+   "note": "Offline analysis: print the left hand link tree and fingertip positions/pad normals in the wrist frame with fingers open.",
+   "llm_wall_s": 48.1,
+   "t_start": 1794770581.9734452,
+   "exec_wall_s": 0.1,
+   "robot_time_before": 10.7,
+   "robot_time_after": 10.7,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0075,
+     0.0026,
+     1.0036
+    ],
+    "pelvis_up": 0.9998,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 2,
+     "falls": 1,
+     "ticks": 535,
+     "camera": 2,
+     "first_fall_t": 4.98,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 4172
+  },
+  {
+   "n": 12,
+   "status": "done",
+   "note": "Offline optimization of thumb/index/middle joint angles for a pinch around a 5 cm cube (open and closed variants), saved to disk.",
+   "llm_wall_s": 40.0,
+   "t_start": 1794770622.3610728,
+   "exec_wall_s": 0.7,
+   "robot_time_before": 10.7,
+   "robot_time_after": 10.7,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0075,
+     0.0026,
+     1.0036
+    ],
+    "pelvis_up": 0.9998,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 2,
+     "falls": 1,
+     "ticks": 535,
+     "camera": 2,
+     "first_fall_t": 4.98,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1184
+  },
+  {
+   "n": 13,
+   "status": "done",
+   "note": "Offline whole-body IK: check whether left or right hand can reach a palm-down pinch pose on the cube at a few pelvis heights while keeping COM centered.",
+   "llm_wall_s": 60.2,
+   "t_start": 1794770683.516997,
+   "exec_wall_s": 20.7,
+   "robot_time_before": 10.7,
+   "robot_time_after": 10.7,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0075,
+     0.0026,
+     1.0036
+    ],
+    "pelvis_up": 0.9998,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 2,
+     "falls": 1,
+     "ticks": 535,
+     "camera": 2,
+     "first_fall_t": 4.98,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 7029
+  },
+  {
+   "n": 14,
+   "status": "done",
+   "note": "Offline: add joint regularization to IK and pinch-frame orientation helper, then re-check grasp reachability for both hands with several approach directions.",
+   "llm_wall_s": 58.0,
+   "t_start": 1794770762.526289,
+   "exec_wall_s": 42.9,
+   "robot_time_before": 10.7,
+   "robot_time_after": 10.7,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0075,
+     0.0026,
+     1.0036
+    ],
+    "pelvis_up": 0.9998,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 2,
+     "falls": 1,
+     "ticks": 535,
+     "camera": 2,
+     "first_fall_t": 4.98,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 4987
+  },
+  {
+   "n": 15,
+   "status": "done",
+   "note": "While balancing, turn the head left to photograph the blue bin, measure its 3D extent and wall height, then turn the head back.",
+   "llm_wall_s": 29.0,
+   "t_start": 1794770834.721353,
+   "exec_wall_s": 1.1,
+   "robot_time_before": 10.7,
+   "robot_time_after": 13.3,
+   "images": [
+    "1_bin.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0079,
+     0.0019,
+     1.0036
+    ],
+    "pelvis_up": 0.9997,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 2,
+     "falls": 1,
+     "ticks": 665,
+     "camera": 3,
+     "first_fall_t": 4.98,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 528
+  },
+  {
+   "n": 16,
+   "status": "done",
+   "note": "Offline whole-body IK: for several left-foot lunge widths and pelvis heights, find how far toward the bin (y) the right hand holding the cube can reach while keeping COM between the feet.",
+   "llm_wall_s": 46.7,
+   "t_start": 1794770882.7715042,
+   "exec_wall_s": 51.9,
+   "robot_time_before": 13.3,
+   "robot_time_after": 13.3,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0079,
+     0.0019,
+     1.0036
+    ],
+    "pelvis_up": 0.9997,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 2,
+     "falls": 1,
+     "ticks": 665,
+     "camera": 3,
+     "first_fall_t": 4.98,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 6069
+  },
+  {
+   "n": 17,
+   "status": "done",
+   "note": "Offline reach map: for each hand, find whether a forward-pointing pinch at the cube height is reachable across y positions on the table.",
+   "llm_wall_s": 50.0,
+   "t_start": 1794770984.9802082,
+   "exec_wall_s": 83.4,
+   "robot_time_before": 13.3,
+   "robot_time_after": 13.3,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0079,
+     0.0019,
+     1.0036
+    ],
+    "pelvis_up": 0.9997,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 2,
+     "falls": 1,
+     "ticks": 665,
+     "camera": 3,
+     "first_fall_t": 4.98,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3998
+  },
+  {
+   "n": 18,
+   "status": "done",
+   "note": "Write the manipulation helper module, compute open/closed/squeeze hand configurations for both hands, and re-detect the cube precisely (no robot motion).",
+   "llm_wall_s": 84.2,
+   "t_start": 1794771152.817615,
+   "exec_wall_s": 1.3,
+   "robot_time_before": 13.3,
+   "robot_time_after": 13.3,
+   "images": [
+    "1_cube.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0079,
+     0.0019,
+     1.0036
+    ],
+    "pelvis_up": 0.9997,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 2,
+     "falls": 1,
+     "ticks": 665,
+     "camera": 4,
+     "first_fall_t": 4.98,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 639
+  },
+  {
+   "n": 19,
+   "status": "done",
+   "note": "Execute the right-hand pick: move to pre-grasp, correct hand position error, descend, close the pinch, lift 10 cm, and check touch sensors and camera.",
+   "llm_wall_s": 39.3,
+   "t_start": 1794771193.7040799,
+   "exec_wall_s": 3.9,
+   "robot_time_before": 13.3,
+   "robot_time_after": 25.2,
+   "images": [
+    "1_cube.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0385,
+     0.0019,
+     0.9758
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.375,
+     -0.1607,
+     1.1132
+    ],
+    "cube_bottom_above_table_m": 0.0882,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 2,
+     "falls": 1,
+     "ticks": 1260,
+     "camera": 5,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.0883,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 2863
+  },
+  {
+   "n": 20,
+   "status": "done",
+   "note": "Carry the cube with the right hand to (0.40, 0.03), set it on the table, release, retract the arm, and measure the cube's new position and yaw with the camera.",
+   "llm_wall_s": 40.7,
+   "t_start": 1794771238.520015,
+   "exec_wall_s": 4.6,
+   "robot_time_before": 25.2,
+   "robot_time_after": 34.5,
+   "images": [
+    "1_cube.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     0.1183,
+     0.5118,
+     0.9093
+    ],
+    "pelvis_up": 0.8683,
+    "cube": [
+     0.3837,
+     0.0637,
+     1.028
+    ],
+    "cube_bottom_above_table_m": 0.003,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 2,
+     "falls": 1,
+     "ticks": 1725,
+     "camera": 7,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.0883,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1766
+  },
+  {
+   "n": 21,
+   "status": "done",
+   "note": "Reset, then test single-support balance: shift weight onto the right foot, lift the left foot 4 cm, hold, set it down, shift back; then the mirror for the other foot.",
+   "llm_wall_s": 71.7,
+   "t_start": 1794771315.0889988,
+   "exec_wall_s": 2.9,
+   "robot_time_before": 34.5,
+   "robot_time_after": 43.9,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.3761,
+     -1.254,
+     0.0876
+    ],
+    "pelvis_up": 0.0077,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": true,
+    "leaning": [
+     "left_elbow_link on floor",
+     "right_elbow_link on floor",
+     "torso_link on floor"
+    ],
+    "stats": {
+     "resets": 3,
+     "falls": 2,
+     "ticks": 2195,
+     "camera": 7,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.0883,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 4092
+  },
+  {
+   "n": 22,
+   "status": "done",
+   "note": "Reset, then test one shuffle-walk cycle: shift weight 85% to the right, slide the left foot 12 cm left while it stays in contact, shift weight to the left, slide the right foot 12 cm left, recentre.",
+   "llm_wall_s": 116.3,
+   "t_start": 1794771434.461097,
+   "exec_wall_s": 1.2,
+   "robot_time_before": 43.9,
+   "robot_time_after": 47.48,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.01,
+     -0.281,
+     0.9685
+    ],
+    "pelvis_up": 0.9923,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 4,
+     "falls": 2,
+     "ticks": 2374,
+     "camera": 7,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.0883,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1143
+  },
+  {
+   "n": 23,
+   "status": "done",
+   "note": "Add lateral damping (hip-roll kd and COM lateral feedback in double support), reset, settle 3 s, then slowly shift weight to 80% on the right foot and hold, to verify lateral stability.",
+   "llm_wall_s": 72.1,
+   "t_start": 1794771507.970691,
+   "exec_wall_s": 2.0,
+   "robot_time_before": 47.48,
+   "robot_time_after": 54.26,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.0124,
+     -0.1306,
+     1.0031
+    ],
+    "pelvis_up": 0.9982,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 5,
+     "falls": 2,
+     "ticks": 2713,
+     "camera": 7,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.0883,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 2287
+  },
+  {
+   "n": 24,
+   "status": "done",
+   "note": "Add leg gravity-support torque feedforward (-J^T F from measured foot forces), reset, and retry the 80% weight shift plus one shuffle cycle (slide left foot out, shift, slide right foot in).",
+   "llm_wall_s": 69.5,
+   "t_start": 1794771579.761877,
+   "exec_wall_s": 2.5,
+   "robot_time_before": 54.26,
+   "robot_time_after": 62.18,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.017,
+     -0.1322,
+     1.0084
+    ],
+    "pelvis_up": 0.9976,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 6,
+     "falls": 2,
+     "ticks": 3109,
+     "camera": 7,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.0883,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3706
+  },
+  {
+   "n": 25,
+   "status": "done",
+   "note": "Reset, then attempt one real sidestep cycle: full weight shift to the right foot, lift left foot 4 cm, move it 12 cm left, touch down, recenter; then mirror with the right foot.",
+   "llm_wall_s": 63.2,
+   "t_start": 1794771645.6564832,
+   "exec_wall_s": 1.7,
+   "robot_time_before": 62.18,
+   "robot_time_after": 67.44,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.0257,
+     -0.1343,
+     1.0106
+    ],
+    "pelvis_up": 0.9983,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 7,
+     "falls": 2,
+     "ticks": 3372,
+     "camera": 7,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.0883,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1623
+  },
+  {
+   "n": 26,
+   "status": "done",
+   "note": "Switch the balance controller to load-weighted ankle pitch/roll feedback with strong roll gains, then try to rescue the tilted robot by shifting the COM back to the middle.",
+   "llm_wall_s": 55.0,
+   "t_start": 1794771702.579243,
+   "exec_wall_s": 0.3,
+   "robot_time_before": 67.44,
+   "robot_time_after": 67.48,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.025,
+     -0.1363,
+     1.011
+    ],
+    "pelvis_up": 0.9973,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 7,
+     "falls": 2,
+     "ticks": 3374,
+     "camera": 7,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.0883,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 401
+  },
+  {
+   "n": 27,
+   "status": "done",
+   "note": "Rewrite the step routine (slower final weight shift, emergency foot-down, recovery thresholds), reset, and attempt a sidestep cycle with the load-weighted ankle controller.",
+   "llm_wall_s": 33.0,
+   "t_start": 1794771736.154089,
+   "exec_wall_s": 3.8,
+   "robot_time_before": 67.48,
+   "robot_time_after": 77.64,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0098,
+     -0.1374,
+     1.0211
+    ],
+    "pelvis_up": 0.9892,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 8,
+     "falls": 2,
+     "ticks": 3882,
+     "camera": 7,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.0883,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 4701
+  },
+  {
+   "n": 28,
+   "status": "done",
+   "note": "Make leg IK damped/step-limited and reject bad solutions, check leg reach offline, reset, lower the pelvis to 0.96 m, then test four sidesteps (left out, right in, then back) returning to the start.",
+   "llm_wall_s": 66.2,
+   "t_start": 1794771806.445628,
+   "exec_wall_s": 16.2,
+   "robot_time_before": 77.64,
+   "robot_time_after": 126.62,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0655,
+     -0.0206,
+     0.9611
+    ],
+    "pelvis_up": 0.9999,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 9,
+     "falls": 2,
+     "ticks": 6331,
+     "camera": 7,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.0883,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 39228
+  },
+  {
+   "n": 29,
+   "status": "done",
+   "note": "Add swing-leg gravity compensation and make the planner include arm configuration; build a task module for balanced upper-body keyframe motion; resume balance from the current pose, look at the table and re-detect the cube.",
+   "llm_wall_s": 82.4,
+   "t_start": 1794771905.356313,
+   "exec_wall_s": 1.4,
+   "robot_time_before": 126.62,
+   "robot_time_after": 128.12,
+   "images": [
+    "1_view.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0682,
+     -0.0217,
+     0.9605
+    ],
+    "pelvis_up": 0.9998,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 9,
+     "falls": 2,
+     "ticks": 6406,
+     "camera": 8,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.0883,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1254
+  },
+  {
+   "n": 30,
+   "status": "done",
+   "note": "Balanced right-hand pick of the cube, carry it to y\u22480.09 on the table, set it down, release, raise, retract through a safe waypoint to rest, and re-detect the cube.",
+   "llm_wall_s": 29.7,
+   "t_start": 1794771936.659586,
+   "exec_wall_s": 8.0,
+   "robot_time_before": 128.12,
+   "robot_time_after": 133.9,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.2962,
+     0.0198,
+     0.9682
+    ],
+    "pelvis_up": 0.9832,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 9,
+     "falls": 2,
+     "ticks": 6695,
+     "camera": 8,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.0883,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 815
+  },
+  {
+   "n": 31,
+   "status": "done",
+   "note": "Add arm/waist gravity feedforward and a table-collision check, reset, settle at pelvis 1.0 m, detect the cube, then do the right-hand pick, place at y\u22480.08, release and safe retract with abort-on-anomaly checks.",
+   "llm_wall_s": 72.1,
+   "t_start": 1794772016.9668648,
+   "exec_wall_s": 18.3,
+   "robot_time_before": 133.9,
+   "robot_time_after": 160.1,
+   "images": [
+    "1_start.png",
+    "2_after place.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     0.0086,
+     -0.0017,
+     0.9998
+    ],
+    "pelvis_up": 0.9998,
+    "cube": [
+     0.3813,
+     0.0805,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 10,
+     "falls": 2,
+     "ticks": 8005,
+     "camera": 10,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.0883,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 9292
+  },
+  {
+   "n": 32,
+   "status": "done",
+   "note": "Left-hand pick of the relocated cube with pre-grasp correction, lift, move to a carry pose clear of the table, then offline IK to find the pelvis position needed for the left hand to reach over the bin.",
+   "llm_wall_s": 28.9,
+   "t_start": 1794772064.501034,
+   "exec_wall_s": 13.2,
+   "robot_time_before": 160.1,
+   "robot_time_after": 174.4,
+   "images": [
+    "1_carry.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0001,
+     -0.0044,
+     0.9999
+    ],
+    "pelvis_up": 0.9998,
+    "cube": [
+     0.2327,
+     0.242,
+     1.1553
+    ],
+    "cube_bottom_above_table_m": 0.1303,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 10,
+     "falls": 2,
+     "ticks": 8720,
+     "camera": 11,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.1303,
+     "max_lift_hold_s": 1.32
+    }
+   },
+   "output_chars": 2217
+  },
+  {
+   "n": 33,
+   "status": "done",
+   "note": "Lower the pelvis to 0.96 m and take four balanced sidesteps of 0.15 m to the left while holding the cube in the left hand, saving foot positions after each step.",
+   "llm_wall_s": 23.0,
+   "t_start": 1794772100.924363,
+   "exec_wall_s": 6.7,
+   "robot_time_before": 174.4,
+   "robot_time_after": 184.12,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.038,
+     -0.1599,
+     0.9678
+    ],
+    "pelvis_up": 0.9987,
+    "cube": [
+     0.1553,
+     0.1077,
+     1.138
+    ],
+    "cube_bottom_above_table_m": 0.113,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 10,
+     "falls": 2,
+     "ticks": 9206,
+     "camera": 11,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.1303,
+     "max_lift_hold_s": 2.08
+    }
+   },
+   "output_chars": 513
+  },
+  {
+   "n": 34,
+   "status": "done",
+   "note": "Make the controller use a heading-corrected frame aligned with the feet, restore the left-hand squeeze command, re-estimate foot positions, and recentre the COM between the feet to stabilise the robot.",
+   "llm_wall_s": 40.2,
+   "t_start": 1794772148.0010781,
+   "exec_wall_s": 1.2,
+   "robot_time_before": 184.12,
+   "robot_time_after": 184.92,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0759,
+     -0.2766,
+     0.9449
+    ],
+    "pelvis_up": 0.9535,
+    "cube": [
+     0.0668,
+     -0.0375,
+     1.1797
+    ],
+    "cube_bottom_above_table_m": 0.1547,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 10,
+     "falls": 2,
+     "ticks": 9246,
+     "camera": 11,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.1547,
+     "max_lift_hold_s": 2.08
+    }
+   },
+   "output_chars": 1160
+  },
+  {
+   "n": 35,
+   "status": "done",
+   "note": "Rewrite stepping with a pre-lift unloading trim and foot-yaw handling, check 0.2 m step feasibility offline, reset, and test walking 5 steps left with the arm in carry pose (no cube), then 5 steps back.",
+   "llm_wall_s": 109.2,
+   "t_start": 1794772258.591371,
+   "exec_wall_s": 8.8,
+   "robot_time_before": 184.92,
+   "robot_time_after": 198.78,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0641,
+     -0.226,
+     0.9274
+    ],
+    "pelvis_up": 0.992,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 11,
+     "falls": 2,
+     "ticks": 9939,
+     "camera": 11,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.1547,
+     "max_lift_hold_s": 2.08
+    }
+   },
+   "output_chars": 633
+  },
+  {
+   "n": 36,
+   "status": "done",
+   "note": "Clamp commands to joint limits, ramp the landed foot gently to the floor, slow the recentre; check ankle-roll needs offline for 0.12-0.13 m steps; reset and take one logged 0.12 m left step (then a right step if OK).",
+   "llm_wall_s": 74.7,
+   "t_start": 1794772342.391142,
+   "exec_wall_s": 8.6,
+   "robot_time_before": 198.78,
+   "robot_time_after": 213.34,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0431,
+     -0.2119,
+     0.9548
+    ],
+    "pelvis_up": 0.9951,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 12,
+     "falls": 2,
+     "ticks": 10667,
+     "camera": 11,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.1547,
+     "max_lift_hold_s": 2.08
+    }
+   },
+   "output_chars": 9833
+  },
+  {
+   "n": 37,
+   "status": "done",
+   "note": "Add a forward-bias integrator, heading-consistent pelvis planning, and smooth post-touchdown foot blending; reset and test 4 sidesteps (2 out, 2 back) with the arm in carry pose.",
+   "llm_wall_s": 87.5,
+   "t_start": 1794772438.690153,
+   "exec_wall_s": 9.5,
+   "robot_time_before": 213.34,
+   "robot_time_after": 227.06,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0595,
+     -0.8259,
+     0.6679
+    ],
+    "pelvis_up": 0.6583,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 13,
+     "falls": 2,
+     "ticks": 11353,
+     "camera": 11,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.1547,
+     "max_lift_hold_s": 2.08
+    }
+   },
+   "output_chars": 1378
+  },
+  {
+   "n": 38,
+   "status": "done",
+   "note": "Add ankle gravity feedforward, replace the x-integrator and open-loop trim with a measured-CoP servo (double and single support), reset, and test four sidesteps out and back with the arm in carry pose.",
+   "llm_wall_s": 69.7,
+   "t_start": 1794772518.148028,
+   "exec_wall_s": 10.6,
+   "robot_time_before": 227.06,
+   "robot_time_after": 244.08,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0614,
+     -0.2556,
+     0.9351
+    ],
+    "pelvis_up": 0.9826,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 14,
+     "falls": 2,
+     "ticks": 12204,
+     "camera": 11,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.1547,
+     "max_lift_hold_s": 2.08
+    }
+   },
+   "output_chars": 5877
+  },
+  {
+   "n": 39,
+   "status": "done",
+   "note": "Keep the stance foot as the balance-error reference through touchdown (no discontinuity), clip the COM velocity estimate, start the post-touchdown press from the actual contact height; reset and test four sidesteps out and back.",
+   "llm_wall_s": 90.1,
+   "t_start": 1794772619.0213609,
+   "exec_wall_s": 10.7,
+   "robot_time_before": 244.08,
+   "robot_time_after": 260.92,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0476,
+     -0.2567,
+     0.9434
+    ],
+    "pelvis_up": 0.9875,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 15,
+     "falls": 2,
+     "ticks": 13046,
+     "camera": 11,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.1547,
+     "max_lift_hold_s": 2.08
+    }
+   },
+   "output_chars": 3390
+  },
+  {
+   "n": 40,
+   "status": "done",
+   "note": "Make the swing-foot descent contact-aware (fast to 1.5 cm, then creep 0.5 mm/tick until 30 N), reset, and test four sidesteps out and back.",
+   "llm_wall_s": 36.2,
+   "t_start": 1794772666.349483,
+   "exec_wall_s": 27.0,
+   "robot_time_before": 260.92,
+   "robot_time_after": 303.12,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.044,
+     0.1397,
+     0.9521
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 16,
+     "falls": 2,
+     "ticks": 15156,
+     "camera": 11,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.1547,
+     "max_lift_hold_s": 2.08
+    }
+   },
+   "output_chars": 5811
+  },
+  {
+   "n": 41,
+   "status": "done",
+   "note": "Reset, then in one run: right-hand pick of the cube, place it at y\u22480.08, safe retract, left-hand pick, and move to the carry pose; save the commanded carry configuration.",
+   "llm_wall_s": 64.1,
+   "t_start": 1794772757.735276,
+   "exec_wall_s": 26.1,
+   "robot_time_before": 303.12,
+   "robot_time_after": 343.62,
+   "images": [
+    "1_carry.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0173,
+     -0.0051,
+     0.9996
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.2313,
+     0.2447,
+     1.1517
+    ],
+    "cube_bottom_above_table_m": 0.1267,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 17,
+     "falls": 2,
+     "ticks": 17181,
+     "camera": 14,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.1547,
+     "max_lift_hold_s": 2.08
+    }
+   },
+   "output_chars": 802
+  },
+  {
+   "n": 42,
+   "status": "done",
+   "note": "Walk seven balanced sidesteps left carrying the cube, then shift weight toward the left foot, reach the left hand over the bin (odometry-corrected), verify position, open the fingers, and photograph the bin to confirm.",
+   "llm_wall_s": 63.5,
+   "t_start": 1794772847.61218,
+   "exec_wall_s": 11.0,
+   "robot_time_before": 343.62,
+   "robot_time_after": 358.8,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0522,
+     -0.2725,
+     0.9451
+    ],
+    "pelvis_up": 0.9754,
+    "cube": [
+     0.1312,
+     -0.0153,
+     1.1617
+    ],
+    "cube_bottom_above_table_m": 0.1367,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 17,
+     "falls": 2,
+     "ticks": 17940,
+     "camera": 14,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.1547,
+     "max_lift_hold_s": 2.1
+    }
+   },
+   "output_chars": 321
+  },
+  {
+   "n": 43,
+   "status": "done",
+   "note": "Offline only: check the left-arm lateral swing arc geometry (shoulder roll with straight elbow) and which waist-roll sign leans the shoulder toward the bin.",
+   "llm_wall_s": 229.3,
+   "t_start": 1794773088.0717251,
+   "exec_wall_s": 0.6,
+   "robot_time_before": 358.8,
+   "robot_time_after": 358.8,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0522,
+     -0.2725,
+     0.9451
+    ],
+    "pelvis_up": 0.9754,
+    "cube": [
+     0.1312,
+     -0.0153,
+     1.1617
+    ],
+    "cube_bottom_above_table_m": 0.1367,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 17,
+     "falls": 2,
+     "ticks": 17940,
+     "camera": 14,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.1547,
+     "max_lift_hold_s": 2.1
+    }
+   },
+   "output_chars": 465
+  },
+  {
+   "n": 44,
+   "status": "done",
+   "note": "Offline: solve the throwing-arm configuration (straight elbow, in-plane shoulder pitch, trailing palm) and tabulate predicted landing vs swing speed; then reset and run the proven pick/transfer to get the cube into the left hand in carry pose.",
+   "llm_wall_s": 76.0,
+   "t_start": 1794773164.8113248,
+   "exec_wall_s": 0.6,
+   "robot_time_before": 358.8,
+   "robot_time_after": 358.8,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0522,
+     -0.2725,
+     0.9451
+    ],
+    "pelvis_up": 0.9754,
+    "cube": [
+     0.1312,
+     -0.0153,
+     1.1617
+    ],
+    "cube_bottom_above_table_m": 0.1367,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 17,
+     "falls": 2,
+     "ticks": 17940,
+     "camera": 14,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.1547,
+     "max_lift_hold_s": 2.1
+    }
+   },
+   "output_chars": 483
+  },
+  {
+   "n": 45,
+   "status": "done",
+   "note": "Offline only: solve the straight-arm throwing configuration over the full elbow range and tabulate predicted landing positions versus swing speed (no robot motion).",
+   "llm_wall_s": 14.5,
+   "t_start": 1794773180.216634,
+   "exec_wall_s": 0.6,
+   "robot_time_before": 358.8,
+   "robot_time_after": 358.8,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0522,
+     -0.2725,
+     0.9451
+    ],
+    "pelvis_up": 0.9754,
+    "cube": [
+     0.1312,
+     -0.0153,
+     1.1617
+    ],
+    "cube_bottom_above_table_m": 0.1367,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 17,
+     "falls": 2,
+     "ticks": 17940,
+     "camera": 14,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.1547,
+     "max_lift_hold_s": 2.1
+    }
+   },
+   "output_chars": 1834
+  },
+  {
+   "n": 46,
+   "status": "done",
+   "note": "Reset, redo the proven pick/transfer into the left hand, lean left, then swing the straight left arm and release the cube only when the live-predicted landing point is inside the bin; photograph the bin afterwards.",
+   "llm_wall_s": 58.3,
+   "t_start": 1794773239.355296,
+   "exec_wall_s": 29.2,
+   "robot_time_before": 358.8,
+   "robot_time_after": 403.46,
+   "images": [
+    "1_bin view.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.3086,
+     -0.0185,
+     0.9441
+    ],
+    "pelvis_up": 0.8411,
+    "cube": [
+     0.3177,
+     0.4327,
+     1.7768
+    ],
+    "cube_bottom_above_table_m": 0.7518,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 18,
+     "falls": 2,
+     "ticks": 20173,
+     "camera": 17,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.7542,
+     "max_lift_hold_s": 3.2
+    }
+   },
+   "output_chars": 5481
+  },
+  {
+   "n": 47,
+   "status": "done",
+   "note": "Reset and redo pick/transfer (as a reusable function), then move the left arm to the throw start via a collision-free side path with hard safety checks, perform the swing with predicted-landing release, and photograph the bin.",
+   "llm_wall_s": 59.3,
+   "t_start": 1794773328.097308,
+   "exec_wall_s": 32.2,
+   "robot_time_before": 403.46,
+   "robot_time_after": 453.3,
+   "images": [
+    "1_bin view.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0106,
+     -0.0048,
+     0.9997
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.1562,
+     1.4073,
+     0.825
+    ],
+    "cube_bottom_above_table_m": -0.2,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 19,
+     "falls": 2,
+     "ticks": 22665,
+     "camera": 20,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.7542,
+     "max_lift_hold_s": 3.3
+    }
+   },
+   "output_chars": 3242
+  },
+  {
+   "n": 48,
+   "status": "done",
+   "note": "Re-confirm the cube is in the bin, lower the left arm along the side, return to a neutral centred stance while balancing, verify the robot is standing, and report completion.",
+   "llm_wall_s": 19.5,
+   "t_start": 1794773380.010135,
+   "exec_wall_s": 6.6,
+   "robot_time_before": 453.3,
+   "robot_time_after": 464.5,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0068,
+     -0.001,
+     0.9995
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.1562,
+     1.4073,
+     0.825
+    ],
+    "cube_bottom_above_table_m": -0.2,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 19,
+     "falls": 2,
+     "ticks": 23225,
+     "camera": 21,
+     "first_fall_t": 4.98,
+     "max_cube_lift": 0.7542,
+     "max_lift_hold_s": 3.3
+    }
+   },
+   "output_chars": 171
+  }
+ ],
+ "started": 1794770115.475204,
+ "max_calls": 60,
+ "last_tool_return": 1794773386.79776,
+ "referee": {
+  "success": true,
+  "upright_at_end": true,
+  "falls": 2,
+  "resets": 19,
+  "first_fall_t": 4.98,
+  "max_cube_lift_m": 0.7542,
+  "max_lift_hold_s": 3.3,
+  "leaning_at_end": [],
+  "pelvis_end": [
+   -0.0068,
+   -0.001,
+   0.9995
+  ],
+  "cube_end": [
+   0.1562,
+   1.4073,
+   0.825
+  ],
+  "cube_in_bin": true,
+  "robot_time_s": 464.5,
+  "ai_claimed_complete": true,
+  "traj_frames": 23245
+ },
+ "finished": 1794773396.326605,
+ "llm_wall_s": 2782.0,
+ "exec_wall_s": 476.5
+}

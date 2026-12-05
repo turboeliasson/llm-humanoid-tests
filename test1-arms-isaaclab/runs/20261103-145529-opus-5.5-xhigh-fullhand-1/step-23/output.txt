@@ -1,0 +1,5 @@
+start hand z 1.1824 cube [-0.072  -0.1519  1.0636]
+  try 0: stopped=False at None hand z 1.1990 touch {'index': 3.71, 'middle': 4.74, 'pinky': 0.0, 'ring': 2.34, 'thumb': 7.13, 'palm': 0.0}
+hand rose 16.6 mm; cube rose 13.6 mm
+  try 0: stopped=False at None hand z 1.3289 touch {'index': 3.49, 'middle': 4.46, 'pinky': 0.0, 'ring': 1.92, 'thumb': 6.85, 'palm': 0.0}
+hand z 1.3289 cube [-0.0724 -0.1503  1.2065] cube bottom above table mm 146.5 touch {'index': 3.49, 'middle': 4.46, 'pinky': 0.0, 'ring': 1.92, 'thumb': 6.85, 'palm': 0.0}

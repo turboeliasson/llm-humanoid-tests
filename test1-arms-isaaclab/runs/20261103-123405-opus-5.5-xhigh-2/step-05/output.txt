@@ -1,0 +1,18 @@
+samples 20 cube [-0.0613 -0.1498  1.0599]
+ep True n x s 0 {'pe': 0.005, 'tilt': 5.515, 'yaw': 1.04, 'clr': 1.064, 'intr': 0.0, 'apz': -0.99, 'elx': -0.411, 'ely': -0.169, 'elz': 1.294}
+ep True n x s 1 {'pe': 0.002, 'tilt': 5.721, 'yaw': 0.45, 'clr': 1.063, 'intr': 0.0, 'apz': -0.986, 'elx': -0.412, 'ely': -0.161, 'elz': 1.292}
+ep True n y s 0 {'pe': 0.004, 'tilt': 4.542, 'yaw': 8.642, 'clr': 1.054, 'intr': 0.0, 'apz': -0.566, 'elx': -0.432, 'ely': -0.225, 'elz': 1.268}
+ep True n y s 1 {'pe': 0.004, 'tilt': 4.562, 'yaw': 8.666, 'clr': 1.054, 'intr': 0.0, 'apz': -0.564, 'elx': -0.429, 'ely': -0.227, 'elz': 1.275}
+ep False n x s 0 {'pe': 0.005, 'tilt': 5.514, 'yaw': 1.04, 'clr': 1.064, 'intr': 0.0, 'apz': -0.99, 'elx': -0.411, 'ely': -0.169, 'elz': 1.294}
+ep False n x s 1 {'pe': 0.003, 'tilt': 6.228, 'yaw': 1.884, 'clr': 1.06, 'intr': 0.0, 'apz': -0.963, 'elx': -0.414, 'ely': -0.153, 'elz': 1.289}
+ep False n y s 0 {'pe': 0.004, 'tilt': 4.542, 'yaw': 8.642, 'clr': 1.054, 'intr': 0.0, 'apz': -0.566, 'elx': -0.432, 'ely': -0.225, 'elz': 1.268}
+ep False n y s 1 {'pe': 0.004, 'tilt': 4.562, 'yaw': 8.666, 'clr': 1.054, 'intr': 0.0, 'apz': -0.564, 'elx': -0.429, 'ely': -0.227, 'elz': 1.275}
+cand True x 1 descent only to 0.06
+cand True x 0 P height 0.12 descent safe True {'minz': 1.064, 'cube': 0.0, 'torso': 0.32, 'head': 0.32, 'maxy': -0.124} {'minz': 1.163, 'cube': 0.0, 'torso': 0.354, 'head': 0.339, 'maxy': -0.124}
+  direct {'minz': 1.03, 'cube': 0.0, 'torso': 0.253, 'head': 0.336, 'maxy': -0.124}
+  no transit; last c1 {'minz': 1.085, 'cube': 0.0, 'torso': 0.253, 'head': 0.336, 'maxy': -0.198} c2 {'minz': 1.183, 'cube': 0.0, 'torso': 0.356, 'head': 0.339, 'maxy': -0.124}
+cand False x 1 descent only to 0.04
+cand False x 0 P height 0.12 descent safe True {'minz': 1.064, 'cube': 0.0, 'torso': 0.32, 'head': 0.32, 'maxy': -0.124} {'minz': 1.163, 'cube': 0.0, 'torso': 0.354, 'head': 0.339, 'maxy': -0.124}
+  direct {'minz': 1.03, 'cube': 0.0, 'torso': 0.253, 'head': 0.336, 'maxy': -0.124}
+  no transit; last c1 {'minz': 1.085, 'cube': 0.0, 'torso': 0.253, 'head': 0.336, 'maxy': -0.198} c2 {'minz': 1.183, 'cube': 0.0, 'torso': 0.356, 'head': 0.339, 'maxy': -0.124}
+NO safe plan; not moving

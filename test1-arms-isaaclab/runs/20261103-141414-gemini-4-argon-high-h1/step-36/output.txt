@@ -1,0 +1,6 @@
+FOUND BEST SETUP! score=0.0564
+  Wrist: wr=-0.8, wp=-0.05, wy=-0.05
+  Thumb open: cmc_fe=1.8, cmc_aa=-0.15, mcp_fe=-0.45, mcp_aa=0.25
+  OPEN thumb_DP rel: base=[-0.0482  0.0167  0.007 ], mid=[-0.0451  0.0275 -0.0031], tip=[-0.0431  0.0346 -0.0098] (tip_z=1.0497)
+  OPEN index_DP rel: base=[ 0.0456 -0.0209  0.0268], mid=[ 0.0526 -0.0173  0.0141], tip=[ 0.0573 -0.015   0.0055] (tip_z=1.0650)
+  CLOSED mid rel   : thumb=[-0.0102  0.0035  0.0031], index=[ 0.0078 -0.0031  0.0014]

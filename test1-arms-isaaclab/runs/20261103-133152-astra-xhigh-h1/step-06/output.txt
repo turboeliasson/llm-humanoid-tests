@@ -1,0 +1,7 @@
+CHECK 0.3651 initial False [('start', 0.0333, 0.173), ('hover', 0.0, 0.0), ('grasp', 0.0004, 0.001), ('test', 0.0004, 0.001), ('lift', 0.0007, 0.004)]
+CHECK 0.3651 downward False [('start', 0.1851, 1.327), ('hover', 0.1776, 0.915), ('grasp', 0.0319, 0.236), ('test', 0.037, 0.258), ('lift', 0.0752, 0.392)]
+CHECK 0.45 initial False [('start', 0.0416, 0.216), ('hover', 0.0, 0.0), ('grasp', 0.0, 0.0), ('test', 0.0, 0.0), ('lift', 0.0064, 0.032)]
+CHECK 0.45 downward False [('start', 0.1611, 1.289), ('hover', 0.2639, 1.367), ('grasp', 0.0892, 0.453), ('test', 0.1145, 0.589), ('lift', 0.2524, 1.285)]
+CHECK 0.55 initial False [('start', 0.0199, 0.17), ('hover', 0.0016, 0.008), ('grasp', 0.0002, 0.0), ('test', 0.0, 0.0), ('lift', 0.0411, 0.205)]
+CHECK 0.55 downward False [('start', 0.138, 1.246), ('hover', 0.3027, 1.572), ('grasp', 0.2274, 1.179), ('test', 0.246, 1.276), ('lift', 0.3066, 1.665)]
+VALID_COUNT 0

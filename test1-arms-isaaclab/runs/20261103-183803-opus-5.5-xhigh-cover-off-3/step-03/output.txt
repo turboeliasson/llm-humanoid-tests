@@ -1,0 +1,17 @@
+Ask several independent questions over one state.
+
+questions: {id: ("noul", instructions) | ("choice", instructions, {option: description})
+                | ("score", instructions, [level descriptions low->high])}
+Returns {id: value}: noul -> P(yes), choice -> (option, {option: p}), score -> (0..1 position, confidence).
+(state: 'dict', questions: 'dict') -> 'dict'
+
+[stderr]
+Traceback (most recent call last):
+  File "~/projects/h2-sharpa-sim/runs/20261103-183803-opus-5.5-xhigh-cover-off-3/step-03/code.py", line 9, in <module>
+    ans = jev.ask(obs, ["Is there a wall, headboard or furniture near the head end (+y) or the sides of the bed that would block the robot from walking there? How much free floor is there around the bed?",
+                        "At the foot end, is the duvet's foot edge visible/exposed below the cover's top layer edge, or is it fully inside the cover?",
+                        "Describe the drape of the cover and duvet at the foot end and the head end (do they hang down, how far)."])
+  File "~/projects/h2-sharpa-sim/controller/robot_sdk.py", line 221, in ask
+    for qid, spec in questions.items():
+                     ^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'items'

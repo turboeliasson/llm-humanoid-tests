@@ -1,0 +1,29 @@
+lowered hands [[0.427, 0.88, 0.699], [0.019, 0.892, 0.769]] lag {'thumb': 0.327, 'index': 0.031, 'middle': 0.047, 'ring': 0.047, 'pinky': 0.058}
+   cover min [-0.433 -1.007  0.441] max [0.851 0.932 0.962]
+   duvet min [-0.442 -1.     0.459] max [0.831 0.906 0.927]
+   duvet head [-0.443  0.848  0.724] [0.83  0.873 0.79 ] cover head [-0.385  0.873  0.684] [0.855 0.927 0.784]
+released hands [[0.42, 0.923, 0.743], [0.055, 0.939, 0.762]] lag {'thumb': 0.024, 'index': 0.023, 'middle': 0.017, 'ring': 0.017, 'pinky': 0.036}
+   cover min [-0.449 -1.006  0.435] max [0.862 0.936 0.939]
+   duvet min [-0.451 -1.     0.453] max [0.838 0.911 0.917]
+   duvet head [-0.449  0.854  0.709] [0.836 0.854 0.799] cover head [-0.451  0.916  0.666] [0.862 0.909 0.794]
+ALL LANDMARKS
+  cover_corner_foot_xneg [-0.23  -1.01   0.462]
+  cover_corner_foot_xpos [ 0.683 -0.961  0.436]
+  cover_corner_head_xneg [-0.451  0.916  0.666]
+  cover_corner_head_xpos [0.862 0.909 0.794]
+  cover_opening_top_0 [-0.245 -1.005  0.654]
+  cover_opening_bottom_0 [-0.18  -0.996  0.628]
+  cover_opening_top_1 [-0.003 -0.999  0.718]
+  cover_opening_bottom_1 [-0.081 -0.927  0.61 ]
+  cover_opening_top_2 [ 0.25  -0.994  0.705]
+  cover_opening_bottom_2 [ 0.164 -0.944  0.612]
+  cover_opening_top_3 [ 0.491 -0.979  0.676]
+  cover_opening_bottom_3 [ 0.42  -0.952  0.608]
+  cover_opening_top_4 [ 0.729 -0.967  0.622]
+  cover_opening_bottom_4 [ 0.666 -0.955  0.617]
+  duvet_corner_foot_xneg [-0.274 -1.001  0.489]
+  duvet_corner_foot_xpos [ 0.728 -0.949  0.456]
+  duvet_corner_head_xneg [-0.449  0.854  0.709]
+  duvet_corner_head_xpos [0.836 0.854 0.799]
+ARMS {'left_shoulder_pitch_joint': -0.0962, 'left_shoulder_roll_joint': -0.2305, 'left_shoulder_yaw_joint': 0.2505, 'left_elbow_joint': -0.2199, 'left_wrist_roll_joint': -1.5565, 'left_wrist_pitch_joint': 0.2334, 'left_wrist_yaw_joint': 0.5001, 'right_shoulder_pitch_joint': 0.0214, 'right_shoulder_roll_joint': -0.1834, 'right_shoulder_yaw_joint': 0.0988, 'right_elbow_joint': -0.3493, 'right_wrist_roll_joint': 1.5761, 'right_wrist_pitch_joint': -0.0058, 'right_wrist_yaw_joint': -0.564}
+HAND {'left_thumb_CMC_FE': 1.823, 'left_thumb_CMC_AA': 0.14, 'left_thumb_MCP_FE': -0.208, 'left_thumb_MCP_AA': 0.105, 'left_thumb_IP': 0.195, 'left_index_MCP_FE': 0.932, 'left_index_MCP_AA': 0.249, 'left_index_PIP': 0.507, 'left_index_DIP': 0.237, 'left_middle_MCP_FE': 1.398, 'left_middle_MCP_AA': 0.206, 'left_middle_PIP': 1.0, 'left_middle_DIP': 1.2, 'left_ring_MCP_FE': 1.396, 'left_ring_MCP_AA': 0.206, 'left_ring_PIP': 1.0, 'left_ring_DIP': 1.2, 'left_pinky_CMC': 0.15, 'left_pinky_MCP_FE': 1.394, 'left_pinky_MCP_AA': 0.173, 'left_pinky_PIP': 1.0, 'left_pinky_DIP': 1.2, 'right_thumb_CMC_FE': 1.744, 'right_thumb_CMC_AA': -0.175, 'right_thumb_MCP_FE': -0.367, 'right_thumb_MCP_AA': 0.093, 'right_thumb_IP': 0.15, 'right_index_MCP_FE': 0.594, 'right_index_MCP_AA': 0.222, 'right_index_PIP': 0.3, 'right_index_DIP': 0.15, 'right_middle_MCP_FE': 1.387, 'right_middle_MCP_AA': 0.216, 'right_middle_PIP': 1.0, 'right_middle_DIP': 1.2, 'right_ring_MCP_FE': 1.387, 'right_ring_MCP_AA': 0.216, 'right_ring_PIP': 1.0, 'right_ring_DIP': 1.2, 'right_pinky_CMC': 0.077, 'right_pinky_MCP_FE': 1.386, 'right_pinky_MCP_AA': 0.235, 'right_pinky_PIP': 1.0, 'right_pinky_DIP': 1.2}

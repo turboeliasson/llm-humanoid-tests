@@ -1,0 +1,14 @@
+x {'right': 0.477, 'left': -0.016} zthumb {'right': 0.6729999999999999, 'left': 0.664}
+t1 {'left_shoulder_pitch_joint': 1.01, 'left_shoulder_roll_joint': -0.27, 'left_shoulder_yaw_joint': 0.29, 'left_elbow_joint': -0.64, 'left_wrist_roll_joint': -1.22, 'left_wrist_pitch_joint': 0.43, 'left_wrist_yaw_joint': 0.11, 'right_shoulder_pitch_joint': 1.08, 'right_shoulder_roll_joint': -0.21, 'right_shoulder_yaw_joint': 0.13, 'right_elbow_joint': -0.62, 'right_wrist_roll_joint': 1.38, 'right_wrist_pitch_joint': -0.17, 'right_wrist_yaw_joint': -0.23}
+wd1 {'stopped': False, 'checks': 9}
+[watchdog] Jev stopped the move at 25% (p_stop=0.61): {"intent": "lower both open pinches to just in front of the cover's open foot edge, at duvet height, without touching", "expected": "hands stop about 5 cm in front of the cloth edge; no cloth moves", "move_progress_percent": 25, "hand_moved_mm": 21, "largest_cover_point_move_mm": 56, "largest_duvet_point_move_mm": 58, "lowest_fingertip_height_m": 0.678, "arm_tracking_error_deg": 1.0, "vision_noise_note": "cloth points are noisy by about 3 mm; moves under about 10 mm are noise"}
+wd2 {'stopped': True, 'at_progress': 0.25, 'p_stop': 0.61, 'reason_state': {'intent': "lower both open pinches to just in front of the cover's open foot edge, at duvet height, without touching", 'expected': 'hands stop about 5 cm in front of the cloth edge; no cloth moves', 'move_progress_percent': 25, 'hand_moved_mm': 21, 'largest_cover_point_move_mm': 56, 'largest_duvet_point_move_mm': 58, 'lowest_fingertip_height_m': 0.678, 'arm_tracking_error_deg': 1.0, 'vision_noise_note': 'cloth points are noisy by about 3 mm; moves under about 10 mm are noise'}}
+left thumb pad [-0.017 -1.2    0.777] index pad [-0.033 -1.21   0.728] target -0.016 -1.16 0.664
+right thumb pad [ 0.479 -1.199  0.792] index pad [ 0.495 -1.213  0.737] target 0.477 -1.16 0.6729999999999999
+cover_opening_top_1 [-0.003 -1.24   0.647] moved [ 0.013 -0.142 -0.039]
+cover_opening_top_3 [ 0.499 -1.308  0.714] moved [ 0.022 -0.212  0.019]
+cover_opening_bottom_1 [ 0.004 -1.196  0.482] moved [ 0.024 -0.1   -0.116]
+cover_opening_bottom_3 [ 0.506 -1.154  0.488] moved [ 0.024 -0.05  -0.114]
+duvet_corner_foot_xneg [-0.413 -1.255  0.587] moved [ 0.03  -0.158 -0.07 ]
+duvet_corner_foot_xpos [ 0.843 -1.229  0.619] moved [-0.057 -0.135 -0.03 ]
+lag {'thumb': 0.0184, 'index': 0.0128, 'middle': 0.0361, 'ring': 0.0591, 'pinky': 0.0435}

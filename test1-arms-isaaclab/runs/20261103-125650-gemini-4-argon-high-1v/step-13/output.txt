@@ -1,0 +1,12 @@
+[watchdog] Jev stopped the move at 50% (p_stop=0.71): {"intent": "tighten thumb and index finger pinch on the orange cube", "expected": "thumb and index apply firm inward clamping force on the cube", "move_progress_percent": 50, "hand_moved_mm": 1, "cube_moved_horizontally_mm": 16, "cube_moved_vertically_mm": -9, "cube_bottom_above_table_mm": -7, "pinch_point_to_cube_center_mm": 21, "lowest_fingertip_above_table_mm": 23, "arm_tracking_error_deg": 0.0, "vision_noise_note": "cube positions from vision are noisy by about 2 mm per axis; changes under about 6 mm are noise"}
+After pinch tighten -> pad_gap=0.0420 m, th_pad=[ 0.0585 -0.3536  1.0791], in_pad=[ 0.0894 -0.3383  1.0551], cube=[ 0.0732 -0.3477  1.0527]
+
+[stderr]
+Traceback (most recent call last):
+  File "~/projects/h2-sharpa-sim/runs/20261103-125650-gemini-4-argon-high-1v/step-13/code.py", line 114, in <module>
+    obs = move_complete(
+        cmd_lift1,
+    ...<2 lines>...
+        expect="orange cube rises with the right hand to about z=1.12"
+    )
+TypeError: move_complete() got an unexpected keyword argument 'intent'

@@ -1,0 +1,10 @@
+left after unjam1 {'left_thumb_CMC_FE': 1.775, 'left_thumb_CMC_AA': 0.129, 'left_index_MCP_FE': 1.152, 'left_index_PIP': 0.69}
+left thumb [0.423 0.97  0.958] index [0.429 0.988 0.954]
+left after swing {'left_thumb_CMC_FE': 1.451, 'left_thumb_CMC_AA': 0.137, 'left_index_MCP_FE': 1.143}
+after left release hands [[0.444, 0.978, 0.953], [0.023, 0.968, 0.946]] lag {'thumb': 0.076, 'index': 0.045, 'middle': 0.006, 'ring': 0.005, 'pinky': 0.006}
+   cover min [-0.304 -0.968  0.394] max [0.833 1.029 0.999] | duvet min [-0.289 -0.964  0.431] max [0.824 0.993 0.991] dc [0.217 0.009 0.682]
+loosened hands [[0.446, 0.98, 0.954], [0.03, 0.963, 0.935]] lag {'thumb': 0.021, 'index': 0.025, 'middle': 0.008, 'ring': 0.008, 'pinky': 0.008}
+   cover min [-0.342 -0.964  0.398] max [0.858 1.018 1.01 ] | duvet min [-0.344 -0.959  0.432] max [0.843 0.983 0.99 ] dc [0.217 0.01  0.696]
+after shake hands [[0.447, 0.979, 0.952], [0.033, 0.971, 0.963]] lag {'thumb': 0.061, 'index': 0.051, 'middle': 0.034, 'ring': 0.034, 'pinky': 0.032}
+   cover min [-0.36  -0.966  0.399] max [0.847 1.014 1.021] | duvet min [-0.362 -0.961  0.435] max [0.835 0.979 1.005] dc [0.208 0.008 0.688]
+right thumb [0.036 0.979 0.974] index [0.03  0.964 0.951]

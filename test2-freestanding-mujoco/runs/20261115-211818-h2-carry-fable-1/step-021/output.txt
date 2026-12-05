@@ -1,0 +1,46 @@
+{'upright': True, 'tilt_deg': [-1.5, -4.8], 'odometry': {'x': -0.5833, 'y': 0.5637, 'yaw': 0.1507}, 'speed_m_per_s': 0.12, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+(center, yaw, width, lat=0.0, seed=None) (duration=2.0, forward=0.2, out=0.2, up=0.2, width=0.05)
+==== scan upright odo {'x': -0.5833, 'y': 0.5637, 'yaw': 0.1507}
+r relyaw -0.70 | 19  9  5  1 | 19 13  6  1 | 32 19  8  1 |  9  5  3 12
+r relyaw -0.52 |  8  3  1  1 | 11  4  1  3 | 14  2  1  1 | 10  3  4 13
+r relyaw -0.35 |  2  1  1  1 |  1  1  2  1 |  1  1  1  1 | 14  6 10 17
+r relyaw -0.15 |  1  2  1  1 |  1  1  1  1 |  1  1  1  1 | 17 11 12 17
+r relyaw +0.00 |  1  1  1  1 |  1  1  1  1 |  1  1  1  1 | 18 13 13 15
+r relyaw +0.15 |  1  1  1  2 |  1  1  1  9 |  1  1  1 13 | 18 13 12 14
+r relyaw +0.35 |  1  1  5 23 |  1  2 14 28 |  1  7 19 29 | 20  9  7  8
+r relyaw +0.52 |  1  7 23 36 |  5 16 29 38 | 11 23 31 37 | 16  7 11  8
+r relyaw +0.70 | 12 25 36 42 | 21 31 39 43 | 24 33 39 40 | 11 12 19 11
+l relyaw -0.70 |  8 21 34 42 | 18 28 38 44 | 23 32 39 43 | 10 17 27 26
+l relyaw -0.52 |  1  2 18 33 |  1 11 25 37 |  8 20 30 38 | 14  6 18 21
+l relyaw -0.35 |  1  1  3 17 |  1  1  8 23 |  1  3 15 28 | 16  7  6 10
+l relyaw -0.15 |  1  1  1  1 |  1  1  1  3 |  1  1  1  9 | 17 10  5  7
+l relyaw +0.00 |  2  1  1  1 |  1  1  1  1 |  1  1  1  1 | 16  9  4  9
+l relyaw +0.15 |  1  1  1  1 |  1  1  1  1 |  1  1  1  1 | 13  3  3 10
+l relyaw +0.35 |  3  1  1  1 |  3  1  1  1 |  1  1  1  1 |  9  2  1  6
+l relyaw +0.52 | 10  4  1  1 | 13  5  1  1 | 18  6  1  1 |  5  2  1  2
+l relyaw +0.70 | 22 10  5  2 | 17 15  7  2 | 35 21 10  1 |  6 18  5  2
+(cells: worst IK error in mm at hover/lift height; columns x_b 0.44,0.48,0.52,0.56; within each, |y_b| 0.05,0.12,0.19,0.26)
+scan time 10.9
+leaned: [-0.3, -3.8] {'x': -0.5488, 'y': 0.5429, 'yaw': 0.1544} upright True
+palm forward of odo: before 0.160 after 0.128 ; palm z before 1.028 after 0.991
+==== scan leaning 0.18 odo {'x': -0.5488, 'y': 0.5429, 'yaw': 0.1544}
+r relyaw -0.70 | 12  7  3  2 | 19  9  4  2 | 16 12  6  2 | 29 17  8  1
+r relyaw -0.52 |  6  3  1  1 |  8  3  1  1 | 11  4  1  1 | 14  5  1  3
+r relyaw -0.35 |  2  1  1  2 |  2  1  1  1 |  3  1  1  1 |  1  1  1  1
+r relyaw -0.15 |  1  1  1  1 |  1  1  1  1 |  1  1  1  1 |  2  1  1  1
+r relyaw +0.00 |  1  1  1  1 |  3  1  1  1 |  1  1  1  1 |  1  1  1  1
+r relyaw +0.15 |  1  1  1  1 |  1  1  1  1 |  1  1  1  2 |  1  1  1  8
+r relyaw +0.35 |  1  1  1 12 |  1  1  2 17 |  1  1  6 23 |  1  3 14 27
+r relyaw +0.52 |  1  1 11 29 |  1  2 17 32 |  1  8 23 36 |  7 18 29 39
+r relyaw +0.70 |  2 12 28 41 |  5 19 33 42 | 15 26 37 44 | 23 32 40 44
+l relyaw -0.70 |  2 13 29 42 |  5 20 34 43 | 15 27 38 44 | 23 33 40 45
+l relyaw -0.52 |  1  1 12 30 |  1  2 17 34 |  1  9 24 37 |  7 18 30 39
+l relyaw -0.35 |  1  1  1 13 |  1  1  2 18 |  1  1  6 23 |  1  3 14 28
+l relyaw -0.15 |  1  1  1  1 |  1  1  1  1 |  1  1  1  2 |  1  1  1  8
+l relyaw +0.00 |  1  1  1  1 |  3  1  1  1 |  1  1  1  1 |  1  1  1  1
+l relyaw +0.15 |  1  1  1  1 |  1  1  1  1 |  1  1  1  1 |  2  1  1  1
+l relyaw +0.35 |  2  1  1  2 |  2  1  1  1 |  2  1  1  1 |  1  1  1  1
+l relyaw +0.52 |  6  2  1  1 |  7  3  1  1 | 10  4  1  1 | 13  4  1  3
+l relyaw +0.70 | 13  6  3  1 | 20  8  4  2 | 15 11  6  2 | 27 16  8  1
+(cells: worst IK error in mm at hover/lift height; columns x_b 0.44,0.48,0.52,0.56; within each, |y_b| 0.05,0.12,0.19,0.26)
+{'upright': True, 'tilt_deg': [-1.1, -3.1], 'odometry': {'x': -0.5489, 'y': 0.5462, 'yaw': 0.1402}, 'speed_m_per_s': 0.06, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}

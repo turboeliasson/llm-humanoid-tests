@@ -1,0 +1,11 @@
+Latest cube obs: [ 0.0672 -0.2847  1.0593] Filtered cube_pos: [ 0.0661 -0.2883  1.06  ]
+Ref local -> thumb_DP: [0.0761 0.0096 0.0971] index_DP: [0.0681 0.0092 0.1237] gap: 0.0277
+Open local -> thumb_DP: [0.0784 0.0317 0.0962] index_DP: [0.0363 0.0084 0.1611] gap: 0.0809
+PALM_POINT local: [0.0861 0.0067 0.1157] grasp_center_loc: [0.0791 0.008  0.113 ]
+
+[stderr]
+Traceback (most recent call last):
+  File "~/projects/h2-sharpa-sim/runs/20261103-125650-gemini-4-argon-high-1v/step-06/code.py", line 126, in <module>
+    wyaw, wpitch, w_roll, w_pitch, w_yaw, err_g, err_l, best_q_g, p_th, p_in, p_palm, min_other_z, margin = best_cfg
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object

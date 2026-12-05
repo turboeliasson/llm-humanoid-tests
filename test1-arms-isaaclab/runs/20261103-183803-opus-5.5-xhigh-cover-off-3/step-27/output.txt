@@ -1,0 +1,12 @@
+[watchdog] Jev stopped the move at 83% (p_stop=0.87): {"intent": "move the left hand up and out of the way and lift the right hand clear of the cloth", "expected": "hands leave the cloth; any cloth on the hands drops off", "move_progress_percent": 83, "hand_moved_mm": 85, "largest_cover_point_move_mm": 38, "largest_duvet_point_move_mm": 46, "lowest_fingertip_height_m": 0.665, "arm_tracking_error_deg": 11.9, "vision_noise_note": "cloth points are noisy by about 3 mm; moves under about 10 mm are noise"}
+released hands [[0.68, 1.054, 0.789], [0.008, 0.98, 0.729]] lag {'thumb': 0.008, 'index': 0.022, 'middle': 0.02, 'ring': 0.02, 'pinky': 0.02}
+   cover min [-0.352 -0.96   0.356] max [0.83  1.054 0.909] | duvet min [-0.356 -0.954  0.4  ] max [0.824 1.017 0.895]
+left joints {'left_thumb_CMC_FE': 1.447, 'left_thumb_CMC_AA': 0.414, 'left_index_MCP_FE': 0.499, 'left_index_PIP': 0.351}
+cover_corner_head_xneg [-0.324  1.032  0.522]
+cover_corner_head_xpos [0.829 1.048 0.589]
+duvet_corner_head_xneg [-0.354  0.981  0.556]
+duvet_corner_head_xpos [0.828 1.004 0.616]
+cover_opening_top_2 [ 0.223 -0.944  0.687]
+cover_opening_bottom_2 [ 0.195 -0.922  0.642]
+duvet_corner_foot_xneg [-0.256 -0.958  0.424]
+duvet_corner_foot_xpos [ 0.717 -0.927  0.431]

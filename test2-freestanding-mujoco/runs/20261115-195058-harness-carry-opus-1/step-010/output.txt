@@ -1,0 +1,15 @@
+===== step
+(side, dx=0.0, dy=0.0, dyaw=0.0, lift=0.04, swing_s=2.0, world=None)
+Take one step with `side` foot: move it by (dx forward, dy left, dyaw) in the robot's own heading frame.
+Shifts the weight to the other foot first, and back to both feet afterwards.
+===== walk
+(forward=0.0, left=0.0, turn=0.0, step_len=0.1, max_steps=60, tol=0.04)
+Walk slowly, one foot at a time: `forward` and `left` in metres in the robot's heading frame at the start,
+`turn` in rad (positive = to the left). Each cycle moves the leading foot one short step and brings the other
+foot up beside it, then checks the robot's odometry and corrects. Stops at the first step that fails.
+===== shift
+(support, duration=3.0, settle=0.8)
+Shift the weight: support = "left", "right" or "both".
+===== settle
+(max_s=4.0, tol=0.003)
+Wait until the body has stopped shifting (the pelvis moves to re-centre the weight after every arm move).

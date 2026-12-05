@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+*.mjb
+# local tools (they name the private source repos)
+tools/build_staging.py
+tools/scan.py

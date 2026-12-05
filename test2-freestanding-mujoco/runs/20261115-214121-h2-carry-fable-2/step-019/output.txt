@@ -1,0 +1,11 @@
+cube {'center': array([ 0.40411986, -0.16923557,  1.02535874]), 'top_z': 1.0503587388721147, 'surface_z': 1.0003587388721147, 'pixels': 896, 'extent_min': array([ 0.37918735, -0.19423328,  1.04934857]), 'extent_max': array([ 0.42905237, -0.14423786,  1.05035894])}
+grasp centre [ 0.4041 -0.1692  1.0264] raised mm 0.0 ik err 0.012790883297513628 pose [-0.13  -0.061  0.198]
+hover {'ok': True, 'error_mm': 1.8}
+descent: z_left -0.0 touched False max err mm 4.6 t 1.6 pose [-0.14  -0.067  0.202]
+log sample [(0.099, 3.4, 0.08), (0.049, 1.6, 0.07), (0.001, 3.6, 0.06)]
+touch at size {'thumb': 4.42, 'index': 0.0, 'middle': 0.81, 'ring': 0.42, 'pinky': 0.0}
+touch closed {'thumb': 13.07, 'index': 1.49, 'middle': 3.58, 'ring': 3.42, 'pinky': 1.65}
+RESULT {'ok': True, 'touching': ['thumb', 'index', 'middle', 'ring', 'pinky'], 'touch_N': {'thumb': 11.35, 'index': 1.16, 'middle': 2.85, 'ring': 5.13, 'pinky': 0.93}}
+carry {'still_held': True, 'touch_N': {'thumb': 10.25, 'index': 0.0, 'middle': 4.0, 'ring': 4.63, 'pinky': 0.93}, 'reach': {'ok': False, 'error_mm': 25.0}}
+{'upright': True, 'tilt_deg': [-0.0, -3.4], 'odometry': {'x': -0.2715, 'y': -0.1409, 'yaw': 0.3784}, 'speed_m_per_s': 0.08, 'holding': {'right': True}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 10.25, 'index': 0.0, 'middle': 4.0, 'ring': 4.63, 'pinky': 0.93}}}
+cube on table? {'center': array([ 0.11878436, -0.13833006,  1.18208106]), 'top_z': 1.2070810638856815, 'surface_z': 1.1570810638856814, 'pixels': 1827, 'extent_min': array([ 0.09710154, -0.1502345 ,  1.20108177]), 'extent_max': array([ 0.14046719, -0.12642562,  1.2102332 ])}

@@ -1,0 +1,6 @@
+After tighten -> pad_gap=0.0423 m, th_pad=[ 0.0586 -0.3544  1.0803], in_pad=[ 0.0892 -0.3391  1.0554], cube=[ 0.0676 -0.3439  1.0503]
+After 7 cm test lift -> pad_gap=0.0432 m, dp_gap=0.0652 m, hand_point=[ 0.0661 -0.3511  1.1345], cube=[ 0.0653 -0.3503  1.1337]
+Grasp confirmed! Lifting to >= 15 cm above table top and holding for 2.2 seconds.
+At full lift (t=108.20s) -> hand_point=[ 0.047  -0.3332  1.2164], cube=[ 0.0504 -0.326   1.2065]
+After hold (t=110.40s, held=2.20s) -> pad_gap=0.0412 m, cube=[ 0.0472 -0.3542  1.2103]
+TASK_COMPLETE

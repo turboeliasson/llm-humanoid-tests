@@ -1,0 +1,10 @@
+waist limits (np.float64(-1.7453), np.float64(1.7453))
+status {'com_error_mm': [2.0, -1.9], 'left_load_share': 0.56, 'foot': {'left': {'force_N': 410.5, 'cop_xy_in_sole': [0.0062, -0.0145]}, 'right': {'force_N': 321.3, 'cop_xy_in_sole': [0.0054, 0.0196]}}, 'tilt_deg': [-0.2, 0.5], 'pelvis': [-0.024, 0.025, 1.009], 'support': 'both', 'upright': True}
+cube None
+
+[error]
+Traceback (most recent call last):
+  File "/srv/ai/20261115-195058-harness-carry-opus-1/programs/step_027.py", line 14, in <module>
+    ctr = np.array(c["center"]).copy(); ctr[2] = c["top_z"] - 0.018
+                   ~^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable

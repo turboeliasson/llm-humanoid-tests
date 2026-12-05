@@ -1,0 +1,29 @@
+A err 0.002 0.3 B err 0.005 0.5
+A thumb tip [ 0.554 -1.188  0.448]
+A index tip [ 0.59  -1.217  0.374]
+A pinky tip [ 0.529 -1.214  0.382]
+A wrist [ 0.559 -1.222  0.636] elbow [ 0.52  -1.26   0.868]
+B thumb tip [ 0.554 -1.114  0.451]
+B index tip [ 0.589 -1.142  0.376]
+B pinky tip [ 0.528 -1.14   0.385]
+B wrist [ 0.557 -1.148  0.638] elbow [ 0.515 -1.189  0.87 ]
+A watchdog {'stopped': False, 'checks': 9} lag {'thumb': 0.006, 'index': 0.0091, 'middle': 0.0087, 'ring': 0.009, 'pinky': 0.0124}
+B watchdog {'stopped': False, 'checks': 7} lag {'thumb': 0.0062, 'index': 0.0025, 'middle': 0.0024, 'ring': 0.0026, 'pinky': 0.0038}
+moved cover_corner_foot_xpos [ 0.66  -1.119  0.363] d [-0.01   0.004  0.003]
+moved cover_corner_head_xneg [-0.384  0.847  0.42 ] d [-0.044  0.023 -0.014]
+moved cover_corner_head_xpos [0.851 0.861 0.447] d [-0.035  0.004 -0.053]
+moved cover_opening_bottom_0 [-0.193 -1.099  0.562] d [ 0.009  0.007 -0.008]
+moved cover_opening_top_1 [-0.016 -1.127  0.646] d [ 0.01  -0.003  0.015]
+moved cover_opening_top_2 [ 0.232 -1.127  0.645] d [ 0.003 -0.006  0.03 ]
+moved cover_opening_bottom_2 [ 0.234 -1.05   0.509] d [-0.002 -0.011  0.007]
+moved cover_opening_top_3 [ 0.486 -1.125  0.649] d [ 0.007 -0.003  0.036]
+moved cover_opening_bottom_3 [ 0.484 -1.058  0.509] d [-0.001 -0.021  0.004]
+moved cover_opening_top_4 [ 0.708 -1.123  0.602] d [-0.004  0.008  0.007]
+moved cover_opening_bottom_4 [ 0.624 -1.093  0.552] d [-0.015  0.018 -0.003]
+moved duvet_corner_foot_xneg [-0.245 -1.122  0.417] d [ 0.009 -0.007  0.001]
+moved duvet_corner_foot_xpos [ 0.696 -1.114  0.407] d [-0.007 -0.003  0.015]
+moved duvet_corner_head_xneg [-0.391  0.796  0.464] d [ 0.016  0.007 -0.016]
+moved duvet_corner_head_xpos [0.847 0.811 0.483] d [-0.03   0.    -0.052]
+knuckle pt [ 0.559 -1.133  0.486]
+pads {'thumb': array([ 0.557, -1.113,  0.465]), 'index': array([ 0.59 , -1.132,  0.392]), 'middle': array([ 0.57 , -1.133,  0.388]), 'ring': array([ 0.55 , -1.132,  0.394]), 'pinky': array([ 0.529, -1.13 ,  0.4  ])}
+ARM_B {'right_shoulder_pitch_joint': -0.6009, 'right_shoulder_roll_joint': -0.4259, 'right_shoulder_yaw_joint': -0.0517, 'right_elbow_joint': 1.4715, 'right_wrist_roll_joint': 1.7183, 'right_wrist_pitch_joint': 0.355, 'right_wrist_yaw_joint': -0.2454}

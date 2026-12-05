@@ -1,0 +1,23 @@
+cube [-0.0564 -0.148   1.0624] base_grasp [-0.1511 -0.148   1.1813]
+seed -1.58 err mm 0.15 rot 0.0001 margin 0.445 {'shoulder_pit': -1.3, 'shoulder_rol': -0.171, 'shoulder_yaw': -0.037, 'elbow_joint': 1.052, 'wrist_roll_j': -1.389, 'wrist_pitch_': 0.131, 'wrist_yaw_jo': 0.208}
+seed 0.0 err mm 0.29 rot 0.0007 margin 0.258 {'shoulder_pit': -1.342, 'shoulder_rol': -0.331, 'shoulder_yaw': 0.648, 'elbow_joint': 1.016, 'wrist_roll_j': -0.694, 'wrist_pitch_': 0.318, 'wrist_yaw_jo': 0.128}
+seed 1.56 err mm 0.11 rot 0.0004 margin 0.164 {'shoulder_pit': -1.494, 'shoulder_rol': -0.451, 'shoulder_yaw': 1.343, 'elbow_joint': 0.963, 'wrist_roll_j': 0.049, 'wrist_pitch_': 0.412, 'wrist_yaw_jo': -0.069}
+grasp err 0.15 mm rot 0.0001 margin 0.445 {'shoulder_pit': -1.3, 'shoulder_rol': -0.171, 'shoulder_yaw': -0.037, 'elbow_joint': 1.052, 'wrist_roll_j': -1.389, 'wrist_pitch_': 0.131, 'wrist_yaw_jo': 0.208}
+pre err 0.14 mm rot 0.0001 margin 0.397 {'shoulder_pit': -1.287, 'shoulder_rol': -0.205, 'shoulder_yaw': -0.014, 'elbow_joint': 0.695, 'wrist_roll_j': -1.403, 'wrist_pitch_': 0.179, 'wrist_yaw_jo': 0.553}
+lift2 err 0.04 mm rot 0.0 margin 0.429 {'shoulder_pit': -1.278, 'shoulder_rol': -0.177, 'shoulder_yaw': -0.031, 'elbow_joint': 0.926, 'wrist_roll_j': -1.396, 'wrist_pitch_': 0.147, 'wrist_yaw_jo': 0.312}
+lift err 0.13 mm rot 0.0001 margin 0.378 {'shoulder_pit': -1.342, 'shoulder_rol': -0.237, 'shoulder_yaw': -0.002, 'elbow_joint': 0.594, 'wrist_roll_j': -1.399, 'wrist_pitch_': 0.198, 'wrist_yaw_jo': 0.712}
+elbow [-0.436 -0.188  1.252] shoulder [-0.633 -0.172  1.377]
+descent s=0.00 min box dist 0.0529 min z 1.1362
+descent s=0.25 min box dist 0.0339 min z 1.1163
+descent s=0.50 min box dist 0.0189 min z 1.0963
+descent s=0.75 min box dist 0.0176 min z 1.0762
+descent s=1.00 min box dist 0.0204 min z 1.0562
+close s=0.0 pads(dist,h) {'thumb': (0.0234, 0.0301), 'index': (0.0464, 0.0607), 'middle': (0.0499, 0.0604), 'ring': (0.0439, 0.0611), 'pinky': (0.038, 0.0623)}
+close s=0.2 pads(dist,h) {'thumb': (0.0174, 0.0275), 'index': (0.0373, 0.0521), 'middle': (0.0408, 0.0518), 'ring': (0.0347, 0.0525), 'pinky': (0.0284, 0.0537)}
+close s=0.4 pads(dist,h) {'thumb': (0.012, 0.0253), 'index': (0.0279, 0.0449), 'middle': (0.0314, 0.0446), 'ring': (0.0252, 0.0453), 'pinky': (0.0189, 0.0466)}
+close s=0.6 pads(dist,h) {'thumb': (0.0071, 0.0235), 'index': (0.0176, 0.0394), 'middle': (0.0211, 0.0391), 'ring': (0.0149, 0.0397), 'pinky': (0.0087, 0.0411)}
+close s=0.8 pads(dist,h) {'thumb': (0.0029, 0.0223), 'index': (0.0068, 0.0355), 'middle': (0.0102, 0.0352), 'ring': (0.0041, 0.0358), 'pinky': (0.0, 0.0372)}
+close s=1.0 pads(dist,h) {'thumb': (0.0, 0.0218), 'index': (0.0, 0.0334), 'middle': (0.0, 0.0331), 'ring': (0.0, 0.0337), 'pinky': (0.0, 0.0351)}
+transit min z over table: [9, 9, 1.073, 1.089, 1.111, 1.127, 1.141, 1.132, 1.114, 1.114, 1.136]
+PLAN {"grasp": {"right_shoulder_pitch_joint": -1.3001844986034756, "right_shoulder_roll_joint": -0.17090644860665577, "right_shoulder_yaw_joint": -0.037009303577402695, "right_elbow_joint": 1.0515051058891756, "right_wrist_roll_joint": -1.3891289787130274, "right_wrist_pitch_joint": 0.13116615010049829, "right_wrist_yaw_joint": 0.20832832125000347}, "pre": {"right_shoulder_pitch_joint": -1.2866777853227416, "right_shoulder_roll_joint": -0.20504602901810703, "right_shoulder_yaw_joint": -0.013894364919672796, "right_elbow_joint": 0.6950621425064215, "right_wrist_roll_joint": -1.4033945757949569, "right_wrist_pitch_joint": 0.1791118901034034, "right_wrist_yaw_joint": 0.5531833885489763}, "lift2": {"right_shoulder_pitch_joint": -1.2781158665224086, "right_shoulder_roll_joint": -0.17654944143360318, "right_shoulder_yaw_joint": -0.03057985804677409, "right_elbow_joint": 0.9256472243021765, "right_wrist_roll_joint": -1.3964409104876703, "right_wrist_pitch_joint": 0.1466969384416374, "right_wrist_yaw_joint": 0.31228670542027404}, "lift": {"right_shoulder_pitch_joint": -1.3416640471308727, "right_shoulder_roll_joint": -0.23745567581295582, "right_shoulder_yaw_joint": -0.0015480658791129339, "right_elbow_joint": 0.5936753068944705, "right_wrist_roll_joint": -1.3985459368057525, "right_wrist_pitch_joint": 0.19842912540443491, "right_wrist_yaw_joint": 0.7115160942908242}}
+checks ok: False time 0.7

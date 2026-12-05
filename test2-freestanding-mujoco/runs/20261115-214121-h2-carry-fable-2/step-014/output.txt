@@ -1,0 +1,134 @@
+{'x': -0.1556, 'y': 0.0213, 'yaw': 0.0266}
+for _ in range(250):                     # go down only when the hand is over the object and the feet are still
+                body.tick()
+                if body.hold[side].get("err", 1.0) < 0.006 and body.speed < 0.05:
+                    break
+            if body.hold[side].get("err", 1.0) > 0.03:   # the body has moved too far from the object for this arm
+                body.unwatch()
+                self.free()
+                body.rest_arms((side,), 1.4)
+                return {"ok": False, "stage": "hover", "why": "the robot drifted away from the object while reaching; walk back to it and try again",
+                        "odometry": body.obs["odometry"]}
+            tl = {"hover": body.obs["time"]}
+            r = self.reach(c, yaw, open_w, 1.4, stop_on_touch=True)       # and closes toward the object's size as it comes down
+            tl["down"] = body.obs["time"]
+            body.unwatch()
+            if r.get("touched"):                     # a finger met something on the way down: stay just above it
+                c = body.hold[side]["center"].copy() + [0, 0, 0.004]
+                self.reach(c, yaw, open_w, 0.3)
+            elif not r["ok"]:
+                self.reach(c + [0, 0, 0.10], yaw, open_w, 1.0)
+                return {"ok": False, "stage": "descend", **r}
+            self.reach(c, yaw, width + 0.002, 0.5)
+            pre = f"{side[0]}h_{side}_"
+            tight = {n: v for n, v in self.grasp_shape(max(width - 2 * squeeze, 0.004)).items()
+                     if any(f in n for f in ("thumb", "index", "middle"))}
+            tl["sized"] = body.obs["time"]
+            body.move(tight, 0.5, settle=0.2)
+            tl["thumb_closed"] = body.obs["time"]
+            self.close_until_touch(("ring", "pinky"), joints=("MCP_FE", "PIP", "DIP"), rate=0.8, force=0.3, squeeze=0.06, max_s=1.2)
+            tl["wrapped"] = body.obs["time"]
+            t0 = self.touch()
+            w_close = max(width - 2 * squeeze, 0.004)
+            body.holding[side] = {"force_N": round(sum(t0.values()), 1), "w": w_close, "w0": w_close + 0.004, "w_min": max(w_close - 0.02, 0.004)}
+            body.watch("lift", "the hand lifts the object straight up; the thumb and the fingers keep feeling it")
+            self.reach(c + [0, 0, lift], yaw, width, 1.6, fingers=False)
+            body.unwatch()
+            body.wait(0.4)
+        except Stopped as s:
+            return {"ok": False, "stopped_by": "jev", "p_stop": s.p, "facts": s.facts}
+        t = self.touch()
+        touching = [f for f in FINGERS if t[f] > 0.2]
+        ok = t["thumb"] > 0.2 and len(touching) >= 2
+        if not ok:
+            body.holding.pop(side, None)
+        p = body.verify("The hand closed on an object and then rose. Do the touch readings show that the object came up with the hand and is held?",
+                        {"hand": side, "thumb_force_now_N": t["thumb"], "finger_forces_now_N": {f: t[f] for f in FINGERS if f != "thumb"},
+                         "number_of_digits_pressing_on_the_object": len(touching), "total_grip_force_when_closed_N": round(sum(t0.values()), 1),
+                         "total_grip_force_after_lift_N": round(sum(t.values()), 1), "hand_rose_mm": round(lift * 1000),
+                         "note": "an empty closed hand reads 0 N on every pad"})
+        return {"ok": bool(ok), "fingers_touching": touching, "touch_N": t, "touch_when_closed_N": t0, "jev_held": p, "raised_mm": round(raised * 1000, 1), "times": tl}
+
+=====REACH
+    def reach(self, center, yaw=0.0, width=0.074, duration=2.0, fingers=True, lat=None, spread=0.0, stop_on_touch=False):
+        """Bring the grasp to `center` (world), opened to `width`. The first reach plans a natural arm posture and
+        moves the joints smoothly; after that the hand is held on its world target by the servo (it stays put while
+        the body sways) and further reaches glide in a straight line. Returns {"ok", "error_mm"}."""
+        side = self.side
+        lat = self.LAT if lat is None else lat
+        c = np.asarray(center, float)
+        h = body.hold.get(side)
+        if h is None:
+            goal, err = self.grasp_ik(c, yaw, width, lat)
+            if err > 0.008:
+                return {"ok": False, "error_mm": round(err * 1000, 1), "why": "out of reach for this hand at this angle from here"}
+            # Come in the way a person does: fold the forearm up first so the hand rises close to the chest, then
+            # reach out and down onto the target. A direct swing from the side would sweep the opened fingers across
+            # whatever stands between (a table edge).
+            posture = dict(goal)
+            sh = {}
+            if fingers:
+                sh = self.grasp_shape(width, spread)
+                for n in sh:
+                    body.fin_int.setdefault(n, 0.0)
+            if float(kin.point(f"{side}_hand_c")[2]) < c[2] - 0.05:
+                # 1) lift the hand close in front of the body to above the target's height, 2) carry it out level to
+                # a point 8 cm above the target, 3) let the servo (which follows the body's small movements) lower it.
+                pz, _ = kin.pelvis_pose()
+                hd = body.obs["odometry"]["yaw"]
+                sgn = 1.0 if side == "left" else -1.0
+                hi = c + [0, 0, 0.08]
+                ready = np.array([pz[0], pz[1], hi[2]]) + yaw_R(hd) @ np.array([0.18, sgn * 0.22, 0.0])
+                g1, e1 = self.grasp_ik(ready, yaw, width, lat)
+                g2, e2 = self.grasp_ik(hi, yaw, width, lat, seed=g1)
+                if e1 < 0.012 and e2 < 0.010:
+                    body.move({**g1, **sh}, 1.4)
+                    body.move(g2, max(1.0, 0.6 * duration))
+                    h = body.hold[side] = {"center": hi.copy(), "yaw": float(yaw), "width": float(width), "lat": lat, "posture": dict(g2)}
+                    for _ in range(100):
+                        body.tick()
+                        if h.get("err", 1.0) < 0.008:
+                            break
+                    return self.reach(c, yaw, width, 0.9, fingers=fingers, lat=lat, spread=spread, stop_on_touch=stop_on_touch)
+            body.move({**goal, **sh}, duration)
+            h = body.hold[side] = {"center": c.copy(), "yaw": float(yaw), "width": float(width), "lat": lat, "posture": posture}
+        else:
+            c0, y0, w0 = h["center"].copy(), h["yaw"], h["width"]
+            sh1 = self.grasp_shape(width, spread) if fingers else {}
+            sh0 = {n: body.target[n] for n in sh1}
+            for n in sh1:
+                body.fin_int.setdefault(n, 0.0)
+            n_ticks = max(1, int(round(duration / DT)))
+            base_touch = dict(body.obs["touch"][side])        # fingers can brush each other while they change shape
+            for i in range(1, n_ticks + 1):
+                s = smooth(i / n_ticks)
+                h["center"], h["yaw"], h["width"] = c0 + s * (c - c0), y0 + s * (yaw - y0), w0 + s * (width - w0)
+                for n in sh1:
+                    body.target[n] = sh0[n] + s * (sh1[n] - sh0[n])
+                body.tick()
+                if stop_on_touch and s > 0.4 and any(v > base_touch[f] + 0.6 for f, v in body.obs["touch"][side].items()):
+                    return {"ok": True, "touched": True, "error_mm": round(h.get("err", 0) * 1000, 1)}
+        for _ in range(75):
+            body.tick()
+            if h.get("err", 1.0) < 0.004:
+                break
+        return {"ok": h["err"] < 0.012, "error_mm": round(h["err"] * 1000, 1)}
+
+=====REST
+    def rest_arms(self, sides=SIDES, duration=1.6):
+        """Arms hanging relaxed at the sides, fingers loosely curled (a hand that holds something keeps its grip)."""
+        g = {}
+        for side in sides:
+            g.update(arm_pose(side, REST))
+            if side not in self.holding:
+                g.update({f"{side[0]}h_{side}_{k}": v for k, v in RELAXED_FINGERS.items()})
+        return self.move(g, duration)
+
+None
+
+[error]
+Traceback (most recent call last):
+  File "/srv/ai/20261115-214121-h2-carry-fable-2/programs/step_014.py", line 17, in <module>
+    m = (np.abs(P[:,2]-c["top_z"])<0.004) & (np.linalg.norm(P[:,:2]-c["center"][:2],axis=1)<0.06)
+                       ~^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable

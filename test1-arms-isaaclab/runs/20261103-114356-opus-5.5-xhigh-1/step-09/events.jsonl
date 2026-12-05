@@ -1,0 +1,10 @@
+{"t": 1793704137.706, "kind": "move_joints", "n_joints": 8, "duration": 1.2, "wall_s": 10.39, "error": null, "sim_time": 17.4, "cube": [-0.0574, -0.1574, 1.074]}
+{"t": 1793704148.237, "kind": "move_joints", "n_joints": 8, "duration": 1.2, "wall_s": 10.53, "error": null, "sim_time": 18.6, "cube": [-0.0581, -0.1701, 1.0842]}
+{"t": 1793704158.646, "kind": "move_joints", "n_joints": 8, "duration": 1.2, "wall_s": 10.4, "error": null, "sim_time": 19.8, "cube": [-0.0642, -0.1634, 1.0957]}
+{"t": 1793704173.996, "kind": "move_joints", "n_joints": 8, "duration": 1.2, "wall_s": 10.15, "error": null, "sim_time": 21.0, "cube": [-0.0496, -0.1607, 1.1118]}
+{"t": 1793704184.15, "kind": "move_joints", "n_joints": 8, "duration": 1.2, "wall_s": 10.15, "error": null, "sim_time": 22.2, "cube": [-0.0572, -0.1608, 1.1248]}
+{"t": 1793704194.324, "kind": "move_joints", "n_joints": 8, "duration": 1.2, "wall_s": 10.16, "error": null, "sim_time": 23.4, "cube": [-0.0616, -0.1566, 1.1511]}
+{"t": 1793704204.408, "kind": "move_joints", "n_joints": 8, "duration": 1.2, "wall_s": 10.03, "error": null, "sim_time": 24.6, "cube": [-0.0526, -0.1668, 1.1766]}
+{"t": 1793704214.637, "kind": "move_joints", "n_joints": 8, "duration": 1.2, "wall_s": 10.23, "error": null, "sim_time": 25.8, "cube": [-0.0551, -0.1618, 1.1921]}
+{"t": 1793704242.084, "kind": "move_joints", "n_joints": 8, "duration": 2.5, "wall_s": 21.83, "error": null, "sim_time": 28.3, "cube": [-0.0633, -0.1703, 1.1798]}
+{"t": 1793704247.484, "kind": "hold", "h_before": 0.1280000000000001, "h_after": 0.13140000000000018, "dt": 2.5}

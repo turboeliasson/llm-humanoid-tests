@@ -1,0 +1,17 @@
+backed: thumb [ 0.454 -1.058  0.55 ] b3 [ 0.485 -1.04   0.506]
+z 0.559 y -1.060 thumb [ 0.457 -1.064  0.554] index [ 0.458 -1.093  0.485] b3 d [ 0.003 -0.001  0.004] lag th 0.012 duvet maxz 0.654 wd False
+z 0.569 y -1.060 thumb [ 0.458 -1.059  0.57 ] index [ 0.461 -1.088  0.499] b3 d [ 0.    -0.002 -0.001] lag th 0.007 duvet maxz 0.654 wd False
+z 0.579 y -1.060 thumb [ 0.456 -1.061  0.577] index [ 0.459 -1.089  0.508] b3 d [-0.003 -0.005  0.002] lag th 0.013 duvet maxz 0.654 wd False
+z 0.589 y -1.060 thumb [ 0.458 -1.061  0.586] index [ 0.459 -1.091  0.516] b3 d [ 0.002 -0.001  0.006] lag th 0.012 duvet maxz 0.654 wd False
+z 0.599 y -1.060 thumb [ 0.456 -1.06   0.598] index [ 0.46  -1.089  0.528] b3 d [ 0.002 -0.003  0.006] lag th 0.006 duvet maxz 0.666 wd False
+moved cover_corner_foot_xpos [ 0.671 -1.116  0.358] d [ 0.003  0.005 -0.006]
+moved cover_corner_head_xneg [-0.38   0.835  0.424] d [-0.07   0.006  0.004]
+moved cover_corner_head_xpos [0.832 0.866 0.431] d [0.008 0.004 0.003]
+moved cover_opening_top_0 [-0.258 -1.129  0.617] d [ 0.004 -0.007  0.002]
+moved cover_opening_bottom_1 [-0.017 -1.069  0.519] d [-0.002  0.004 -0.009]
+moved cover_opening_top_2 [ 0.23 -1.12  0.66] d [-0.003  0.001  0.017]
+moved cover_opening_bottom_2 [ 0.241 -1.061  0.519] d [ 0.015 -0.009 -0.004]
+moved cover_opening_top_3 [ 0.486 -1.12   0.671] d [-0.001  0.     0.025]
+moved cover_opening_bottom_3 [ 0.487 -1.043  0.512] d [ 0.006 -0.008  0.003]
+moved cover_opening_bottom_4 [ 0.625 -1.103  0.562] d [-0.008 -0.001  0.006]
+QARM {'right_shoulder_pitch_joint': 0.0819, 'right_shoulder_roll_joint': -0.1637, 'right_shoulder_yaw_joint': 0.1156, 'right_elbow_joint': 0.0149, 'right_wrist_roll_joint': 1.5503, 'right_wrist_pitch_joint': -0.0711, 'right_wrist_yaw_joint': -0.8428}
