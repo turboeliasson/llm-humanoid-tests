@@ -1,0 +1,15 @@
+left hand [ 0.009 -1.112  0.753]
+right hand [ 0.451 -1.099  0.736]
+walk failed (1.08, -1.45, 1.5707963267948966) Remote end closed connection without response
+cover_corner_head_xneg [-0.377  0.855  0.415]
+cover_corner_head_xpos [0.842 0.876 0.439]
+duvet_corner_head_xneg [-0.384  0.813  0.451]
+duvet_corner_head_xpos [0.845 0.829 0.48 ]
+cover_corner_foot_xneg [-0.238 -1.114  0.371]
+cover_corner_foot_xpos [ 0.682 -1.103  0.367]
+duvet_corner_foot_xneg [-0.263 -1.109  0.424]
+duvet_corner_foot_xpos [ 0.713 -1.105  0.412]
+extent {'duvet_cover': {'center': [0.229, -0.125, 0.589], 'bbox_min': [-0.379, -1.119, 0.354], 'bbox_max': [0.84, 0.897, 0.742]}, 'duvet': {'center': [0.229, -0.122, 0.586], 'bbox_min': [-0.382, -1.112, 0.4], 'bbox_max': [0.84, 0.841, 0.688]}}
+left hand [ 0.009 -1.112  0.753] pinch [-0.012 -0.966  0.722]
+right hand [ 0.451 -1.099  0.736] pinch [ 0.464 -0.965  0.717]
+waist [0.004, 0.006, 0.529]

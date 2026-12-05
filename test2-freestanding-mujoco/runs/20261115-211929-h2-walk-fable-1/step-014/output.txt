@@ -1,0 +1,6 @@
+before: {'x': -0.3385, 'y': -0.9365, 'yaw': -2.9187}
+forward: {'ok': True, 'odometry': {'x': -0.723, 'y': -1.013, 'yaw': -2.9664}, 'error_m': 0.109, 'yaw_error_rad': 0.048}
+after forward: {'x': -0.7111, 'y': -1.0326, 'yaw': -2.9603}
+predicted after turn: -0.47666370025424826 -0.31129081443459333
+turn: True {'x': -0.3406, 'y': -0.5526, 'yaw': -0.0006}
+after turn: {'upright': True, 'tilt_deg': [-0.8, -3.3], 'odometry': {'x': -0.3359, 'y': -0.551, 'yaw': -0.0258}, 'speed_m_per_s': 0.12, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}

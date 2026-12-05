@@ -1,0 +1,5 @@
+odo {'x': -0.1135, 'y': 0.0918, 'yaw': -0.0197}
+pick: {'ok': False, 'stage': 'hover', 'error_mm': 12.4, 'why': 'out of reach for this hand at this angle from here'}
+touch: {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}
+cube now: {'center': array([ 0.36558672, -0.1484481 ,  1.02539904]), 'top_z': 1.0503990420637315, 'pixels': 962, 'extent_min': array([ 0.33678651, -0.17764846,  1.04956328]), 'extent_max': array([ 0.39438693, -0.11924774,  1.05039999])}
+{'upright': True, 'tilt_deg': [-0.6, -2.2], 'odometry': {'x': -0.1135, 'y': 0.0918, 'yaw': -0.0197}, 'speed_m_per_s': 0.0, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}

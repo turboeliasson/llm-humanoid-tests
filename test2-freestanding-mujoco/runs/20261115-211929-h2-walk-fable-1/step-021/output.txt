@@ -1,0 +1,10 @@
+True [0.3, -5.4] {'x': -0.1674, 'y': 0.0175, 'yaw': -0.1232} 0.08
+True [-0.4, -4.9] {'x': -0.1434, 'y': 0.0198, 'yaw': -0.1465} 0.11
+True [0.6, -3.6] {'x': -0.1321, 'y': -0.0088, 'yaw': -0.1538} 0.08
+True [0.1, -5.3] {'x': -0.1568, 'y': 0.0073, 'yaw': -0.1333} 0.08
+True [-0.2, -5.4] {'x': -0.1492, 'y': 0.0221, 'yaw': -0.145} 0.08
+True [0.5, -4.8] {'x': -0.1432, 'y': -0.0131, 'yaw': -0.1542} 0.08
+foot: {'left': {'force_N': 297.5, 'cop_xy_in_sole': [0.0009, -0.0202]}, 'right': {'force_N': 434.2, 'cop_xy_in_sole': [-0.0405, 0.0011]}}
+{'start_pelvis_x_m': -1.096, 'start_pelvis_y_m': 0.089, 'final_pelvis_x_m': -0.1432, 'final_pelvis_y_m': -0.0131, 'final_yaw_rad': -0.1542, 'forward_displacement_m': 0.9528000000000001, 'table_near_edge_x_m': 0.3, 'table_centre_y_m': 0.0, 'table_half_width_m': 0.45, 'pelvis_to_table_edge_m': 0.4432, 'stood_still_duration_s': 5.0, 'position_drift_while_standing_m': 0.03901281840626232, 'upright_all_samples': True, 'max_abs_tilt_deg': 5.4, 'max_speed_m_per_s': 0.11, 'falls': 0, 'resets': 0}
+jev: {'in_front': 0.56, 'still': 0.97}
+verify: 0.83

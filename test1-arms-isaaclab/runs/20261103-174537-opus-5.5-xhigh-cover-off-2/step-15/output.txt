@@ -1,0 +1,36 @@
+== opened t 29.0 body-kin {'left': array([-0.031,  0.052,  0.003]), 'right': array([ 0.003, -0.004,  0.007])} waist 0.381
+   cover_opening_top_1 [-0.055 -1.153  0.931]
+   cover_opening_top_2 [ 0.188 -1.086  0.939]
+   cover_opening_top_3 [ 0.396 -1.063  0.976]
+   cover_opening_bottom_2 [ 0.19  -1.131  0.544]
+   duvet_corner_foot_xneg [-0.219 -1.123  0.635]
+   duvet_corner_foot_xpos [ 0.729 -1.155  0.651]
+   cover_corner_foot_xneg [-0.219 -1.112  0.574]
+   cover_corner_foot_xpos [ 0.726 -1.164  0.631]
+   left index_DP body [-0.1   -1.21   0.904] thumb_DP [-0.104 -1.202  0.919]
+   right index_DP body [ 0.536 -1.24   0.82 ] thumb_DP [ 0.572 -1.24   0.942]
+  lag {'thumb': 0.1709, 'index': 0.12, 'middle': 0.1284, 'ring': 0.1358, 'pinky': 0.1267}
+== lowered t 30.0 body-kin {'left': array([-0.018,  0.024,  0.003]), 'right': array([-0.015, -0.001, -0.011])} waist 0.374
+   cover_opening_top_1 [-0.074 -1.256  0.889]
+   cover_opening_top_2 [ 0.164 -1.177  0.895]
+   cover_opening_top_3 [ 0.373 -1.171  0.941]
+   cover_opening_bottom_2 [ 0.121 -1.183  0.58 ]
+   duvet_corner_foot_xneg [-0.243 -1.174  0.611]
+   duvet_corner_foot_xpos [ 0.743 -1.229  0.643]
+   cover_corner_foot_xneg [-0.251 -1.153  0.555]
+   cover_corner_foot_xpos [ 0.731 -1.24   0.633]
+   left index_DP body [-0.09  -1.351  0.847] thumb_DP [-0.095 -1.341  0.862]
+   right index_DP body [ 0.558 -1.353  0.726] thumb_DP [ 0.588 -1.319  0.839]
+  lag {'thumb': 0.1591, 'index': 0.0339, 'middle': 0.0321, 'ring': 0.1019, 'pinky': 0.2345}
+== retracted t 31.5 body-kin {'left': array([ 0.009, -0.003,  0.04 ]), 'right': array([ 0.004, -0.003,  0.004])} waist 0.302
+   cover_opening_top_1 [-0.011 -1.353  0.742]
+   cover_opening_top_2 [ 0.203 -1.287  0.751]
+   cover_opening_top_3 [ 0.405 -1.276  0.793]
+   cover_opening_bottom_2 [ 0.127 -1.207  0.568]
+   duvet_corner_foot_xneg [-0.273 -1.212  0.595]
+   duvet_corner_foot_xpos [ 0.798 -1.281  0.546]
+   cover_corner_foot_xneg [-0.284 -1.201  0.536]
+   cover_corner_foot_xpos [ 0.8   -1.29   0.527]
+   left index_DP body [-0.012 -1.446  0.682] thumb_DP [-0.022 -1.437  0.697]
+   right index_DP body [ 0.663 -1.529  0.615] thumb_DP [ 0.703 -1.5    0.72 ]
+  lag {'thumb': 0.059, 'index': 0.0195, 'middle': 0.0206, 'ring': 0.0052, 'pinky': 0.1958}

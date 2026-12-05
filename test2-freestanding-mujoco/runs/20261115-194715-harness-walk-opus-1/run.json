@@ -1,0 +1,979 @@
+{
+ "id": "20261115-194715-harness-walk-opus-1",
+ "name": "harness-walk-opus-1",
+ "pod": "zt2akbs468px7w",
+ "cond": "harness",
+ "scenario": "walk",
+ "task": "The robot stands about 1.3 m in front of a table. Walk forward 1.0 m so it stands directly in front of the table, then stand still on its own feet for at least 3 seconds.",
+ "model": "opus:xhigh",
+ "status": "complete",
+ "steps": [
+  {
+   "n": 1,
+   "status": "done",
+   "note": "Start the body and observe pose, balance status, odometry and a forward camera view.",
+   "llm_wall_s": 7.3,
+   "t_start": 1794768442.959371,
+   "exec_wall_s": 0.7,
+   "robot_time_before": 0.0,
+   "robot_time_after": 1.0,
+   "images": [
+    "1_front_view.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.9913,
+     -0.0006,
+     1.0083
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 50,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 796
+  },
+  {
+   "n": 2,
+   "status": "done",
+   "note": "Wait briefly and re-read the foot forces and the 'upright' flag, which looked odd (only ~52 N total load), and inspect the observation keys.",
+   "llm_wall_s": 6.3,
+   "t_start": 1794768450.253828,
+   "exec_wall_s": 0.5,
+   "robot_time_before": 1.0,
+   "robot_time_after": 4.0,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.991,
+     -0.0009,
+     1.0083
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 200,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1646
+  },
+  {
+   "n": 3,
+   "status": "done",
+   "note": "Walk forward 1.0 m in two checked segments toward pelvis x = 0.0, stopping if the first segment fails.",
+   "llm_wall_s": 11.6,
+   "t_start": 1794768462.585995,
+   "exec_wall_s": 10.1,
+   "robot_time_before": 4.0,
+   "robot_time_after": 49.7,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.2598,
+     0.4937,
+     0.1108
+    ],
+    "pelvis_up": -0.1994,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": true,
+    "leaning": [
+     "head_yaw_link on floor",
+     "right_hip_roll_link on floor",
+     "right_shoulder_yaw_link on floor",
+     "torso_link on floor"
+    ],
+    "stats": {
+     "resets": 0,
+     "falls": 1,
+     "ticks": 2485,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1419
+  },
+  {
+   "n": 4,
+   "status": "done",
+   "note": "Without commanding anything, read the harness log/debug state and the working-directory files to find out why the walk lost balance.",
+   "llm_wall_s": 6.8,
+   "t_start": 1794768479.81845,
+   "exec_wall_s": 0.6,
+   "robot_time_before": 49.7,
+   "robot_time_after": 49.7,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.2598,
+     0.4937,
+     0.1108
+    ],
+    "pelvis_up": -0.1994,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": true,
+    "leaning": [
+     "head_yaw_link on floor",
+     "right_hip_roll_link on floor",
+     "right_shoulder_yaw_link on floor",
+     "torso_link on floor"
+    ],
+    "stats": {
+     "resets": 0,
+     "falls": 1,
+     "ticks": 2485,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 374
+  },
+  {
+   "n": 5,
+   "status": "done",
+   "note": "Read the source of the walking and stepping functions to understand the failure (no robot motion).",
+   "llm_wall_s": 3.1,
+   "t_start": 1794768483.7503538,
+   "exec_wall_s": 0.8,
+   "robot_time_before": 49.7,
+   "robot_time_after": 49.7,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.2598,
+     0.4937,
+     0.1108
+    ],
+    "pelvis_up": -0.1994,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": true,
+    "leaning": [
+     "head_yaw_link on floor",
+     "right_hip_roll_link on floor",
+     "right_shoulder_yaw_link on floor",
+     "torso_link on floor"
+    ],
+    "stats": {
+     "resets": 0,
+     "falls": 1,
+     "ticks": 2485,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 9384
+  },
+  {
+   "n": 6,
+   "status": "done",
+   "note": "Read the full step() source and walking constants to diagnose the fall (no robot motion).",
+   "llm_wall_s": 3.3,
+   "t_start": 1794768488.16588,
+   "exec_wall_s": 0.9,
+   "robot_time_before": 49.7,
+   "robot_time_after": 49.7,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.2598,
+     0.4937,
+     0.1108
+    ],
+    "pelvis_up": -0.1994,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": true,
+    "leaning": [
+     "head_yaw_link on floor",
+     "right_hip_roll_link on floor",
+     "right_shoulder_yaw_link on floor",
+     "torso_link on floor"
+    ],
+    "stats": {
+     "resets": 0,
+     "falls": 1,
+     "ticks": 2485,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 2701
+  },
+  {
+   "n": 7,
+   "status": "done",
+   "note": "Read status/upright, single-support target, start and settle source to understand the balance checks (no motion).",
+   "llm_wall_s": 22.7,
+   "t_start": 1794768512.0870981,
+   "exec_wall_s": 0.8,
+   "robot_time_before": 49.7,
+   "robot_time_after": 49.7,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.2598,
+     0.4937,
+     0.1108
+    ],
+    "pelvis_up": -0.1994,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": true,
+    "leaning": [
+     "head_yaw_link on floor",
+     "right_hip_roll_link on floor",
+     "right_shoulder_yaw_link on floor",
+     "torso_link on floor"
+    ],
+    "stats": {
+     "resets": 0,
+     "falls": 1,
+     "ticks": 2485,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3838
+  },
+  {
+   "n": 8,
+   "status": "done",
+   "note": "Reset after the fall, then take one instrumented 5 cm right step and 5 cm left step, logging balance every tick to find the weak phase.",
+   "llm_wall_s": 13.2,
+   "t_start": 1794768526.3441348,
+   "exec_wall_s": 5.8,
+   "robot_time_before": 49.7,
+   "robot_time_after": 70.5,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.8991,
+     -0.0216,
+     1.0081
+    ],
+    "pelvis_up": 0.9999,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 1,
+     "ticks": 3525,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1585
+  },
+  {
+   "n": 9,
+   "status": "done",
+   "note": "Take three corrective steps (left beside, right +10 cm, left beside), each aiming for a nominal 21 cm stance width and zero foot yaw, logging foot yaw/position to find where twist and drift come from.",
+   "llm_wall_s": 69.9,
+   "t_start": 1794768602.320575,
+   "exec_wall_s": 7.8,
+   "robot_time_before": 70.5,
+   "robot_time_after": 103.42,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.7573,
+     -0.0197,
+     1.008
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 1,
+     "falls": 1,
+     "ticks": 5171,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1937
+  },
+  {
+   "n": 10,
+   "status": "done",
+   "note": "Walk toward pelvis x = 0 with corrected single steps (right leads ~10 cm, left comes beside, width/yaw corrected each step), aborting on any sign of instability.",
+   "llm_wall_s": 39.6,
+   "t_start": 1794768650.003838,
+   "exec_wall_s": 7.8,
+   "robot_time_before": 103.42,
+   "robot_time_after": 187.54,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.282,
+     -1.2297,
+     0.1164
+    ],
+    "pelvis_up": -0.2049,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": true,
+    "leaning": [
+     "torso_link on floor"
+    ],
+    "stats": {
+     "resets": 1,
+     "falls": 2,
+     "ticks": 9377,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3026
+  },
+  {
+   "n": 11,
+   "status": "done",
+   "note": "Offline analysis of the saved per-tick step log (no robot motion) to see when foot/body yaw and lateral drift occur.",
+   "llm_wall_s": 36.8,
+   "t_start": 1794768695.292147,
+   "exec_wall_s": 0.3,
+   "robot_time_before": 187.54,
+   "robot_time_after": 187.54,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.282,
+     -1.2297,
+     0.1164
+    ],
+    "pelvis_up": -0.2049,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": true,
+    "leaning": [
+     "torso_link on floor"
+    ],
+    "stats": {
+     "resets": 1,
+     "falls": 2,
+     "ticks": 9377,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 19911
+  },
+  {
+   "n": 12,
+   "status": "done",
+   "note": "Offline per-step comparison of swing yaw oscillation and post-landing foot loading for left vs right steps (no robot motion).",
+   "llm_wall_s": 41.9,
+   "t_start": 1794768737.746495,
+   "exec_wall_s": 0.1,
+   "robot_time_before": 187.54,
+   "robot_time_after": 187.54,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.282,
+     -1.2297,
+     0.1164
+    ],
+    "pelvis_up": -0.2049,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": true,
+    "leaning": [
+     "torso_link on floor"
+    ],
+    "stats": {
+     "resets": 1,
+     "falls": 2,
+     "ticks": 9377,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1162
+  },
+  {
+   "n": 13,
+   "status": "done",
+   "note": "Read the harness gain constants and leg IK code to see whether the swing-leg/hip-yaw oscillation comes from low gains (no robot motion).",
+   "llm_wall_s": 14.5,
+   "t_start": 1794768752.696426,
+   "exec_wall_s": 0.3,
+   "robot_time_before": 187.54,
+   "robot_time_after": 187.54,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.282,
+     -1.2297,
+     0.1164
+    ],
+    "pelvis_up": -0.2049,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": true,
+    "leaning": [
+     "torso_link on floor"
+    ],
+    "stats": {
+     "resets": 1,
+     "falls": 2,
+     "ticks": 9377,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3608
+  },
+  {
+   "n": 14,
+   "status": "done",
+   "note": "Reset after the second fall and read the standing leg geometry (knee bend, leg length) and set_height docs to decide whether to walk with bent knees.",
+   "llm_wall_s": 71.0,
+   "t_start": 1794768824.387156,
+   "exec_wall_s": 0.6,
+   "robot_time_before": 187.54,
+   "robot_time_after": 189.26,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.9903,
+     -0.0003,
+     1.0083
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 2,
+     "falls": 2,
+     "ticks": 9463,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1720
+  },
+  {
+   "n": 15,
+   "status": "done",
+   "note": "Write a custom step module (natural toe-out yaw, width correction, slower swing, post-landing hold, extra hip-yaw damping) and test it with 4 logged ~8 cm steps.",
+   "llm_wall_s": 64.5,
+   "t_start": 1794768889.7318962,
+   "exec_wall_s": 4.4,
+   "robot_time_before": 189.26,
+   "robot_time_after": 234.76,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.8013,
+     0.0092,
+     1.0081
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 2,
+     "falls": 2,
+     "ticks": 11738,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 2560
+  },
+  {
+   "n": 16,
+   "status": "done",
+   "note": "Continue walking toward odometry x = 0 with the custom corrected steps (right leads up to 10 cm, left comes beside), with yaw-bias compensation and stop checks, up to ~12 steps.",
+   "llm_wall_s": 34.5,
+   "t_start": 1794768928.9295979,
+   "exec_wall_s": 4.5,
+   "robot_time_before": 234.76,
+   "robot_time_after": 280.56,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.2958,
+     -1.2097,
+     0.1391
+    ],
+    "pelvis_up": -0.3342,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": true,
+    "leaning": [
+     "left_elbow_link on floor",
+     "right_elbow_link on floor",
+     "torso_link on floor"
+    ],
+    "stats": {
+     "resets": 2,
+     "falls": 3,
+     "ticks": 14028,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 2790
+  },
+  {
+   "n": 17,
+   "status": "done",
+   "note": "Offline tick-by-tick analysis of the step that fell (no robot motion) to find the onset of the right-side roll.",
+   "llm_wall_s": 10.4,
+   "t_start": 1794768944.025546,
+   "exec_wall_s": 0.1,
+   "robot_time_before": 280.56,
+   "robot_time_after": 280.56,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.2958,
+     -1.2097,
+     0.1391
+    ],
+    "pelvis_up": -0.3342,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": true,
+    "leaning": [
+     "left_elbow_link on floor",
+     "right_elbow_link on floor",
+     "torso_link on floor"
+    ],
+    "stats": {
+     "resets": 2,
+     "falls": 3,
+     "ticks": 14028,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 15120
+  },
+  {
+   "n": 18,
+   "status": "done",
+   "note": "Offline look at the swing/landing/hold window of the fallen step and the post-landing phase of the previous successful left step (no robot motion).",
+   "llm_wall_s": 16.5,
+   "t_start": 1794768960.8682501,
+   "exec_wall_s": 0.1,
+   "robot_time_before": 280.56,
+   "robot_time_after": 280.56,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.2958,
+     -1.2097,
+     0.1391
+    ],
+    "pelvis_up": -0.3342,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": true,
+    "leaning": [
+     "left_elbow_link on floor",
+     "right_elbow_link on floor",
+     "torso_link on floor"
+    ],
+    "stats": {
+     "resets": 2,
+     "falls": 3,
+     "ticks": 14028,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 10428
+  },
+  {
+   "n": 19,
+   "status": "done",
+   "note": "Add a damping-gain helper and a per-tick outward-roll guard to the step module, then reset the robot after the third fall and let it settle with the new gains.",
+   "llm_wall_s": 102.3,
+   "t_start": 1794769063.591666,
+   "exec_wall_s": 0.4,
+   "robot_time_before": 280.56,
+   "robot_time_after": 282.34,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.9902,
+     -0.0003,
+     1.0083
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 3,
+     "falls": 3,
+     "ticks": 14117,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 434
+  },
+  {
+   "n": 20,
+   "status": "done",
+   "note": "Test 4 steps with the higher leg damping and roll guard, measuring single-support yaw wobble, free-foot jitter and landing loads against the earlier runs.",
+   "llm_wall_s": 13.5,
+   "t_start": 1794769077.823002,
+   "exec_wall_s": 4.1,
+   "robot_time_before": 282.34,
+   "robot_time_after": 325.26,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.8171,
+     0.0118,
+     1.0081
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 3,
+     "falls": 3,
+     "ticks": 16263,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 2604
+  },
+  {
+   "n": 21,
+   "status": "done",
+   "note": "Continue walking toward odometry x = 0 with the damped, guarded custom steps (right leads 10 cm, left comes beside), up to 12 steps with stop checks.",
+   "llm_wall_s": 24.3,
+   "t_start": 1794769106.4000158,
+   "exec_wall_s": 11.0,
+   "robot_time_before": 325.26,
+   "robot_time_after": 447.54,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.3169,
+     0.0098,
+     1.0081
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 3,
+     "falls": 3,
+     "ticks": 22377,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 4714
+  },
+  {
+   "n": 22,
+   "status": "done",
+   "note": "Walk the remaining ~0.3 m to odometry x = 0 with the same damped, guarded steps, finishing with the feet side by side.",
+   "llm_wall_s": 14.4,
+   "t_start": 1794769132.152874,
+   "exec_wall_s": 7.7,
+   "robot_time_before": 447.54,
+   "robot_time_after": 529.56,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.0216,
+     0.0151,
+     1.0081
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 3,
+     "falls": 3,
+     "ticks": 26478,
+     "camera": 1,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3384
+  },
+  {
+   "n": 23,
+   "status": "done",
+   "note": "Verify the result with fresh readings: record 6 s of standing (foot loads, tilt, drift, joint speeds, hand touch), photograph the table to measure its edge, and ask Jev to judge both conditions.",
+   "llm_wall_s": 22.4,
+   "t_start": 1794769162.655712,
+   "exec_wall_s": 1.9,
+   "robot_time_before": 529.56,
+   "robot_time_after": 538.02,
+   "images": [
+    "1_view_at_goal.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     0.0179,
+     0.0131,
+     1.0082
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 3,
+     "falls": 3,
+     "ticks": 26901,
+     "camera": 2,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 3688
+  },
+  {
+   "n": 24,
+   "status": "done",
+   "note": "Fresh verification: measure pelvis-to-table-edge distance, lateral centring and squareness from the camera relative to the pelvis, record 4 more seconds of standing, and ask Jev to judge with clearly labelled facts.",
+   "llm_wall_s": 29.0,
+   "t_start": 1794769193.961302,
+   "exec_wall_s": 1.4,
+   "robot_time_before": 538.02,
+   "robot_time_after": 543.76,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.0168,
+     0.0128,
+     1.0082
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 3,
+     "falls": 3,
+     "ticks": 27188,
+     "camera": 3,
+     "first_fall_t": 34.5,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1800
+  }
+ ],
+ "started": 1794768435.662365,
+ "max_calls": 60,
+ "last_tool_return": 1794769195.680653,
+ "referee": {
+  "success": true,
+  "upright_at_end": true,
+  "falls": 3,
+  "resets": 3,
+  "first_fall_t": 34.5,
+  "max_cube_lift_m": -0.0,
+  "max_lift_hold_s": 0.0,
+  "leaning_at_end": [],
+  "pelvis_end": [
+   0.0168,
+   0.0128,
+   1.0082
+  ],
+  "cube_end": [
+   0.4,
+   -0.17,
+   1.025
+  ],
+  "cube_in_bin": false,
+  "robot_time_s": 543.76,
+  "ai_claimed_complete": true,
+  "traj_frames": 27192
+ },
+ "finished": 1794769207.7043571,
+ "llm_wall_s": 679.8,
+ "exec_wall_s": 72.7
+}

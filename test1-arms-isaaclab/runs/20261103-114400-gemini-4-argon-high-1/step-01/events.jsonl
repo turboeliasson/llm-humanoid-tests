@@ -1,0 +1,2 @@
+{"t": 1793702972.173, "kind": "move_joints", "n_joints": 75, "duration": 1.0, "wall_s": 4.08, "error": null, "sim_time": 2.5, "cube": [-0.0663, -0.1531, 1.0603]}
+{"t": 1793702980.194, "kind": "move_joints", "n_joints": 31, "duration": 2.0, "wall_s": 8.02, "error": null, "sim_time": 4.5, "cube": [-0.0716, -0.1511, 1.0539]}

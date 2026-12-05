@@ -1,0 +1,9 @@
+pz 0.93 pel [-0.024 -0.129  0.93 ] knees 0.66 0.92 ikerr 2.499909927613836e-08 bad 0 ankle rolls -0.39 -0.2
+pz 0.92 pel [-0.026 -0.128  0.92 ] knees 0.72 0.97 ikerr 1.6824712124608262e-08 bad 0 ankle rolls -0.4 -0.2
+reset t 184.92
+ready t 189.92 F 372.5 371.2
+L1 pre-lift F_slider 13.5 stance cop [0.0244, -0.0202] trim 0.0105 ok True yawodom 0.044
+L1 touchdown z 0.0035 F 80.7 ok True rel [-0.03   0.389  0.   ] fyaw {'left_': 0.024, 'right_': -0.008} yawodom 0.059
+ABORT tilt
+== L1 ok False feet {'left_': array([-0.018,  0.285]), 'right_': array([ 0.012, -0.104])} t 198.8
+odom {'x': -0.0651, 'y': -0.2267, 'yaw': 0.2508} t 198.78

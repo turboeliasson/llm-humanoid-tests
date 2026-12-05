@@ -1,0 +1,3 @@
+{"t": 1793703780.655, "kind": "move_joints", "n_joints": 9, "duration": 1.5, "wall_s": 12.25, "error": null, "sim_time": 15.0, "cube": [-0.0519, -0.1562, 1.0639]}
+{"t": 1793703785.232, "kind": "move_joints", "n_joints": 9, "duration": 0.6, "wall_s": 4.58, "error": null, "sim_time": 15.6, "cube": [-0.0511, -0.1667, 1.071]}
+{"t": 1793703789.792, "kind": "jev", "state": {"pad_separation_m": 0.04402928569732232, "cube_width_m": 0.05, "index_mcp_stall_rad": 0.1267, "thumb_cmc_stall_rad": 0.0379, "cube_shift_during_close_m": 0.010354226190305118, "pinch_above_cube_center_m": 0.009919698919679032}, "questions": {"secure": ["noul", "Is this two-finger pinch on the cube secure enough to try a 3 cm test lift?"]}, "answers": {"secure": 0.45}, "wall_s": 0.425}

@@ -1,0 +1,15 @@
+sim_time 58.3 base [ 1.08  -1.45   0.66   0.     0.     0.707  0.707]
+left hand [ 0.849 -1.137  0.798] pinch [ 0.832 -1.     0.754]
+right hand [ 1.317 -1.137  0.799] pinch [ 1.328 -1.     0.754]
+{'left_shoulder_pitch_joint': 0.033, 'left_shoulder_roll_joint': -0.129, 'left_shoulder_yaw_joint': 0.33, 'left_elbow_joint': -0.497, 'left_wrist_roll_joint': -1.387, 'left_wrist_pitch_joint': 0.33, 'left_wrist_yaw_joint': 0.842, 'right_shoulder_pitch_joint': 0.091, 'right_shoulder_roll_joint': -0.222, 'right_shoulder_yaw_joint': -0.04, 'right_elbow_joint': -0.473, 'right_wrist_roll_joint': 1.557, 'right_wrist_pitch_joint': -0.018, 'right_wrist_yaw_joint': -0.858}
+cover_corner_head_xneg [-0.35   0.814  0.447]
+cover_corner_head_xpos [0.895 0.881 0.515]
+duvet_corner_head_xneg [-0.4    0.801  0.479]
+duvet_corner_head_xpos [0.884 0.829 0.554]
+cover_corner_foot_xneg [-0.261 -1.123  0.385]
+cover_corner_foot_xpos [ 0.725 -1.106  0.368]
+duvet_corner_foot_xneg [-0.282 -1.113  0.433]
+duvet_corner_foot_xpos [ 0.751 -1.103  0.409]
+cover_opening_top_2 [ 0.228 -1.071  0.642]
+cover_opening_bottom_2 [ 0.232 -1.028  0.503]
+extent {'duvet_cover': {'center': [0.231, -0.126, 0.592], 'bbox_min': [-0.397, -1.119, 0.359], 'bbox_max': [0.894, 0.897, 0.697]}, 'duvet': {'center': [0.231, -0.128, 0.589], 'bbox_min': [-0.405, -1.113, 0.4], 'bbox_max': [0.882, 0.842, 0.659]}}

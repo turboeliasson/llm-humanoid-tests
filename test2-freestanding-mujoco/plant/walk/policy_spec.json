@@ -1,0 +1,652 @@
+{
+ "policy_file": "policy.onnx",
+ "checkpoint": "/workspace/runs/logs/rsl_rl/h2plus_walk/2026-11-15_19-25-23_ft1/model_2600.pt",
+ "note": "interim: run ft1 iteration 2600",
+ "onnx": {
+  "input": "obs",
+  "output": "actions",
+  "input_shape": [
+   1,
+   85
+  ],
+  "output_shape": [
+   1,
+   12
+  ],
+  "dtype": "float32",
+  "includes_observation_normalization": true,
+  "deterministic": "mean of the Gaussian policy (no sampling)",
+  "onnx_vs_torch_max_abs_diff": 1.9073486328125e-06
+ },
+ "timing": {
+  "control_dt": 0.02,
+  "control_hz": 50.0,
+  "training_physics": {
+   "physics_dt": 0.002,
+   "decimation": 10,
+   "integrator": "implicitfast",
+   "cone": "elliptic",
+   "impratio": 10.0,
+   "solver": "Newton",
+   "iterations": 10,
+   "ls_iterations": 20,
+   "simulator": "mjlab 1.2.0 / mujoco-warp 3.5.0 (GPU)"
+  },
+  "verified_physics": {
+   "physics_dt": 0.002,
+   "decimation": 10,
+   "integrator": "implicitfast",
+   "cone": "elliptic",
+   "impratio": 10.0,
+   "solver": "Newton",
+   "iterations": 10,
+   "ls_iterations": 20,
+   "simulator": "MuJoCo (CPU), see verify.py",
+   "note": "= the options in h2plus_train.xml and the final model"
+  },
+  "observation_history_length": 1
+ },
+ "observation": {
+  "dim": 85,
+  "history_length": 1,
+  "layout": [
+   {
+    "name": "base_ang_vel",
+    "start": 0,
+    "dim": 3,
+    "scale": 1.0,
+    "description": "pelvis angular velocity in the pelvis frame (rad/s) = free-joint qvel[3:6] (gyro at the pelvis origin)",
+    "training_noise": "uniform +-0.2"
+   },
+   {
+    "name": "projected_gravity",
+    "start": 3,
+    "dim": 3,
+    "scale": 1.0,
+    "description": "unit gravity vector (0,0,-1) expressed in the pelvis frame",
+    "training_noise": "uniform +-0.05"
+   },
+   {
+    "name": "command",
+    "start": 6,
+    "dim": 3,
+    "scale": 1.0,
+    "description": "velocity command [vx, vy, wz] in the pelvis frame (m/s, m/s, rad/s); zeroed when its norm < 0.1",
+    "training_noise": "none"
+   },
+   {
+    "name": "phase",
+    "start": 9,
+    "dim": 2,
+    "scale": 1.0,
+    "description": "gait clock [sin(2*pi*g), cos(2*pi*g)], g = (k*control_dt mod 0.6)/0.6 with k = number of policy steps since reset; [0, 0] while the command norm < 0.1",
+    "training_noise": "none"
+   },
+   {
+    "name": "joint_pos",
+    "start": 11,
+    "dim": 31,
+    "scale": 1.0,
+    "description": "q - default_joint_pos for the 31 body joints in observation.joint_order (rad)",
+    "training_noise": "uniform +-0.01"
+   },
+   {
+    "name": "joint_vel",
+    "start": 42,
+    "dim": 31,
+    "scale": 1.0,
+    "description": "qdot for the 31 body joints in observation.joint_order (rad/s)",
+    "training_noise": "uniform +-1.5"
+   },
+   {
+    "name": "actions",
+    "start": 73,
+    "dim": 12,
+    "scale": 1.0,
+    "description": "previous raw policy output (12, before scale/offset; zeros after reset)",
+    "training_noise": "none"
+   }
+  ],
+  "joint_order": [
+   "left_hip_pitch_joint",
+   "left_hip_roll_joint",
+   "left_hip_yaw_joint",
+   "left_knee_joint",
+   "left_ankle_roll_joint",
+   "left_ankle_pitch_joint",
+   "right_hip_pitch_joint",
+   "right_hip_roll_joint",
+   "right_hip_yaw_joint",
+   "right_knee_joint",
+   "right_ankle_roll_joint",
+   "right_ankle_pitch_joint",
+   "waist_yaw_joint",
+   "waist_roll_joint",
+   "waist_pitch_joint",
+   "head_pitch_joint",
+   "head_yaw_joint",
+   "left_shoulder_pitch_joint",
+   "left_shoulder_roll_joint",
+   "left_shoulder_yaw_joint",
+   "left_elbow_joint",
+   "left_wrist_roll_joint",
+   "left_wrist_pitch_joint",
+   "left_wrist_yaw_joint",
+   "right_shoulder_pitch_joint",
+   "right_shoulder_roll_joint",
+   "right_shoulder_yaw_joint",
+   "right_elbow_joint",
+   "right_wrist_roll_joint",
+   "right_wrist_pitch_joint",
+   "right_wrist_yaw_joint"
+  ],
+  "phase_period_s": 0.6,
+  "all_scales_are_1": "normalisation is inside the ONNX"
+ },
+ "action": {
+  "dim": 12,
+  "joint_order": [
+   "left_hip_pitch_joint",
+   "left_hip_roll_joint",
+   "left_hip_yaw_joint",
+   "left_knee_joint",
+   "left_ankle_roll_joint",
+   "left_ankle_pitch_joint",
+   "right_hip_pitch_joint",
+   "right_hip_roll_joint",
+   "right_hip_yaw_joint",
+   "right_knee_joint",
+   "right_ankle_roll_joint",
+   "right_ankle_pitch_joint"
+  ],
+  "scale": 0.25,
+  "clip": null,
+  "formula": "leg_target[i] = default_joint_pos[joint_order[i]] + scale * action[i] -> written to the leg <position> actuator ctrl"
+ },
+ "default_joint_pos": {
+  "left_hip_pitch_joint": -0.25,
+  "left_hip_roll_joint": 0.0,
+  "left_hip_yaw_joint": 0.0,
+  "left_knee_joint": 0.5,
+  "left_ankle_roll_joint": 0.0,
+  "left_ankle_pitch_joint": -0.25,
+  "right_hip_pitch_joint": -0.25,
+  "right_hip_roll_joint": 0.0,
+  "right_hip_yaw_joint": 0.0,
+  "right_knee_joint": 0.5,
+  "right_ankle_roll_joint": 0.0,
+  "right_ankle_pitch_joint": -0.25,
+  "waist_yaw_joint": 0.0,
+  "waist_roll_joint": 0.0,
+  "waist_pitch_joint": 0.0,
+  "head_pitch_joint": 0.0,
+  "head_yaw_joint": 0.0,
+  "left_shoulder_pitch_joint": 0.3499999940395355,
+  "left_shoulder_roll_joint": 0.18000000715255737,
+  "left_shoulder_yaw_joint": 0.0,
+  "left_elbow_joint": 0.8700000047683716,
+  "left_wrist_roll_joint": 0.0,
+  "left_wrist_pitch_joint": 0.0,
+  "left_wrist_yaw_joint": 0.0,
+  "right_shoulder_pitch_joint": 0.3499999940395355,
+  "right_shoulder_roll_joint": -0.18000000715255737,
+  "right_shoulder_yaw_joint": 0.0,
+  "right_elbow_joint": 0.8700000047683716,
+  "right_wrist_roll_joint": 0.0,
+  "right_wrist_pitch_joint": 0.0,
+  "right_wrist_yaw_joint": 0.0
+ },
+ "actuators": {
+  "left_hip_pitch_joint": {
+   "actuator_name_in_h2plus_train_xml": "left_hip_pitch",
+   "type": "position",
+   "kp": 200.0,
+   "kd": 4.0,
+   "forcerange": [
+    -360.0,
+    360.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "policy"
+  },
+  "left_hip_roll_joint": {
+   "actuator_name_in_h2plus_train_xml": "left_hip_roll",
+   "type": "position",
+   "kp": 200.0,
+   "kd": 4.0,
+   "forcerange": [
+    -360.0,
+    360.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "policy"
+  },
+  "left_hip_yaw_joint": {
+   "actuator_name_in_h2plus_train_xml": "left_hip_yaw",
+   "type": "position",
+   "kp": 200.0,
+   "kd": 4.0,
+   "forcerange": [
+    -360.0,
+    360.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "policy"
+  },
+  "left_knee_joint": {
+   "actuator_name_in_h2plus_train_xml": "left_knee",
+   "type": "position",
+   "kp": 200.0,
+   "kd": 4.0,
+   "forcerange": [
+    -360.0,
+    360.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "policy"
+  },
+  "left_ankle_roll_joint": {
+   "actuator_name_in_h2plus_train_xml": "left_ankle_roll",
+   "type": "position",
+   "kp": 40.0,
+   "kd": 2.0,
+   "forcerange": [
+    -19.0,
+    19.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "policy"
+  },
+  "left_ankle_pitch_joint": {
+   "actuator_name_in_h2plus_train_xml": "left_ankle_pitch",
+   "type": "position",
+   "kp": 40.0,
+   "kd": 2.0,
+   "forcerange": [
+    -66.88,
+    66.88
+   ],
+   "armature": 0.01,
+   "controlled_by": "policy"
+  },
+  "right_hip_pitch_joint": {
+   "actuator_name_in_h2plus_train_xml": "right_hip_pitch",
+   "type": "position",
+   "kp": 200.0,
+   "kd": 4.0,
+   "forcerange": [
+    -360.0,
+    360.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "policy"
+  },
+  "right_hip_roll_joint": {
+   "actuator_name_in_h2plus_train_xml": "right_hip_roll",
+   "type": "position",
+   "kp": 200.0,
+   "kd": 4.0,
+   "forcerange": [
+    -360.0,
+    360.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "policy"
+  },
+  "right_hip_yaw_joint": {
+   "actuator_name_in_h2plus_train_xml": "right_hip_yaw",
+   "type": "position",
+   "kp": 200.0,
+   "kd": 4.0,
+   "forcerange": [
+    -360.0,
+    360.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "policy"
+  },
+  "right_knee_joint": {
+   "actuator_name_in_h2plus_train_xml": "right_knee",
+   "type": "position",
+   "kp": 200.0,
+   "kd": 4.0,
+   "forcerange": [
+    -360.0,
+    360.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "policy"
+  },
+  "right_ankle_roll_joint": {
+   "actuator_name_in_h2plus_train_xml": "right_ankle_roll",
+   "type": "position",
+   "kp": 40.0,
+   "kd": 2.0,
+   "forcerange": [
+    -19.0,
+    19.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "policy"
+  },
+  "right_ankle_pitch_joint": {
+   "actuator_name_in_h2plus_train_xml": "right_ankle_pitch",
+   "type": "position",
+   "kp": 40.0,
+   "kd": 2.0,
+   "forcerange": [
+    -66.88,
+    66.88
+   ],
+   "armature": 0.01,
+   "controlled_by": "policy"
+  },
+  "waist_yaw_joint": {
+   "actuator_name_in_h2plus_train_xml": "waist_yaw",
+   "type": "position",
+   "kp": 400.0,
+   "kd": 40.0,
+   "forcerange": [
+    -120.0,
+    120.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "waist_roll_joint": {
+   "actuator_name_in_h2plus_train_xml": "waist_roll",
+   "type": "position",
+   "kp": 400.0,
+   "kd": 40.0,
+   "forcerange": [
+    -180.0,
+    180.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "waist_pitch_joint": {
+   "actuator_name_in_h2plus_train_xml": "waist_pitch",
+   "type": "position",
+   "kp": 400.0,
+   "kd": 40.0,
+   "forcerange": [
+    -180.0,
+    180.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "head_pitch_joint": {
+   "actuator_name_in_h2plus_train_xml": "head_pitch",
+   "type": "position",
+   "kp": 40.0,
+   "kd": 2.0,
+   "forcerange": [
+    -50.0,
+    50.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "head_yaw_joint": {
+   "actuator_name_in_h2plus_train_xml": "head_yaw",
+   "type": "position",
+   "kp": 40.0,
+   "kd": 2.0,
+   "forcerange": [
+    -50.0,
+    50.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "left_shoulder_pitch_joint": {
+   "actuator_name_in_h2plus_train_xml": "left_shoulder_pitch",
+   "type": "position",
+   "kp": 300.0,
+   "kd": 25.0,
+   "forcerange": [
+    -130.0,
+    130.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "left_shoulder_roll_joint": {
+   "actuator_name_in_h2plus_train_xml": "left_shoulder_roll",
+   "type": "position",
+   "kp": 300.0,
+   "kd": 25.0,
+   "forcerange": [
+    -60.0,
+    60.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "left_shoulder_yaw_joint": {
+   "actuator_name_in_h2plus_train_xml": "left_shoulder_yaw",
+   "type": "position",
+   "kp": 300.0,
+   "kd": 25.0,
+   "forcerange": [
+    -60.0,
+    60.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "left_elbow_joint": {
+   "actuator_name_in_h2plus_train_xml": "left_elbow",
+   "type": "position",
+   "kp": 300.0,
+   "kd": 25.0,
+   "forcerange": [
+    -60.0,
+    60.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "left_wrist_roll_joint": {
+   "actuator_name_in_h2plus_train_xml": "left_wrist_roll",
+   "type": "position",
+   "kp": 300.0,
+   "kd": 25.0,
+   "forcerange": [
+    -60.0,
+    60.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "left_wrist_pitch_joint": {
+   "actuator_name_in_h2plus_train_xml": "left_wrist_pitch",
+   "type": "position",
+   "kp": 60.0,
+   "kd": 3.0,
+   "forcerange": [
+    -10.0,
+    10.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "left_wrist_yaw_joint": {
+   "actuator_name_in_h2plus_train_xml": "left_wrist_yaw",
+   "type": "position",
+   "kp": 60.0,
+   "kd": 3.0,
+   "forcerange": [
+    -10.0,
+    10.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "right_shoulder_pitch_joint": {
+   "actuator_name_in_h2plus_train_xml": "right_shoulder_pitch",
+   "type": "position",
+   "kp": 300.0,
+   "kd": 25.0,
+   "forcerange": [
+    -130.0,
+    130.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "right_shoulder_roll_joint": {
+   "actuator_name_in_h2plus_train_xml": "right_shoulder_roll",
+   "type": "position",
+   "kp": 300.0,
+   "kd": 25.0,
+   "forcerange": [
+    -60.0,
+    60.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "right_shoulder_yaw_joint": {
+   "actuator_name_in_h2plus_train_xml": "right_shoulder_yaw",
+   "type": "position",
+   "kp": 300.0,
+   "kd": 25.0,
+   "forcerange": [
+    -60.0,
+    60.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "right_elbow_joint": {
+   "actuator_name_in_h2plus_train_xml": "right_elbow",
+   "type": "position",
+   "kp": 300.0,
+   "kd": 25.0,
+   "forcerange": [
+    -60.0,
+    60.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "right_wrist_roll_joint": {
+   "actuator_name_in_h2plus_train_xml": "right_wrist_roll",
+   "type": "position",
+   "kp": 300.0,
+   "kd": 25.0,
+   "forcerange": [
+    -60.0,
+    60.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "right_wrist_pitch_joint": {
+   "actuator_name_in_h2plus_train_xml": "right_wrist_pitch",
+   "type": "position",
+   "kp": 60.0,
+   "kd": 3.0,
+   "forcerange": [
+    -10.0,
+    10.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  },
+  "right_wrist_yaw_joint": {
+   "actuator_name_in_h2plus_train_xml": "right_wrist_yaw",
+   "type": "position",
+   "kp": 60.0,
+   "kd": 3.0,
+   "forcerange": [
+    -10.0,
+    10.0
+   ],
+   "armature": 0.01,
+   "controlled_by": "your upper-body controller"
+  }
+ },
+ "command": {
+  "ranges": {
+   "lin_vel_x": [
+    -0.3,
+    0.8
+   ],
+   "lin_vel_y": [
+    -0.3,
+    0.3
+   ],
+   "ang_vel_z": [
+    -0.8,
+    0.8
+   ]
+  },
+  "frame": "pelvis (body) frame; x forward, y left, z up",
+  "stand_threshold": 0.1,
+  "training_distribution": "resampled every 3-8 s; 10% of resamples are zero (20% in the first 800 iterations), commands with norm < 0.1 are zeroed too (overall ~20-25% stand); 40% keep only one axis"
+ },
+ "training_stages": [
+  "it 0-800 (H2Plus-Walk, 0.005 s physics): balance under upper-body motion whose amplitude ramps 0.15 -> 0.6 (curriculum)",
+  "it 800-1100 (H2Plus-Walk-Step): + single-stance air-time reward",
+  "it 1100-2400 (H2Plus-Walk-Step): + swing-foot height shaping on the gait clock; upper-body amplitude 0.3 -> 0.93",
+  "it 2400-end (H2Plus-Walk-FT): deployment physics (0.002 s x 10, elliptic, impratio 10), full upper-body amplitude, linear penalty on planted-foot speed while standing"
+ ],
+ "training_randomisation": {
+  "upper_body_motion": "19 upper-body joints driven by smooth random targets (cosine interpolation over 0.6-2.5 s, new goal every 1-5 s): waist pitch -0.05..0.38, waist yaw +-0.5, waist roll +-0.1, head pitch -0.45..0.8, head yaw +-1.3, each arm either rest (hanging) or reach (shoulder pitch -1.7..0.45, elbow -0.35..1.8, ...); 25% rest, 35% one arm, 40% both arms",
+  "upper_body_gains_per_episode": {
+   "waist_*": {
+    "kp": [
+     150,
+     400
+    ],
+    "kd": [
+     3,
+     40
+    ]
+   },
+   "head_*": {
+    "kp": [
+     20,
+     60
+    ],
+    "kd": [
+     1,
+     3
+    ]
+   },
+   "shoulder_pitch/roll/yaw, elbow, wrist_roll": {
+    "kp": [
+     40,
+     300
+    ],
+    "kd": [
+     2,
+     25
+    ]
+   },
+   "wrist_pitch, wrist_yaw": {
+    "kp": [
+     20,
+     60
+    ],
+    "kd": [
+     1,
+     3
+    ]
+   }
+  },
+  "upper_body_gravity_compensation": "qfrc_applied[upper dofs] = s * qfrc_bias[upper dofs], s ~ U(0.8, 1.0) per episode, updated every control step",
+  "hand_payload_kg": "U(0, 1) added to each lumped hand body (per environment)",
+  "leg_gains": "kp/kd scaled within +-10% (per environment)",
+  "link_masses": "pelvis, torso, hip, knee, shoulder, elbow links x U(0.9, 1.1)",
+  "torso_com_offset_m": "+-0.05 per axis",
+  "foot_friction": "U(0.5, 1.6) (U(0.3, 1.6) in the first 800 iterations)",
+  "pushes": "every 4-7 s: base velocity kick up to 0.5 m/s (x, y), 0.4 rad/s roll/pitch",
+  "encoder_bias_rad": "+-0.015 on leg action targets",
+  "observation_noise": "see observation.layout[].training_noise"
+ }
+}

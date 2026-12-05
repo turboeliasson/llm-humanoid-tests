@@ -1,0 +1,9 @@
+PALM_POINT[right]=(0.08611175437468235, 0.006718550527126339, 0.1156889716558436), mid_local=[0.0721 0.0094 0.1104]
+pinch_gap=0.0277 m, open_gap=0.0901 m
+grasp_check: mid=[-0.0537 -0.145   1.0565], thumb_z=1.0570, index_z=1.0560, min_other_z=1.0511
+pregrasp: mid=[-0.0533 -0.1452  1.157 ], thumb_z=1.1574, index_z=1.1566, min_other_z=1.1513
+After pregrasp move:
+cube perceived: {'position': [-0.0663, -0.1531, 1.0603], 'size_m': 0.05, 'source': 'vision estimate (noisy)'}
+actual mid_local world: [-0.203  -0.2462  0.974 ] hand_point: [-0.2011 -0.2451  0.959 ]
+thumb_DP: [-0.2033 -0.212   0.9697] index_DP: [-0.2112 -0.3101  0.986 ]
+middle/ring/pinky z: [1.0036, 0.9986, 0.9946]

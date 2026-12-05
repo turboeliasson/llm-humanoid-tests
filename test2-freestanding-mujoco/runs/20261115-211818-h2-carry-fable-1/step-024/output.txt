@@ -1,0 +1,38 @@
+turn to 0: True
+pose (array([-0.2405,  0.5826]), 0.1129)
+backed up: pose (array([-1.043 ,  0.6759]), 0.4727)
+   1s p (-1.027, 0.702) yaw 0.352 course 0.352 dist 1.178 wz -0.80
+   2s p (-0.967, 0.735) yaw 0.006 course 0.313 dist 1.149 wz -0.80
+   3s p (-0.876, 0.783) yaw -0.299 course 0.560 dist 1.110 wz -0.80
+   4s p (-0.798, 0.785) yaw -0.560 course 0.196 dist 1.056 wz -0.80
+   5s p (-0.739, 0.749) yaw -0.908 course -0.684 dist 0.989 wz -0.21
+   6s p (-0.657, 0.726) yaw -1.134 course -0.254 dist 0.917 wz -0.80
+   7s p (-0.577, 0.652) yaw -1.212 course -0.677 dist 0.808 wz -0.32
+   8s p (-0.512, 0.559) yaw -1.272 course -0.923 dist 0.696 wz 0.10
+   9s p (-0.408, 0.451) yaw -1.165 course -0.761 dist 0.546 wz -0.19
+   10s p (-0.320, 0.354) yaw -1.053 course -0.793 dist 0.416 wz -0.16
+   11s p (-0.224, 0.237) yaw -1.084 course -0.925 dist 0.264 wz 0.04
+approach 0: pose [-0.1361  0.2801] -0.8799 touch {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}
+too far off; retry
+backed up: pose (array([-0.8286,  1.7511]), -0.9939)
+   1s p (-0.766, 1.701) yaw -1.034 course -0.672 dist 1.814 wz -0.80
+   2s p (-0.680, 1.645) yaw -1.327 course -0.445 dist 1.730 wz -0.80
+   3s p (-0.636, 1.574) yaw -1.538 course -0.992 dist 1.648 wz -0.35
+   4s p (-0.601, 1.482) yaw -1.659 course -1.329 dist 1.550 wz 0.18
+   5s p (-0.543, 1.364) yaw -1.574 course -1.077 dist 1.419 wz -0.23
+   6s p (-0.503, 1.212) yaw -1.442 course -1.268 dist 1.262 wz 0.09
+   7s p (-0.450, 1.077) yaw -1.397 course -1.240 dist 1.117 wz 0.04
+   8s p (-0.367, 0.947) yaw -1.387 course -0.948 dist 0.967 wz -0.48
+   9s p (-0.303, 0.858) yaw -1.414 course -0.955 dist 0.863 wz -0.53
+   10s p (-0.263, 0.754) yaw -1.576 course -1.037 dist 0.752 wz -0.42
+   11s p (-0.202, 0.648) yaw -1.652 course -1.037 dist 0.634 wz -0.49
+   12s p (-0.162, 0.544) yaw -1.664 course -1.222 dist 0.524 wz -0.25
+   13s p (-0.139, 0.430) yaw -1.699 course -1.431 dist 0.408 wz 0.09
+approach 1: pose [-0.0256  0.3792] -1.7105 touch {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}
+too close to the table; backing off
+backed up: pose (array([0.013 , 2.5021]), -0.6875)
+approach 2: pose [-0.1083  2.5487] -0.4257 touch {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}
+too far off; retry
+RESULT good: None pose (array([-0.1083,  2.5487]), -0.4257)
+{'upright': True, 'tilt_deg': [-1.0, -2.3], 'odometry': {'x': -0.1083, 'y': 2.5487, 'yaw': -0.4257}, 'speed_m_per_s': 0.11, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+tips right [0.0473771  2.20754619 0.91502779] left [0.24278883 2.63894897 0.90416015]

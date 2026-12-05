@@ -1,0 +1,9 @@
+Walk slowly, one foot at a time: `forward` and `left` in metres in the robot's heading frame at the start,
+        `turn` in rad (positive = to the left). Each cycle moves the leading foot one short step and brings the other
+        foot up beside it, then checks the robot's odometry and corrects. Stops at the first step that fails.
+start odom: {'x': -0.9931, 'y': 0.0004, 'yaw': -0.0003}
+seg1: {'ok': False, 'steps': 4, 'why': 'lost balance', 'left_to_go': [0.381, -0.007, 0.011], 'status': {'com_error_mm': [-1008.5, -217.8], 'left_load_share': None, 'foot': {'left': {'force_N': 0.0, 'cop_xy_in_sole': None}, 'right': {'force_N': 0.0, 'cop_xy_in_sole': None}}, 'tilt_deg': [95.5, 14.2], 'pelvis': [0.226, 0.374, -0.152], 'support': 'both', 'upright': False}}
+after seg1 status: {'com_error_mm': [-1008.5, -217.8], 'left_load_share': None, 'foot': {'left': {'force_N': 0.0, 'cop_xy_in_sole': None}, 'right': {'force_N': 0.0, 'cop_xy_in_sole': None}}, 'tilt_deg': [95.5, 14.2], 'pelvis': [0.226, 0.374, -0.152], 'support': 'both', 'upright': False}
+stopping after seg1
+final status: {'com_error_mm': [-995.0, -218.2], 'left_load_share': 0.0, 'foot': {'left': {'force_N': 0.0, 'cop_xy_in_sole': None}, 'right': {'force_N': 157.1, 'cop_xy_in_sole': [0.1189, -0.0039]}}, 'tilt_deg': [112.0, 57.8], 'pelvis': [0.204, 0.397, -0.0], 'support': 'both', 'upright': False}
+final odom: {'x': 0.2629, 'y': 0.486, 'yaw': 2.6617}

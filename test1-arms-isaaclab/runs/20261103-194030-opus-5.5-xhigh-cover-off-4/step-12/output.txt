@@ -1,0 +1,5 @@
+headboard 0.29
+headboard_h ('none', {'none': 0.8, 'low': 0.07, 'high': 0.13})
+floor_head 0.51
+floor_foot 0.31
+objects ('floor', {'floor': 0.72, 'wall': 0.22, 'furniture': 0.06})

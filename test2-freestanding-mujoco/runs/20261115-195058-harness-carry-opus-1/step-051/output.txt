@@ -1,0 +1,6 @@
+time 1913.1 status {'com_error_mm': [0.7, -0.5], 'left_load_share': 0.51, 'foot': {'left': {'force_N': 374.6, 'cop_xy_in_sole': [0.0073, -0.0163]}, 'right': {'force_N': 356.9, 'cop_xy_in_sole': [0.0066, 0.0162]}}, 'tilt_deg': [-0.0, 0.5], 'pelvis': [0.015, -0.002, 1.009], 'support': 'both', 'upright': True}
+before {'center': [0.019, -0.001], 'pelvis_yaw': 0.0, 'width': 0.211, 'stagger': 0.001, 'yaws': [0.123, -0.124], 'odom': {'x': 0.0034, 'y': -0.0061, 'yaw': -0.0027}}
+step {'ok': True, 'moved': [-0.053, 0.405]} {'com_error_mm': [14.6, 29.2], 'left_load_share': 0.43, 'foot': {'left': {'force_N': 309.0, 'cop_xy_in_sole': [0.1046, -0.0088]}, 'right': {'force_N': 412.1, 'cop_xy_in_sole': [-0.0447, 0.0029]}}, 'tilt_deg': [0.7, 0.5], 'pelvis': [-0.006, 0.173, 1.017], 'support': 'both', 'upright': True}
+after {'center': [-0.094, -0.145], 'pelvis_yaw': 0.006, 'width': -0.081, 'stagger': -0.227, 'yaws': [1.623, 0.212], 'odom': {'x': -0.1071, 'y': 0.0806, 'yaw': 0.4605}}
+status {'com_error_mm': [-572.5, 944.0], 'left_load_share': 0.0, 'foot': {'left': {'force_N': 0.0, 'cop_xy_in_sole': None}, 'right': {'force_N': 2951.3, 'cop_xy_in_sole': [-0.0444, -0.0253]}}, 'tilt_deg': [80.0, 30.2], 'pelvis': [0.607, -0.713, 0.617], 'support': 'both', 'upright': False}
+pelvis kin [ 0.60715091 -0.71297832  0.61706908]

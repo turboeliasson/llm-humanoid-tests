@@ -1,0 +1,7 @@
+l2 err 0.02 0.0 margin 0.425
+l15 err 0.02 0.0001 margin 0.377
+start hand z 1.1816 cube [-0.0692 -0.1493  1.0617]
+[watchdog] Jev stopped the move at 25% (p_stop=0.81): {"intent": "test lift: raise the grasping hand 2 cm to check the cube comes up with it", "expected": "hand and cube rise together by about 2 cm; all five pads keep contact; cube does not slip or rotate much", "move_progress_percent": 25, "hand_moved_mm": 1, "cube_moved_horizontally_mm": 2, "cube_moved_vertically_mm": -7, "cube_bottom_above_table_mm": -1, "pinch_point_to_cube_center_mm": 7, "lowest_fingertip_above_table_mm": 36, "arm_tracking_error_deg": 0.3, "vision_noise_note": "cube positions from vision are noisy by about 2 mm per axis; changes under about 6 mm are noise"}
+wd True
+hand rose 0.8 mm; cube rose -1.5 mm; touch {'index': 4.16, 'middle': 5.33, 'pinky': 0.43, 'ring': 2.98, 'thumb': 6.27, 'palm': 0.0}
+cube did not follow the hand; not lifting further

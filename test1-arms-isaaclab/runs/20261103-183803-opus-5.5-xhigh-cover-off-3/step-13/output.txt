@@ -1,0 +1,10 @@
+press lag {'thumb': 0.017, 'index': 0.015, 'middle': 0.012, 'ring': 0.015, 'pinky': 0.014} base [ 0.23 -1.4 ] duvet min [-0.381 -1.112  0.398] max [0.84  0.841 0.657]
+    {'cover_opening_bottom_1': [0.008, 0.001, -0.003], 'cover_opening_bottom_3': [0.007, -0.002, 0.007], 'cover_opening_top_1': [-0.001, 0.004, 0.001], 'cover_opening_top_3': [0.0, -0.005, 0.007], 'duvet_corner_foot_xneg': [0.001, -0.003, 0.0], 'duvet_corner_foot_xpos': [-0.008, -0.002, -0.006]}
+close lag {'thumb': 0.054, 'index': 0.164, 'middle': 0.002, 'ring': 0.006, 'pinky': 0.008} base [ 0.23 -1.4 ] duvet min [-0.381 -1.112  0.398] max [0.842 0.841 0.654]
+    {'cover_opening_bottom_1': [0.001, 0.001, -0.003], 'cover_opening_bottom_3': [0.004, -0.002, 0.008], 'cover_opening_top_1': [0.002, 0.007, -0.02], 'cover_opening_top_3': [0.001, -0.002, -0.012], 'duvet_corner_foot_xneg': [0.004, -0.006, 0.003], 'duvet_corner_foot_xpos': [-0.005, -0.004, -0.006]}
+pull lag {'thumb': 0.049, 'index': 0.171, 'middle': 0.002, 'ring': 0.003, 'pinky': 0.003} base [ 0.23 -1.4 ] duvet min [-0.385 -1.112  0.398] max [0.843 0.841 0.654]
+    {'cover_opening_bottom_1': [0.003, -0.001, -0.001], 'cover_opening_bottom_3': [0.007, -0.007, 0.002], 'cover_opening_top_1': [0.005, 0.006, -0.005], 'cover_opening_top_3': [0.005, -0.006, 0.004], 'duvet_corner_foot_xneg': [0.003, -0.005, 0.005], 'duvet_corner_foot_xpos': [-0.001, 0.001, 0.002]}
+grip ok False
+left thumb [ 0.019 -1.169  0.62 ] index [ 0.018 -1.173  0.63 ]
+right thumb [ 0.442 -1.165  0.624] index [ 0.445 -1.172  0.634]
+ARMS {'left_shoulder_pitch_joint': 0.4877, 'left_shoulder_roll_joint': -0.0653, 'left_shoulder_yaw_joint': 0.0509, 'left_elbow_joint': -0.2963, 'left_wrist_roll_joint': -1.4305, 'left_wrist_pitch_joint': 0.2067, 'left_wrist_yaw_joint': 0.8778, 'right_shoulder_pitch_joint': 0.4634, 'right_shoulder_roll_joint': -0.2293, 'right_shoulder_yaw_joint': 0.1535, 'right_elbow_joint': -0.3186, 'right_wrist_roll_joint': 1.4967, 'right_wrist_pitch_joint': 0.0556, 'right_wrist_yaw_joint': -0.9628}

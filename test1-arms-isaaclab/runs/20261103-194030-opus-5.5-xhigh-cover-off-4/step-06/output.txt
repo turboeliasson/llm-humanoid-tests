@@ -1,0 +1,13 @@
+sim_time 124.0 base [0.23, -1.42, 0.66, 0.0, 0.0, 0.70711, 0.70711]
+left_thumb_DP [-0.0048, -1.0049, 0.7493]
+left_index_DP [-0.0246, -1.0077, 0.6625]
+right_thumb_DP [0.4664, -1.0132, 0.754]
+right_index_DP [0.4961, -1.0144, 0.669]
+right_hand_C_MC [0.469, -1.1298, 0.7757]
+left_hand_C_MC [0.0032, -1.1227, 0.7713]
+right_wrist_yaw_link [0.4594, -1.1572, 0.8262]
+pelvis [0.23, -1.42, 0.66]
+torso_link [0.2303, -1.4244, 0.7789]
+{'right_shoulder_pitch_joint': 0.103, 'right_shoulder_roll_joint': -0.221, 'right_shoulder_yaw_joint': -0.037, 'right_elbow_joint': -0.464, 'right_wrist_roll_joint': 1.558, 'right_wrist_pitch_joint': -0.009, 'right_wrist_yaw_joint': -0.896, 'waist_yaw_joint': -0.003, 'waist_roll_joint': -0.001, 'waist_pitch_joint': 0.514}
+lag {'thumb': 0.1074, 'index': 0.0571, 'middle': 0.004, 'ring': 0.0034, 'pinky': 0.0054}
+False None

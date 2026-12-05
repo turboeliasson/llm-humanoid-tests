@@ -1,0 +1,9 @@
+0: at (-0.000,0.433,-0.263) cmd f=0.044 l=-0.200 t=0.263 -> got f=-0.096 l=0.232 t=0.439 ok=False stopped=None
+1: at (-0.033,0.682,0.176) cmd f=-0.171 l=-0.200 t=-0.176 -> got f=-0.202 l=0.064 t=0.065 ok=False stopped=None
+2: at (-0.243,0.710,0.241) cmd f=-0.018 l=-0.200 t=-0.241 -> got f=-0.006 l=-0.088 t=-0.184 ok=True stopped=None
+3: at (-0.229,0.623,0.057) cmd f=0.111 l=-0.200 t=-0.057 -> got f=0.151 l=0.186 t=-0.112 ok=False stopped=None
+4: at (-0.088,0.817,-0.055) cmd f=0.054 l=-0.200 t=0.055 -> got f=-0.051 l=0.029 t=-0.110 ok=False stopped=None
+5: at (-0.138,0.849,-0.165) cmd f=0.200 l=-0.200 t=0.165 -> got f=-0.124 l=0.032 t=0.974 ok=False stopped=None
+6: at (-0.255,0.901,0.809) cmd f=-0.200 l=-0.200 t=-0.300 -> got f=-0.141 l=0.461 t=-0.197 ok=False stopped=None
+7: at (-0.686,1.118,0.612) cmd f=-0.163 l=-0.200 t=-0.300 -> got f=-0.169 l=0.056 t=-0.146 ok=False stopped=None
+(-0.857, 1.0668, 0.466)

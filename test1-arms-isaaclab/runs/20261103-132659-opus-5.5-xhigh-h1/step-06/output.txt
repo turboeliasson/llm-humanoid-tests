@@ -1,0 +1,15 @@
+contact gap 0.0499707995883645
+mid_h [0.081 0.009 0.122] d_h [ 0.494  0.09  -0.865] e_h [0.857 0.116 0.502]
+beta 0.0 gam 0.0 seed cur: pos err 27.8 mm rot err 11.7 deg min margin 0.33 [-1.21 -0.47  0.59  0.75 -0.74  0.25  0.25] elbow [-0.445 -0.244  1.259]
+beta 0.0 gam 0.0 seed roll0: pos err 27.8 mm rot err 11.7 deg min margin 0.33 [-1.21 -0.47  0.59  0.75 -0.74  0.25  0.25] elbow [-0.445 -0.244  1.259]
+beta 0.0 gam 0.0 seed rollm15: pos err 27.8 mm rot err 11.7 deg min margin 0.33 [-1.21 -0.47  0.59  0.75 -0.74  0.25  0.25] elbow [-0.445 -0.244  1.259]
+beta 0.0 gam 0.25 seed cur: pos err 24.0 mm rot err 8.8 deg min margin 0.30 [-1.13 -0.46  0.57  0.69 -0.79  0.28  0.06] elbow [-0.458 -0.247  1.242]
+beta 0.0 gam 0.25 seed roll0: pos err 24.0 mm rot err 8.8 deg min margin 0.30 [-1.13 -0.46  0.57  0.69 -0.79  0.28  0.06] elbow [-0.458 -0.247  1.242]
+beta 0.0 gam 0.25 seed rollm15: pos err 24.0 mm rot err 8.8 deg min margin 0.30 [-1.13 -0.46  0.57  0.69 -0.79  0.28  0.06] elbow [-0.458 -0.247  1.242]
+beta 0.4 gam 0.0 seed cur: pos err 32.5 mm rot err 10.1 deg min margin 0.42 [-1.14 -0.49  0.43  0.75 -0.53  0.15  0.19] elbow [-0.458 -0.256  1.248]
+beta 0.4 gam 0.0 seed roll0: pos err 32.5 mm rot err 10.1 deg min margin 0.42 [-1.14 -0.49  0.43  0.75 -0.53  0.15  0.19] elbow [-0.458 -0.256  1.248]
+beta 0.4 gam 0.0 seed rollm15: pos err 32.5 mm rot err 10.1 deg min margin 0.42 [-1.14 -0.49  0.43  0.75 -0.53  0.15  0.19] elbow [-0.458 -0.256  1.248]
+beta 0.4 gam 0.25 seed cur: pos err 28.1 mm rot err 5.5 deg min margin 0.39 [-1.07 -0.45  0.41  0.69 -0.57  0.19  0.01] elbow [-0.47  -0.255  1.232]
+beta 0.4 gam 0.25 seed roll0: pos err 28.1 mm rot err 5.5 deg min margin 0.39 [-1.07 -0.45  0.41  0.69 -0.57  0.19  0.01] elbow [-0.47  -0.255  1.232]
+beta 0.4 gam 0.25 seed rollm15: pos err 28.1 mm rot err 5.5 deg min margin 0.39 [-1.07 -0.45  0.41  0.69 -0.57  0.19  0.01] elbow [-0.47  -0.255  1.232]
+time 1.198983907699585

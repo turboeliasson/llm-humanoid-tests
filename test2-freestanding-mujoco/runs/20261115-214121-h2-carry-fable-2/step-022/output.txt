@@ -1,0 +1,7 @@
+retract {'ok': True, 'error_mm': 3.3}
+hand_c [0.209 0.894 0.99 ]
+orange px 530
+{'upright': True, 'tilt_deg': [0.2, 0.5], 'odometry': {'x': 0.0423, 'y': 0.6434, 'yaw': 1.8417}, 'speed_m_per_s': 0.19, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+median [-0.01934034  1.15409978  0.84975803] min [-0.0470457   1.13440753  0.84801703] max [0.01079813 1.17938326 0.84978452]
+jev {'in_bin': 0.91, 'standing': 0.96} inside True
+TASK_COMPLETE

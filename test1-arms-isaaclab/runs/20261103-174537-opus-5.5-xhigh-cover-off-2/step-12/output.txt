@@ -1,0 +1,26 @@
+left up err 0.109
+right up err 0.09
+left back err 0.069
+right back err 0.016
+cover_corner_foot_xneg [-0.219 -1.083  0.595]
+cover_corner_foot_xpos [ 0.732 -1.087  0.617]
+cover_corner_head_xneg [-0.386  0.813  0.493]
+cover_corner_head_xpos [0.874 0.866 0.457]
+cover_opening_top_0 [-0.093 -1.084  0.817]
+cover_opening_bottom_0 [-0.218 -1.05   0.59 ]
+cover_opening_top_1 [-0.017 -1.028  0.965]
+cover_opening_bottom_1 [-0.019 -1.113  0.594]
+cover_opening_top_2 [ 0.227 -0.971  0.928]
+cover_opening_bottom_2 [ 0.235 -1.097  0.596]
+cover_opening_top_3 [ 0.442 -1.02   0.992]
+cover_opening_bottom_3 [ 0.489 -1.089  0.6  ]
+cover_opening_top_4 [ 0.595 -1.033  0.824]
+cover_opening_bottom_4 [ 0.638 -1.069  0.612]
+duvet_corner_foot_xneg [-0.21 -1.08  0.65]
+duvet_corner_foot_xpos [ 0.744 -1.077  0.634]
+duvet_corner_head_xneg [-0.433  0.799  0.548]
+duvet_corner_head_xpos [0.864 0.819 0.497]
+extent {'duvet_cover': {'center': [0.224, -0.125, 0.649], 'bbox_min': [-0.432, -1.11, 0.386], 'bbox_max': [0.872, 0.894, 1.003]}, 'duvet': {'center': [0.244, -0.121, 0.638], 'bbox_min': [-0.434, -1.089, 0.43], 'bbox_max': [0.865, 0.844, 0.862]}}
+left index pad [-0.025 -1.225  0.936]
+right index pad [ 0.46  -1.17   0.914]
+{'duvet_visible_foot': 0.56, 'duvet_folded_with_cover': 0.41, 'cover_ridge': 0.51, 'duvet_edge_hanging': 0.59}

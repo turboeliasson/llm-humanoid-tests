@@ -1,0 +1,28 @@
+odom {'x': 0.0265, 'y': 0.5621, 'yaw': 0.003} pelvis kin [-0.02156348  0.68377923  1.00828714]
+blue px 11853
+blue min [-0.25   1.005  0.791] max [0.149 1.609 1.318] mean [-0.029  1.516  0.827]
+rim pts 2061 min [-0.25   1.005  0.88 ] max [0.149 1.609 1.318]
+
+[error]
+Traceback (most recent call last):
+  File "/srv/aienv_h/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 54, in _wrapfunc
+    return bound(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._UFuncOutputCastingError: Cannot cast ufunc 'multiply' output from dtype('float64') to dtype('bool') with casting rule 'same_kind'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/srv/ai/20261115-195058-harness-carry-opus-1/programs/step_032.py", line 17, in <module>
+    print("find_color", {k: (np.round(v, 3) if isinstance(v, np.ndarray) else v) for k, v in fc.items()} if isinstance(fc, dict) else fc)
+                             ^^^^^^^^^^^^^^
+  File "/srv/aienv_h/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 3712, in round
+    return _wrapfunc(a, 'round', decimals=decimals, out=out)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/aienv_h/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 63, in _wrapfunc
+    return _wrapit(obj, method, *args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/aienv_h/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 43, in _wrapit
+    result = getattr(arr, method)(*args, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._UFuncOutputCastingError: Cannot cast ufunc 'multiply' output from dtype('float64') to dtype('bool') with casting rule 'same_kind'

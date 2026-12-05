@@ -1,0 +1,4 @@
+touch {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.4, 'pinky': 0.0}
+rhand [ 0.12922864 -0.1169216   1.11417983] thumb [ 0.11766762 -0.09968844  1.02887172]
+cube near hand view None
+cube floor view None

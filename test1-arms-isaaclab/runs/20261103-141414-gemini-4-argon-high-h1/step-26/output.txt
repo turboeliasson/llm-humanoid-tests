@@ -1,0 +1,16 @@
+R_des:
+ [[ 0.1105  0.3199  0.941 ]
+ [ 0.7189  0.628  -0.2979]
+ [-0.6863  0.7094 -0.1606]]
+dz=+0.080: pos_err=20.20mm, ang_err=12.70deg, min_margin=0.456 (wrist_pitch) | th_z-tgt_z=-0.0101, in_z-tgt_z=-0.0060
+   joints: {'shoulder_pitch': -1.158, 'shoulder_roll': -0.197, 'shoulder_yaw': -0.059, 'elbow': 0.879, 'wrist_roll': -0.5, 'wrist_pitch': 0.12, 'wrist_yaw': -0.378}
+dz=+0.040: pos_err=12.25mm, ang_err=5.95deg, min_margin=0.409 (wrist_pitch) | th_z-tgt_z=-0.0062, in_z-tgt_z=-0.0045
+   joints: {'shoulder_pitch': -1.176, 'shoulder_roll': -0.185, 'shoulder_yaw': -0.054, 'elbow': 0.963, 'wrist_roll': -0.501, 'wrist_pitch': 0.167, 'wrist_yaw': -0.36}
+dz=+0.000: pos_err=0.30mm, ang_err=0.00deg, min_margin=0.376 (wrist_pitch) | th_z-tgt_z=+0.0007, in_z-tgt_z=+0.0003
+   joints: {'shoulder_pitch': -1.189, 'shoulder_roll': -0.174, 'shoulder_yaw': -0.052, 'elbow': 1.046, 'wrist_roll': -0.5, 'wrist_pitch': 0.2, 'wrist_yaw': -0.35}
+dz=+0.025: pos_err=8.09mm, ang_err=3.58deg, min_margin=0.394 (wrist_pitch) | th_z-tgt_z=-0.0040, in_z-tgt_z=-0.0031
+   joints: {'shoulder_pitch': -1.182, 'shoulder_roll': -0.181, 'shoulder_yaw': -0.053, 'elbow': 0.995, 'wrist_roll': -0.501, 'wrist_pitch': 0.182, 'wrist_yaw': -0.355}
+dz=+0.080: pos_err=20.20mm, ang_err=12.70deg, min_margin=0.456 (wrist_pitch) | th_z-tgt_z=-0.0101, in_z-tgt_z=-0.0060
+   joints: {'shoulder_pitch': -1.158, 'shoulder_roll': -0.197, 'shoulder_yaw': -0.059, 'elbow': 0.879, 'wrist_roll': -0.5, 'wrist_pitch': 0.12, 'wrist_yaw': -0.378}
+dz=+0.140: pos_err=25.88mm, ang_err=22.82deg, min_margin=0.528 (wrist_pitch) | th_z-tgt_z=-0.0124, in_z-tgt_z=-0.0049
+   joints: {'shoulder_pitch': -1.147, 'shoulder_roll': -0.214, 'shoulder_yaw': -0.069, 'elbow': 0.771, 'wrist_roll': -0.497, 'wrist_pitch': 0.048, 'wrist_yaw': -0.41}

@@ -1,0 +1,5 @@
+{"t": 1793703609.859, "kind": "move_joints", "n_joints": 7, "duration": 1.5, "wall_s": 10.28, "error": null, "sim_time": 9.5, "cube": [-0.0591, -0.154, 1.0586]}
+{"t": 1793703618.397, "kind": "move_joints", "n_joints": 7, "duration": 1.0, "wall_s": 7.25, "error": null, "sim_time": 10.5, "cube": [-0.0628, -0.1555, 1.0616]}
+{"t": 1793703634.359, "kind": "move_joints", "n_joints": 7, "duration": 1.5, "wall_s": 11.21, "error": null, "sim_time": 12.0, "cube": [-0.0515, -0.1469, 1.0524]}
+{"t": 1793703651.034, "kind": "move_joints", "n_joints": 7, "duration": 1.5, "wall_s": 12.09, "error": null, "sim_time": 13.5, "cube": [-0.063, -0.1453, 1.0637]}
+{"t": 1793703651.727, "kind": "descend", "ok": false, "g": [-0.06357316018848308, -0.1486401040087585, 1.0698037309772837], "bias": [0.004431058297124049, 0.00046082899265836863, 0.00422602417430018]}

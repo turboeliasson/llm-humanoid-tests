@@ -1,0 +1,11 @@
+hand joints now {'thumb': [1.81, 0.1, -0.4, 0.03, 0.12], 'index': [0.54, 0.28, 0.3, 0.15], 'pinky': [0.09, 1.4, 0.31, 1.0, 1.2]}
+lag now {'thumb': 0.0591, 'index': 0.0326, 'middle': 0.009, 'ring': 0.009, 'pinky': 0.0158}
+start: target (0.455, -1.1, 0.548) actual thumb [ 0.466 -1.102  0.546] lag {'thumb': 0.0247, 'index': 0.0172, 'middle': 0.0177, 'ring': 0.0178, 'pinky': 0.0717}
+y -1.092 actual thumb [ 0.461 -1.093  0.548] lag th 0.027 ix 0.014 b3 d [-0.001  0.001  0.   ] wd False
+y -1.084 actual thumb [ 0.455 -1.082  0.549] lag th 0.034 ix 0.004 b3 d [-0.003 -0.005  0.01 ] wd False
+y -1.076 actual thumb [ 0.469 -1.076  0.549] lag th 0.027 ix 0.005 b3 d [-0.001  0.003  0.   ] wd False
+y -1.068 actual thumb [ 0.46  -1.068  0.548] lag th 0.003 ix 0.002 b3 d [0.    0.    0.004] wd False
+y -1.060 actual thumb [ 0.457 -1.059  0.549] lag th 0.021 ix 0.007 b3 d [ 0.001 -0.003  0.003] wd False
+y -1.052 actual thumb [ 0.467 -1.051  0.549] lag th 0.028 ix 0.009 b3 d [-0.004  0.017  0.003] wd False
+contact_y -1.052
+QARM {'right_shoulder_pitch_joint': -0.0718, 'right_shoulder_roll_joint': -0.1493, 'right_shoulder_yaw_joint': 0.0954, 'right_elbow_joint': 0.3471, 'right_wrist_roll_joint': 1.5643, 'right_wrist_pitch_joint': -0.0708, 'right_wrist_yaw_joint': -0.6602}

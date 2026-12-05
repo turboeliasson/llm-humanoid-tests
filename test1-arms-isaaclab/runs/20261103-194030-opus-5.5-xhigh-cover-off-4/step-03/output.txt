@@ -1,0 +1,9 @@
+room_behind ('1to2', {'lt1': 0.27, '1to2': 0.51, 'gt2': 0.22})
+room_head ('none', {'none': 0.53, 'lt1': 0.3, '1to2': 0.12, 'gt2': 0.05})
+room_sides ('0.6to1.5', {'lt0.6': 0.13, '0.6to1.5': 0.8, 'gt1.5': 0.07})
+room_sides_neg ('lt0.6', {'lt0.6': 0.45, '0.6to1.5': 0.42, 'gt1.5': 0.13})
+hands_touch 0.27
+duvet_exposed 0.52
+{'center': array([ 0.448, -1.116,  0.637]), 'normal': array([-0.134,  0.984,  0.117]), 'fingers': array([ 0.117,  0.133, -0.984]), 'across': array([0.984, 0.118, 0.133])}
+pads {'thumb': array([ 0.45 , -1.035,  0.586]), 'index': array([ 0.447, -1.049,  0.592]), 'middle': array([ 0.433, -1.088,  0.613]), 'ring': array([ 0.413, -1.09 ,  0.617]), 'pinky': array([ 0.396, -1.089,  0.621])}
+hand_point R [ 0.445 -1.047  0.575] L [ 0.014 -1.048  0.574]

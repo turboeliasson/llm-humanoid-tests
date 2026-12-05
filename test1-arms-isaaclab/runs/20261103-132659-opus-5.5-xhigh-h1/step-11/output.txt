@@ -1,0 +1,30 @@
+cube [-0.059 -0.151  1.06 ]
+R4    pinch [-0.28 -0.2   1.24] d [-1.  0.  0.] minz 1.105 marg 0.50 elbow [-0.63  -0.272  1.152] sdf {'index': 0.209, 'middle': 0.159, 'ring': 0.148, 'pinky': 0.138, 'thumb': 0.264, 'palm': 0.215}
+  "R4": [np.float64(-0.4455), np.float64(-0.3212), np.float64(-0.2982), np.float64(0.2061), np.float64(0.9822), np.float64(0.0241), np.float64(0.7232)],
+R3    pinch [-0.226 -0.188  1.225] d [-1.  0.  0.] minz 1.145 marg 0.47 elbow [-0.577 -0.295  1.178] sdf {'index': 0.165, 'middle': 0.126, 'ring': 0.109, 'pinky': 0.093, 'thumb': 0.222, 'palm': 0.178}
+  "R3": [np.float64(-0.6463), np.float64(-0.4653), np.float64(-0.3098), np.float64(0.347), np.float64(0.5776), np.float64(0.0262), np.float64(0.7532)],
+R2    pinch [-0.173 -0.176  1.21 ] d [-1.  0. -0.] minz 1.154 marg 0.43 elbow [-0.523 -0.292  1.206] sdf {'index': 0.129, 'middle': 0.114, 'ring': 0.097, 'pinky': 0.08, 'thumb': 0.174, 'palm': 0.151}
+  "R2": [np.float64(-0.8766), np.float64(-0.5097), np.float64(-0.3006), np.float64(0.4934), np.float64(0.1396), np.float64(0.0091), np.float64(0.7941)],
+R1    pinch [-0.119 -0.163  1.195] d [-1.  0. -0.] minz 1.160 marg 0.41 elbow [-0.47  -0.272  1.242] sdf {'index': 0.109, 'middle': 0.111, 'ring': 0.098, 'pinky': 0.089, 'thumb': 0.126, 'palm': 0.139}
+  "R1": [np.float64(-1.1366), np.float64(-0.4869), np.float64(-0.2903), np.float64(0.7047), np.float64(-0.3603), np.float64(-0.0792), np.float64(0.8064)],
+PRE   pinch [-0.065 -0.151  1.18 ] d [-1.  0. -0.] minz 1.173 marg 0.39 elbow [-0.42  -0.241  1.304] sdf {'index': 0.097, 'middle': 0.128, 'ring': 0.121, 'pinky': 0.117, 'thumb': 0.09, 'palm': 0.146}
+  "PRE": [np.float64(-1.4538), np.float64(-0.4445), np.float64(-0.2139), np.float64(1.0752), np.float64(-0.9011), np.float64(-0.1837), np.float64(0.6549)],
+HOVER pinch [-0.065 -0.151  1.13 ] d [-1. -0.  0.] minz 1.123 marg 0.34 elbow [-0.418 -0.232  1.301] sdf {'index': 0.051, 'middle': 0.093, 'ring': 0.089, 'pinky': 0.09, 'thumb': 0.04, 'palm': 0.108}
+  "HOVER": [np.float64(-1.4562), np.float64(-0.4015), np.float64(-0.22), np.float64(1.2122), np.float64(-1.0951), np.float64(-0.239), np.float64(0.4937)],
+D1    pinch [-0.065 -0.151  1.095] d [-1. -0.  0.] minz 1.087 marg 0.35 elbow [-0.412 -0.219  1.308] sdf {'index': 0.027, 'middle': 0.07, 'ring': 0.068, 'pinky': 0.072, 'thumb': 0.013, 'palm': 0.08}
+  "D1": [np.float64(-1.5012), np.float64(-0.3593), np.float64(-0.2048), np.float64(1.37), np.float64(-1.2836), np.float64(-0.2211), np.float64(0.3349)],
+GRASP pinch [-0.067 -0.151  1.061] d [-1.    0.   -0.02] minz 1.051 marg 0.55 elbow [-0.407 -0.188  1.308] sdf {'index': 0.018, 'middle': 0.045, 'ring': 0.046, 'pinky': 0.051, 'thumb': 0.014, 'palm': 0.048}
+  "GRASP": [np.float64(-1.5306), np.float64(-0.2366), np.float64(-0.1058), np.float64(1.4681), np.float64(-1.511), np.float64(-0.0213), np.float64(0.1911)],
+L1    pinch [-0.065 -0.151  1.08 ] d [-1. -0.  0.] minz 1.070 marg 0.44 elbow [-0.409 -0.205  1.308] sdf {'index': -0.0, 'middle': 0.06, 'ring': 0.059, 'pinky': 0.064, 'thumb': 0.013, 'palm': 0.068}
+  "L1": [np.float64(-1.5143), np.float64(-0.3048), np.float64(-0.153), np.float64(1.391), np.float64(-1.3931), np.float64(-0.1323), np.float64(0.2898)],
+L2    pinch [-0.065 -0.151  1.12 ] d [-1. -0.  0.] minz 1.110 marg 0.40 elbow [-0.419 -0.223  1.293] sdf {'index': 0.026, 'middle': 0.088, 'ring': 0.085, 'pinky': 0.087, 'thumb': 0.03, 'palm': 0.103}
+  "L2": [np.float64(-1.438), np.float64(-0.3587), np.float64(-0.1978), np.float64(1.1471), np.float64(-1.1984), np.float64(-0.1798), np.float64(0.4971)],
+L3    pinch [-0.065 -0.151  1.16 ] d [-1.  0. -0.] minz 1.150 marg 0.43 elbow [-0.42  -0.231  1.296] sdf {'index': 0.066, 'middle': 0.115, 'ring': 0.111, 'pinky': 0.11, 'thumb': 0.069, 'palm': 0.136}
+  "L3": [np.float64(-1.4342), np.float64(-0.3954), np.float64(-0.188), np.float64(1.0208), np.float64(-1.0556), np.float64(-0.1448), np.float64(0.6348)],
+LIFT  pinch [-0.065 -0.151  1.19 ] d [-1.  0. -0.] minz 1.180 marg 0.46 elbow [-0.419 -0.238  1.303] sdf {'index': 0.096, 'middle': 0.138, 'ring': 0.132, 'pinky': 0.129, 'thumb': 0.099, 'palm': 0.16}
+  "LIFT": [np.float64(-1.4514), np.float64(-0.4352), np.float64(-0.1674), np.float64(0.9796), np.float64(-0.9254), np.float64(-0.1134), np.float64(0.7046)],
+start->R4: min z of points beyond x>-0.23: 1.1667290399777166  min cube sdf 0.1701781484397829 max x
+R4 cur fingers: max x -0.227 min z 1.105
+R4 open fingers: max x -0.181 min z 1.105
+shoulder [-0.669 -0.11   1.388]
+time 25.926054000854492

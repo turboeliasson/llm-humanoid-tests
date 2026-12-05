@@ -1,0 +1,4 @@
+R1 wd {'stopped': False, 'checks': 5} lag {'thumb': 0.0722, 'index': 0.0546, 'middle': 0.019, 'ring': 0.0189, 'pinky': 0.144} thumb [ 0.458 -1.101  0.539]
+y -1.092 thumb [ 0.439 -1.098  0.539] lag thumb 0.059 index 0.033 bottom_3 d [ 0.007  0.003 -0.001] wd False
+contact_y -1.092
+QARM {'right_shoulder_pitch_joint': 0.0118, 'right_shoulder_roll_joint': -0.0273, 'right_shoulder_yaw_joint': 0.1212, 'right_elbow_joint': 0.4048, 'right_wrist_roll_joint': 1.5002, 'right_wrist_pitch_joint': -0.2093, 'right_wrist_yaw_joint': -0.5286}

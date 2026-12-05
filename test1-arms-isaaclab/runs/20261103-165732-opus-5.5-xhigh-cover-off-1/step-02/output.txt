@@ -1,0 +1,46 @@
+waist_yaw_joint 0.001 [-1.745  1.745]
+waist_roll_joint 0.001 [-0.524  0.524]
+waist_pitch_joint 0.499 [-0.436  0.524]
+head_pitch_joint -0.0 [-0.524  0.838]
+head_yaw_joint 0.0 [-1.745  1.745]
+left_shoulder_pitch_joint 0.033 [-2.618  1.833]
+left_shoulder_roll_joint -0.13 [-0.517  2.494]
+left_shoulder_yaw_joint 0.33 [-2.618  2.618]
+left_elbow_joint -0.498 [-0.986  3.071]
+left_wrist_roll_joint -1.387 [-2.618  2.618]
+left_wrist_pitch_joint 0.331 [-0.576  0.576]
+left_wrist_yaw_joint 0.843 [-1.22  1.22]
+right_shoulder_pitch_joint 0.091 [-2.618  1.833]
+right_shoulder_roll_joint -0.222 [-2.494  0.517]
+right_shoulder_yaw_joint -0.04 [-2.618  2.618]
+right_elbow_joint -0.474 [-0.986  3.071]
+right_wrist_roll_joint 1.555 [-2.618  2.618]
+right_wrist_pitch_joint -0.02 [-0.576  0.576]
+right_wrist_yaw_joint -0.856 [-1.22  1.22]
+thumb [('right_thumb_CMC_FE', 1.818, array([-0.17,  1.92])), ('right_thumb_CMC_AA', 0.136, array([-0.35,  0.35])), ('right_thumb_MCP_FE', -0.495, array([-0.52,  1.4 ])), ('right_thumb_MCP_AA', 0.075, array([-0.35,  0.35])), ('right_thumb_IP', 0.03, array([0.  , 1.75]))]
+index [('right_index_MCP_FE', 0.955, array([-0.17,  1.57])), ('right_index_MCP_AA', 0.287, array([-0.35,  0.35])), ('right_index_PIP', 0.547, array([0.  , 1.75])), ('right_index_DIP', 0.03, array([0. , 1.4]))]
+middle [('right_middle_MCP_FE', 0.442, array([-0.17,  1.57])), ('right_middle_MCP_AA', 0.308, array([-0.35,  0.35])), ('right_middle_PIP', 1.385, array([0.  , 1.75])), ('right_middle_DIP', 1.35, array([0. , 1.4]))]
+ring [('right_ring_MCP_FE', 0.118, array([-0.17,  1.57])), ('right_ring_MCP_AA', 0.302, array([-0.35,  0.35])), ('right_ring_PIP', 1.57, array([0.  , 1.75])), ('right_ring_DIP', 1.196, array([0. , 1.4]))]
+pinky [('right_pinky_CMC', 0.094, array([0.  , 0.26])), ('right_pinky_MCP_FE', 0.092, array([-0.17,  1.57])), ('right_pinky_MCP_AA', 0.305, array([-0.35,  0.35])), ('right_pinky_PIP', 1.54, array([0.  , 1.75])), ('right_pinky_DIP', 1.2, array([0. , 1.4]))]
+left_hip_pitch_joint -1.0 [-2.453  2.775]
+left_knee_joint 1.9 [-0.087  2.53 ]
+left_ankle_pitch_joint -0.9 [-1.134  0.611]
+palm {'center': array([ 0.48 , -1.04 ,  0.779]), 'normal': array([-0.174,  0.818,  0.549]), 'fingers': array([ 0.165,  0.574, -0.802]), 'across': array([0.971, 0.049, 0.235])}
+pads {'thumb': array([ 0.479, -0.945,  0.773]), 'index': array([ 0.478, -0.95 ,  0.754]), 'middle': array([ 0.479, -0.986,  0.73 ]), 'ring': array([ 0.462, -0.992,  0.721]), 'pinky': array([ 0.443, -0.993,  0.722])}
+thumb normal [-0.127  0.093 -0.987]
+index normal [-0.023 -0.511  0.859]
+middle normal [ 0.298 -0.775 -0.557]
+PAD_POINT {'thumb': (0.02, 0.0078, 0.0), 'index': (0.017, 0.0069, 0.0), 'middle': (0.017, 0.0069, 0.0), 'ring': (0.017, 0.0069, 0.0), 'pinky': (0.017, 0.0069, 0.0)} PALM_CENTER (0.025, 0.01, 0.045) PALM_POINT {'left': (0.08611124818088065, -0.005675509582575613, 0.11567062942496234), 'right': (0.08611175437468235, 0.006718550527126339, 0.1156889716558436)}
+(q0: 'dict[str, float]', link: 'str', target, joints: 'list[str]', offset=(0.0, 0.0, 0.0), iters: 'int' = 300, damping: 'float' = 0.03, tol: 'float' = 0.002, margin: 'float' = 0.03, posture_weight: 'float' = 0.01) -> 'tuple[dict[str, float], float]'
+(obs: 'dict', side: 'str') -> 'np.ndarray'
+World position of the thumb-index pinch point of one hand.
+Ask several independent questions over one state.
+
+questions: {id: ("noul", instructions) | ("choice", instructions, {option: description})
+                | ("score", instructions, [level descriptions low->high])}
+Returns {id: value}: noul -> P(yes), choice -> (option, {option: p}), score -> (0..1 position, confidence).
+
+Walk the robot's base to (x, y) with heading ``yaw`` (radians; 0 faces +x, pi/2 faces +y).
+
+Stands in for the H2's walking controller: you choose where to stand, the legs are not simulated.
+The arms and fingers hold their targets while walking. Returns the observation afterwards.

@@ -1,0 +1,16 @@
+['by_child', 'chain', 'chain_joints', 'fk', 'ik_position', 'limits', 'position', 'set_base']
+[]
+Smoothly move the named joints to absolute targets (radians) over ``duration`` seconds.
+
+Joints not named keep their current targets. Returns the observation after the move.
+
+With ``watch=True`` (default) the move runs in 0.2 s slices and Jev checks the robot after
+each slice. Say what the move is for in ``intent`` and what should and should not happen in
+``expect`` (for example "the cube stays still; fingers do not touch it"). If Jev judges that
+something unexpected has happened, the robot stops where it is and the returned observation
+has ``obs["watchdog"] = {"stopped": True, "reason_state": ..., "p_stop": ...}``.
+
+World position of every fingertip pad centre, {finger: np.array([x, y, z])}. Right hand only.
+Palm centre on its surface plus unit directions: ``normal`` (the way the palm faces), ``fingers``
+(toward the fingertips) and ``across`` (index side to pinky side is -``across``). Right hand only.
+World direction the pad of ``finger`` faces (unit vector).

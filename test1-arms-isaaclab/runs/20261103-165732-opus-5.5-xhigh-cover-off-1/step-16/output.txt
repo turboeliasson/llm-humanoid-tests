@@ -1,0 +1,24 @@
+left [0, 0.1, 0.1] err 0.1146
+right [0, 0.1, 0.1] err 0.1293
+left [0, 0.33, 0.06] err 0.0545
+right [0, 0.33, 0.06] err 0.0634
+m1 wd False None
+   cover_opening_top_1 [ 0.007 -1.26   0.688] d [-0.002 -0.007  0.045]
+   cover_opening_top_2 [ 0.29  -1.352  0.718] d [ 0.027 -0.033  0.065]
+   cover_opening_top_3 [ 0.547 -1.34   0.766] d [ 0.041 -0.03   0.072]
+   cover_opening_bottom_2 [ 0.274 -1.197  0.285] d [ 0.006  0.118 -0.148]
+   duvet_corner_foot_xneg [-0.224 -1.382  0.469] d [ 0.052 -0.005 -0.005]
+   duvet_corner_foot_xpos [ 0.839 -1.363  0.523] d [-0.024 -0.026 -0.117]
+   cover_corner_head_xneg [-0.424  0.564  0.569] d [-0.014  0.028 -0.071]
+[watchdog] Jev stopped the move at 70% (p_stop=0.83): {"intent": "continue carrying the cover's top-layer edge forward over the top of the bedding", "expected": "the top-layer open edge moves about 25 cm toward the head end, folding over on top; the duvet stays", "move_progress_percent": 70, "hand_moved_mm": 243, "largest_cover_point_move_mm": 150, "largest_duvet_point_move_mm": 77, "lowest_fingertip_height_m": 0.67, "arm_tracking_error_deg": 11.7, "vision_noise_note": "cloth points are noisy by about 3 mm; moves under about 10 mm are noise"}
+m2 wd True 150
+   cover_opening_top_1 [ 0.031 -1.202  0.669] d [0.022 0.051 0.026]
+   cover_opening_top_2 [ 0.282 -1.227  0.693] d [0.019 0.092 0.04 ]
+   cover_opening_top_3 [ 0.486 -1.222  0.72 ] d [-0.02   0.088  0.026]
+   cover_opening_bottom_2 [ 0.269 -1.053  0.253] d [ 0.001  0.262 -0.18 ]
+   duvet_corner_foot_xneg [-0.188 -1.373  0.485] d [0.088 0.004 0.011]
+   duvet_corner_foot_xpos [ 0.769 -1.331  0.518] d [-0.094  0.006 -0.122]
+   cover_corner_head_xneg [-0.423  0.566  0.561] d [-0.013  0.03  -0.079]
+left thumb pad [-0.023 -0.971  0.773] mrp tips [array([-0.05 , -1.087,  0.647]), array([-0.031, -1.089,  0.647])]
+right thumb pad [ 0.462 -0.986  0.769] mrp tips [array([ 0.492, -1.081,  0.643]), array([ 0.445, -1.132,  0.662])]
+lag {'thumb': 0.0043, 'index': 0.1439, 'middle': 0.186, 'ring': 0.4533, 'pinky': 0.0448}

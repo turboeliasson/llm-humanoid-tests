@@ -1,0 +1,47 @@
+def ask(self, state: dict, questions: dict) -> dict:
+        """Ask several independent questions over one state.
+
+        questions: {id: ("noul", instructions) | ("choice", instructions, {option: description})
+                        | ("score", instructions, [level descriptions low->high])}
+        Returns {id: value}: noul -> P(yes), choice -> (option, {option: p}), score -> (0..1 position, confidence).
+        """
+        from typesafe_sdk import Choice, Noul, Score  # noqa: PLC0415
+
+        qs = {}
+        for qid, spec in questions.items():
+            kind = spec[0]
+            if kind == "noul":
+                qs[qid] = Noul(instructions=spec[1])
+            elif kind == "choice":
+                qs[qid] = Choice(instructions=spec[1], criteria=spec[2])
+            elif kind == "score":
+                qs[qid] = Score(instructions=spec[1], criteria=spec[2])
+            else:
+                raise ValueError(f"unknown question kind {kind}")
+        t0 = time.time()
+        resp = self._c().system_one(state=state, questions=qs)
+        out = {}
+        for qid, spec in questions.items():
+            if spec[0] == "noul":
+                out[qid] = round(float(resp.nouls[qid].noul), 3)
+            elif spec[0] == "choice":
+                c = resp.choices[qid]
+                out[qid] = (c.choice, {k: round(float(v), 3) for k, v in c.probabilities.items()})
+            else:
+                s = resp.scores[qid]
+                out[qid] = (round(float(s.score), 3), round(float(s.confidence), 3))
+        log("jev", state=state, questions={k: list(v) for k, v in questions.items()}, answers=out,
+            wall_s=round(time.time() - t0, 3))
+        return out
+
+
+[stderr]
+Traceback (most recent call last):
+  File "~/projects/h2-sharpa-sim/runs/20261103-174537-opus-5.5-xhigh-cover-off-2/step-04/code.py", line 11, in <module>
+    ans = jev.ask(obs, {
+     "obstacles": "Is there a headboard, wall or any obstacle at the head end of the bed (y > 1.0) or behind the robot (y < -1.4)? How much free floor space is around the bed?",
+     "opening": "At the foot end opening of the duvet cover, describe where the duvet's foot edge is relative to the cover's top layer edge and bottom layer edge. Is any part of the duvet exposed at the opening? Is there a gap between the top layer and the duvet?",
+    })
+  File "~/projects/h2-sharpa-sim/controller/robot_sdk.py", line 230, in ask
+    raise ValueError(f"unknown question kind {kind}")
+ValueError: unknown question kind I

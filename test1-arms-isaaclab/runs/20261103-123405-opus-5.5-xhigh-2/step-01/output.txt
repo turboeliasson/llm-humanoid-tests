@@ -1,0 +1,40 @@
+arm joints: ['right_shoulder_pitch_joint', 'right_shoulder_roll_joint', 'right_shoulder_yaw_joint', 'right_elbow_joint', 'right_wrist_roll_joint', 'right_wrist_pitch_joint', 'right_wrist_yaw_joint']
+PALM_POINT: (0.08611175437468235, 0.006718550527126339, 0.1156889716558436)
+pinch pt now: [-0.351  -0.2473  1.0829]
+hand R now:
+ [[ 0.742  0.021  0.67 ]
+ [ 0.173 -0.972 -0.161]
+ [ 0.647  0.236 -0.725]]
+right_shoulder_pitch_joint 0.091 [-2.618  1.833]
+right_shoulder_roll_joint -0.221 [-2.494  0.517]
+right_shoulder_yaw_joint -0.04 [-2.618  2.618]
+right_elbow_joint -0.471 [-0.986  3.071]
+right_wrist_roll_joint 1.558 [-2.618  2.618]
+right_wrist_pitch_joint -0.017 [-0.576  0.576]
+right_wrist_yaw_joint -0.861 [-1.22  1.22]
+right_thumb_CMC_FE 1.821 [-0.175  1.92 ]
+right_thumb_CMC_AA 0.144 [-0.349  0.349]
+right_thumb_MCP_FE -0.493 [-0.524  1.396]
+right_thumb_MCP_AA 0.074 [-0.349  0.349]
+right_thumb_IP 0.03 [0.    1.745]
+right_index_MCP_FE 0.948 [-0.175  1.571]
+right_index_MCP_AA 0.291 [-0.349  0.349]
+right_index_PIP 0.547 [0.    1.745]
+right_index_DIP 0.03 [0.    1.396]
+cube: [-0.0654 -0.1525  1.0549]
+lift IK err 0.0011 path min z over table 9.0
+after lift pinch pt: [-0.3509 -0.247   1.1992] target [-0.351  -0.2473  1.2029]
+pregrasp IK err 0.0032 path min z over table 1.1
+pregrasp skipped
+hand R:
+ [[ 0.494 -0.044  0.868]
+ [ 0.222 -0.959 -0.175]
+ [ 0.841  0.28  -0.464]]
+right_thumb_DP [-0.3752 -0.2488  1.2128]
+right_index_DP [-0.3528 -0.2547  1.1809]
+right_middle_DP [-0.355  -0.2457  1.158 ]
+right_ring_DP [-0.3567 -0.2315  1.1405]
+right_pinky_DP [-0.3595 -0.2124  1.1409]
+right_hand_C_MC [-0.4936 -0.2394  1.1786]
+arm q: {'right_shoulder_pitch_joint': 0.132, 'right_shoulder_roll_joint': -0.238, 'right_shoulder_yaw_joint': -0.083, 'right_elbow_joint': -0.709, 'right_wrist_roll_joint': 1.54, 'right_wrist_pitch_joint': -0.045, 'right_wrist_yaw_joint': -0.74}
+cube now: {'position': [-0.0665, -0.1495, 1.0564], 'size_m': 0.05, 'source': 'vision estimate (noisy)'}

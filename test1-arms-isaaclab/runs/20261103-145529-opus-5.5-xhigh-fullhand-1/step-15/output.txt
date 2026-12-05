@@ -1,0 +1,11 @@
+cube [-0.0606 -0.1498  1.0582] base_grasp [-0.1553 -0.1498  1.1771]
+seed roll -1.58 err mm 0.0 rot 0.3529 min margin 0.574 {'shoulder_pit': -1.26, 'shoulder_rol': -0.208, 'shoulder_yaw': -0.002, 'elbow_joint': 1.049, 'wrist_roll_j': -1.618, 'wrist_pitch_': 0.002, 'wrist_yaw_jo': 0.0}
+seed roll 0.0 err mm 0.0 rot 1.3323 min margin 0.576 {'shoulder_pit': -1.26, 'shoulder_rol': -0.208, 'shoulder_yaw': -0.003, 'elbow_joint': 1.047, 'wrist_roll_j': -0.011, 'wrist_pitch_': 0.0, 'wrist_yaw_jo': -0.001}
+seed roll 1.56 err mm 0.0 rot 2.8868 min margin 0.574 {'shoulder_pit': -1.26, 'shoulder_rol': -0.209, 'shoulder_yaw': -0.003, 'elbow_joint': 1.048, 'wrist_roll_j': 1.555, 'wrist_pitch_': -0.002, 'wrist_yaw_jo': -0.0}
+
+[stderr]
+Traceback (most recent call last):
+  File "~/projects/h2-sharpa-sim/runs/20261103-145529-opus-5.5-xhigh-fullhand-1/step-15/code.py", line 49, in <module>
+    qg=best[0]
+       ~~~~^^^
+TypeError: 'NoneType' object is not subscriptable

@@ -1,0 +1,860 @@
+{
+ "id": "20261115-211929-h2-walk-fable-1",
+ "name": "h2-walk-fable-1",
+ "pod": "zt2akbs468px7w",
+ "cond": "harness2",
+ "scenario": "walk",
+ "task": "The robot stands about 1.3 m in front of a table. Walk forward 1.0 m so it stands directly in front of the table, then stand still on its own feet for at least 3 seconds.",
+ "model": "claude-fable-5-2:high",
+ "status": "complete",
+ "steps": [
+  {
+   "n": 1,
+   "status": "done",
+   "note": "Start locomotion, read the robot's status and odometry, and take a picture of what is in front of it.",
+   "llm_wall_s": 5.4,
+   "t_start": 1794773975.0997078,
+   "exec_wall_s": 3.7,
+   "robot_time_before": 0.0,
+   "robot_time_after": 4.0,
+   "images": [
+    "1_start_view.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -1.0846,
+     0.0555,
+     1.0054
+    ],
+    "pelvis_up": 0.9999,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 200,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 318
+  },
+  {
+   "n": 2,
+   "status": "done",
+   "note": "Walk most of the way toward the table (to x=-0.35, y=0, facing it), stopping short so the final approach can be corrected from real odometry.",
+   "llm_wall_s": 9.4,
+   "t_start": 1794773988.5279229,
+   "exec_wall_s": 13.5,
+   "robot_time_before": 4.0,
+   "robot_time_after": 19.72,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.2767,
+     0.1286,
+     0.9995
+    ],
+    "pelvis_up": 0.9942,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 986,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 438
+  },
+  {
+   "n": 3,
+   "status": "done",
+   "note": "Final short approach to x=-0.10, y=0 facing the table, then settle and read where the robot actually stands.",
+   "llm_wall_s": 5.1,
+   "t_start": 1794774007.431781,
+   "exec_wall_s": 9.3,
+   "robot_time_before": 19.72,
+   "robot_time_after": 30.82,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.1167,
+     0.2134,
+     1.002
+    ],
+    "pelvis_up": 0.9986,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 1541,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 440
+  },
+  {
+   "n": 4,
+   "status": "done",
+   "note": "Correct the 0.21 m leftward offset with a relative move to the right so the robot is centred on the table.",
+   "llm_wall_s": 5.7,
+   "t_start": 1794774022.6629918,
+   "exec_wall_s": 3.2,
+   "robot_time_before": 30.82,
+   "robot_time_after": 38.46,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0996,
+     0.3563,
+     1.0037
+    ],
+    "pelvis_up": 0.9982,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 1923,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 491
+  },
+  {
+   "n": 5,
+   "status": "done",
+   "note": "Sidestepping drifted the wrong way, so back off to the right of centre and re-approach the table walking forward, compensating for the observed leftward drift.",
+   "llm_wall_s": 19.0,
+   "t_start": 1794774045.115668,
+   "exec_wall_s": 95.6,
+   "robot_time_before": 38.46,
+   "robot_time_after": 142.0,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.6503,
+     0.2819,
+     1.0014
+    ],
+    "pelvis_up": 0.9958,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 7100,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 223
+  },
+  {
+   "n": 6,
+   "status": "done",
+   "note": "Turn on the spot to face the point in front of the table centre and read the heading actually reached, to see whether turning right works.",
+   "llm_wall_s": 6.6,
+   "t_start": 1794774147.572675,
+   "exec_wall_s": 2.0,
+   "robot_time_before": 142.0,
+   "robot_time_after": 150.56,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.1209,
+     0.3719,
+     1.0054
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 7528,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 380
+  },
+  {
+   "n": 7,
+   "status": "done",
+   "note": "Walk forward in one straight leg from the current spot to just right of the table's centre line (no final turn), then settle and read the pose.",
+   "llm_wall_s": 14.0,
+   "t_start": 1794774163.781285,
+   "exec_wall_s": 11.6,
+   "robot_time_before": 150.56,
+   "robot_time_after": 164.52,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.2342,
+     0.0627,
+     1.0035
+    ],
+    "pelvis_up": 0.9998,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 8226,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 484
+  },
+  {
+   "n": 8,
+   "status": "done",
+   "note": "Turn left part of the way toward facing the table (to yaw -0.45) to measure how much the robot shifts while turning before committing to the full turn.",
+   "llm_wall_s": 7.9,
+   "t_start": 1794774183.500607,
+   "exec_wall_s": 2.6,
+   "robot_time_before": 164.52,
+   "robot_time_after": 169.26,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.2419,
+     0.1814,
+     1.0044
+    ],
+    "pelvis_up": 0.9992,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 8463,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 164
+  },
+  {
+   "n": 9,
+   "status": "done",
+   "note": "Step back about 0.45 m from the table along the current heading to set up a straight final approach, and see how the walker handles a backward move.",
+   "llm_wall_s": 25.8,
+   "t_start": 1794774212.1762261,
+   "exec_wall_s": 7.7,
+   "robot_time_before": 169.26,
+   "robot_time_after": 181.8,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.36,
+     0.8,
+     1.0046
+    ],
+    "pelvis_up": 0.9992,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 9090,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 228
+  },
+  {
+   "n": 10,
+   "status": "done",
+   "note": "Walk forward-facing to a staging point about 1.3 m back from the table and slightly right of its centre line, away from the table and bin.",
+   "llm_wall_s": 21.8,
+   "t_start": 1794774241.918817,
+   "exec_wall_s": 17.0,
+   "robot_time_before": 181.8,
+   "robot_time_after": 198.74,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.0179,
+     -0.1968,
+     1.0041
+    ],
+    "pelvis_up": 0.9997,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 9937,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 494
+  },
+  {
+   "n": 11,
+   "status": "done",
+   "note": "Turn around on the spot at the staging point to face the table, and read where the turn leaves the robot.",
+   "llm_wall_s": 4.9,
+   "t_start": 1794774264.065322,
+   "exec_wall_s": 4.0,
+   "robot_time_before": 198.74,
+   "robot_time_after": 212.52,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.7175,
+     0.5225,
+     1.0016
+    ],
+    "pelvis_up": 0.9986,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 10626,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 431
+  },
+  {
+   "n": 12,
+   "status": "done",
+   "note": "Walk forward to a point in front of the table but deliberately right of centre, so the final left turn to face the table (which drifts the robot left) brings it onto the centre line.",
+   "llm_wall_s": 12.2,
+   "t_start": 1794774280.49728,
+   "exec_wall_s": 9.6,
+   "robot_time_before": 212.52,
+   "robot_time_after": 227.84,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0077,
+     -0.3994,
+     1.0029
+    ],
+    "pelvis_up": 0.9963,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 11392,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 493
+  },
+  {
+   "n": 13,
+   "status": "done",
+   "note": "Walk straight ahead away from the table to a spot from which the drifting left turn should end on the table's centre line, and print the predicted post-turn position.",
+   "llm_wall_s": 27.1,
+   "t_start": 1794774317.465605,
+   "exec_wall_s": 5.6,
+   "robot_time_before": 227.84,
+   "robot_time_after": 238.22,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.3379,
+     -0.9302,
+     1.0032
+    ],
+    "pelvis_up": 0.9994,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 11911,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 559
+  },
+  {
+   "n": 14,
+   "status": "done",
+   "note": "Walk straight ahead another half metre away from the table, then turn left to face the table, with the turn's drift expected to carry the robot toward the centre line.",
+   "llm_wall_s": 64.1,
+   "t_start": 1794774387.425375,
+   "exec_wall_s": 6.5,
+   "robot_time_before": 238.22,
+   "robot_time_after": 258.86,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.3323,
+     -0.5468,
+     1.004
+    ],
+    "pelvis_up": 0.9983,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 12943,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 675
+  },
+  {
+   "n": 15,
+   "status": "done",
+   "note": "Step backward while facing the table; the backward step's known leftward drift should bring the robot onto the centre line behind the target, ready for a straight approach.",
+   "llm_wall_s": 16.9,
+   "t_start": 1794774411.020931,
+   "exec_wall_s": 7.2,
+   "robot_time_before": 258.86,
+   "robot_time_after": 270.62,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.7857,
+     -0.0233,
+     1.0035
+    ],
+    "pelvis_up": 0.9985,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 13531,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 498
+  },
+  {
+   "n": 16,
+   "status": "done",
+   "note": "Walk straight forward to the spot directly in front of the table, aiming slightly right of centre to cancel the walker's leftward drift, then settle.",
+   "llm_wall_s": 6.5,
+   "t_start": 1794774424.905904,
+   "exec_wall_s": 12.1,
+   "robot_time_before": 270.62,
+   "robot_time_after": 288.74,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.2472,
+     0.4344,
+     1.0043
+    ],
+    "pelvis_up": 0.9998,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 14437,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 499
+  },
+  {
+   "n": 17,
+   "status": "done",
+   "note": "Test whether the walker's sideways direction is reversed by commanding a small step to the left and measuring which way the robot actually moves.",
+   "llm_wall_s": 17.1,
+   "t_start": 1794774454.259218,
+   "exec_wall_s": 3.4,
+   "robot_time_before": 288.74,
+   "robot_time_after": 296.38,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.2656,
+     0.499,
+     1.0079
+    ],
+    "pelvis_up": 0.9999,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 14819,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 259
+  },
+  {
+   "n": 18,
+   "status": "done",
+   "note": "Turn left to face away from the table; the turn's drift carries the robot away from the table and bin toward open floor for re-staging.",
+   "llm_wall_s": 60.8,
+   "t_start": 1794774518.6740339,
+   "exec_wall_s": 2.7,
+   "robot_time_before": 296.38,
+   "robot_time_after": 310.38,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.733,
+     -0.1605,
+     1.0063
+    ],
+    "pelvis_up": 0.9997,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 15519,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 437
+  },
+  {
+   "n": 19,
+   "status": "done",
+   "note": "Back-step (which reliably shifts the robot sideways toward -y), then walk straight ahead to the pre-turn spot from which a turn toward the table should end on its centre line.",
+   "llm_wall_s": 16.0,
+   "t_start": 1794774537.5900748,
+   "exec_wall_s": 18.7,
+   "robot_time_before": 310.38,
+   "robot_time_after": 337.78,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.832,
+     -0.8006,
+     1.003
+    ],
+    "pelvis_up": 0.9995,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 16889,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 702
+  },
+  {
+   "n": 20,
+   "status": "done",
+   "note": "Turn left to face the table and, if the turn leaves the robot on the centre line behind the target, walk straight forward to stand in front of the table.",
+   "llm_wall_s": 12.3,
+   "t_start": 1794774568.76369,
+   "exec_wall_s": 13.7,
+   "robot_time_before": 337.78,
+   "robot_time_after": 360.0,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.1636,
+     0.0094,
+     1.0021
+    ],
+    "pelvis_up": 0.9955,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 18000,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 642
+  },
+  {
+   "n": 21,
+   "status": "done",
+   "note": "Stand still for 5 seconds with arms relaxed, sample upright/tilt/odometry each second, take a final picture, and ask Jev to judge whether the robot is in front of the table and stood still.",
+   "llm_wall_s": 12.0,
+   "t_start": 1794774594.73184,
+   "exec_wall_s": 3.5,
+   "robot_time_before": 360.0,
+   "robot_time_after": 370.6,
+   "images": [
+    "1_final_view.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.1473,
+     -0.0075,
+     1.0018
+    ],
+    "pelvis_up": 0.9965,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 18530,
+     "camera": 2,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1082
+  },
+  {
+   "n": 22,
+   "status": "done",
+   "note": "Stand a further 3 seconds, re-read upright state and odometry, and declare completion only if the robot is still upright and centred in front of the table.",
+   "llm_wall_s": 7.2,
+   "t_start": 1794774605.790752,
+   "exec_wall_s": 0.8,
+   "robot_time_before": 370.6,
+   "robot_time_after": 373.6,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.1535,
+     0.0003,
+     1.0015
+    ],
+    "pelvis_up": 0.9955,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 18680,
+     "camera": 2,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 86
+  }
+ ],
+ "started": 1794773969.701216,
+ "max_calls": 60,
+ "last_tool_return": 1794774606.924027,
+ "referee": {
+  "success": false,
+  "upright_at_end": true,
+  "falls": 0,
+  "resets": 0,
+  "first_fall_t": null,
+  "max_cube_lift_m": -0.0,
+  "max_lift_hold_s": 0.0,
+  "leaning_at_end": [],
+  "pelvis_end": [
+   -0.1535,
+   0.0003,
+   1.0015
+  ],
+  "cube_end": [
+   0.4,
+   -0.17,
+   1.025
+  ],
+  "cube_in_bin": false,
+  "robot_time_s": 373.6,
+  "ai_claimed_complete": true,
+  "traj_frames": 18681
+ },
+ "finished": 1794774616.1235251,
+ "llm_wall_s": 377.8,
+ "exec_wall_s": 254.0
+}

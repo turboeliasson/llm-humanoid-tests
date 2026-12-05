@@ -1,0 +1,6 @@
+start lag {'thumb': 0.091, 'index': 0.108, 'middle': 0.01, 'ring': 0.011, 'pinky': 0.012} duvet min [-0.418 -1.116  0.394] bottom1/3 y -1.051 -1.038 base [ 0.23 -1.42]
+left pre 0.0000/0.117 press 0.0000/0.023
+right pre 0.0000/0.113 press 0.0000/0.029
+press lag {'thumb': 0.015, 'index': 0.006, 'middle': 0.006, 'ring': 0.01, 'pinky': 0.025} duvet min [-0.43  -1.125  0.4  ] bottom1/3 y -1.06 -1.055 base [ 0.23 -1.42]
+close lag {'thumb': 0.1, 'index': 0.117, 'middle': 0.002, 'ring': 0.002, 'pinky': 0.01} duvet min [-0.416 -1.124  0.399] bottom1/3 y -1.055 -1.053 base [ 0.23 -1.42]
+pull lag {'thumb': 0.097, 'index': 0.123, 'middle': 0.001, 'ring': 0.001, 'pinky': 0.002} duvet min [-0.408 -1.123  0.398] bottom1/3 y -1.048 -1.047 base [ 0.23 -1.42]

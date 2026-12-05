@@ -1,0 +1,39 @@
+left thumb [('CMC_FE', 1.727, (-0.17, 1.92)), ('CMC_AA', 0.115, (-0.35, 0.35)), ('MCP_FE', -0.404, (-0.52, 1.4)), ('MCP_AA', 0.06, (-0.35, 0.35)), ('IP', 0.123, (0.0, 1.75))]
+left index [('MCP_FE', 1.116, (-0.17, 1.57)), ('MCP_AA', 0.259, (-0.35, 0.35)), ('PIP', 0.619, (0.0, 1.75)), ('DIP', 0.178, (0.0, 1.4))]
+left middle [('MCP_FE', 1.414, (-0.17, 1.57)), ('MCP_AA', 0.302, (-0.35, 0.35)), ('PIP', 1.001, (0.0, 1.75)), ('DIP', 1.2, (0.0, 1.4))]
+left ring [('MCP_FE', 1.411, (-0.17, 1.57)), ('MCP_AA', 0.294, (-0.35, 0.35)), ('PIP', 1.0, (0.0, 1.75)), ('DIP', 1.2, (0.0, 1.4))]
+left pinky [('CMC', 0.112, (0.0, 0.26)), ('MCP_FE', 1.412, (-0.17, 1.57)), ('MCP_AA', 0.293, (-0.35, 0.35)), ('PIP', 1.001, (0.0, 1.75)), ('DIP', 1.2, (0.0, 1.4))]
+right thumb [('CMC_FE', 1.748, (-0.17, 1.92)), ('CMC_AA', 0.108, (-0.35, 0.35)), ('MCP_FE', -0.406, (-0.52, 1.4)), ('MCP_AA', 0.057, (-0.35, 0.35)), ('IP', 0.123, (0.0, 1.75))]
+right index [('MCP_FE', 1.108, (-0.17, 1.57)), ('MCP_AA', 0.252, (-0.35, 0.35)), ('PIP', 0.622, (0.0, 1.75)), ('DIP', 0.18, (0.0, 1.4))]
+right middle [('MCP_FE', 1.41, (-0.17, 1.57)), ('MCP_AA', 0.302, (-0.35, 0.35)), ('PIP', 1.0, (0.0, 1.75)), ('DIP', 1.2, (0.0, 1.4))]
+right ring [('MCP_FE', 1.411, (-0.17, 1.57)), ('MCP_AA', 0.295, (-0.35, 0.35)), ('PIP', 1.0, (0.0, 1.75)), ('DIP', 1.2, (0.0, 1.4))]
+right pinky [('CMC', 0.104, (0.0, 0.26)), ('MCP_FE', 1.412, (-0.17, 1.57)), ('MCP_AA', 0.297, (-0.35, 0.35)), ('PIP', 1.0, (0.0, 1.75)), ('DIP', 1.2, (0.0, 1.4))]
+(state: 'dict', questions: 'dict') -> 'dict'
+Ask several independent questions over one state.
+
+questions: {id: ("noul", instructions) | ("choice", instructions, {option: description})
+                | ("score", instructions, [level descriptions low->high])}
+Returns {id: value}: noul -> P(yes), choice -> (option, {option: p}), score -> (0..1 position, confidence).
+
+Smoothly move the named joints to absolute targets (radians) over ``duration`` seconds.
+
+Joints not named keep their current targets. Returns the observation after the move.
+
+With ``watch=True`` (default) the move runs in 0.2 s slices and Jev checks the robot after
+each slice. Say what the move is for in ``intent`` and what should and should not happen in
+``expect`` (for example "the cube stays still; fingers do not touch it"). If Jev judges that
+something unexpected has happened, the robot stops where it is and the returned observation
+has ``obs["watchdog"] = {"stopped": True, "reason_state": ..., "p_stop": ...}``.
+
+Walk the robot's base to (x, y) with heading ``yaw`` (radians; 0 faces +x, pi/2 faces +y).
+
+Stands in for the H2's walking controller: you choose where to stand, the legs are not simulated.
+The arms and fingers hold their targets while walking. Returns the observation afterwards.
+
+World position of the thumb-index pinch point of one hand. (obs: 'dict', side: 'str') -> 'np.ndarray'
+PALM_POINT {'left': (0.08611124818088065, -0.005675509582575613, 0.11567062942496234), 'right': (0.08611175437468235, 0.006718550527126339, 0.1156889716558436)} PAD_POINT {'thumb': (0.02, 0.0078, 0.0), 'index': (0.017, 0.0069, 0.0), 'middle': (0.017, 0.0069, 0.0), 'ring': (0.017, 0.0069, 0.0), 'pinky': (0.017, 0.0069, 0.0)} PALM_CENTER (0.025, 0.01, 0.045)
+Damped least-squares position IK over ``joints``. Returns (joint targets, error in metres). (q0: 'dict[str, float]', link: 'str', target, joints: 'list[str]', offset=(0.0, 0.0, 0.0), iters: 'int' = 300, damping: 'float' = 0.03, tol: 'float' = 0.002, margin: 'float' = 0.03, posture_weight: 'float' = 0.01) -> 'tuple[dict[str, float], float]'
+['API', 'ARM_JOINTS', 'EVENTS', 'FINGERS', 'HAND_JOINTS', 'Jev', 'Kinematics', 'PAD_POINT', 'PALM_CENTER', 'PALM_POINT', 'Path', 'Robot', 'STOP_QUESTION', 'TABLE_TOP_Z', 'TABLE_X', 'TABLE_Y', 'WAIST_JOINTS', 'annotations', 'finger_pads', 'hand_point', 'jev', 'json', 'kin', 'log', 'np', 'os', 'pad_normal', 'palm_frame', 'robot', 'subprocess', 'time', 'urllib', 'watch_state']
+['move_joints', 'observe', 'walk_to']
+['by_child', 'chain', 'chain_joints', 'fk', 'ik_position', 'limits', 'position', 'set_base']
+['ask', 'stop_check']

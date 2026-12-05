@@ -1,0 +1,12 @@
+t 126.0
+left thumb [-0.0214, -1.0916, 0.7077]
+left index [-0.0172, -1.1267, 0.6179]
+left middle [-0.0019, -1.1322, 0.6351]
+right thumb [0.4777, -1.0933, 0.705]
+right index [0.4837, -1.1274, 0.6171]
+right middle [0.4668, -1.1332, 0.6345]
+cover_opening_top_1 [-0.024, -1.108, 0.735]
+cover_opening_top_2 [0.234, -1.115, 0.715]
+cover_opening_top_3 [0.479, -1.113, 0.735]
+cover_opening_bottom_2 [0.229, -1.048, 0.521]
+{'lip_on_hands': ('on_hands', {'on_hands': 0.45, 'on_duvet': 0.29, 'hanging': 0.26}), 'R_contact': 0.41, 'L_contact': 0.49}

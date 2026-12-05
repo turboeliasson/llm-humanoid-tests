@@ -1,0 +1,7 @@
+start (array([0.83 , 1.054, 0.909]), array([0.824, 1.017, 0.895])) left hand [0.516 1.136 0.753]
+[watchdog] Jev stopped the move at 20% (p_stop=0.84): {"intent": "open the left hand wide to let go of the cover", "expected": "left fingers open; cloth slides off", "move_progress_percent": 20, "hand_moved_mm": 8, "largest_cover_point_move_mm": 24, "largest_duvet_point_move_mm": 19, "lowest_fingertip_height_m": 0.665, "arm_tracking_error_deg": 12.1, "vision_noise_note": "cloth points are noisy by about 3 mm; moves under about 10 mm are noise"}
+[watchdog] Jev stopped the move at 20% (p_stop=0.76): {"intent": "lower the open left hand slightly toward the bed so the snagged cover slides off it", "expected": "cover drops off the left hand onto the bed", "move_progress_percent": 20, "hand_moved_mm": 8, "largest_cover_point_move_mm": 22, "largest_duvet_point_move_mm": 21, "lowest_fingertip_height_m": 0.664, "arm_tracking_error_deg": 10.3, "vision_noise_note": "cloth points are noisy by about 3 mm; moves under about 10 mm are noise"}
+after lower (array([0.852, 1.043, 0.883]), array([0.845, 1.007, 0.87 ])) left hand [0.551 1.138 0.789]
+after retract [0.878 1.047 0.914] [0.866 1.013 0.905] left hand [0.475 1.098 0.805]
+left joints {'left_thumb_CMC_FE': 1.316, 'left_thumb_CMC_AA': 0.203, 'left_index_MCP_FE': 0.755, 'left_index_PIP': 0.49}
+cloth may still be caught; not walking

@@ -1,0 +1,7 @@
+odom start {'x': 0.0191, 'y': 0.0016, 'yaw': -0.0056}
+walk {'ok': False, 'steps': 3, 'why': 'lost balance', 'left_to_go': [0.037, 0.768, -0.05]}
+t 32.7
+status {'com_error_mm': [-792.6, 792.1], 'left_load_share': 1.0, 'foot': {'left': {'force_N': 229.4, 'cop_xy_in_sole': [0.1184, -0.0025]}, 'right': {'force_N': 0.0, 'cop_xy_in_sole': None}}, 'tilt_deg': [159.9, 72.5], 'pelvis': [0.89, -0.719, -0.001], 'support': 'both', 'upright': False}
+odom {'x': 0.2204, 'y': -1.1281, 'yaw': 1.157} pelvis kin [ 8.89664763e-01 -7.18697149e-01 -8.87468781e-04]
+left [ 0.688  0.235 -0.012] 0.168
+right [ 0.024 -0.056 -0.   ] 0.968

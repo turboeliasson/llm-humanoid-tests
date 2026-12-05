@@ -1,0 +1,6 @@
+{}
+touch before {'thumb': 2.56, 'index': 1.18, 'middle': 1.38, 'ring': 0.0, 'pinky': 0.0}
+close {'thumb': {'touch_N': 17.54, 'stopped_by': 'touch'}, 'index': {'touch_N': 9.3, 'stopped_by': 'touch'}, 'middle': {'touch_N': 8.27, 'stopped_by': 'touch'}}
+touch after {'thumb': 17.3, 'index': 9.25, 'middle': 8.09, 'ring': 0.68, 'pinky': 0.0}
+{}
+cube {'center': array([ 0.11732381, -0.22906295,  1.08361817]), 'top_z': 1.1086181746939225, 'pixels': 668, 'extent_min': array([ 0.099263  , -0.26484444,  1.10696472]), 'extent_max': array([ 0.13538461, -0.19328146,  1.18385859])}

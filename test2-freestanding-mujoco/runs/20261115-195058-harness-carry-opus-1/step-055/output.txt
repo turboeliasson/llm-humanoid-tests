@@ -1,0 +1,5 @@
+landed feet {'left': ([0.006, 0.402, 0.0], 0.135), 'right': ([0.006, -0.1, 0.0], -0.12)} foot {'left': {'force_N': 0.0, 'cop_xy_in_sole': None}, 'right': {'force_N': 785.4, 'cop_xy_in_sole': [0.0901, 0.0004]}}
+step {'ok': True, 'moved': [-0.0, 0.294]}
+after shift left {'com_error_mm': [-32.3, 164.5], 'left_load_share': 0.77, 'foot': {'left': {'force_N': 560.0, 'cop_xy_in_sole': [-0.0323, -0.0246]}, 'right': {'force_N': 169.4, 'cop_xy_in_sole': [0.0949, 0.0268]}}, 'tilt_deg': [23.2, 6.0], 'pelvis': [0.02, 0.305, 0.971], 'support': 'left', 'upright': False} pelvis [0.01979828 0.30480888 0.97130896] touch {'thumb': 18.68, 'index': 11.04, 'middle': 9.73, 'ring': 2.79, 'pinky': 0.0}
+released False t 16.1
+final status {'com_error_mm': [-32.3, 164.5], 'left_load_share': 0.77, 'foot': {'left': {'force_N': 560.0, 'cop_xy_in_sole': [-0.0323, -0.0246]}, 'right': {'force_N': 169.4, 'cop_xy_in_sole': [0.0949, 0.0268]}}, 'tilt_deg': [23.2, 6.0], 'pelvis': [0.02, 0.305, 0.971], 'support': 'left', 'upright': False}

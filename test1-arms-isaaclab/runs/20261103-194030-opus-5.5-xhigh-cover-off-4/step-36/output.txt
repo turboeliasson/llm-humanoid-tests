@@ -1,0 +1,25 @@
+left P0 err 0.002 knuckle z 0.667 index pad [ 0.048 -1.15   0.593] pinky pad [ 0.108 -1.15   0.602]
+left P1 err 0.018 knuckle z 0.67 index pad [ 0.043 -1.062  0.601] pinky pad [ 0.103 -1.064  0.608]
+left P2 err 0.0 knuckle z 0.583 index pad [ 0.05  -1.078  0.509] pinky pad [ 0.11  -1.078  0.518]
+left P3 err 0.001 knuckle z 0.583 index pad [ 0.05  -1.15   0.509] pinky pad [ 0.109 -1.15   0.518]
+right P0 err 0.002 knuckle z 0.656 index pad [ 0.412 -1.15   0.593] pinky pad [ 0.353 -1.15   0.602]
+right P1 err 0.007 knuckle z 0.657 index pad [ 0.413 -1.072  0.596] pinky pad [ 0.353 -1.073  0.604]
+right P2 err 0.0 knuckle z 0.572 index pad [ 0.41  -1.078  0.509] pinky pad [ 0.351 -1.078  0.518]
+right P3 err 0.001 knuckle z 0.572 index pad [ 0.41  -1.15   0.509] pinky pad [ 0.351 -1.15   0.518]
+P0 wd {'stopped': False, 'checks': 9} lag {'thumb': 0.0468, 'index': 0.0008, 'middle': 0.0077, 'ring': 0.0077, 'pinky': 0.0076}
+P1 wd {'stopped': False, 'checks': 4} lag {'thumb': 0.0118, 'index': 0.008, 'middle': 0.0071, 'ring': 0.0071, 'pinky': 0.0126}
+P2 wd {'stopped': False, 'checks': 7} lag {'thumb': 0.0011, 'index': 0.0029, 'middle': 0.0035, 'ring': 0.0035, 'pinky': 0.0133}
+P3 wd {'stopped': False, 'checks': 4}
+moved cover_corner_foot_xneg [-0.215 -1.13   0.362] d [ 0.004 -0.003 -0.008]
+moved cover_corner_head_xneg [-0.324  0.824  0.412] d [ 0.013 -0.016  0.008]
+moved cover_opening_bottom_0 [-0.182 -1.089  0.545] d [ 0.004 -0.004 -0.013]
+moved cover_opening_top_1 [-0.023 -1.119  0.65 ] d [0.    0.003 0.008]
+moved cover_opening_bottom_3 [ 0.477 -1.04   0.511] d [-0.007  0.01  -0.006]
+moved duvet_corner_foot_xneg [-0.244 -1.123  0.413] d [0.003 0.003 0.007]
+moved duvet_corner_head_xpos [0.83  0.822 0.466] d [0.008 0.001 0.002]
+duvet_cover before {'center': [0.228, -0.139, 0.586], 'bbox_min': [-0.379, -1.128, 0.354], 'bbox_max': [0.827, 0.884, 0.683]} 
+   after drag {'center': [0.228, -0.139, 0.586], 'bbox_min': [-0.378, -1.128, 0.354], 'bbox_max': [0.827, 0.884, 0.683]} 
+   after release {'center': [0.228, -0.139, 0.586], 'bbox_min': [-0.38, -1.129, 0.354], 'bbox_max': [0.83, 0.884, 0.683]}
+duvet before {'center': [0.228, -0.14, 0.583], 'bbox_min': [-0.382, -1.125, 0.397], 'bbox_max': [0.826, 0.827, 0.654]} 
+   after drag {'center': [0.228, -0.138, 0.583], 'bbox_min': [-0.381, -1.123, 0.398], 'bbox_max': [0.826, 0.827, 0.654]} 
+   after release {'center': [0.229, -0.138, 0.583], 'bbox_min': [-0.383, -1.123, 0.397], 'bbox_max': [0.83, 0.826, 0.654]}

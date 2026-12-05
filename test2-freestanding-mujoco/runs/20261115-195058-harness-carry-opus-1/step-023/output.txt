@@ -1,0 +1,6 @@
+('left', 'cmd', [-0.006, -0.013], 'moved', [0.421, 0.099], 'resid', [-0.426, -0.108], 'yawerr', 2.462, 'k', 0.1, 'com', [-826.3, 830.8], 'tilt', [-128.9, 71.1])
+('UNSTABLE', {'com_error_mm': [-1112.3, 355.7], 'left_load_share': 1.0, 'foot': {'left': {'force_N': 206.4, 'cop_xy_in_sole': [0.118, -0.0005]}, 'right': {'force_N': 0.0, 'cop_xy_in_sole': None}}, 'tilt_deg': [-95.5, 79.7], 'pelvis': [1.115, -0.269, -0.286], 'support': 'both', 'upright': False})
+after th 1.42 {'center': [0.285, 0.215], 'pelvis_yaw': 1.395, 'width': -0.269, 'stagger': 0.545, 'yaws': [-0.392, -1.89], 'odom': {'x': -0.1431, 'y': -0.6749, 'yaw': -2.7314}} t 16.9
+STOP
+status {'com_error_mm': [-1172.4, 141.5], 'left_load_share': None, 'foot': {'left': {'force_N': 0.0, 'cop_xy_in_sole': None}, 'right': {'force_N': 0.0, 'cop_xy_in_sole': None}}, 'tilt_deg': [-106.8, 80.1], 'pelvis': [1.18, -0.039, -0.13], 'support': 'both', 'upright': False}
+rhand [ 0.97991655 -0.28700528 -0.11814646]

@@ -1,0 +1,8 @@
+pose [-0.019  0.721  1.56 ] touch {'thumb': 11.21, 'index': 0.0, 'middle': 5.45, 'ring': 6.44, 'pinky': 1.71}
+place {'ok': True, 'released': True, 'error_mm': 27.5, 'object_was_at': [-0.006, 1.171, 1.014], 'touch_before_release_N': {'thumb': 9.87, 'index': 0.0, 'middle': 6.47, 'ring': 6.39, 'pinky': 1.86}, 'touch_after_N': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'drop_point': [0.0, 1.17, 1.02]}
+touch after {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0} {'x': 0.0179, 'y': 0.7239, 'yaw': 1.5377}
+right_thumb_tip [-0.014  1.12   1.021]
+right_index_tip [-0.021  1.212  1.022]
+right_hand_c [0.018 1.151 1.112]
+orange px 231
+mean [-0.01492007  1.13898018  0.85672585] min [-0.03491176  1.02565348  0.85031177] max [0.01938906 1.16123108 1.16749482]

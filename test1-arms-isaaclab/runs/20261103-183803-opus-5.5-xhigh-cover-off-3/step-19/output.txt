@@ -1,0 +1,23 @@
+pre left perr 0.0000 rerr 0.192 index [0.43  0.965 0.665] thumb [0.421 0.962 0.732] n [-0.01 -0.03  1.  ] others low 0.725
+pre right perr 0.0000 rerr 0.186 index [0.03  0.965 0.665] thumb [0.04  0.962 0.731] n [ 0.04 -0.03  1.  ] others low 0.725
+down left perr 0.0000 rerr 0.270 index [0.43  0.96  0.617] thumb [0.421 0.95  0.683] n [-0.01 -0.14  0.99] others low 0.681
+down right perr 0.0000 rerr 0.262 index [0.03  0.96  0.617] thumb [0.041 0.95  0.682] n [ 0.05 -0.14  0.99] others low 0.68
+slide left perr 0.0000 rerr 0.221 index [0.43  0.875 0.617] thumb [0.419 0.869 0.683] n [-0.05 -0.08  1.  ] others low 0.678
+slide right perr 0.0000 rerr 0.200 index [0.03  0.875 0.617] thumb [0.042 0.869 0.683] n [ 0.06 -0.07  1.  ] others low 0.678
+pre lag {'thumb': 0.001, 'index': 0.004, 'middle': 0.007, 'ring': 0.01, 'pinky': 0.01}
+   cover max [0.843 0.899 0.682] duvet max [0.842 0.842 0.654] cover min y -1.118 duvet min y -1.113
+   head corners cover [-0.32   0.837  0.424] [0.841 0.871 0.446] duvet [-0.378  0.81   0.451] [0.843 0.832 0.484]
+down lag {'thumb': 0.01, 'index': 0.009, 'middle': 0.007, 'ring': 0.007, 'pinky': 0.007}
+   cover max [0.841 0.898 0.682] duvet max [0.841 0.842 0.654] cover min y -1.118 duvet min y -1.113
+   head corners cover [-0.316  0.842  0.41 ] [0.84  0.875 0.448] duvet [-0.379  0.813  0.447] [0.841 0.828 0.486]
+slide lag {'thumb': 0.002, 'index': 0.005, 'middle': 0.001, 'ring': 0.001, 'pinky': 0.002}
+   cover max [0.84  0.897 0.694] duvet max [0.84  0.841 0.655] cover min y -1.118 duvet min y -1.113
+   head corners cover [-0.356  0.863  0.401] [0.836 0.872 0.45 ] duvet [-0.376  0.808  0.451] [0.834 0.833 0.481]
+close lag {'thumb': 0.033, 'index': 0.049, 'middle': 0.001, 'ring': 0.001, 'pinky': 0.001}
+   cover max [0.843 0.896 0.69 ] duvet max [0.843 0.839 0.681] cover min y -1.118 duvet min y -1.113
+   head corners cover [-0.382  0.852  0.428] [0.847 0.872 0.443] duvet [-0.401  0.797  0.478] [0.838 0.831 0.489]
+lift lag {'thumb': 0.066, 'index': 0.028, 'middle': 0.008, 'ring': 0.008, 'pinky': 0.008}
+   cover max [0.826 0.905 0.765] duvet max [0.826 0.852 0.756] cover min y -1.118 duvet min y -1.113
+   head corners cover [-0.384  0.862  0.444] [0.824 0.884 0.46 ] duvet [-0.38   0.824  0.485] [0.827 0.841 0.499]
+left thumb [0.427 0.897 0.747] index [0.43  0.895 0.732]
+right thumb [0.032 0.904 0.744] index [0.029 0.906 0.733]

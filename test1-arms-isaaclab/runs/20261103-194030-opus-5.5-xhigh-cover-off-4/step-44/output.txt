@@ -1,0 +1,25 @@
+wd {'stopped': False, 'checks': 7} lag {'thumb': 0.027, 'index': 0.0455, 'middle': 0.0065, 'ring': 0.0065, 'pinky': 0.0034}
+moved cover_corner_foot_xneg [-0.282 -1.139  0.426] d [ 0.009 -0.006  0.02 ]
+moved cover_corner_foot_xpos [ 0.693 -1.117  0.36 ] d [-0.02   0.005 -0.014]
+moved cover_corner_head_xneg [-0.334  0.821  0.429] d [ 0.026 -0.022  0.016]
+moved cover_corner_head_xpos [0.847 0.869 0.454] d [0.021 0.003 0.02 ]
+moved cover_opening_top_0 [-0.233 -1.126  0.655] d [0.    0.001 0.009]
+moved cover_opening_bottom_0 [-0.21  -1.068  0.521] d [-0.003  0.042 -0.022]
+moved cover_opening_top_1 [ 0.002 -1.114  0.728] d [ 0.007  0.    -0.017]
+moved cover_opening_bottom_1 [ 0.037 -1.063  0.599] d [ 0.029 -0.021  0.002]
+moved cover_opening_top_2 [ 0.247 -1.115  0.774] d [ 0.006 -0.012  0.027]
+moved cover_opening_bottom_2 [ 0.228 -1.081  0.624] d [-0.021  0.001  0.014]
+moved cover_opening_top_3 [ 0.49  -1.107  0.696] d [ 0.014  0.002 -0.013]
+moved cover_opening_bottom_3 [ 0.468 -1.081  0.57 ] d [ 0.004 -0.065  0.014]
+moved cover_opening_top_4 [ 0.713 -1.119  0.599] d [-0.001 -0.001 -0.018]
+moved cover_opening_bottom_4 [ 0.672 -1.113  0.557] d [ 0.01   0.001 -0.016]
+moved duvet_corner_foot_xneg [-0.303 -1.133  0.48 ] d [-0.009 -0.011  0.024]
+moved duvet_corner_foot_xpos [ 0.712 -1.108  0.392] d [-0.023  0.009 -0.026]
+moved duvet_corner_head_xpos [0.852 0.828 0.484] d [0.031 0.004 0.019]
+duvet_cover before {'center': [0.23, -0.136, 0.598], 'bbox_min': [-0.387, -1.129, 0.357], 'bbox_max': [0.828, 0.884, 0.773]} 
+    after {'center': [0.232, -0.138, 0.598], 'bbox_min': [-0.388, -1.141, 0.355], 'bbox_max': [0.85, 0.884, 0.78]}
+duvet before {'center': [0.23, -0.136, 0.596], 'bbox_min': [-0.392, -1.124, 0.407], 'bbox_max': [0.825, 0.827, 0.737]} 
+    after {'center': [0.233, -0.137, 0.597], 'bbox_min': [-0.394, -1.132, 0.396], 'bbox_max': [0.846, 0.827, 0.758]}
+left tips [ 0.013 -1.059  0.604] [ 0.026 -1.073  0.591]
+right tips [ 0.468 -1.072  0.599] [ 0.462 -1.082  0.592]
+{'Lh': ('nothing', {'nothing': 0.48, 'bottom': 0.16, 'top': 0.22, 'duvet': 0.05, 'duvet_bottom': 0.09}), 'Rh': ('nothing', {'nothing': 0.49, 'bottom': 0.1, 'top': 0.22, 'duvet': 0.1, 'duvet_bottom': 0.09})}

@@ -1,0 +1,7 @@
+<class 'method'> <class 'dict'> <class 'method'>
+(link: 'str') -> 'list[dict]'
+(link: 'str') -> 'list[str]'
+(q0: 'dict[str, float]', link: 'str', target, joints: 'list[str]', offset=(0.0, 0.0, 0.0), iters: 'int' = 300, damping: 'float' = 0.03, tol: 'float' = 0.002, margin: 'float' = 0.03, posture_weight: 'float' = 0.01) -> 'tuple[dict[str, float], float]'
+79
+['right_wrist_roll_link', 'right_wrist_pitch_link', 'right_wrist_yaw_link', 'right_hand_C_MC', 'right_index_MCP_VL', 'right_index_PP', 'right_index_MP', 'right_index_DP', 'right_thumb_CMC_VL', 'right_thumb_MC', 'right_thumb_MCP_VL', 'right_thumb_PP', 'right_thumb_DP']
+right_index_MCP_VL {'name': 'right_index_MCP_FE', 'type': 'REVOLUTE', 'parent': 'right_hand_C_MC', 'child': 'right_index_MCP_VL', 'X_p': [0.0010000000474974513, 0.030300000682473183, 0.09589999914169312, -0.500001847743988, -0.5, -0.5, 0.49999821186065674], 'X_c': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0], 'axis': [0.0, 0.0, 1.0], 'limits': [-0.1745329201221466, 1.5707999467849731]}

@@ -1,0 +1,35 @@
+[stderr]
+Traceback (most recent call last):
+  File "~/projects/h2-sharpa-sim/runs/20261103-194030-opus-5.5-xhigh-cover-off-4/step-37/code.py", line 32, in <module>
+    r = robot.move_joints(tg, 1.5, intent="Pull both hands back toward the body, clear of the bedding.", expect="nothing on the bed moves; hands touch nothing")
+  File "~/projects/h2-sharpa-sim/controller/robot_sdk.py", line 126, in move_joints
+    obs = _http("/act", {"targets": clean, "duration": float(duration),
+                         "segment": {"id": mid, "from": i / n, "to": (i + 1) / n}})
+  File "~/projects/h2-sharpa-sim/controller/robot_sdk.py", line 69, in _http
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.14.3-macos-aarch64-none/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.14.3-macos-aarch64-none/lib/python3.14/urllib/request.py", line 487, in open
+    response = self._open(req, data)
+  File "~/.local/share/uv/python/cpython-3.14.3-macos-aarch64-none/lib/python3.14/urllib/request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "~/.local/share/uv/python/cpython-3.14.3-macos-aarch64-none/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "~/.local/share/uv/python/cpython-3.14.3-macos-aarch64-none/lib/python3.14/urllib/request.py", line 1350, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.14.3-macos-aarch64-none/lib/python3.14/urllib/request.py", line 1325, in do_open
+    r = h.getresponse()
+  File "~/.local/share/uv/python/cpython-3.14.3-macos-aarch64-none/lib/python3.14/http/client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "~/.local/share/uv/python/cpython-3.14.3-macos-aarch64-none/lib/python3.14/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "~/.local/share/uv/python/cpython-3.14.3-macos-aarch64-none/lib/python3.14/http/client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response

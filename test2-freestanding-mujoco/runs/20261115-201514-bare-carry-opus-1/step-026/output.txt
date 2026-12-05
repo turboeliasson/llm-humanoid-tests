@@ -1,0 +1,6 @@
+state t 67.44 FL 0.0 FR 725.8 roll 0.05163
+rescue 0 67.46 FL 0.0 FR 779.0 cL None cR [0.0374, -0.025] copw [ 0.049 -0.129] comT [ 0.012 -0.091] adj [0. 0.] r 0.052 p 0.029 e [ 0.025 -0.034]
+ABORT tilt
+hold 0 67.48 FL 0.0 FR 831.9 cL None cR [0.0188, -0.0271] copw [ 0.031 -0.131] comT [0.012 0.   ] adj [0. 0.] r 0.065 p 0.034 e [ 0.024 -0.125]
+ABORT tilt
+ok False roll 0.06505 FL 0.0 FR 831.9 t 67.48

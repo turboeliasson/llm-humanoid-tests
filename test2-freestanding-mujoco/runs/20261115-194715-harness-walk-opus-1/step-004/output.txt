@@ -1,0 +1,12 @@
+cwd files: ['programs', '.h2_state.pkl', 'attach']
+log : list []
+dbg : NoneType None
+started : bool False
+support : str 'both'
+height : NoneType None
+lean : method <bound method Body.lean of <h2.Body object at 0x740d88f56840>>
+feet : dict {}
+k_com : float 0.6
+k_dcm : float 2.0
+swing : NoneType None
+leg_dofs : ndarray array([ 6,  7,  8,  9, 11, 10, 12, 13, 14, 15, 17, 16])

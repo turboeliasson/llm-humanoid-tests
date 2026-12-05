@@ -1,0 +1,7 @@
+q0 thumb_DP_base  : local=[0.085  0.0134 0.0887]
+q0 thumb_DP_mid   : local=[0.0979 0.0145 0.0963]
+q0 thumb_DP_tip   : local=[0.1091 0.0155 0.1029]
+q0 index_DP_base  : local=[0.068  0.0091 0.1239]
+q0 index_DP_mid   : local=[0.0826 0.0054 0.1243]
+q0 index_DP_tip   : local=[0.0952 0.0023 0.1246]
+PALM_POINT local : [0.0861 0.0067 0.1157]

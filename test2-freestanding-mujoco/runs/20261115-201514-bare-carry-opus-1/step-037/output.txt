@@ -1,0 +1,40 @@
+reset t 213.34
+ready t 219.84 F 368.0 363.8 yaw 0.0105 pitch -0.00162 adj [-0.022  0.   ] e [ 0.004 -0.   ]
+L1 pre-lift F_slider 10.5 stance cop [-0.0202, -0.0224] trim 0.0125 ok True yawodom 0.064
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+ABORT tilt
+L1 touchdown z -0.12 F 0.0 ok False planned [0.012 0.144] meas [-0.008  0.195] fyaw {'left_': 0.179, 'right_': -0.043} yawodom 0.174 adj [-0.011  0.   ]
+ABORT tilt
+ABORT tilt
+ABORT tilt
+== L1 ok False feet {'left_': array([-0.008,  0.195]), 'right_': array([ 0.012, -0.104])} fyaw {'left_': 0.001, 'right_': -0.0} pitch -0.296 yaw 0.179
+(226.82, '', 0.0, 627.6, None, [-0.063, -0.028], 0.438, -0.248, 0.241, 0.142, [-0.038, -0.356])
+(226.88, '', 0.0, 507.8, None, [-0.0682, -0.0282], 0.52, -0.268, 0.236, -0.106, [-0.039, -0.417])
+(226.94, '', 0.0, 392.1, None, [-0.0683, -0.0289], 0.614, -0.279, 0.217, -0.315, [-0.039, -0.487])
+(227.0, '', 0.0, 296.4, None, [-0.0527, -0.0307], 0.717, -0.285, 0.174, -0.385, [-0.039, -0.565])
+(227.06, 'L1-recenter', 0.0, 492.2, None, [0.0837, -0.0371], 0.812, -0.296, 0.179, -0.306, [-0.012, -0.632])
+odom {'x': -0.0667, 'y': -0.8154, 'yaw': 0.1794} t 227.06

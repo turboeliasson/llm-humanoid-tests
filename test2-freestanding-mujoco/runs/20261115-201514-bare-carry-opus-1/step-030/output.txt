@@ -1,0 +1,17 @@
+A t 131.12 F 333.6 444.4 r -0.0 p 0.009 touch {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}
+delta [0.05   0.0242 0.05  ]
+residual [0.1661 0.0203 0.171 ]
+WARN kf err 0.01104217547239555 [ 0.63383093 -0.10768022  1.32653661]
+WARN kf err 0.010834955798634392 [ 0.63383093 -0.10768022  1.28653661]
+ABORT tilt
+WARN kf err 0.010798144938273425 [ 0.63383093 -0.10768022  1.26153661]
+ABORT tilt
+WARN kf err 0.010802411398995489 [ 0.63383093 -0.10768022  1.24953661]
+ABORT tilt
+ABORT tilt
+at grasp err [ 0.0266  0.0541 -0.3205]
+B t 133.86 F 669.4 0.0 r 0.006 p -0.17 touch {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}
+ABORT tilt
+ABORT tilt
+closed t 133.9 F 692.1 0.0 r 0.007 p -0.184 touch {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}
+GRASP FAILED

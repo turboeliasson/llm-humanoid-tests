@@ -1,0 +1,7 @@
+ik left (0.95, 0.92) perr 0.000 rerr 0.580
+ik right (0.95, 0.92) perr 0.000 rerr 0.561
+lift to 0.95/0.92 hands [[0.443, 0.956, 0.923], [0.011, 0.934, 0.887]] lag {'thumb': 0.011, 'index': 0.289, 'middle': 0.006, 'ring': 0.006, 'pinky': 0.006}
+   cover min [-0.361 -1.059  0.355] max [0.782 0.974 0.931]
+   duvet min [-0.367 -1.06   0.394] max [0.779 0.918 0.924] center [ 0.232 -0.07   0.669]
+   duvet head [-0.368  0.852  0.567] [0.775 0.91  0.58 ] cover head [-0.312  0.888  0.518] [0.774 0.958 0.544]
+WARNING: duvet rising with hands (duvet max z 0.924, hands z 0.905)

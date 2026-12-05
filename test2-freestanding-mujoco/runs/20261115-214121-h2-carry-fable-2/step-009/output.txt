@@ -1,0 +1,179 @@
+def _go(self, goal, final_yaw, tol, timeout):
+        # Measured on this walker: it follows "forward" and "turn left" well, "turn right" weakly, and it drifts
+        # sideways while walking (more with an arm held out). So the walk is steered on the course actually travelled
+        # over the last second, not on the heading, the way a boat is steered with leeway.
+        t_end = self.obs["time"] + timeout
+        v = 0.30
+        hist, best, worse = [], 1e9, 0
+        while self.obs["time"] < t_end:
+            e, eb, yaw = self._err(goal)
+            dist = float(np.linalg.norm(e))
+            if dist < tol:
+                break
+            hist.append(kin.xy.copy())
+            if len(hist) > 50:
+                hist.pop(0)
+            d = hist[-1] - hist[0]
+            course = math.atan2(d[1], d[0]) if (len(hist) >= 25 and np.linalg.norm(d) > 0.06) else yaw
+            bearing = math.atan2(e[1], e[0])
+            ce = (bearing - course + math.pi) % (2 * math.pi) - math.pi
+            he = (bearing - yaw + math.pi) % (2 * math.pi) - math.pi
+            if abs(he) > 1.3:                     # facing away: turn on the spot first
+                cmd = np.array([0.0, 0.0, 0.6 if he > 0 else -0.6])
+                hist = []
+            else:
+                cmd = np.array([v, 0.0, float(np.clip(1.6 * ce, -0.8, 0.6))])
+            cur = np.asarray(self.vel, float)
+            self.vel = tuple(float(x) for x in cur + np.clip(cmd - cur, -0.03, 0.03))
+            self.tick()
+            if dist < best - 0.004:
+                best, worse = dist, 0
+            else:
+                worse += 1
+            if best < 0.40 and worse > 40:        # passed the closest point
+                break
+        self.vel = (0.0, 0.0, 0.0)
+        self.wait(0.8)
+        if final_yaw is not None:
+            self.turn_to(final_yaw, tol=0.2, timeout=18.0)
+            e, eb, yaw = self._err(goal)          # a turn drifts the body back: step forward or back to trim
+            if abs(eb[0]) > 0.12:
+                sx = 1.0 if eb[0] > 0 else -1.0
+                self._run([sx * 0.25, 0.0, 0.0], lambda: sx * self._err(goal)[1][0] < 0.05, 8.0)
+
+---
+    def _run(self, cmd, done, timeout):
+        """Hold one velocity command until done() is true, then stop and let the walker come to rest."""
+        t_end = self.obs["time"] + timeout
+        cmd = np.asarray(cmd, float)
+        ok = False
+        while self.obs["time"] < t_end:
+            if done():
+                ok = True
+                break
+            cur = np.asarray(self.vel, float)
+            self.vel = tuple(float(v) for v in cur + np.clip(cmd - cur, -0.03, 0.03))   # ramp in over about 0.3 s
+            self.tick()
+        self.vel = (0.0, 0.0, 0.0)
+        self.wait(0.7)
+        return ok
+
+---
+    def stay_here(self, on=True):
+        """Remember the place where the robot stands now as its work place (body.station). The walker is left to
+        stand on its own; pick() refuses to close the hand while the body is still moving."""
+        self.station = kin.xy.copy() if on else None
+        self._stepping = None
+        if not on:
+            self.vel = (0.0, 0.0, 0.0)
+
+---
+    def settle(self, max_s=3.0):
+        """Stand until the body is quiet (after walking or a big arm move)."""
+        for i in range(int(max_s / DT)):
+            self.tick()
+            g = self.obs["imu"]["gyro"]
+            if i > 15 and self.speed < 0.02 and abs(g[0]) + abs(g[1]) + abs(g[2]) < 0.12:
+                break
+        return self.obs
+
+---
+    def tick(self, n=1):
+        """Let n ticks (20 ms each) pass. Returns the sensors."""
+        assert self.started, "call body.start() first"
+        for _ in range(n):
+            for side, h in self.hold.items():
+                self._servo(side, h)
+            if self.obs is not None:
+                for side, g in self.holding.items():     # grip reflex: keep the squeeze the hand had when it took the object
+                    f = sum(self.obs["touch"][side].values())
+                    if f < 0.85 * g["force_N"] and g["w"] > g["w_min"]:
+                        g["w"] -= 0.0004
+                    elif f > 1.4 * g["force_N"] and g["w"] < g["w0"]:
+                        g["w"] += 0.0002
+                    else:
+                        continue
+                    for nm, v in hand[side].grasp_shape(g["w"]).items():
+                        if any(k in nm for k in ("thumb", "index", "middle", "ring")):
+                            self.target[nm] = v
+            cmd = {nm: self.target[nm] for nm in self.upper}
+            for nm, i in self.fin_int.items():
+                cmd[nm] = self.target[nm] + i
+            robot.command(q=cmd, tau=kin.gravity_torque(self.gc))
+            robot.locomotion(*self.vel)
+            self.obs = robot.step(1)
+            kin.update(self.obs)
+            for nm in self.fin_int:
+                i = self.fin_int[nm] + 10.0 * DT * (self.target[nm] - self.obs["joint_pos"][nm])
+                self.fin_int[nm] = min(max(i, -0.09), 0.09)
+            xy = np.array([self.obs["odometry"]["x"], self.obs["odometry"]["y"]])
+            if self._last_xy is not None:
+                self.speed += 0.1 * (float(np.linalg.norm(kin.xy - self._last_xy)) / DT - self.speed)
+            self._last_xy = kin.xy.copy()
+            self.tickn += 1
+            for cb in self.on_tick:
+                cb(self)
+            im = self.obs["imu"]
+            if abs(im["roll"]) > 0.8 or abs(im["pitch"]) > 0.8:
+                self.vel = (0.0, 0.0, 0.0)
+                self.guard = None
+                raise Fell("the robot fell; call robot.reset() and body.start(fresh=True)")
+            if self.guard is not None:
+                self._guard_tick()
+        return self.obs
+
+---
+    def _servo(self, side, h):
+        """Keep the grasp frame of one hand on its world target: one inverse-kinematics step per tick from the
+        commanded arm posture and the body pose measured right now."""
+        tasks = hand[side].grasp_targets(h["center"], h["yaw"], h["width"], h.get("lat", 0.0))
+        joints = arm_joints(side)
+        s = kin.scratch_from(self.target)
+        dadr = np.array([kin.dadr[n] for n in joints])
+        jp = np.zeros((3, M.nv))
+        rows, es = [], []
+        for f, pnt in tasks.items():
+            sid = M.site(f"{side}_{f}_tip").id
+            mujoco.mj_jacSite(M, s, jp, None, sid)
+            rows.append(jp[:, dadr].copy())
+            es.append(np.asarray(pnt) - s.site_xpos[sid])
+        J, e = np.vstack(rows), np.concatenate(es)
+        post = np.array([h["posture"][n] - self.target[n] for n in joints]) if h.get("posture") else np.zeros(len(joints))
+        dq = np.linalg.solve(J.T @ J + 3e-4 * np.eye(len(joints)), J.T @ e + 3e-4 * 0.15 * post)
+        mx = np.abs(dq).max()
+        rate = h.get("rate", 0.05)
+        if mx > rate:
+            dq *= rate / mx
+        for n, x in zip(joints, dq):
+            lo, hi = kin.limits(n)
+            self.target[n] = float(min(max(self.target[n] + 0.8 * x, lo + 0.01), hi - 0.01))
+        h["err"] = float(np.linalg.norm(e.reshape(-1, 3), axis=1).max())
+
+---
+ERR _stepping type object 'Body' has no attribute '_stepping'
+    def start(self, fresh=False):
+        """Take over the robot: built-in locomotion on (standing), upper body where it is. Later programs resume
+        exactly where the last one stopped. After robot.reset() call body.start(fresh=True)."""
+        obs = robot.observe()
+        st = None
+        if STATE_FILE.exists() and not fresh:
+            st = pickle.loads(STATE_FILE.read_bytes())
+            if abs(st["time"] - obs["time"]) > 1e-3:
+                st = None
+        if st:
+            self.target, self.hold, self.holding, self.fin_int = st["target"], st["hold"], st["holding"], st["fin_int"]
+            kin.xy = st["xy"]
+        else:
+            self.target = {n: obs["joint_pos"][n] for n in self.upper}
+            self.hold, self.holding, self.fin_int = {}, {}, {}
+            kin.xy = None
+        self.vel = (0.0, 0.0, 0.0)
+        kin.update(obs)
+        self.obs = obs
+        self.started = True
+        if not obs.get("locomotion", {}).get("on"):
+            self.wait(3.0)               # let the walker settle into its own stance
+        return self.obs
+
+---
+speed 0.0 station None vel (0.0, 0.0, 0.0)

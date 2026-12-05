@@ -1,0 +1,12 @@
+Latest cube obs: [ 0.053  -0.2837  1.068 ] Filtered cube_pos: [ 0.0626 -0.2886  1.06  ]
+Open local -> thumb_DP: [0.0795 0.0312 0.0957] index_DP: [0.0396 0.0091 0.1595] gap: 0.0784
+Closed local -> thumb_DP: [0.0753 0.0091 0.0983] index_DP: [0.0705 0.0094 0.1153] gap: 0.0176
+grasp_offset_local: [0.0795 0.008  0.1112]
+Found 0 valid grasp+lift configurations.
+
+[stderr]
+Traceback (most recent call last):
+  File "~/projects/h2-sharpa-sim/runs/20261103-125650-gemini-4-argon-high-1v/step-07/code.py", line 126, in <module>
+    best = candidates[0]
+           ~~~~~~~~~~^^^
+IndexError: list index out of range

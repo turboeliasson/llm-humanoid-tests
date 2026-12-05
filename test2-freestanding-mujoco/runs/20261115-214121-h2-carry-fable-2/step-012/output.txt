@@ -1,0 +1,6 @@
+fine_to attempt 0: pose [-0.086  0.001 -0.027] err [-0.014 -0.011] yaw_err 0.027
+fine {'ok': True, 'pose': [-0.086, 0.001, -0.027], 'error_m': 0.018, 'yaw_error': 0.027}
+stance [-0.0862  0.0014 -0.0273]
+{'center': array([ 0.40148918, -0.1657561 ,  1.02531137]), 'top_z': 1.0503113699439812, 'surface_z': 1.0003113699439812, 'pixels': 925, 'extent_min': array([ 0.37662084, -0.19060656,  1.0485838 ]), 'extent_max': array([ 0.42635752, -0.14090563,  1.05031284])}
+pick {'ok': False, 'fingers_touching': [], 'touch_N': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'touch_when_closed_N': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'jev_held': 0.03, 'raised_mm': 1.5, 'times': {'hover': 334.7, 'down': 336.98, 'sized': 337.56, 'thumb_closed': 338.26, 'wrapped': 338.84}}
+{'upright': True, 'tilt_deg': [0.9, -5.5], 'odometry': {'x': -0.0811, 'y': 0.0324, 'yaw': -0.3015}, 'speed_m_per_s': 0.1, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}

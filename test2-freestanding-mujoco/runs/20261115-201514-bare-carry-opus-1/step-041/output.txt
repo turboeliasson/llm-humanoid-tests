@@ -1,0 +1,14 @@
+reset t 303.12
+cube [ 0.3988 -0.1685  1.0256] yaw 0.001
+right delta A [0.0037 0.0019 0.004 ]
+residual [ 0.0021 -0.0003 -0.0015]
+right touch closed {'thumb': 7.4, 'index': 5.88, 'middle': 8.12, 'ring': 0.0, 'pinky': 0.0}
+right lifted touch {'thumb': 6.76, 'index': 5.04, 'middle': 7.24, 'ring': 0.0, 'pinky': 0.0} F 366.0 365.7
+placed cube (array([0.3819, 0.0767, 1.0257]), np.float64(0.058))
+left delta A [ 0.0042 -0.0014  0.0033]
+residual [ 0.0017 -0.0001 -0.0014]
+left touch closed {'thumb': 8.87, 'index': 3.75, 'middle': 6.12, 'ring': 0.0, 'pinky': 0.0}
+left lifted touch {'thumb': 7.74, 'index': 3.52, 'middle': 6.83, 'ring': 0.0, 'pinky': 0.0} F 365.2 366.6
+carry touch {'thumb': 7.85, 'index': 6.76, 'middle': 7.11, 'ring': 0.0, 'pinky': 0.0} F 367.6 364.8
+cube seen [0.213 0.218 1.231]
+t 343.62

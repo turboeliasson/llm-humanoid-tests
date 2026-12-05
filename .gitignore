@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+vendor/
+**/model/*.urdf
+**/model/*.STL
+**/model/*.stl
+**/model/*.usd
+**/model/*.mjb
+# local build script (names the private source repos)
+tools/build_staging.py
+tools/scan.py

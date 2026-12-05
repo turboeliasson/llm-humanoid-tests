@@ -1,0 +1,56 @@
+ARM = ('shoulder_pitch', 'shoulder_roll', 'shoulder_yaw', 'elbow', 'wrist_roll', 'wrist_pitch', 'wrist_yaw')
+CREEP = 0.05
+DT = 0.02
+FINGERS = ('thumb', 'index', 'middle', 'ring', 'pinky')
+FINGER_JOINTS = {'thumb': ('thumb_CMC_FE', 'thumb_CMC_AA', 'thumb_MCP_FE', 'thumb_MCP_AA', 'thumb_IP'), 'index': ('index_MCP_FE', 'index_MCP_AA', 'index_PIP', 'index_DIP'), 'middle': ('middle_MCP_FE', 'middle_MCP_AA', 'middle_PIP', 'middle_DIP'), 'ring': ('ring_MCP_FE', 'ring_MCP_AA', 'ring_PIP', 'ring_DIP'), 'pinky': ('pinky_CMC', 'pinky_MCP_FE', 'pinky_MCP_AA', 'pinky_PIP', 'pinky_DIP')}
+LEG = ('hip_pitch', 'hip_roll', 'hip_yaw', 'knee', 'ankle_pitch', 'ankle_roll')
+LEG_GAINS = {'hip_pitch': (1500, 40), 'hip_roll': (1500, 40), 'hip_yaw': (800, 20), 'knee': (1500, 40), 'ankle_pitch': (1500, 200), 'ankle_roll': (100, 10)}
+M = <mujoco._structs.MjModel object at 0x79aba6633270>
+OMEGA = 3.13
+SIDES = ('left', 'right')
+STATE_FILE = PosixPath('.h2_state.pkl')
+WAIST = ('waist_yaw_joint', 'waist_roll_joint', 'waist_pitch_joint')
+set_gains doc: Change position gain kp (Nm/rad) and damping kd (Nm s/rad) for the named joints. Takes effect on the next step.
+    def set_gains(self, kp: dict | None = None, kd: dict | None = None):
+        """Change position gain kp (Nm/rad) and damping kd (Nm s/rad) for the named joints. Takes effect on the next step."""
+        if kp:
+            self._pending.setdefault("kp", {}).update({k: float(v) for k, v in kp.items()})
+        if kd:
+            self._pending.setdefault("kd", {}).update({k: float(v) for k, v in kd.items()})
+
+['DT', 'JOINTS', 'camera', 'command', 'default_kd', 'default_kp', 'limits', 'max_torque', 'model', 'move_joints', 'observe', 'reset', 'set_gains', 'show', 'step']
+    def _legs_ik(self, iters=4):
+        """Leg joint angles that put the pelvis at pelvis_des (upright, pelvis_yaw) with both soles at self.feet."""
+        s = self.ik
+        for n, v in self.target.items():      # upper body as commanded (does not change the leg solution)
+            s.qpos[kin.qadr[n]] = v
+        Rp = yaw_R(self.pelvis_yaw) @ np.array([[math.cos(self.pelvis_pitch), 0, math.sin(self.pelvis_pitch)], [0, 1, 0],
+                                                [-math.sin(self.pelvis_pitch), 0, math.cos(self.pelvis_pitch)]])
+        jp, jr = np.zeros((3, M.nv)), np.zeros((3, M.nv))
+        for _ in range(iters):
+            mujoco.mj_kinematics(M, s)
+            mujoco.mj_comPos(M, s)
+            rows, es = [], []
+            mujoco.mj_jacBody(M, s, jp, jr, kin.pelvis)
+            rows += [jp[:, self.cols].copy(), jr[:, self.cols].copy()]
+            es += [self.pelvis_des - s.xpos[kin.pelvis], rot_err(s.xmat[kin.pelvis].reshape(3, 3), Rp)]
+            for side in SIDES:
+                sid = kin.sole[side]
+                mujoco.mj_jacSite(M, s, jp, jr, sid)
+                fp, fy = self.feet[side]
+                rows += [jp[:, self.cols].copy(), jr[:, self.cols].copy()]
+                es += [fp - s.site_xpos[sid], rot_err(s.site_xmat[sid].reshape(3, 3), yaw_R(fy))]
+            J, e = np.vstack(rows), np.concatenate(es)
+            dq = np.linalg.solve(J.T @ J + 1e-6 * np.eye(len(self.cols)), J.T @ e)
+            mx = np.abs(dq).max()
+            if mx > 0.2:
+                dq *= 0.2 / mx
+            full = np.zeros(M.nv)
+            full[self.cols] = dq
+            mujoco.mj_integratePos(M, s.qpos, full, 1.0)
+        out = {}
+        for side in SIDES:
+            for n in leg_joints(side):
+                lo, hi = kin.limits(n)
+                out[n] = float(min(max(s.qpos[kin.qadr[n]], lo + 0.01), hi - 0.01))
+        return out

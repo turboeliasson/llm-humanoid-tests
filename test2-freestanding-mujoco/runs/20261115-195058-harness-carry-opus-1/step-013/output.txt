@@ -1,0 +1,6 @@
+center [-0.18549309  0.01698181] th 0.5891587897350639
+left d [0.024, 0.084] dyaw -0.058 ok True moved [0.083, 0.127] com_err [-11.0, 9.6] tilt [0.7, -0.3]
+right d [-0.019, -0.087] dyaw 0.084 ok True moved [0.031, -0.048] com_err [-4.0, -2.4] tilt [-0.2, -0.5]
+feet now {'left': ([-0.182, 0.144], 0.548), 'right': ([-0.07, -0.015], 0.634)}
+status {'com_error_mm': [-3.6, 3.9], 'left_load_share': 0.43, 'foot': {'left': {'force_N': 316.3, 'cop_xy_in_sole': [0.0373, -0.02]}, 'right': {'force_N': 415.6, 'cop_xy_in_sole': [-0.0232, 0.0134]}}, 'tilt_deg': [-0.1, -0.2], 'pelvis': [-0.133, 0.054, 1.008], 'support': 'both', 'upright': True}
+odom {'x': -0.0701, 'y': 0.0727, 'yaw': 0.5924} touch {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.4, 'pinky': 0.0}

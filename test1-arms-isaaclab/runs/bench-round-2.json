@@ -1,0 +1,24 @@
+{
+ "opus-5.5-xhigh": {
+  "run": "20261103-123405-opus-5.5-xhigh-2",
+  "status": "complete",
+  "steps": 9,
+  "referee": {
+   "lift_end_m": 0.1542,
+   "lift_after_hold_m": 0.1537,
+   "success": true,
+   "ai_claimed_complete": true
+  }
+ },
+ "astra-xhigh": {
+  "run": "20261103-123407-astra-xhigh-2",
+  "status": "failed",
+  "steps": 20,
+  "referee": {
+   "lift_end_m": 0.0024,
+   "lift_after_hold_m": 0.0022,
+   "success": false,
+   "ai_claimed_complete": false
+  }
+ }
+}

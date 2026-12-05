@@ -1,0 +1,152 @@
+===== turn_to 22384
+def turn_to(self, yaw, tol=0.10, timeout=25.0):
+        """Turn on the spot to face world heading `yaw` (rad)."""
+        w = 0.6                           # this walker turns sluggishly below that
+        ye = lambda: (yaw - self.obs["odometry"]["yaw"] + math.pi) % (2 * math.pi) - math.pi
+        for _ in range(3):
+            if abs(ye()) < tol:
+                break
+            sgn = 1.0 if ye() > 0 else -1.0
+            self._run([0.0, 0.0, sgn * w], lambda: sgn * ye() < 0.10, timeout)
+        return abs(ye()) < tol + 0.05
+
+    def _go(self, goal, final_yaw, tol, timeout):
+        # Measured on this walker: it follows "forward" and "turn left" well, "turn right" weakly, and it drifts
+        # sideways while walking (more with an arm held out). So the walk is steered on the course actually travelled
+        # over the last second, not on the heading, the way a boat is steered with leeway.
+        t_end = self.obs["time"] + timeout
+        v = 0.30
+        hist, best, worse = [], 1e9, 0
+        while self.obs["time"] < t_end:
+            e, eb, yaw = self._err(goal)
+            dist = float(np.linalg.norm(e))
+            if dist < tol:
+                break
+            hist.append(kin.xy.copy())
+            if len(hist) > 50:
+                hist.pop(0)
+            d = hist[-1] - hist[0]
+            course = math.atan2(d[1], d[0]) if (len(hist) >= 25 and np.linalg.norm(d) > 0.06) else yaw
+            bearing = math.atan2(e[1], e[0])
+            ce = (bearing - course + math.pi) % (2 * math.pi) - math.pi
+            he = (bearing - yaw + math.pi) % (2 * math.pi) - math.pi
+            if abs(he) > 1.3:                     # facing away: turn on the spot first
+                cmd = np.array([0.0, 0.0, 0.6 if he > 0 else -0.6])
+                hist = []
+            else:
+                cmd = np.array([v, 0.0, float(np.clip(1.6 * ce, -0.8, 0.6))])
+            cur = np.
+===== _run 21611
+def _run(self, cmd, done, timeout):
+        """Hold one velocity command until done() is true, then stop and let the walker come to rest."""
+        t_end = self.obs["time"] + timeout
+        cmd = np.asarray(cmd, float)
+        ok = False
+        while self.obs["time"] < t_end:
+            if done():
+                ok = True
+                break
+            cur = np.asarray(self.vel, float)
+            self.vel = tuple(float(v) for v in cur + np.clip(cmd - cur, -0.03, 0.03))   # ramp in over about 0.3 s
+            self.tick()
+        self.vel = (0.0, 0.0, 0.0)
+        self.wait(0.7)
+        return ok
+
+    def _err(self, goal):
+        o = self.obs["odometry"]
+        e = np.asarray(goal) - kin.xy
+        return e, yaw_R(o["yaw"])[:2, :2].T @ e, o["yaw"]
+
+    def turn_to(self, yaw, tol=0.10, timeout=25.0):
+        """Turn on the spot to face world heading `yaw` (rad)."""
+        w = 0
+===== _err 22228
+def _err(self, goal):
+        o = self.obs["odometry"]
+        e = np.asarray(goal) - kin.xy
+        return e, yaw_R(o["yaw"])[:2, :2].T @ e, o["yaw"]
+
+    def turn_to(self, yaw, tol=0.10, timeout=25.0):
+        """Turn on the spot to face world heading `yaw` (rad)."""
+        w = 0.6                           # this walker turns sluggishly below that
+        ye = lambda: (yaw - self.obs["odometry"]["yaw"] + math.pi) % (2 * math.pi) - math.pi
+        for _ in range(3):
+            if abs(ye()) < tol:
+                break
+            sgn = 1.0 if ye() > 0 else -1.0
+            self._run([0.0, 
+===== settle 16096
+def settle(self, max_s=3.0):
+        """Stand until the body is quiet (after walking or a big arm move)."""
+        for i in range(int(max_s / DT)):
+            self.tick()
+            g = self.obs["imu"]["gyro"]
+            if i > 15 and self.speed < 0.02 and abs(g[0]) + abs(g[1]) + abs(g[2]) < 0.12:
+                break
+        return self.obs
+
+    # ---------- Jev supervision ----------
+    def facts(self):
+        """Named facts about the robot right now (what Jev is shown)."""
+        o = self.obs
+        f = {"tilt_roll_deg": round(math.degrees(o["imu"]["roll"]), 1), "tilt_pitch_deg": round(math.degrees(o["imu"]["pitch"]), 1),
+             "body_speed_m_per_s": round(self.speed, 2), "walk_command": [round(v, 2) for v in self.vel],
+             "feet_force_N": [o["foot"]["left"]["force_N"], o["foot"]["right"]["force_N"]]}
+        for side in SIDES:
+            t = o["touch"][side]
+
+===== tick 13790
+def tick(self, n=1):
+        """Let n ticks (20 ms each) pass. Returns the sensors."""
+        assert self.started, "call body.start() first"
+        for _ in range(n):
+            for side, h in self.hold.items():
+                self._servo(side, h)
+            if self.obs is not None:
+                for side, g in self.holding.items():     # grip reflex: keep the squeeze the hand had when it took the object
+                    f = sum(self.obs["touch"][side].values())
+                    if f < 0.85 * g["force_N"] and g["w"] > g["w_min"]:
+                        g["w"] -= 0.0004
+                    elif f > 1.4 * g["force_N"] and g["w"] < g["w0"]:
+                        g["w"] += 0.0002
+                    else:
+                        continue
+                    for nm, v in hand[side].grasp_shape(g["w"]).items():
+                        if any(k in nm for k in ("thumb", "index", "middle", "ring")):
+                            self.target[nm] = v
+            cmd = {nm: self.target[nm] for nm in self.upper}
+            for nm, i in self.fin_int.items():
+                cmd[nm] = self.target[nm] + i
+            robot.command(q=cmd, tau=kin.gravity_torque(self.gc))
+            robot.locomotion(*self.vel)
+            self.obs = robot.step(1)
+            kin.update(self.obs)
+            for nm in self.fin_int:
+                i = self.fin_int[nm] + 10.0 * DT * (self.target[nm] - self.obs["joint_pos"][nm])
+                self.fin_int[nm] = min(max(i, -0.09), 0.09)
+            xy = np.array([self.obs["odometry"]["x"], self.obs["odometry"]["y"]])
+            if self._last_xy is not None:
+                self.speed += 0.1 * (float(np.linalg.norm(kin.xy - self._last_xy)) / DT - self.speed)
+            self._last_xy = kin.xy.copy()
+            self.tickn += 1
+            for cb in self.on_tick:
+                cb(self)
+            im = self.obs["imu"]
+            if abs(im["roll"]) > 0.8 or abs(im["pitch"]) > 0.8:
+                self.vel = (0.0, 0.0, 0.0)
+                self.guard = None
+                raise Fell("the robot fell; call robot.reset() and body.start(fresh=True)")
+            if self.guard is not None:
+                self._guard_tick()
+        return self.obs
+
+    def wait(self, seconds):
+        return self.tick(max(1, int(round(seconds / DT))))
+
+    def settle(self, max_s=3.0):
+        """Stand until the body is quiet (after walking or a big arm move)."""
+        for i in range(int(max_s / DT)):
+            self.tick()
+            g = self.obs["imu"]["gyro"]
+            if i > 15 and self.speed < 0.02 and abs(g[0]) + abs(g[1]) + abs(g[2])

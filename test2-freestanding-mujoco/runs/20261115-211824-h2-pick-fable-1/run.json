@@ -1,0 +1,159 @@
+{
+ "id": "20261115-211824-h2-pick-fable-1",
+ "name": "h2-pick-fable-1",
+ "pod": "zt2akbs468px7w",
+ "cond": "harness2",
+ "scenario": "pick",
+ "task": "Pick up the orange cube from the table with the right hand, lift it at least 10 cm above the table top and hold it there for at least 2 seconds, while the robot stands on its own two feet without leaning on the table.",
+ "model": "claude-fable-5-2:high",
+ "status": "complete",
+ "steps": [
+  {
+   "n": 1,
+   "status": "done",
+   "note": "Start the robot standing, look down at the table, take a picture and locate the orange cube.",
+   "llm_wall_s": 5.2,
+   "t_start": 1794773909.861098,
+   "exec_wall_s": 1.6,
+   "robot_time_before": 0.0,
+   "robot_time_after": 4.5,
+   "images": [
+    "1_table_view.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0762,
+     0.0828,
+     1.0041
+    ],
+    "pelvis_up": 0.9992,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 225,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 796
+  },
+  {
+   "n": 2,
+   "status": "done",
+   "note": "Re-locate the cube and pick it palm-down with the right hand from the current stance, lifting 16 cm, then report the result.",
+   "llm_wall_s": 10.5,
+   "t_start": 1794773922.252718,
+   "exec_wall_s": 11.4,
+   "robot_time_before": 4.5,
+   "robot_time_after": 19.0,
+   "images": [
+    "1_after_pick.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0762,
+     0.0795,
+     1.0019
+    ],
+    "pelvis_up": 0.9977,
+    "cube": [
+     0.4035,
+     -0.1674,
+     1.1603
+    ],
+    "cube_bottom_above_table_m": 0.1353,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 950,
+     "camera": 3,
+     "first_fall_t": null,
+     "max_cube_lift": 0.1396,
+     "max_lift_hold_s": 2.38
+    }
+   },
+   "output_chars": 1271
+  },
+  {
+   "n": 3,
+   "status": "done",
+   "note": "Hold the cube aloft for about 3 s while sampling cube height, grip touch and balance, then ask Jev to verify before declaring completion.",
+   "llm_wall_s": 10.9,
+   "t_start": 1794773944.78643,
+   "exec_wall_s": 3.4,
+   "robot_time_before": 19.0,
+   "robot_time_after": 22.5,
+   "images": [
+    "1_held.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0796,
+     0.0776,
+     1.0023
+    ],
+    "pelvis_up": 0.9974,
+    "cube": [
+     0.4022,
+     -0.1672,
+     1.1608
+    ],
+    "cube_bottom_above_table_m": 0.1358,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 1125,
+     "camera": 11,
+     "first_fall_t": null,
+     "max_cube_lift": 0.1396,
+     "max_lift_hold_s": 5.88
+    }
+   },
+   "output_chars": 2545
+  }
+ ],
+ "started": 1794773904.666823,
+ "max_calls": 60,
+ "last_tool_return": 1794773948.396617,
+ "referee": {
+  "success": true,
+  "upright_at_end": true,
+  "falls": 0,
+  "resets": 0,
+  "first_fall_t": null,
+  "max_cube_lift_m": 0.1396,
+  "max_lift_hold_s": 5.88,
+  "leaning_at_end": [],
+  "pelvis_end": [
+   -0.0796,
+   0.0776,
+   1.0023
+  ],
+  "cube_end": [
+   0.4022,
+   -0.1672,
+   1.1608
+  ],
+  "cube_in_bin": false,
+  "robot_time_s": 22.5,
+  "ai_claimed_complete": true,
+  "traj_frames": 1126
+ },
+ "finished": 1794773956.035315,
+ "llm_wall_s": 26.6,
+ "exec_wall_s": 16.4
+}

@@ -1,0 +1,29 @@
+Selected non-pinch finger posture with thumb-to-middle_DP local distance = 0.0622 m
+Contact local -> thumb_DP: [0.0746 0.0088 0.0992] index_DP: [0.0656 0.0089 0.1304] dp_mid_local: [0.0701 0.0088 0.1148]
+Open local -> thumb_DP: [0.0842 0.0088 0.0889] index_DP: [0.0375 0.0083 0.1607] middle_DP: [0.0419 0.0252 0.1495] open_gap: 0.0857
+World Z diff of (index_DP - thumb_DP) at contact before/after R_des: 0.002 -> 0.0
+After low hover + finger un-jam:
+  actual_hover_mid: [ 0.0642 -0.309   1.0915] arm_sag: [ 0.0007  0.0012 -0.0085]
+  thumb_DP: [ 0.0416 -0.3241  1.0972] index_DP: [ 0.1104 -0.2786  1.1016] middle_DP: [ 0.0965 -0.2744  1.0869]
+  thumb actual (CMC_FE, CMC_AA, MCP_FE, MCP_AA, IP): [1.92, 0.179, -0.448, -0.098, 0.019]
+  updated cube_xy: [ 0.0656 -0.314 ] latest cube_1: [ 0.072  -0.3255  1.06  ]
+[watchdog] Jev stopped the move at 40% (p_stop=0.69): {"intent": "(not given)", "expected": "(not given)", "move_progress_percent": 40, "hand_moved_mm": 12, "cube_moved_horizontally_mm": 4, "cube_moved_vertically_mm": -6, "cube_bottom_above_table_mm": -9, "pinch_point_to_cube_center_mm": 25, "lowest_fingertip_above_table_mm": 42, "arm_tracking_error_deg": 0.0, "vision_noise_note": "cube positions from vision are noisy by about 2 mm per axis; changes under about 6 mm are noise"}
+After descent -> actual_desc_mid: [ 0.0664 -0.3154  1.0809] desc_err: [ 0.0008 -0.0014  0.0179]
+[watchdog] Jev stopped the move at 20% (p_stop=0.65): {"intent": "(not given)", "expected": "(not given)", "move_progress_percent": 20, "hand_moved_mm": 7, "cube_moved_horizontally_mm": 4, "cube_moved_vertically_mm": -5, "cube_bottom_above_table_mm": -8, "pinch_point_to_cube_center_mm": 16, "lowest_fingertip_above_table_mm": 35, "arm_tracking_error_deg": 0.0, "vision_noise_note": "cube positions from vision are noisy by about 2 mm per axis; changes under about 6 mm are noise"}
+After fine correction -> actual_desc_mid: [ 0.0667 -0.3166  1.0734] thumb_DP: [ 0.0449 -0.3323  1.0866] index_DP: [ 0.1125 -0.2863  1.0852]
+After pinch closure:
+  thumb_DP: [ 0.0419 -0.3341  1.0853]
+  index_DP: [ 0.093  -0.3061  1.0744]
+  DP midpoint: [ 0.0674 -0.3201  1.0798]
+  DP gap (m): 0.0593
+  hand_point: [ 0.0681 -0.3295  1.0654]
+  perceived cube: [0.078, -0.3395, 1.0585]
+  right_thumb_CMC_FE: cmd=1.870, actual=1.920, diff=-0.050
+  right_thumb_CMC_AA: cmd=0.270, actual=0.151, diff=+0.119
+  right_thumb_MCP_FE: cmd=-0.400, actual=-0.373, diff=-0.027
+  right_thumb_MCP_AA: cmd=0.000, actual=-0.324, diff=+0.324
+  right_thumb_IP: cmd=0.280, actual=0.292, diff=-0.012
+  right_index_MCP_FE: cmd=1.080, actual=0.932, diff=+0.148
+  right_index_MCP_AA: cmd=0.290, actual=0.292, diff=-0.003
+  right_index_PIP: cmd=0.620, actual=-0.000, diff=+0.620
+  right_index_DIP: cmd=0.200, actual=0.194, diff=+0.006

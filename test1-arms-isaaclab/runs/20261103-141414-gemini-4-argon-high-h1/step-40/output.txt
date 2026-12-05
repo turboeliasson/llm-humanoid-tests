@@ -1,0 +1,10 @@
+Actual right_thumb_DP : base=[-0.0908 -0.1432  1.0723], mid=[-0.0861 -0.1367  1.0596], tip=[-0.0821 -0.1311  1.0486]
+Actual right_index_DP : base=[-0.0298 -0.1586  1.0847], mid=[-0.0251 -0.1559  1.0707], tip=[-0.0211 -0.1535  1.0586]
+Actual hand_point     : [-0.0587 -0.147   1.0677]
+Cube xyz              : [-0.0593 -0.1543  1.0594]
+Actual thumb: {'thumb_CMC_FE': 1.82, 'thumb_CMC_AA': 0.082, 'thumb_MCP_FE': -0.478, 'thumb_MCP_AA': -0.01, 'thumb_IP': 0.053}
+Actual index: {'index_MCP_FE': 0.903, 'index_MCP_AA': 0.289, 'index_PIP': 0.061, 'index_DIP': 0.076}
+Check lift watchdog: {'stopped': False, 'checks': 7}
+Pre-lift  - hp: [-0.0587 -0.147   1.0677] cube: [-0.0583 -0.1506  1.0612]
+Post-lift - hp: [-0.0612 -0.1481  1.0886] cube: [-0.0551 -0.1524  1.0786]
+Delta z: hand=20.9mm, cube=17.4mm

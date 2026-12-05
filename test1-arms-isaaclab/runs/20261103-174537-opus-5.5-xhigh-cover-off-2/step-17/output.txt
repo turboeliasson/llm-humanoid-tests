@@ -1,0 +1,28 @@
+cover_corner_foot_xneg [-0.292 -1.205  0.529]
+cover_corner_foot_xpos [ 0.792 -1.288  0.526]
+cover_corner_head_xneg [-0.419  0.707  0.644]
+cover_corner_head_xpos [0.918 0.615 0.873]
+cover_opening_top_0 [-0.15  -1.328  0.68 ]
+cover_opening_bottom_0 [-0.181 -1.133  0.553]
+cover_opening_top_1 [-0.018 -1.355  0.741]
+cover_opening_bottom_1 [-0.114 -1.155  0.514]
+cover_opening_top_2 [ 0.205 -1.29   0.755]
+cover_opening_bottom_2 [ 0.121 -1.21   0.572]
+cover_opening_top_3 [ 0.4   -1.28   0.787]
+cover_opening_bottom_3 [ 0.37  -1.261  0.591]
+cover_opening_top_4 [ 0.645 -1.28   0.722]
+cover_opening_bottom_4 [ 0.613 -1.279  0.568]
+duvet_corner_foot_xneg [-0.271 -1.219  0.599]
+duvet_corner_foot_xpos [ 0.802 -1.276  0.548]
+duvet_corner_head_xneg [-0.43   0.658  0.701]
+duvet_corner_head_xpos [0.888 0.572 0.9  ]
+{'duvet_cover': {'center': [0.205, -0.307, 0.685], 'bbox_min': [-0.43, -1.451, 0.462], 'bbox_max': [0.921, 0.717, 0.923]}, 'duvet': {'center': [0.223, -0.311, 0.681], 'bbox_min': [-0.429, -1.333, 0.503], 'bbox_max': [0.888, 0.672, 0.898]}}
+OPEN hand-frame index [0.086 0.015 0.116] thumb [0.116 0.014 0.082]
+A_y 7 pos err 0.132 rot err 0.959 {'right_shoulder_pitch_joint': 0.73, 'right_shoulder_roll_joint': 0.37, 'right_shoulder_yaw_joint': -0.2, 'right_elbow_joint': -0.73, 'right_wrist_roll_joint': 2.47, 'right_wrist_pitch_joint': -0.43, 'right_wrist_yaw_joint': -1.07}
+A_y 9 pos err 0.002 rot err 0.011 {'right_shoulder_pitch_joint': 1.03, 'right_shoulder_roll_joint': 0.37, 'right_shoulder_yaw_joint': 0.04, 'right_elbow_joint': 0.06, 'right_wrist_roll_joint': -1.37, 'right_wrist_pitch_joint': 0.28, 'right_wrist_yaw_joint': -1.07, 'waist_yaw_joint': 0.83, 'waist_pitch_joint': -0.01}
+B_-x 7 pos err 0.165 rot err 1.000 {'right_shoulder_pitch_joint': 0.51, 'right_shoulder_roll_joint': 0.37, 'right_shoulder_yaw_joint': -0.13, 'right_elbow_joint': -0.84, 'right_wrist_roll_joint': 2.47, 'right_wrist_pitch_joint': -0.43, 'right_wrist_yaw_joint': -1.07}
+B_-x 9 pos err 0.175 rot err 0.990 {'right_shoulder_pitch_joint': 0.87, 'right_shoulder_roll_joint': 0.37, 'right_shoulder_yaw_joint': -0.52, 'right_elbow_joint': -0.84, 'right_wrist_roll_joint': 2.47, 'right_wrist_pitch_joint': -0.43, 'right_wrist_yaw_joint': -1.07, 'waist_yaw_joint': 0.55, 'waist_pitch_joint': 0.37}
+C_+x 7 pos err 0.081 rot err 0.803 {'right_shoulder_pitch_joint': 0.47, 'right_shoulder_roll_joint': 0.37, 'right_shoulder_yaw_joint': 0.09, 'right_elbow_joint': 0.21, 'right_wrist_roll_joint': -1.43, 'right_wrist_pitch_joint': 0.43, 'right_wrist_yaw_joint': -1.07}
+C_+x 9 pos err 0.088 rot err 0.740 {'right_shoulder_pitch_joint': 0.79, 'right_shoulder_roll_joint': -0.61, 'right_shoulder_yaw_joint': 0.65, 'right_elbow_joint': -0.36, 'right_wrist_roll_joint': 2.4, 'right_wrist_pitch_joint': -0.43, 'right_wrist_yaw_joint': -1.07, 'waist_yaw_joint': 1.6, 'waist_pitch_joint': 0.37}
+D_-y 7 pos err 0.031 rot err 0.684 {'right_shoulder_pitch_joint': 0.65, 'right_shoulder_roll_joint': 0.37, 'right_shoulder_yaw_joint': 0.33, 'right_elbow_joint': 0.06, 'right_wrist_roll_joint': -1.2, 'right_wrist_pitch_joint': 0.43, 'right_wrist_yaw_joint': -1.07}
+D_-y 9 pos err 0.067 rot err 0.401 {'right_shoulder_pitch_joint': 0.41, 'right_shoulder_roll_joint': -1.26, 'right_shoulder_yaw_joint': -1.57, 'right_elbow_joint': 2.92, 'right_wrist_roll_joint': 1.59, 'right_wrist_pitch_joint': -0.0, 'right_wrist_yaw_joint': -1.07, 'waist_yaw_joint': 1.6, 'waist_pitch_joint': -0.29}

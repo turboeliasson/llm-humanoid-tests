@@ -1,0 +1,45 @@
+left -> (-1.22,0.95) perr 0.0000 rerr 0.829
+right -> (-1.22,0.95) perr 0.0000 rerr 0.831
+lift lag {'thumb': 0.112, 'index': 0.127, 'middle': 0.014, 'ring': 0.012, 'pinky': 0.026}
+lift duvet bbox [-0.389 -1.112  0.4  ] [0.837 0.845 0.653] cover bbox [-0.384 -1.116  0.355] [0.838 0.895 0.678]
+   cover_opening_top_1 [-0.019 -1.111  0.634] d [ 0.004 -0.003 -0.049]
+   cover_opening_top_3 [ 0.482 -1.112  0.64 ] d [ 0.    -0.001 -0.02 ]
+   cover_opening_bottom_1 [-0.01  -1.031  0.507] d [ 0.006 -0.001 -0.003]
+   cover_opening_bottom_3 [ 0.484 -1.029  0.513] d [0.006 0.003 0.   ]
+   cover_corner_foot_xneg [-0.223 -1.118  0.366] d [-0.003 -0.005 -0.003]
+   cover_corner_foot_xpos [ 0.671 -1.113  0.367] d [0.    0.003 0.004]
+   duvet_corner_foot_xneg [-0.249 -1.11   0.41 ] d [ 0.     0.002 -0.008]
+   duvet_corner_foot_xpos [ 0.71  -1.103  0.403] d [-0.004 -0.001 -0.002]
+   duvet_corner_head_xneg [-0.391  0.814  0.476] d [ 0.002  0.003 -0.006]
+   duvet_corner_head_xpos [0.835 0.827 0.47 ] d [-0.007  0.006  0.   ]
+bottom-edge shift 0.004
+left -> (-0.85,0.97) perr 0.0000 rerr 1.407
+right -> (-0.85,0.97) perr 0.0000 rerr 2.067
+forward lag {'thumb': 0.084, 'index': 0.16, 'middle': 0.012, 'ring': 0.017, 'pinky': 0.026}
+forward duvet bbox [-0.388 -1.111  0.4  ] [0.837 0.845 0.652] cover bbox [-0.384 -1.116  0.355] [0.837 0.895 0.678]
+   cover_opening_top_1 [-0.016 -1.119  0.645] d [ 0.007 -0.011 -0.038]
+   cover_opening_top_3 [ 0.48  -1.117  0.642] d [-0.002 -0.006 -0.018]
+   cover_opening_bottom_1 [-0.022 -1.036  0.51 ] d [-0.006 -0.006  0.   ]
+   cover_opening_bottom_3 [ 0.487 -1.036  0.508] d [ 0.009 -0.004 -0.005]
+   cover_corner_foot_xneg [-0.22  -1.117  0.368] d [ 0.    -0.004 -0.001]
+   cover_corner_foot_xpos [ 0.677 -1.111  0.366] d [0.006 0.005 0.003]
+   duvet_corner_foot_xneg [-0.249 -1.104  0.415] d [ 0.     0.008 -0.003]
+   duvet_corner_foot_xpos [ 0.702 -1.102  0.403] d [-0.012  0.    -0.002]
+   duvet_corner_head_xneg [-0.389  0.812  0.48 ] d [ 0.004  0.001 -0.002]
+   duvet_corner_head_xpos [0.837 0.824 0.465] d [-0.005  0.003 -0.005]
+left -> (-0.74,0.80) perr 0.0000 rerr 0.901
+right -> (-0.74,0.80) perr 0.0000 rerr 1.639
+lower lag {'thumb': 0.105, 'index': 0.133, 'middle': 0.011, 'ring': 0.015, 'pinky': 0.056}
+lower duvet bbox [-0.386 -1.111  0.4  ] [0.837 0.845 0.652] cover bbox [-0.382 -1.116  0.355] [0.837 0.895 0.678]
+   cover_opening_top_1 [-0.02  -1.117  0.642] d [ 0.003 -0.009 -0.041]
+   cover_opening_top_3 [ 0.479 -1.109  0.646] d [-0.003  0.002 -0.014]
+   cover_opening_bottom_1 [-0.022 -1.034  0.51 ] d [-0.006 -0.004  0.   ]
+   cover_opening_bottom_3 [ 0.483 -1.03   0.507] d [ 0.005  0.002 -0.006]
+   cover_corner_foot_xneg [-0.221 -1.115  0.369] d [-0.001 -0.002  0.   ]
+   cover_corner_foot_xpos [ 0.668 -1.115  0.371] d [-0.003  0.001  0.008]
+   duvet_corner_foot_xneg [-0.248 -1.106  0.407] d [ 0.001  0.006 -0.011]
+   duvet_corner_foot_xpos [ 0.702 -1.108  0.4  ] d [-0.012 -0.006 -0.005]
+   duvet_corner_head_xneg [-0.383  0.815  0.476] d [ 0.01   0.004 -0.006]
+   duvet_corner_head_xpos [0.838 0.826 0.458] d [-0.004  0.005 -0.012]
+left pads [ 0.035 -0.753  0.782]
+right pads [ 0.434 -0.739  0.796]

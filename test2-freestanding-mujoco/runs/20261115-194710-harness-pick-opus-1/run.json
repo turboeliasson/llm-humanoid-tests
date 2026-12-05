@@ -1,0 +1,381 @@
+{
+ "id": "20261115-194710-harness-pick-opus-1",
+ "name": "harness-pick-opus-1",
+ "pod": "zt2akbs468px7w",
+ "cond": "harness",
+ "scenario": "pick",
+ "task": "Pick up the orange cube from the table with the right hand, lift it at least 10 cm above the table top and hold it there for at least 2 seconds, while the robot stands on its own two feet without leaning on the table.",
+ "model": "opus:xhigh",
+ "status": "complete",
+ "steps": [
+  {
+   "n": 1,
+   "status": "done",
+   "note": "Start the body, print status/odometry/key points, look down at the table and find the cube.",
+   "llm_wall_s": 5.9,
+   "t_start": 1794768436.7970078,
+   "exec_wall_s": 0.8,
+   "robot_time_before": 0.0,
+   "robot_time_after": 1.24,
+   "images": [
+    "1_table_view.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     0.0084,
+     -0.0006,
+     1.0083
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 62,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1216
+  },
+  {
+   "n": 2,
+   "status": "done",
+   "note": "Investigate the low foot force readings and upright=False before moving anything.",
+   "llm_wall_s": 8.3,
+   "t_start": 1794768446.212519,
+   "exec_wall_s": 0.5,
+   "robot_time_before": 1.24,
+   "robot_time_after": 2.24,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.0083,
+     -0.0007,
+     1.0083
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 112,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 1907
+  },
+  {
+   "n": 3,
+   "status": "done",
+   "note": "Read joint names and the source of hand.pick / pinch_at to understand the motion it will make.",
+   "llm_wall_s": 15.5,
+   "t_start": 1794768462.470357,
+   "exec_wall_s": 0.3,
+   "robot_time_before": 2.24,
+   "robot_time_after": 2.24,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.0083,
+     -0.0007,
+     1.0083
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 112,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 4503
+  },
+  {
+   "n": 4,
+   "status": "done",
+   "note": "Check pinch IK feasibility (no motion) for pre-pose, hover, grasp and lift at several yaws.",
+   "llm_wall_s": 12.4,
+   "t_start": 1794768475.384452,
+   "exec_wall_s": 1.5,
+   "robot_time_before": 2.24,
+   "robot_time_after": 2.24,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     0.0083,
+     -0.0007,
+     1.0083
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 112,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 701
+  },
+  {
+   "n": 5,
+   "status": "done",
+   "note": "Move the right hand to a pre-pose in front of the body above table height, check balance and re-locate the cube.",
+   "llm_wall_s": 9.0,
+   "t_start": 1794768486.253463,
+   "exec_wall_s": 3.0,
+   "robot_time_before": 2.24,
+   "robot_time_after": 8.94,
+   "images": [
+    "1_prepose_view.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     0.0073,
+     0.0023,
+     1.0083
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 447,
+     "camera": 2,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 799
+  },
+  {
+   "n": 6,
+   "status": "done",
+   "note": "Run the palm-down pinch pick on the cube with a 15 cm lift, then hold 3.5 s while logging touch, pad heights and foot forces.",
+   "llm_wall_s": 11.3,
+   "t_start": 1794768500.888389,
+   "exec_wall_s": 5.1,
+   "robot_time_before": 8.94,
+   "robot_time_after": 28.36,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0185,
+     0.0005,
+     1.0084
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4011,
+     -0.1685,
+     1.1704
+    ],
+    "cube_bottom_above_table_m": 0.1454,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 1418,
+     "camera": 2,
+     "first_fall_t": null,
+     "max_cube_lift": 0.1459,
+     "max_lift_hold_s": 5.34
+    }
+   },
+   "output_chars": 2244
+  },
+  {
+   "n": 7,
+   "status": "done",
+   "note": "Verify the lifted cube with a fresh camera image, depth check of the old cube spot, touch, foot forces, and ask Jev to judge.",
+   "llm_wall_s": 20.3,
+   "t_start": 1794768526.5315042,
+   "exec_wall_s": 2.7,
+   "robot_time_before": 28.36,
+   "robot_time_after": 29.6,
+   "images": [
+    "1_holding_view.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0186,
+     0.0002,
+     1.0084
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.401,
+     -0.1689,
+     1.1701
+    ],
+    "cube_bottom_above_table_m": 0.1451,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 1480,
+     "camera": 3,
+     "first_fall_t": null,
+     "max_cube_lift": 0.1459,
+     "max_lift_hold_s": 6.58
+    }
+   },
+   "output_chars": 1044
+  },
+  {
+   "n": 8,
+   "status": "done",
+   "note": "Take fresh averaged foot forces versus the pre-motion baseline, plus touch, camera and arm clearance over the table, and re-ask Jev for the final judgment.",
+   "llm_wall_s": 25.4,
+   "t_start": 1794768554.8879402,
+   "exec_wall_s": 1.0,
+   "robot_time_before": 29.6,
+   "robot_time_after": 31.52,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0186,
+     0.0004,
+     1.0084
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4009,
+     -0.1687,
+     1.1699
+    ],
+    "cube_bottom_above_table_m": 0.1449,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 1576,
+     "camera": 4,
+     "first_fall_t": null,
+     "max_cube_lift": 0.1459,
+     "max_lift_hold_s": 8.5
+    }
+   },
+   "output_chars": 825
+  },
+  {
+   "n": 9,
+   "status": "done",
+   "note": "Final touch and balance check while still holding the cube, then declare the task complete.",
+   "llm_wall_s": 5.0,
+   "t_start": 1794768561.110282,
+   "exec_wall_s": 0.8,
+   "robot_time_before": 31.52,
+   "robot_time_after": 32.02,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -0.0186,
+     -0.0002,
+     1.0084
+    ],
+    "pelvis_up": 1.0,
+    "cube": [
+     0.4009,
+     -0.1693,
+     1.1697
+    ],
+    "cube_bottom_above_table_m": 0.1447,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 1601,
+     "camera": 4,
+     "first_fall_t": null,
+     "max_cube_lift": 0.1459,
+     "max_lift_hold_s": 9.0
+    }
+   },
+   "output_chars": 155
+  }
+ ],
+ "started": 1794768430.8694458,
+ "max_calls": 60,
+ "last_tool_return": 1794768562.188662,
+ "referee": {
+  "success": true,
+  "upright_at_end": true,
+  "falls": 0,
+  "resets": 0,
+  "first_fall_t": null,
+  "max_cube_lift_m": 0.1459,
+  "max_lift_hold_s": 9.0,
+  "leaning_at_end": [],
+  "pelvis_end": [
+   -0.0186,
+   -0.0002,
+   1.0084
+  ],
+  "cube_end": [
+   0.4009,
+   -0.1693,
+   1.1697
+  ],
+  "cube_in_bin": false,
+  "robot_time_s": 32.02,
+  "ai_claimed_complete": true,
+  "traj_frames": 1602
+ },
+ "finished": 1794768571.4769568,
+ "llm_wall_s": 113.1,
+ "exec_wall_s": 15.7
+}

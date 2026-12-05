@@ -1,0 +1,3 @@
+cube mean [0.158 1.393 0.836] in bin True
+final F 367.4 364.2 roll 0.0006 pitch 0.0001 odom {'x': -0.0007, 'y': -0.0013, 'yaw': 0.0072} standing True t 464.5
+TASK_COMPLETE

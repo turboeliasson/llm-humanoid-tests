@@ -1,0 +1,19 @@
+['log_6360.json', 'log_18360.json', 'log_22400.json', 'log_30960.json', 'log_40480.json']
+428 dict_keys(['t', 'cm', 'cd', 'off', 'roll', 'pitch', 'FLf', 'FRf', 'copL', 'copR', 'odo', 'ik', 'wL', 'tauA', 'meas', 'p', 'vf', 'qerr'])
+t=28.40 roll=-0.003 cm_y=+0.002 FL=688 FR=35 tauA=[33.7, 1.4, -0.3, -0.1] lhipi=+0.9 lhiro=-1.2 lhiya=+0.2 lknjo=-0.5 lanro=+0.4 lanpi=+3.0 rhipi=+0.4 rhiro=-2.0 rhiya=-0.2 rknjo=-0.4 ranro=+2.0 ranpi=+2.4
+t=28.50 roll=-0.003 cm_y=+0.002 FL=702 FR=22 tauA=[33.8, 0.8, -0.5, -0.1] lhipi=+0.7 lhiro=-1.0 lhiya=+0.2 lknjo=-0.5 lanro=+0.1 lanpi=+2.4 rhipi=+0.4 rhiro=-1.8 rhiya=-0.1 rknjo=-0.5 ranro=+1.7 ranpi=+1.8
+t=28.60 roll=-0.003 cm_y=+0.003 FL=718 FR=8 tauA=[33.7, 0.3, -1.1, -0.1] lhipi=+0.6 lhiro=-0.6 lhiya=-0.0 lknjo=-0.7 lanro=-0.2 lanpi=+1.9 rhipi=+0.3 rhiro=-1.2 rhiya=-0.1 rknjo=-0.4 ranro=+1.4 ranpi=+1.0
+t=28.70 roll=-0.005 cm_y=+0.004 FL=730 FR=0 tauA=[33.5, -0.0, -2.2, -0.0] lhipi=+0.5 lhiro=-0.0 lhiya=-0.2 lknjo=-0.7 lanro=-0.6 lanpi=+1.4 rhipi=+0.1 rhiro=-0.7 rhiya=-0.0 rknjo=-0.1 ranro=+1.3 ranpi=+0.4
+t=28.80 roll=-0.006 cm_y=+0.006 FL=731 FR=0 tauA=[33.2, -0.2, -3.5, -0.0] lhipi=+0.4 lhiro=+0.3 lhiya=-0.2 lknjo=-0.4 lanro=-1.1 lanpi=+0.6 rhipi=+0.0 rhiro=-0.5 rhiya=+0.0 rknjo=-0.1 ranro=+0.7 ranpi=+0.2
+t=28.90 roll=-0.009 cm_y=+0.009 FL=732 FR=0 tauA=[32.9, -0.3, -5.3, 0.0] lhipi=+0.0 lhiro=+0.2 lhiya=-0.0 lknjo=-0.0 lanro=-1.6 lanpi=-0.2 rhipi=-0.0 rhiro=-0.0 rhiya=+0.0 rknjo=+0.0 ranro=+0.1 ranpi=+0.0
+t=29.00 roll=-0.010 cm_y=+0.012 FL=741 FR=0 tauA=[33.5, -0.3, -14.2, 0.0] lhipi=-0.2 lhiro=+2.8 lhiya=-1.6 lknjo=-0.4 lanro=+6.5 lanpi=-0.3 rhipi=+0.0 rhiro=+0.4 rhiya=+0.0 rknjo=+0.1 ranro=-0.3 ranpi=-0.2
+t=29.10 roll=-0.012 cm_y=+0.014 FL=734 FR=0 tauA=[32.8, -0.3, -14.2, 0.0] lhipi=+0.2 lhiro=+4.2 lhiya=-1.0 lknjo=-0.1 lanro=+6.1 lanpi=-0.4 rhipi=-0.2 rhiro=-0.3 rhiya=+0.1 rknjo=+0.0 ranro=-0.4 ranpi=-0.3
+t=29.20 roll=-0.016 cm_y=+0.016 FL=732 FR=0 tauA=[32.2, -0.3, -14.2, 0.0] lhipi=-0.1 lhiro=+2.8 lhiya=-0.5 lknjo=-0.3 lanro=+5.4 lanpi=-1.2 rhipi=-0.1 rhiro=+0.1 rhiya=+0.0 rknjo=+0.1 ranro=-0.5 ranpi=-0.4
+t=29.30 roll=-0.020 cm_y=+0.018 FL=731 FR=0 tauA=[31.7, -0.3, -14.2, -0.0] lhipi=-0.4 lhiro=+1.5 lhiya=-0.2 lknjo=-0.3 lanro=+4.6 lanpi=-1.6 rhipi=+0.1 rhiro=+0.4 rhiya=-0.0 rknjo=+0.2 ranro=-0.5 ranpi=-0.4
+t=29.40 roll=-0.023 cm_y=+0.019 FL=732 FR=0 tauA=[31.2, -0.3, -14.2, -0.0] lhipi=-0.4 lhiro=+1.2 lhiya=-0.2 lknjo=-0.3 lanro=+4.0 lanpi=-1.9 rhipi=+0.0 rhiro=+0.4 rhiya=+0.0 rknjo=+0.2 ranro=-0.6 ranpi=-0.5
+t=29.50 roll=-0.025 cm_y=+0.021 FL=733 FR=0 tauA=[30.9, -0.3, -14.2, -0.0] lhipi=-0.3 lhiro=+1.1 lhiya=-0.3 lknjo=-0.3 lanro=+3.4 lanpi=-2.1 rhipi=-0.0 rhiro=+0.3 rhiya=+0.0 rknjo=+0.2 ranro=-0.7 ranpi=-0.5
+t=29.60 roll=-0.029 cm_y=+0.023 FL=732 FR=0 tauA=[30.7, -0.3, -14.2, -0.0] lhipi=-0.3 lhiro=+0.7 lhiya=-0.1 lknjo=-0.2 lanro=+2.8 lanpi=-2.2 rhipi=-0.0 rhiro=+0.3 rhiya=+0.0 rknjo=+0.2 ranro=-0.7 ranpi=-0.6
+t=29.70 roll=-0.033 cm_y=+0.025 FL=732 FR=0 tauA=[30.6, -0.3, -14.1, -0.0] lhipi=-0.4 lhiro=+0.0 lhiya=+0.2 lknjo=-0.1 lanro=+2.1 lanpi=-2.1 rhipi=+0.0 rhiro=+0.4 rhiya=+0.0 rknjo=+0.2 ranro=-0.8 ranpi=-0.6
+t=29.80 roll=-0.038 cm_y=+0.028 FL=732 FR=0 tauA=[30.6, -0.3, -14.1, -0.0] lhipi=-0.4 lhiro=-0.7 lhiya=+0.4 lknjo=+0.1 lanro=+1.3 lanpi=-1.8 rhipi=+0.0 rhiro=+0.5 rhiya=+0.0 rknjo=+0.2 ranro=-0.9 ranpi=-0.6
+t=29.90 roll=-0.044 cm_y=+0.031 FL=732 FR=0 tauA=[30.7, -0.3, -14.0, -0.0] lhipi=-0.4 lhiro=-1.4 lhiya=+0.7 lknjo=+0.4 lanro=+0.3 lanpi=-1.3 rhipi=-0.0 rhiro=+0.5 rhiya=+0.0 rknjo=+0.2 ranro=-1.0 ranpi=-0.7
+t=30.00 roll=-0.051 cm_y=+0.035 FL=732 FR=0 tauA=[30.8, -0.3, -13.8, -0.0] lhipi=-0.4 lhiro=-2.3 lhiya=+1.0 lknjo=+0.8 lanro=-0.7 lanpi=-0.7 rhipi=-0.0 rhiro=+0.6 rhiya=+0.1 rknjo=+0.3 ranro=-1.1 ranpi=-0.7

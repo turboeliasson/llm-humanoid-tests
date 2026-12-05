@@ -1,0 +1,7 @@
+In hand local frame:
+right_thumb_MC  : open_base=[0.0112 0.0308 0.0214] open_25=[0.0257 0.0271 0.0414] | closed_base=[0.0115 0.0308 0.0214] closed_25=[0.0232 0.0271 0.0432]
+right_thumb_PP  : open_base=[0.051  0.01   0.0699] open_25=[0.0728 0.0122 0.0819] | closed_base=[0.044  0.0099 0.075 ] closed_25=[0.0646 0.0097 0.0892]
+right_thumb_DP  : open_base=[0.085  0.0134 0.0887] open_25=[0.1065 0.0153 0.1013] | closed_base=[0.0761 0.0096 0.0971] closed_25=[0.0963 0.0091 0.1119]
+right_index_PP  : open_base=[0.001  0.0303 0.0959] open_25=[0.0204 0.0231 0.1099] | closed_base=[0.001  0.0303 0.0959] closed_25=[0.0205 0.0232 0.1098]
+right_index_MP  : open_base=[0.0376 0.0168 0.1222] open_25=[0.0618 0.0107 0.1236] | closed_base=[0.0376 0.0169 0.1221] closed_25=[0.0618 0.0108 0.1233]
+right_index_DP  : open_base=[0.068  0.0091 0.1239] open_25=[0.0923 0.003  0.1246] | closed_base=[0.0681 0.0092 0.1237] closed_25=[0.0924 0.0032 0.1242]

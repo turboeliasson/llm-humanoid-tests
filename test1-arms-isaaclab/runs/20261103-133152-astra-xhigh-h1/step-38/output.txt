@@ -1,0 +1,4 @@
+HOLD_STOP_REVIEW {'current_cube_average_m': [-0.04308181818181818, -0.19997272727272727, 1.1992545454545456], 'start_of_verified_hold_m': [-0.0431888889, -0.1993333333, 1.1996444444], 'averaged_drift_m': [0.00010707071818182035, -0.0006393939727272757, -0.0003898989454544921], 'prior_watchdog_report': '7 mm horizontal single-reading change, 0 mm vertical change; cube bottom 141 mm above table', 'verified_hold_so_far_s': 1.0}
+HOLD_OBSERVATION {'elapsed_this_segment_s': 1.1999999999999957, 'cube_average_m': [-0.04511818181818182, -0.20044545454545457, 1.1981090909090908], 'cube_bottom_clearance_m': 0.13810909090909096, 'drift_from_hold_start_m': [-0.0019292929181818214, -0.001112121245454567, -0.0015353534909092748], 'watchdog': {'stopped': False, 'checks': 5}}
+VERIFIED_CONTINUOUS_HOLD_S 2.1999999999999957
+TASK_COMPLETE

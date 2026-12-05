@@ -1,0 +1,16 @@
+right perr 0.0 cos 1.0 1.0 {'right_shoulder_pitch_joint': 0.5, 'right_shoulder_roll_joint': -0.1, 'right_shoulder_yaw_joint': 0.08, 'right_elbow_joint': -0.14, 'right_wrist_roll_joint': 1.32, 'right_wrist_pitch_joint': -0.15, 'right_wrist_yaw_joint': -0.33}
+ idx cand (np.float64(0.014727617961990245), np.float64(0.4), np.float64(0.7), array([ 0.017, -0.013, -0.054]), array([-0.32,  0.95, -0.03]), array([-0.14, -0.01,  0.99]))
+ idx cand (np.float64(0.016618262358615753), np.float64(0.3), np.float64(0.8), array([ 0.019, -0.016, -0.056]), array([-0.3 ,  0.95, -0.03]), array([-0.12, -0.01,  0.99]))
+ idx cand (np.float64(0.016767700165661942), np.float64(0.5), np.float64(0.6), array([ 0.014, -0.011, -0.051]), array([-0.33,  0.94, -0.04]), array([-0.16, -0.02,  0.99]))
+  middle max y -1.166 min z 0.603
+  ring max y -1.177 min z 0.594
+  pinky max y -1.179 min z 0.592
+ C_MC [ 0.461 -1.264  0.719] wrist [ 0.446 -1.288  0.77 ]
+left perr 0.0 cos 1.0 1.0 {'left_shoulder_pitch_joint': 0.46, 'left_shoulder_roll_joint': -0.19, 'left_shoulder_yaw_joint': 0.29, 'left_elbow_joint': -0.18, 'left_wrist_roll_joint': -1.1, 'left_wrist_pitch_joint': 0.24, 'left_wrist_yaw_joint': 0.22}
+ idx cand (np.float64(0.007931061079402002), np.float64(0.3), np.float64(0.8), array([-0.018, -0.014, -0.055]), array([ 0.29,  0.96, -0.01]), array([ 0.1 , -0.03,  0.99]))
+ idx cand (np.float64(0.00805801939935571), np.float64(0.4), np.float64(0.7), array([-0.015, -0.012, -0.052]), array([ 0.32,  0.95, -0.01]), array([ 0.12, -0.03,  0.99]))
+ idx cand (np.float64(0.010482732344864637), np.float64(0.2), np.float64(0.9), array([-0.02 , -0.018, -0.057]), array([0.27, 0.96, 0.  ]), array([ 0.09, -0.03,  1.  ]))
+  middle max y -1.163 min z 0.607
+  ring max y -1.175 min z 0.595
+  pinky max y -1.178 min z 0.594
+ C_MC [-0.006 -1.264  0.719] wrist [ 0.009 -1.289  0.769]

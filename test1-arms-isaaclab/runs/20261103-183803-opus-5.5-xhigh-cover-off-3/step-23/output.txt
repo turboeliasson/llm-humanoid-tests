@@ -1,0 +1,25 @@
+left hand joints {'left_thumb_CMC_AA': 0.136, 'left_thumb_MCP_FE': -0.218, 'left_index_MCP_FE': 0.945, 'left_index_PIP': 0.508}
+left thumb [0.489 0.975 0.746] index [0.492 0.974 0.747]
+right thumb [-0.009  0.965  0.798] index [-0.033  0.961  0.712]
+left hand joints {'left_thumb_CMC_AA': 0.15, 'left_thumb_MCP_FE': -0.205, 'left_index_MCP_FE': 0.918, 'left_index_PIP': 0.508}
+cover {'center': [0.218, -0.002, 0.67], 'bbox_min': [-0.461, -1.004, 0.404], 'bbox_max': [0.87, 0.94, 0.912]}
+duvet {'center': [0.223, -0.013, 0.669], 'bbox_min': [-0.464, -0.998, 0.425], 'bbox_max': [0.845, 0.923, 0.9]}
+  cover_corner_foot_xneg [-0.223 -1.002  0.462]
+  cover_corner_foot_xpos [ 0.683 -0.939  0.404]
+  cover_corner_head_xneg [-0.426  0.879  0.653]
+  cover_corner_head_xpos [0.872 0.899 0.801]
+  cover_opening_top_0 [-0.231 -1.     0.654]
+  cover_opening_bottom_0 [-0.171 -0.992  0.629]
+  cover_opening_top_1 [ 0.005 -0.994  0.709]
+  cover_opening_bottom_1 [-0.071 -0.939  0.619]
+  cover_opening_top_2 [ 0.251 -0.981  0.672]
+  cover_opening_bottom_2 [ 0.181 -0.944  0.612]
+  cover_opening_top_3 [ 0.498 -0.976  0.654]
+  cover_opening_bottom_3 [ 0.432 -0.953  0.603]
+  cover_opening_top_4 [ 0.734 -0.959  0.597]
+  cover_opening_bottom_4 [ 0.688 -0.944  0.608]
+  duvet_corner_foot_xneg [-0.273 -0.995  0.489]
+  duvet_corner_foot_xpos [ 0.73  -0.941  0.429]
+  duvet_corner_head_xneg [-0.456  0.852  0.698]
+  duvet_corner_head_xpos [0.842 0.844 0.797]
+JEV {'caught': 0.11, 'pile': 0.29}

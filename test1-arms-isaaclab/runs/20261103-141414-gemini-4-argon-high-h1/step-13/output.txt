@@ -1,0 +1,3 @@
+v_pinch_loc (unit vector from thumb pad to index pad in hand frame): [-0.461  -0.2737  0.8441]
+p_pinky_MP_loc: [ 0.0093 -0.0453  0.1316]
+PALM_POINT_loc: [0.0861 0.0067 0.1157]

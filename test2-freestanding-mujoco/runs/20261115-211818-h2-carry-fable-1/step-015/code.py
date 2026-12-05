@@ -1,0 +1,15 @@
+from h2 import body, hand, eyes, kin, robot, jev
+import numpy as np, h2
+body.start()
+print("before:", body.status()["odometry"], hand["right"].touch())
+body.move({"right_shoulder_pitch_joint": -0.15}, 1.5)
+body.settle()
+print("after pull-back:", body.status()["odometry"], hand["right"].touch(), "tilt", body.status()["tilt_deg"])
+print("pinky tip", kin.point("right_pinky_tip"), "middle tip", kin.point("right_middle_tip"))
+eyes.look(yaw=-0.3, pitch=0.9); body.wait(0.4)
+s = eyes.snap(); robot.show(s["rgb"], "hand_off_table")
+print("cube:", eyes.find_cube(s))
+eyes.look(yaw=0.0, pitch=0.75)
+src = open(h2.__file__).read()
+i = src.find("def _go("); print(src[i:i+3200])
+i = src.find("def arm_pose("); print(src[i:i+700])

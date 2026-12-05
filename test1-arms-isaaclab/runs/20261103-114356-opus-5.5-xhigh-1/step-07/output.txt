@@ -1,0 +1,9 @@
+cube before [-0.0619 -0.1492  1.0604] g [-0.0636 -0.1486  1.0698] sep 0.0881
+thumb clear 0.0076 index clear 0.0305
+CLOSED sep 0.0440 stall {'thumb_CMC_FE': 0.0379, 'thumb_CMC_AA': 0.1502, 'thumb_MCP_FE': 0.0337, 'thumb_MCP_AA': 0.0111, 'thumb_IP': 0.0093, 'index_MCP_FE': 0.1267, 'index_MCP_AA': -0.0002, 'index_PIP': 0.2781, 'index_DIP': 0.0173}
+pad mid [-0.0607 -0.1598  1.0737] mid - cube [-0.0047 -0.0028  0.0099] cube after close [-0.056  -0.157   1.0638] shift 0.0104
+jev {'secure': 0.45}
+grasp_ok True
+lift ik perr 0.0020 rerr 0.088 jump 0.300
+NOT LIFTING: IK bad
+FINGERS_NOW {'thumb_CMC_FE': 1.8321, 'thumb_CMC_AA': 0.1198, 'thumb_MCP_FE': -0.5237, 'thumb_MCP_AA': -0.0111, 'thumb_IP': 0.0207, 'index_MCP_FE': 0.8233, 'index_MCP_AA': 0.2902, 'index_PIP': 0.2719, 'index_DIP': 0.0127}

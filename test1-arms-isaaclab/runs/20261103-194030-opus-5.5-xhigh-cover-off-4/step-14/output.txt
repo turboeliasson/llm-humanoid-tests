@@ -1,0 +1,6 @@
+[stderr]
+Traceback (most recent call last):
+  File "~/projects/h2-sharpa-sim/runs/20261103-194030-opus-5.5-xhigh-cover-off-4/step-14/code.py", line 5, in <module>
+    print(inspect.signature(kin.set_base)); print(kin.set_base.__doc__)
+          ^^^^^^^
+NameError: name 'inspect' is not defined. Did you forget to import 'inspect'?

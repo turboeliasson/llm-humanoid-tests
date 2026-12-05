@@ -1,0 +1,10 @@
+seed wr=-0.50 -> sol wr=-0.37, wp=+0.24, wy=-0.46 | th_z=1.0610, in_z=1.0591, mid_MP_z=1.0887, ring_MP_z=1.0820
+seed wr=-0.20 -> sol wr=-0.10, wp=+0.26, wy=-0.51 | th_z=1.0660, in_z=1.0572, mid_MP_z=1.0721, ring_MP_z=1.0611
+seed wr=+0.10 -> sol wr=+0.16, wp=+0.26, wy=-0.56 | th_z=1.0706, in_z=1.0553, mid_MP_z=1.0556, ring_MP_z=1.0415
+seed wr=+0.40 -> sol wr=+0.42, wp=+0.24, wy=-0.61 | th_z=1.0747, in_z=1.0534, mid_MP_z=1.0396, ring_MP_z=1.0235
+seed wr=+0.70 -> sol wr=+0.69, wp=+0.20, wy=-0.66 | th_z=1.0783, in_z=1.0517, mid_MP_z=1.0245, ring_MP_z=1.0077
+seed wr=+1.00 -> sol wr=+0.98, wp=+0.15, wy=-0.69 | th_z=1.0810, in_z=1.0502, mid_MP_z=1.0115, ring_MP_z=0.9957
+seed wr=+1.30 -> sol wr=+1.29, wp=+0.08, wy=-0.71 | th_z=1.0821, in_z=1.0492, mid_MP_z=1.0025, ring_MP_z=0.9895
+seed wr=+1.60 -> sol wr=+1.62, wp=-0.00, wy=-0.72 | th_z=1.0814, in_z=1.0489, mid_MP_z=0.9996, ring_MP_z=0.9914
+seed wr=+1.90 -> sol wr=+1.94, wp=-0.08, wy=-0.71 | th_z=1.0787, in_z=1.0494, mid_MP_z=1.0037, ring_MP_z=1.0015
+seed wr=+2.20 -> sol wr=+2.24, wp=-0.14, wy=-0.68 | th_z=1.0748, in_z=1.0505, mid_MP_z=1.0132, ring_MP_z=1.0172

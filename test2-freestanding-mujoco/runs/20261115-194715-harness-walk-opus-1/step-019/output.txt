@@ -1,0 +1,2 @@
+mystep.py updated
+after reset: {'com_error_mm': [0.6, -0.4], 'left_load_share': 0.51, 'foot': {'left': {'force_N': 374.8, 'cop_xy_in_sole': [0.0119, -0.017]}, 'right': {'force_N': 356.9, 'cop_xy_in_sole': [0.0127, 0.017]}}, 'tilt_deg': [-0.0, 0.4], 'pelvis': [-1.0, -0.001, 1.009], 'support': 'both', 'upright': True} {'x': -0.9892, 'y': -0.005, 'yaw': -0.0019} {'left': (-0.995, 0.1051, 0.1217), 'right': (-0.9957, -0.1057, -0.1212)}

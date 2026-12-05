@@ -1,0 +1,9 @@
+before: {'x': -0.1199, 'y': -0.0825, 'yaw': 0.4151} {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}
+after elbow: palm [ 0.24614691 -0.19096974  1.08829587] middle tip [ 0.37587755 -0.12012731  1.01903187] {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.41}
+carry: {'still_held': False, 'touch_N': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'reach': {'ok': False, 'error_mm': 36.9}}
+carry pose: palm [ 0.04329181 -0.10562871  1.32376514] middle tip [ 0.09769929 -0.00524773  1.20783283]
+odo {'x': -0.4043, 'y': -0.3537, 'yaw': 0.7575}
+turn: True
+{'upright': True, 'tilt_deg': [-0.3, -2.7], 'odometry': {'x': -0.721, 'y': 0.155, 'yaw': 0.1117}, 'speed_m_per_s': 0.08, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+cube: None
+palm [-0.18837498  0.03859932  1.3204521 ] left middle tip [-0.4746795   0.42528811  0.90152694]

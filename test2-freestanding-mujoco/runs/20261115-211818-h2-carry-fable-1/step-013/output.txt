@@ -1,0 +1,11 @@
+odo {'x': -0.0812, 'y': 0.0386, 'yaw': -0.1001}
+measure: {'xy': [0.3979034125804901, -0.16594970226287842], 'size': (0.04955419898033142, 0.04939725995063782), 'yaw': -1.6927719116210938e-05, 'top_z': 1.0502135986576175}
+waist sign -1.0
+odo leaned {'x': -0.0576, 'y': 0.1168, 'yaw': -0.1965} tilt [1.1, -5.2]
+hover reach: {'ok': True, 'error_mm': 3.4}
+hold err mm: 16.7 odo {'x': -0.071, 'y': 0.1084, 'yaw': -0.0686}
+thumb axis -0.038 perp 0.002 z 1.132
+index axis 0.059 perp 0.007 z 1.132
+middle axis 0.059 perp -0.011 z 1.135
+hover not accurate enough; retreating
+{'upright': True, 'tilt_deg': [-1.7, -4.3], 'odometry': {'x': -0.0436, 'y': 0.1578, 'yaw': 0.0881}, 'speed_m_per_s': 0.06, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 14.98}}}

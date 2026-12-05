@@ -1,0 +1,35 @@
+move_joints signature: (targets: 'dict[str, float]', duration: 'float' = 1.0, intent: 'str' = '', expect: 'str' = '', watch: 'bool' = True) -> 'dict'
+log signature: (kind: 'str', **data) -> 'None'
+Distal pad offsets in DP frames -> thumb: [ 0.0191  0.0095 -0.0003] index: [0.0179 0.0086 0.0005]
+Open posture -> pad_gap=0.0845 m, dp_gap=0.0916 m
+  th_pad_loc: [0.091  0.0416 0.1115] in_pad_loc: [0.0469 0.005  0.1735]
+  ctrl_offset_local: [0.0689 0.0233 0.1425] palm_loc: [0.0861 0.0067 0.1157]
+Hover IK err: 0.03402, target: [ 0.0704 -0.3314  1.115 ]
+[watchdog] Jev stopped the move at 33% (p_stop=0.67): {"intent": "(not given)", "expected": "(not given)", "move_progress_percent": 33, "hand_moved_mm": 89, "cube_moved_horizontally_mm": 6, "cube_moved_vertically_mm": -17, "cube_bottom_above_table_mm": -15, "pinch_point_to_cube_center_mm": 108, "lowest_fingertip_above_table_mm": 100, "arm_tracking_error_deg": 0.0, "vision_noise_note": "cube positions from vision are noisy by about 2 mm per axis; changes under about 6 mm are noise"}
+After safe hover:
+  mid_pad_h: [ 0.0816 -0.3418  1.1247] th_pad_h: [ 0.0422 -0.3542  1.1218] in_pad_h: [ 0.121  -0.3294  1.1276]
+  open pad gap (m): 0.0828
+  middle_DP: [ 0.0898 -0.3336  1.1582]
+  cube_1: [ 0.078  -0.3344  1.0453] filtered cube_xy: [ 0.0729 -0.3324]
+Predicted pre-grasp (err=0.00011):
+  th_pad: [ 0.0331 -0.3465  1.0571] xy_dist_to_cube: 0.0423
+  in_pad: [ 0.1128 -0.3185  1.0571] xy_dist_to_cube: 0.0422
+  th_dp: [ 0.0232 -0.3361  1.0728] in_dp: [ 0.1074 -0.3009  1.0647]
+After descent to pre-grasp:
+  th_pad_d: [ 0.0383 -0.3427  1.0476] in_pad_d: [ 0.1164 -0.3151  1.0475] mid: [ 0.0774 -0.3289  1.0475]
+  thumb_DP: [ 0.0279 -0.3326  1.0632] index_DP: [ 0.111  -0.2976  1.0551]
+  perceived cube: [0.077, -0.3287, 1.0576]
+After pinch closure:
+  th_pad_c: [ 0.0574 -0.3546  1.0777] in_pad_c: [ 0.0904 -0.3376  1.0547] pad_gap: 0.0437
+  thumb_DP: [ 0.0409 -0.3457  1.0878] index_DP: [ 0.0918 -0.318   1.0577] dp_gap: 0.0653
+  hand_point: [ 0.063  -0.346   1.0708]
+  perceived cube: [0.0703, -0.3372, 1.0621]
+  right_thumb_CMC_FE: cmd=1.870, actual=1.837, diff=+0.033
+  right_thumb_CMC_AA: cmd=0.270, actual=0.112, diff=+0.158
+  right_thumb_MCP_FE: cmd=-0.350, actual=-0.410, diff=+0.060
+  right_thumb_MCP_AA: cmd=0.000, actual=-0.017, diff=+0.017
+  right_thumb_IP: cmd=0.250, actual=0.240, diff=+0.010
+  right_index_MCP_FE: cmd=1.080, actual=0.779, diff=+0.301
+  right_index_MCP_AA: cmd=0.290, actual=0.276, diff=+0.014
+  right_index_PIP: cmd=0.650, actual=0.144, diff=+0.506
+  right_index_DIP: cmd=0.150, actual=0.142, diff=+0.008

@@ -1,0 +1,4 @@
+{'center': array([ 0.40283773, -0.16434092,  1.02524553]), 'top_z': 1.050245528136761, 'surface_z': 1.000245528136761, 'pixels': 1018, 'extent_min': array([ 0.37803033, -0.18919103,  1.04889927]), 'extent_max': array([ 0.42764513, -0.13949081,  1.05024733])}
+stance {'x': -0.0649, 'y': 0.0644, 'yaw': -0.1076}
+hover {'ok': False, 'error_mm': 43.9} {'x': -0.2482, 'y': -0.1055, 'yaw': 0.2526}
+{'upright': True, 'tilt_deg': [1.0, -3.2], 'odometry': {'x': -0.2482, 'y': -0.1055, 'yaw': 0.2526}, 'speed_m_per_s': 0.1, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.3}}}

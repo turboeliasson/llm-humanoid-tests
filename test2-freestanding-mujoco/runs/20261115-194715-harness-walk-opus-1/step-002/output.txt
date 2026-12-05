@@ -1,0 +1,16 @@
+1.5 373.4 358.7 True [-0.992, -0.002, 1.009] [0.1, -0.3] [-0.0, 0.4]
+2.0 373.9 357.7 True [-0.992, -0.002, 1.009] [0.1, -0.4] [-0.0, 0.4]
+2.5 370.7 361.1 True [-0.992, -0.003, 1.009] [0.1, -0.0] [-0.0, 0.4]
+3.0 372.8 358.7 True [-0.992, -0.003, 1.009] [0.1, -0.2] [-0.0, 0.4]
+3.5 372.7 358.9 True [-0.992, -0.003, 1.009] [0.1, -0.2] [-0.0, 0.4]
+4.0 370.6 361.2 True [-0.992, -0.003, 1.009] [0.1, 0.1] [-0.0, 0.4]
+observe keys: ['time', 'imu', 'foot', 'touch', 'odometry', 'joint_pos', 'joint_vel', 'joint_torque']
+time 4.0
+imu {'quat_wxyz': [0.99999, -2e-05, 0.00354, -0.00012], 'roll': -4e-05, 'pitch': 0.00709, 'gyro': [0.0, -0.0003, 0.0], 'accel': [-0.071, 0.002, 9.812]}
+foot {'left': {'force_N': 370.6, 'cop_xy_in_sole': [0.008, -0.0168]}, 'right': {'force_N': 361.2, 'cop_xy_in_sole': [0.0079, 0.0164]}}
+touch {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}
+odometry {'x': -0.9899, 'y': 0.003, 'yaw': -0.0056}
+['arm_ik', 'cols', 'com_prev', 'com_target', 'com_v', 'dbg', 'f_lp', 'feet', 'fin_int', 'gc', 'height', 'ik', 'k_com', 'k_dcm', 'lean', 'leg_dofs', 'log', 'move', 'obs', 'on_tick', 'pelvis_des', 'pelvis_pitch', 'pelvis_yaw', 'reach', 'set_height', 'settle', 'shift', 'start', 'started', 'status', 'step', 'support', 'swing', 'target', 'tick', 'wait', 'walk']
+Take over the robot. First call (or after a reset): stiffen the legs and start balancing where it stands.
+        Later programs resume exactly where the last one stopped.
+Balance facts: where the centre of mass is relative to the support, foot loads, tilt.

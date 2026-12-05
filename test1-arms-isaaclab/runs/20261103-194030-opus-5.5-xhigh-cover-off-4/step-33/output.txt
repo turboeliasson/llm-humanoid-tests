@@ -1,0 +1,22 @@
+duvet corner [ 0.712 -1.112  0.393] cover corner [ 0.682 -1.117  0.358]
+H err 0.002 thumb [ 0.764 -1.147  0.556] index [ 0.759 -1.18   0.504] pinky [ 0.709 -1.19   0.602]
+A err 0.002 thumb [ 0.763 -1.147  0.464] index [ 0.757 -1.18   0.412] pinky [ 0.707 -1.19   0.511]
+F err 0.009 thumb [ 0.725 -1.1    0.464] index [ 0.718 -1.133  0.412] pinky [ 0.67  -1.142  0.512]
+H wd {'stopped': False, 'checks': 9}
+[watchdog] Jev stopped the move at 50% (p_stop=0.64): {"intent": "Lower the open pinch to the height of the duvet's corner tip, still 5 cm in front of it.", "expected": "no cloth moves", "move_progress_percent": 50, "hand_moved_mm": 55, "largest_cover_point_move_mm": 18, "largest_duvet_point_move_mm": 13, "lowest_fingertip_height_m": 0.454, "arm_tracking_error_deg": 2.8, "vision_noise_note": "cloth points are noisy by about 3 mm; moves under about 10 mm are noise"}
+A wd {'stopped': True, 'at_progress': 0.5, 'p_stop': 0.64, 'reason_state': {'intent': "Lower the open pinch to the height of the duvet's corner tip, still 5 cm in front of it.", 'expected': 'no cloth moves', 'move_progress_percent': 50, 'hand_moved_mm': 55, 'largest_cover_point_move_mm': 18, 'largest_duvet_point_move_mm': 13, 'lowest_fingertip_height_m': 0.454, 'arm_tracking_error_deg': 2.8, 'vision_noise_note': 'cloth points are noisy by about 3 mm; moves under about 10 mm are noise'}}
+F wd {'stopped': False, 'checks': 5} lag {'thumb': 0.0041, 'index': 0.0019, 'middle': 0.0021, 'ring': 0.002, 'pinky': 0.0044}
+moved cover_corner_foot_xpos [ 0.662 -1.121  0.361] d [-0.02  -0.004  0.003]
+moved cover_corner_head_xneg [-0.367  0.851  0.402] d [-0.032  0.009 -0.001]
+moved cover_corner_head_xpos [0.826 0.867 0.43 ] d [-0.03   0.007 -0.039]
+moved cover_opening_top_0 [-0.26  -1.122  0.604] d [ 0.007  0.004 -0.004]
+moved cover_opening_bottom_0 [-0.185 -1.093  0.55 ] d [ 0.004 -0.003 -0.009]
+moved cover_opening_top_1 [-0.017 -1.131  0.649] d [0.013 0.001 0.001]
+moved cover_opening_bottom_3 [ 0.478 -1.052  0.513] d [-0.009  0.003  0.001]
+moved cover_opening_top_4 [ 0.723 -1.121  0.607] d [0.015 0.005 0.008]
+moved cover_opening_bottom_4 [ 0.655 -1.111  0.556] d [-0.006  0.006  0.003]
+moved duvet_corner_foot_xpos [ 0.691 -1.115  0.402] d [-0.021 -0.003  0.009]
+moved duvet_corner_head_xneg [-0.38   0.805  0.455] d [0.007 0.006 0.001]
+moved duvet_corner_head_xpos [0.826 0.815 0.468] d [-0.033  0.002 -0.034]
+pads {'thumb': array([ 0.724, -1.099,  0.464]), 'index': array([ 0.717, -1.132,  0.413]), 'middle': array([ 0.706, -1.146,  0.5  ]), 'ring': array([ 0.686, -1.145,  0.506]), 'pinky': array([ 0.67 , -1.142,  0.512])}
+ARM_F {'right_shoulder_pitch_joint': -0.7968, 'right_shoulder_roll_joint': 0.1698, 'right_shoulder_yaw_joint': -0.7152, 'right_elbow_joint': 1.4535, 'right_wrist_roll_joint': 1.0308, 'right_wrist_pitch_joint': -0.172, 'right_wrist_yaw_joint': -0.3356}

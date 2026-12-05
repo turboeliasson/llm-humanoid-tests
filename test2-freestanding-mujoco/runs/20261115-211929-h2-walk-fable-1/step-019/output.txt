@@ -1,0 +1,6 @@
+before: {'x': -0.7402, 'y': -0.166, 'yaw': 3.071}
+back: {'ok': False, 'odometry': {'x': -0.3693, 'y': -0.5736, 'yaw': 3.1106}, 'error_m': 0.374, 'yaw_error_rad': -0.04}
+after back: {'x': -0.3618, 'y': -0.5885, 'yaw': 3.096}
+forward need 0.4686870431728458
+forward: {'ok': False, 'odometry': {'x': -0.8356, 'y': -0.821, 'yaw': -2.953}, 'error_m': 0.27, 'yaw_error_rad': -0.234}
+after forward: {'upright': True, 'tilt_deg': [-1.0, -1.5], 'odometry': {'x': -0.834, 'y': -0.8027, 'yaw': -2.9347}, 'speed_m_per_s': 0.06, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}

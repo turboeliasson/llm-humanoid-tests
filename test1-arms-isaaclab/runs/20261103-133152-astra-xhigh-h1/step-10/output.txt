@@ -1,0 +1,16 @@
+CUBE_MEAN [-0.05993999999999999, -0.1514, 1.06] MEASURED_ARM_BIAS_M [0.0020566408940023984, 0.00018098610720723718, 0.005220080551519013] CURRENT_PINCH [-0.06162900053381884, -0.14998101512045636, 1.1261732665763313]
+DESCENT_PLAN 0 desired [-0.06120675040036413, -0.15033576134034227, 1.1096299499322484] ep 1.453271896710434e-05 er 2.280920297944742e-05
+DESCENT_PLAN 1 desired [-0.060784500266909416, -0.15069050756022817, 1.0930866332881657] ep 2.5379804276122087e-05 er 3.87167372040162e-05
+DESCENT_PLAN 2 desired [-0.060362250133454705, -0.1510452537801141, 1.076543316644083] ep 5.176484365489794e-05 er 7.59738909259561e-05
+DESCENT_PLAN 3 desired [-0.05993999999999999, -0.1514, 1.06] ep 0.00023886841459177334 er 0.00029186260902961254
+LIFT_PLAN 0 ep 0.00020208159086236124 er 0.00042840168001941894 margin 0.38775561903056655
+LIFT_PLAN 1 ep 0.00010956244640077101 er 0.00011634330381198103 margin 0.39213083746850796
+LIFT_PLAN 2 ep 8.95048690616551e-06 er 4.359155345976577e-06 margin 0.3947252125651289
+LIFT_PLAN 3 ep 1.6576269478144123e-05 er 2.3059515986157197e-05 margin 0.37719915821872063
+LIFT_PLAN 4 ep 1.1509159598575713e-05 er 1.6361007414184773e-05 margin 0.3453917203048873
+FULL_PLAN_OK True
+[watchdog] Jev stopped the move at 67% (p_stop=0.81): {"intent": "Descend the open thumb-index pinch straight down to the cube centre, with measured sag compensation", "expected": "The cube stays in place; tucked fingers and fingertips do not hit the table; stop if contact pushes the cube", "move_progress_percent": 67, "hand_moved_mm": 8, "cube_moved_horizontally_mm": 7, "cube_moved_vertically_mm": -1, "cube_bottom_above_table_mm": -2, "pinch_point_to_cube_center_mm": 61, "lowest_fingertip_above_table_mm": 70, "arm_tracking_error_deg": 0.3, "vision_noise_note": "cube positions from vision are noisy by about 2 mm per axis; changes under about 6 mm are noise"}
+DESCENT 0 pinch [-0.06069772015864294, -0.15067197829066686, 1.1183766622199682] cube {'position': [-0.06, -0.1515, 1.0576], 'size_m': 0.05, 'source': 'vision estimate (noisy)'} tracking 0.0055 watchdog {'stopped': True, 'at_progress': 0.67, 'p_stop': 0.81, 'reason_state': {'intent': 'Descend the open thumb-index pinch straight down to the cube centre, with measured sag compensation', 'expected': 'The cube stays in place; tucked fingers and fingertips do not hit the table; stop if contact pushes the cube', 'move_progress_percent': 67, 'hand_moved_mm': 8, 'cube_moved_horizontally_mm': 7, 'cube_moved_vertically_mm': -1, 'cube_bottom_above_table_mm': -2, 'pinch_point_to_cube_center_mm': 61, 'lowest_fingertip_above_table_mm': 70, 'arm_tracking_error_deg': 0.3, 'vision_noise_note': 'cube positions from vision are noisy by about 2 mm per axis; changes under about 6 mm are noise'}}
+FINAL_ARM_Q [-1.0972, -0.0907, -0.04, 0.7175, 1.4235, -0.1612, -0.8665]
+LAST_COMMAND [-1.1032788023702091, -0.08895298013365587, -0.04210303575894729, 0.7415414388766404, 1.4246316263981391, -0.16561648670973705, -0.8405399687284413]
+FINAL_TIPS {'thumb': [-0.0793, -0.1528, 1.1384], 'index': [-0.07, -0.1573, 1.1051], 'middle': [-0.11, -0.1375, 1.1235], 'ring': [-0.1176, -0.1189, 1.1224], 'pinky': [-0.1196, -0.1013, 1.1249]}

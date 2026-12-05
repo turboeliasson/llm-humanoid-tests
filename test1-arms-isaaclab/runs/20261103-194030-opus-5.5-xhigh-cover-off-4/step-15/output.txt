@@ -1,0 +1,14 @@
+(pose_xyzw) -> 'None'
+Use the robot's current base pose (pelvis position + quaternion xyzw), e.g. after walking.
+right horiz z0.47: perr 0.172 zerr 34 xerr 35 elbow [ 0.55 -1.27  0.89] {'shoulder_pit': -0.41, 'shoulder_rol': -0.58, 'shoulder_yaw': -1.67, 'elbow_joint': 2.37, 'wrist_roll_j': 0.08, 'wrist_pitch_': -0.43, 'wrist_yaw_jo': 1.07}
+right horiz z0.52: perr 0.107 zerr 34 xerr 34 elbow [ 0.54 -1.28  0.88] {'shoulder_pit': -0.41, 'shoulder_rol': -0.52, 'shoulder_yaw': -1.68, 'elbow_joint': 2.15, 'wrist_roll_j': 0.09, 'wrist_pitch_': -0.22, 'wrist_yaw_jo': 1.07}
+right tilt20dn z0.47: perr 0.138 zerr 25 xerr 28 elbow [ 0.42 -1.19  0.84] {'shoulder_pit': -0.59, 'shoulder_rol': -0.12, 'shoulder_yaw': 1.08, 'elbow_joint': 2.11, 'wrist_roll_j': 2.47, 'wrist_pitch_': 0.39, 'wrist_yaw_jo': 1.07}
+right tilt20dn z0.52: perr 0.114 zerr 9 xerr 10 elbow [ 0.53 -1.27  0.87] {'shoulder_pit': -0.25, 'shoulder_rol': -0.52, 'shoulder_yaw': 0.79, 'elbow_joint': 1.0, 'wrist_roll_j': 2.47, 'wrist_pitch_': 0.01, 'wrist_yaw_jo': 0.94}
+right tilt20up z0.47: perr 0.165 zerr 57 xerr 58 elbow [ 0.55 -1.27  0.89] {'shoulder_pit': -0.41, 'shoulder_rol': -0.58, 'shoulder_yaw': -1.6, 'elbow_joint': 2.4, 'wrist_roll_j': 0.17, 'wrist_pitch_': -0.43, 'wrist_yaw_jo': 1.07}
+right tilt20up z0.52: perr 0.112 zerr 57 xerr 58 elbow [ 0.55 -1.28  0.89] {'shoulder_pit': -0.38, 'shoulder_rol': -0.57, 'shoulder_yaw': -1.67, 'elbow_joint': 2.33, 'wrist_roll_j': 0.14, 'wrist_pitch_': -0.43, 'wrist_yaw_jo': 1.07}
+left horiz z0.47: perr 0.176 zerr 34 xerr 35 elbow [-0.09 -1.27  0.89] {'shoulder_pit': -0.4, 'shoulder_rol': 0.6, 'shoulder_yaw': 1.67, 'elbow_joint': 2.38, 'wrist_roll_j': -0.08, 'wrist_pitch_': -0.43, 'wrist_yaw_jo': -1.07}
+left horiz z0.52: perr 0.112 zerr 34 xerr 34 elbow [-0.08 -1.28  0.88] {'shoulder_pit': -0.4, 'shoulder_rol': 0.55, 'shoulder_yaw': 1.69, 'elbow_joint': 2.16, 'wrist_roll_j': -0.09, 'wrist_pitch_': -0.23, 'wrist_yaw_jo': -1.07}
+left tilt20dn z0.47: perr 0.166 zerr 12 xerr 13 elbow [-0.08 -1.27  0.88] {'shoulder_pit': -0.42, 'shoulder_rol': 0.52, 'shoulder_yaw': 1.71, 'elbow_joint': 2.12, 'wrist_roll_j': -0.0, 'wrist_pitch_': -0.2, 'wrist_yaw_jo': -1.07}
+left tilt20dn z0.52: perr 0.097 zerr 14 xerr 14 elbow [ 0.02 -1.27  0.84] {'shoulder_pit': -0.47, 'shoulder_rol': 0.11, 'shoulder_yaw': 1.76, 'elbow_joint': 1.04, 'wrist_roll_j': -0.0, 'wrist_pitch_': 0.43, 'wrist_yaw_jo': -1.07}
+left tilt20up z0.47: perr 0.167 zerr 57 xerr 58 elbow [-0.09 -1.27  0.89] {'shoulder_pit': -0.41, 'shoulder_rol': 0.58, 'shoulder_yaw': 1.6, 'elbow_joint': 2.38, 'wrist_roll_j': -0.17, 'wrist_pitch_': -0.43, 'wrist_yaw_jo': -1.07}
+left tilt20up z0.52: perr 0.116 zerr 57 xerr 58 elbow [-0.09 -1.28  0.89] {'shoulder_pit': -0.37, 'shoulder_rol': 0.6, 'shoulder_yaw': 1.67, 'elbow_joint': 2.34, 'wrist_roll_j': -0.15, 'wrist_pitch_': -0.43, 'wrist_yaw_jo': -1.07}

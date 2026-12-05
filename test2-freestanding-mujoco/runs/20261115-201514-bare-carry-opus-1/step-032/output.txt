@@ -1,0 +1,13 @@
+A t 163.5 F 341.7 388.2 r -0.0 p 0.017 touch {}
+delta A [-0.0051 -0.0031  0.0091]
+residual [-0.0046 -0.0012  0.0007]
+at grasp err [0.0021 0.0001 0.    ]
+B t 168.3 F 363.8 367.9 r -0.0 p 0.02 touch {}
+closed t 169.7 F 359.2 366.5 r -0.0 p 0.012 touch {'thumb': 8.83, 'index': 3.73, 'middle': 6.15}
+lifted t 171.5 F 364.0 367.9 r -0.0 p 0.02 touch {'thumb': 9.1, 'index': 3.55, 'middle': 6.88}
+carry t 174.4 F 368.1 364.4 r 0.0 p 0.02 touch {'thumb': 7.74, 'index': 4.5, 'middle': 7.14}
+cube seen {'center': array([0.21756031, 0.21289852, 1.23103985]), 'yaw': np.float64(0.5344984281497207), 'rect': ((217.6498565673828, 212.83348083496094), (5.825125217437744, 17.744190216064453), -59.37549591064453), 'zmax': np.float64(1.2560398503843313), 'n': 1690}
+t 174.4
+P 0.4 pel [-0.032  0.303  0.96 ] pinch [0.    1.273 1.219] {'left_shoulder_pitch_joint': np.float64(0.1), 'left_shoulder_roll_joint': np.float64(2.09), 'left_shoulder_yaw_joint': np.float64(1.68), 'left_elbow_joint': np.float64(1.43), 'left_wrist_roll_joint': np.float64(1.16), 'left_wrist_pitch_joint': np.float64(0.3), 'left_wrist_yaw_joint': np.float64(-0.24), 'waist_yaw_joint': np.float64(0.0), 'waist_pitch_joint': np.float64(0.0), 'waist_roll_joint': -0.52}
+P 0.48 pel [-0.034  0.405  0.96 ] pinch [-1.000e-03  1.291e+00  1.050e+00] {'left_shoulder_pitch_joint': np.float64(-0.13), 'left_shoulder_roll_joint': np.float64(1.54), 'left_shoulder_yaw_joint': np.float64(1.5), 'left_elbow_joint': np.float64(1.43), 'left_wrist_roll_joint': np.float64(1.31), 'left_wrist_pitch_joint': np.float64(0.24), 'left_wrist_yaw_joint': np.float64(-0.07), 'waist_yaw_joint': np.float64(-0.0), 'waist_pitch_joint': np.float64(0.0), 'waist_roll_joint': np.float64(-0.36)}
+P 0.56 pel [-0.035  0.522  0.96 ] pinch [-1.000e-03  1.297e+00  1.050e+00] {'left_shoulder_pitch_joint': np.float64(-0.07), 'left_shoulder_roll_joint': np.float64(1.06), 'left_shoulder_yaw_joint': np.float64(1.52), 'left_elbow_joint': np.float64(1.35), 'left_wrist_roll_joint': np.float64(1.27), 'left_wrist_pitch_joint': np.float64(0.24), 'left_wrist_yaw_joint': np.float64(0.04), 'waist_yaw_joint': np.float64(-0.0), 'waist_pitch_joint': np.float64(0.0), 'waist_roll_joint': np.float64(-0.08)}

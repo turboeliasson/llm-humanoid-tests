@@ -1,0 +1,10 @@
+orange 1519 top 998 top x 0.3391 0.4136 y -0.1968 -0.1467 z 1.0504
+side pts x range 0.3634 0.4403 y -0.2148 -0.1466
+cube estimate [ 0.3763 -0.1718  1.025 ]
+right_thumb_tip [ 0.3342 -0.1797  1.1003] (442, 203)
+right_index_tip [ 0.4318 -0.1644  1.1118] (426, 138)
+right_middle_tip [ 0.4389 -0.1834  1.1086] (438, 135)
+right_ring_tip [ 0.4836 -0.1993  1.1396] (452, 96)
+pinch FK [ 0.3842 -0.1777  1.1035]
+right_index_tip pred depth 0.5814 meas depth 0.4955
+right_thumb_tip pred depth 0.5622 meas depth 0.5389

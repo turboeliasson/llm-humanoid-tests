@@ -1,0 +1,8 @@
+pinch now [ 0.4073 -0.1704  1.1031]
+
+[error]
+Traceback (most recent call last):
+  File "/srv/ai/20261115-192310-bare-pick-opus-1/programs/step_019.py", line 32, in <module>
+    g = solve(cube+[0,0,0.04]); C.move(g, 2.0); C.hold(0.5)
+        ^^^^^^^^^^^^^^^^^^^^^^
+TypeError: solve() missing 1 required positional argument: 'hq'

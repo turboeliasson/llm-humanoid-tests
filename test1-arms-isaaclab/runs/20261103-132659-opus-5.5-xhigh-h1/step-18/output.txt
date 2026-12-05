@@ -1,0 +1,13 @@
+thumb joints {'right_thumb_CMC_FE': 1.843, 'right_thumb_CMC_AA': 0.048, 'right_thumb_MCP_FE': -0.519, 'right_thumb_MCP_AA': 0.061, 'right_thumb_IP': 0.03} index {'right_index_MCP_FE': 0.757, 'right_index_MCP_AA': 0.28, 'right_index_PIP': 0.536, 'right_index_DIP': 0.0}
+dz 0.02 ik err mm 0.00 margin 0.52 elbow z 1.285 (shoulder 1.387) [np.float64(-1.458), np.float64(-0.219), np.float64(-0.253), np.float64(1.164), np.float64(-1.611), np.float64(-0.055), np.float64(0.431)]
+dz 0.06 ik err mm 0.00 margin 0.51 elbow z 1.280 (shoulder 1.387) [np.float64(-1.44), np.float64(-0.215), np.float64(-0.253), np.float64(0.959), np.float64(-1.6), np.float64(-0.063), np.float64(0.618)]
+dz 0.1 ik err mm 0.00 margin 0.46 elbow z 1.288 (shoulder 1.387) [np.float64(-1.47), np.float64(-0.224), np.float64(-0.256), np.float64(0.853), np.float64(-1.591), np.float64(-0.068), np.float64(0.755)]
+dz 0.14 ik err mm 0.00 margin 0.35 elbow z 1.302 (shoulder 1.387) [np.float64(-1.525), np.float64(-0.24), np.float64(-0.26), np.float64(0.8), np.float64(-1.583), np.float64(-0.073), np.float64(0.866)]
+cube start [-0.0759 -0.1515  1.0606] pinch [-0.0659 -0.149   1.0638] plan ok True
+TEST: hand rose mm 20.2, cube rose mm 20.7, cube [-0.0795 -0.1543  1.0814] std [0.0013 0.002  0.0025], pinch-cube mm [13.1  5.7  2.6]
+grip_ok True
+lift moves ok True sim_time 26.38
+hold: sim_time 26.38 -> 26.38 cube z min 1.1967 mean 1.1991 max 1.2017 cube xy mean [-0.0803 -0.1532]
+pinch now [-0.0653 -0.1486  1.2039] pinch - cube mm [15.1  4.6  4.8]
+cube bottom above table mm 139.1
+time 90.1

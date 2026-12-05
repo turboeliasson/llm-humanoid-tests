@@ -1,0 +1,9 @@
+status {'com_error_mm': [2.1, -0.5], 'left_load_share': 0.51, 'foot': {'left': {'force_N': 370.9, 'cop_xy_in_sole': [0.0107, -0.0164]}, 'right': {'force_N': 356.2, 'cop_xy_in_sole': [0.0115, 0.016]}}, 'tilt_deg': [-0.0, 0.4], 'pelvis': [0.006, 0.0, 1.009], 'support': 'both', 'upright': True}
+cube {'center': array([ 0.3978295 , -0.16940087,  1.02527859]), 'top_z': 1.0502785917934496, 'pixels': 1139, 'extent_min': array([ 0.37343467, -0.19425713,  1.04963074]), 'extent_max': array([ 0.42222432, -0.1445446 ,  1.05027878])}
+['right_shoulder_pitch_joint', 'right_shoulder_roll_joint', 'right_shoulder_yaw_joint', 'right_elbow_joint', 'right_wrist_roll_joint', 'right_wrist_pitch_joint', 'right_wrist_yaw_joint'] ['left_shoulder_pitch_joint', 'left_shoulder_roll_joint', 'left_shoulder_yaw_joint', 'left_elbow_joint', 'left_wrist_roll_joint', 'left_wrist_pitch_joint', 'left_wrist_yaw_joint']
+right [0.4, 0.02, 1.1] ik err 0.0001
+right [0.4, 0.02, 1.032] ik err 0.0122
+left [0.4, 0.02, 1.1] ik err 0.0001
+left [0.4, 0.02, 1.032] ik err 0.0001
+left [0.0, 1.0, 1.05] ik err 0.3181
+left [0.0, 0.42, 1.05] ik err 0.0

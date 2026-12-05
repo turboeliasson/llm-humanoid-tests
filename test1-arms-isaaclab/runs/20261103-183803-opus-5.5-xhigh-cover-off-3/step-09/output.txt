@@ -1,0 +1,32 @@
+left pre perr 0.0000 rerr 0.135
+left press perr 0.0000 rerr 0.040
+left press thumb [ 0.03  -1.072  0.59 ] index [ 0.014 -1.118  0.53 ]
+right pre perr 0.0000 rerr 0.118
+right press perr 0.0000 rerr 0.040
+right press thumb [ 0.43  -1.072  0.59 ] index [ 0.457 -1.117  0.533]
+after press lag {'thumb': 0.0143, 'index': 0.0108, 'middle': 0.006, 'ring': 0.0062, 'pinky': 0.0088}
+after press duvet bbox_min [-0.394, -1.111, 0.4]
+   cover_opening_top_1 [-0.014 -1.111  0.643] d [ 0.003  0.007 -0.003]
+   cover_opening_top_3 [ 0.487 -1.102  0.643] d [ 0.002  0.009 -0.005]
+   cover_opening_bottom_1 [-0.02  -1.035  0.513] d [-0.005 -0.003  0.007]
+   cover_opening_bottom_3 [ 0.485 -1.031  0.511] d [0.001 0.004 0.   ]
+   duvet_corner_foot_xneg [-0.249 -1.112  0.412] d [-0.001  0.002 -0.004]
+   duvet_corner_foot_xpos [ 0.704 -1.1    0.405] d [0.    0.007 0.011]
+after close lag {'thumb': 0.1088, 'index': 0.1284, 'middle': 0.0008, 'ring': 0.0032, 'pinky': 0.0044}
+after close duvet bbox_min [-0.392, -1.115, 0.399]
+   cover_opening_top_1 [-0.014 -1.12   0.654] d [ 0.003 -0.002  0.008]
+   cover_opening_top_3 [ 0.487 -1.115  0.653] d [ 0.002 -0.004  0.005]
+   cover_opening_bottom_1 [-0.017 -1.036  0.509] d [-0.002 -0.004  0.003]
+   cover_opening_bottom_3 [ 0.486 -1.034  0.513] d [0.002 0.001 0.002]
+   duvet_corner_foot_xneg [-0.252 -1.108  0.414] d [-0.004  0.006 -0.002]
+   duvet_corner_foot_xpos [ 0.707 -1.106  0.399] d [0.003 0.001 0.005]
+after pull lag {'thumb': 0.1071, 'index': 0.1318, 'middle': 0.0032, 'ring': 0.0033, 'pinky': 0.0033}
+after pull duvet bbox_min [-0.391, -1.183, 0.4]
+   cover_opening_top_1 [-0.022 -1.116  0.676] d [-0.005  0.002  0.03 ]
+   cover_opening_top_3 [ 0.484 -1.116  0.664] d [-0.001 -0.005  0.016]
+   cover_opening_bottom_1 [-0.02  -1.031  0.514] d [-0.005  0.001  0.008]
+   cover_opening_bottom_3 [ 0.481 -1.037  0.517] d [-0.003 -0.002  0.006]
+   duvet_corner_foot_xneg [-0.247 -1.108  0.412] d [ 0.001  0.006 -0.004]
+   duvet_corner_foot_xpos [ 0.705 -1.102  0.4  ] d [0.001 0.005 0.006]
+left pads [ 0.019 -1.153  0.604] [ 0.015 -1.166  0.615]
+right pads [ 0.444 -1.152  0.605] [ 0.449 -1.164  0.618]

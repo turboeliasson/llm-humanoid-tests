@@ -1,0 +1,9 @@
+cube from camera: {'center': array([ 0.38473289, -0.16461134,  1.17215783]), 'top_z': 1.1971578281352877, 'pixels': 759, 'extent_min': array([ 0.36813309, -0.19622706,  1.19502619]), 'extent_max': array([ 0.4013327 , -0.13299563,  1.25428288])}
+points over old cube spot: 2328 z min/median/max: [0.    1.197 1.303]
+orange pixels total: 753  at z<1.06 (on table): 0  at z>1.10: 753
+orange z range: [1.195 1.196 1.197]
+status: {'com_error_mm': [-0.1, -0.1], 'left_load_share': 0.51, 'foot': {'left': {'force_N': 372.6, 'cop_xy_in_sole': [0.0088, -0.0174]}, 'right': {'force_N': 359.7, 'cop_xy_in_sole': [0.0079, 0.0172]}}, 'tilt_deg': [-0.0, 0.4], 'pelvis': [-0.02, -0.002, 1.009], 'support': 'both', 'upright': True}
+touch: {'thumb': 11.62, 'index': 6.06, 'middle': 5.58, 'ring': 0.0, 'pinky': 0.0}
+pads: {'thumb': [0.373, -0.171, 1.178], 'index': [0.428, -0.161, 1.18], 'middle': [0.427, -0.18, 1.177]} lowest right fingertip z: 1.177
+odometry: {'x': -0.0235, 'y': 0.0041, 'yaw': -0.0088}
+jev: {'lifted': 0.85, 'held2s': 0.98, 'standing': 0.63}

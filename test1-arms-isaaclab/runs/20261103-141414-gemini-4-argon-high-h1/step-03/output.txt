@@ -1,0 +1,64 @@
+Cube xyz: [-0.062  -0.151   1.0606]
+
+=== hover (+0.08) target=[-0.062  -0.151   1.1406] err=0.003426 ===
+  right_shoulder_pitch_joint: -1.0300 (margin=1.5880 to [-2.62, 1.83])
+  right_shoulder_roll_joint: -0.1919 (margin=0.7089 to [-2.49, 0.52])
+  right_shoulder_yaw_joint: -0.0290 (margin=2.5890 to [-2.62, 2.62])
+  right_elbow_joint: 0.5852 (margin=1.5712 to [-0.99, 3.07])
+  right_wrist_roll_joint: 1.5736 (margin=1.0444 to [-2.62, 2.62])
+  right_wrist_pitch_joint: 0.0086 (margin=0.5674 to [-0.58, 0.58])
+  right_wrist_yaw_joint: -0.8378 (margin=0.3822 to [-1.22, 1.22])
+  R_hand:
+ [[ 0.6808  0.1283  0.7212]
+ [ 0.2109 -0.9772 -0.0252]
+ [ 0.7015  0.1692 -0.6923]]
+  right_thumb_DP: [-0.0838 -0.1584  1.1576]
+  right_index_DP: [-0.0705 -0.1587  1.1206]
+  right_middle_DP: [-0.0798 -0.1481  1.1003]
+  right_ring_DP: [-0.0876 -0.1328  1.0856]
+  right_pinky_DP: [-0.092  -0.1144  1.089 ]
+  right_elbow_link: [-0.4837 -0.2109  1.2005]
+  right_wrist_yaw_link: [-0.2493 -0.1598  1.1974]
+  hand_point: [-0.0644 -0.1524  1.1386]
+
+=== grasp (+0.00) target=[-0.062  -0.151   1.0606] err=0.003007 ===
+  right_shoulder_pitch_joint: -1.1491 (margin=1.4689 to [-2.62, 1.83])
+  right_shoulder_roll_joint: -0.1723 (margin=0.6893 to [-2.49, 0.52])
+  right_shoulder_yaw_joint: -0.0482 (margin=2.5698 to [-2.62, 2.62])
+  right_elbow_joint: 0.9916 (margin=1.9776 to [-0.99, 3.07])
+  right_wrist_roll_joint: 1.5746 (margin=1.0434 to [-2.62, 2.62])
+  right_wrist_pitch_joint: 0.0107 (margin=0.5653 to [-0.58, 0.58])
+  right_wrist_yaw_joint: -0.7291 (margin=0.4909 to [-1.22, 1.22])
+  R_hand:
+ [[ 0.7998  0.1387  0.5841]
+ [ 0.1953 -0.9801 -0.0346]
+ [ 0.5677  0.1417 -0.811 ]]
+  right_thumb_DP: [-0.0799 -0.1583  1.0814]
+  right_index_DP: [-0.0735 -0.1586  1.0426]
+  right_middle_DP: [-0.0862 -0.1478  1.0243]
+  right_ring_DP: [-0.0962 -0.1322  1.0113]
+  right_pinky_DP: [-0.0996 -0.1137  1.0155]
+  right_elbow_link: [-0.4611 -0.1991  1.2206]
+  right_wrist_yaw_link: [-0.2356 -0.1569  1.1504]
+  hand_point: [-0.0642 -0.1525  1.0592]
+
+=== lift (+0.14) target=[-0.062  -0.151   1.2006] err=0.003743 ===
+  right_shoulder_pitch_joint: -1.0142 (margin=1.6038 to [-2.62, 1.83])
+  right_shoulder_roll_joint: -0.2104 (margin=0.7274 to [-2.49, 0.52])
+  right_shoulder_yaw_joint: -0.0285 (margin=2.5895 to [-2.62, 2.62])
+  right_elbow_joint: 0.4178 (margin=1.4038 to [-0.99, 3.07])
+  right_wrist_roll_joint: 1.5726 (margin=1.0454 to [-2.62, 2.62])
+  right_wrist_pitch_joint: 0.0061 (margin=0.5699 to [-0.58, 0.58])
+  right_wrist_yaw_joint: -0.8585 (margin=0.3615 to [-1.22, 1.22])
+  R_hand:
+ [[ 0.5798  0.1139  0.8067]
+ [ 0.2169 -0.976  -0.0181]
+ [ 0.7853  0.1855 -0.5906]]
+  right_thumb_DP: [-0.086  -0.1586  1.2143]
+  right_index_DP: [-0.0679 -0.1587  1.1794]
+  right_middle_DP: [-0.0746 -0.1482  1.158 ]
+  right_ring_DP: [-0.0805 -0.1329  1.1424]
+  right_pinky_DP: [-0.0855 -0.1145  1.1451]
+  right_elbow_link: [-0.4867 -0.216   1.1991]
+  right_wrist_yaw_link: [-0.2553 -0.1615  1.2318]
+  hand_point: [-0.0643 -0.1523  1.198 ]

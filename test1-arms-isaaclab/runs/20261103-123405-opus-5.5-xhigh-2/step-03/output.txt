@@ -1,0 +1,16 @@
+cube [-0.0563 -0.1492  1.0687]
+s_c 0.425 d_c 0.0778 G_l [0.0593 0.0276 0.127 ] ax_l [-0.399 -0.499  0.769] app_l [0.643 0.445 0.623]
+open local: {'thumb_DP': [np.float64(0.061), np.float64(0.071), np.float64(0.097)], 'index_DP': [np.float64(0.015), np.float64(0.008), np.float64(0.17)], 'middle_DP': [np.float64(0.05), np.float64(-0.006), np.float64(0.131)], 'ring_DP': [np.float64(0.037), np.float64(-0.024), np.float64(0.135)], 'pinky_DP': [np.float64(0.041), np.float64(-0.042), np.float64(0.129)]}
+n y start 0 {'pe': 0.0048, 'tilt': 4.1846, 'yaw': 9.4295, 'clr': 1.0595, 'intr': 0.0003, 'apz': -0.5414, 'jd': 2.8462}
+n y start 1 {'pe': 0.0047, 'tilt': 4.1614, 'yaw': 9.3856, 'clr': 1.0595, 'intr': 0.0003, 'apz': -0.5442, 'jd': 2.806}
+n y start 2 {'pe': 0.0122, 'tilt': 7.0775, 'yaw': 8.5252, 'clr': 1.0539, 'intr': 0.0023, 'apz': -0.3889, 'jd': 3.1933}
+n y start 3 {'pe': 0.0122, 'tilt': 7.169, 'yaw': 8.1976, 'clr': 1.0555, 'intr': 0.0019, 'apz': -0.4208, 'jd': 3.824}
+n y start 4 {'pe': 0.0209, 'tilt': 8.9316, 'yaw': 3.6586, 'clr': 1.054, 'intr': 0.0047, 'apz': -0.3431, 'jd': 2.7373}
+n x start 0 {'pe': 0.0146, 'tilt': 56.1735, 'yaw': 86.3609, 'clr': 1.0492, 'intr': 0.0021, 'apz': -0.3297, 'jd': 3.3504}
+n x start 1 {'pe': 0.0034, 'tilt': 6.9712, 'yaw': 0.7754, 'clr': 1.0678, 'intr': 0.0005, 'apz': -0.9808, 'jd': 3.4301}
+n x start 2 {'pe': 0.0035, 'tilt': 7.3036, 'yaw': 0.7443, 'clr': 1.0678, 'intr': 0.0004, 'apz': -0.9812, 'jd': 4.0701}
+n x start 3 {'pe': 0.0035, 'tilt': 7.3305, 'yaw': 0.7413, 'clr': 1.0678, 'intr': 0.0004, 'apz': -0.9812, 'jd': 4.4}
+n x start 4 {'pe': 0.0034, 'tilt': 6.9765, 'yaw': 0.7683, 'clr': 1.0678, 'intr': 0.0005, 'apz': -0.9807, 'jd': 3.428}
+CHOSEN normal y start 1 grasp arm [-1.388, -0.315, -0.7778, 1.4449, 2.0817, 0.3099, -0.8746]
+pregrasp arm [-1.8843, -0.676, -0.7089, 2.2482, 1.9841, 0.3325, -0.6439] pe 0.0 rot err deg 0.0 path minz 0.993 path cube intr 0.0
+pregrasp move skipped

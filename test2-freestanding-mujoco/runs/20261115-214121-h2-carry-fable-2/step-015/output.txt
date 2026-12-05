@@ -1,0 +1,8 @@
+{'x': -0.0554, 'y': 0.0084, 'yaw': 0.0146}
+orange px 25
+mean [ 0.11502471 -0.20639973  0.03797166] min [ 0.09455848 -0.24423509  0.00523308] max [ 0.14233182 -0.19953942  0.05040314]
+None
+    def reset(self) -> dict:
+        """Ask the operator to stand the robot back up at the start position and put the scene back. Counted against you."""
+        self._pending, self._q_cmd = {}, None
+        return self._obs(self._call({"op": "reset"}))

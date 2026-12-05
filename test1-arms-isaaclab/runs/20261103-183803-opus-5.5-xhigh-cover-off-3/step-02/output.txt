@@ -1,0 +1,66 @@
+<class 'dict'> 75
+left_shoulder_pitch_joint 0.033 (-2.618000030517578, 1.8329998254776)
+left_shoulder_roll_joint -0.129 (-0.5170000195503235, 2.493999719619751)
+left_shoulder_yaw_joint 0.33 (-2.618000030517578, 2.618000030517578)
+left_elbow_joint -0.497 (-0.9860000014305115, 3.07099986076355)
+left_wrist_roll_joint -1.387 (-2.618000030517578, 2.618000030517578)
+left_wrist_pitch_joint 0.33 (-0.575999915599823, 0.575999915599823)
+left_wrist_yaw_joint 0.842 (-1.21999990940094, 1.21999990940094)
+right_shoulder_pitch_joint 0.091 (-2.618000030517578, 1.8329998254776)
+right_shoulder_roll_joint -0.222 (-2.493999719619751, 0.5170000195503235)
+right_shoulder_yaw_joint -0.04 (-2.618000030517578, 2.618000030517578)
+right_elbow_joint -0.473 (-0.9860000014305115, 3.07099986076355)
+right_wrist_roll_joint 1.557 (-2.618000030517578, 2.618000030517578)
+right_wrist_pitch_joint -0.018 (-0.575999915599823, 0.575999915599823)
+right_wrist_yaw_joint -0.858 (-1.21999990940094, 1.21999990940094)
+waist_yaw_joint 0.0 (-1.7452999353408813, 1.7452999353408813)
+waist_roll_joint 0.0 (-0.5235999226570129, 0.5235999226570129)
+waist_pitch_joint 0.501 (-0.43632999062538147, 0.5235999226570129)
+right_thumb_CMC_FE 1.818 (-0.1745000034570694, 1.919899821281433)
+right_thumb_CMC_AA 0.137 (-0.3490999639034271, 0.3490999639034271)
+right_thumb_MCP_FE -0.493 (-0.5235999226570129, 1.3962998390197754)
+right_thumb_MCP_AA 0.074 (-0.3490999639034271, 0.3490999639034271)
+right_thumb_IP 0.03 (0.0, 1.7452999353408813)
+right_index_MCP_FE 0.949 (-0.1745329201221466, 1.5707999467849731)
+right_index_MCP_AA 0.291 (-0.3490999639034271, 0.3490999639034271)
+right_index_PIP 0.547 (0.0, 1.7452999353408813)
+right_index_DIP 0.03 (0.0, 1.3962998390197754)
+right_middle_MCP_FE 0.447 (-0.1745329201221466, 1.5707999467849731)
+right_middle_MCP_AA 0.305 (-0.3490999639034271, 0.3490999639034271)
+right_middle_PIP 1.385 (0.0, 1.7452999353408813)
+right_middle_DIP 1.35 (0.0, 1.3962998390197754)
+right_ring_MCP_FE 0.099 (-0.1745329201221466, 1.5707999467849731)
+right_ring_MCP_AA 0.3 (-0.3490999639034271, 0.3490999639034271)
+right_ring_PIP 1.55 (0.0, 1.7452999353408813)
+right_ring_DIP 1.2 (0.0, 1.3962998390197754)
+right_pinky_CMC 0.1 (0.0, 0.26179996132850647)
+right_pinky_MCP_FE 0.099 (-0.1745329201221466, 1.5707999467849731)
+right_pinky_MCP_AA 0.3 (-0.3490999639034271, 0.3490999639034271)
+right_pinky_PIP 1.55 (0.0, 1.7452999353408813)
+right_pinky_DIP 1.2 (0.0, 1.3962998390197754)
+other left_hip_pitch_joint -1.0 (-2.4525973796844482, 2.7754223346710205)
+other left_hip_roll_joint 0.0 (-0.46744096279144287, 2.1688601970672607)
+other left_hip_yaw_joint -0.0 (-2.8269999027252197, 2.8269999027252197)
+other left_knee_joint 1.9 (-0.0872500017285347, 2.530249834060669)
+other left_ankle_roll_joint 0.063 (-0.3490658104419708, 0.2967059314250946)
+other left_ankle_pitch_joint -0.9 (-1.1344640254974365, 0.6108651757240295)
+other right_hip_pitch_joint -1.0 (-2.4525973796844482, 2.7754223346710205)
+other right_hip_roll_joint -0.0 (-2.1688601970672607, 0.46744096279144287)
+other right_hip_yaw_joint 0.0 (-2.8269999027252197, 2.8269999027252197)
+other right_knee_joint 1.9 (-0.0872500017285347, 2.530249834060669)
+other right_ankle_roll_joint -0.063 (-0.2967059314250946, 0.3490658104419708)
+other right_ankle_pitch_joint -0.9 (-1.1344640254974365, 0.6108651757240295)
+other head_pitch_joint 0.0 (-0.5235999226570129, 0.8377499580383301)
+other head_yaw_joint 0.0 (-1.7452999353408813, 1.7452999353408813)
+palm_frame {'center': array([ 0.48 , -1.04 ,  0.778]), 'normal': array([-0.174,  0.82 ,  0.545]), 'fingers': array([ 0.163,  0.57 , -0.805]), 'across': array([0.971, 0.051, 0.233])}
+pads {'thumb': array([ 0.479, -0.945,  0.771]), 'index': array([ 0.477, -0.95 ,  0.752]), 'middle': array([ 0.478, -0.987,  0.729]), 'ring': array([ 0.462, -0.992,  0.719]), 'pinky': array([ 0.443, -0.994,  0.721])}
+pad_normal thumb [-0.129  0.086 -0.988]
+pad_normal index [-0.02  -0.502  0.865]
+pad_normal middle [ 0.297 -0.774 -0.559]
+PAD_POINT {'thumb': (0.02, 0.0078, 0.0), 'index': (0.017, 0.0069, 0.0), 'middle': (0.017, 0.0069, 0.0), 'ring': (0.017, 0.0069, 0.0), 'pinky': (0.017, 0.0069, 0.0)} PALM_CENTER (0.025, 0.01, 0.045) PALM_POINT {'left': (0.08611124818088065, -0.005675509582575613, 0.11567062942496234), 'right': (0.08611175437468235, 0.006718550527126339, 0.1156889716558436)}
+(q0: 'dict[str, float]', link: 'str', target, joints: 'list[str]', offset=(0.0, 0.0, 0.0), iters: 'int' = 300, damping: 'float' = 0.03, tol: 'float' = 0.002, margin: 'float' = 0.03, posture_weight: 'float' = 0.01) -> 'tuple[dict[str, float], float]'
+(targets: 'dict[str, float]', duration: 'float' = 1.0, intent: 'str' = '', expect: 'str' = '', watch: 'bool' = True) -> 'dict'
+(x: 'float', y: 'float', yaw: 'float | None' = None, duration: 'float' = 3.0) -> 'dict'
+(obs: 'dict', side: 'str') -> 'np.ndarray'
+World position of the thumb-index pinch point of one hand.
+Damped least-squares position IK over ``joints``. Returns (joint targets, error in metres).

@@ -1,0 +1,12 @@
+cube start [-0.0648 -0.1487  1.0635] G [-0.0633 -0.1518  1.0776] base lags [-0.016 -0.001] tipd 0.1064
+s 0.15 lag thumb 0.055 index 0.0 tipd 0.0978 thDP [-0.1073 -0.1286  1.0649] ixDP [-0.0113 -0.1323  1.0834]
+s 0.28 lag thumb 0.092 index 0.008 tipd 0.0899 thDP [-0.1058 -0.1304  1.0652] ixDP [-0.0173 -0.1362  1.0801]
+s 0.36 lag thumb 0.097 index 0.022 tipd 0.0845 thDP [-0.1038 -0.1337  1.0657] ixDP [-0.0205 -0.1393  1.0788]
+s 0.43 lag thumb 0.047 index 0.023 tipd 0.0767 thDP [-0.1012 -0.1447  1.0662] ixDP [-0.025  -0.1455  1.0749]
+s 0.5 lag thumb 0.019 index 0.032 tipd 0.0747 thDP [-0.1037 -0.1555  1.0672] ixDP [-0.0293 -0.1506  1.0721]
+s 0.58 lag thumb 0.027 index 0.037 tipd 0.0714 thDP [-0.1057 -0.1618  1.0686] ixDP [-0.0347 -0.1549  1.0703]
+s 0.66 lag thumb 0.03 index 0.051 tipd 0.0677 thDP [-0.1061 -0.1675  1.0716] ixDP [-0.0391 -0.1581  1.07  ]
+s 0.76 lag thumb 0.035 index 0.103 tipd 0.064 thDP [-0.1051 -0.1731  1.076 ] ixDP [-0.0427 -0.1602  1.0704]
+s 0.88 lag thumb 0.05 index 0.174 tipd 0.0623 thDP [-0.1056 -0.1801  1.0818] ixDP [-0.0468 -0.1624  1.071 ]
+s 1.0 lag thumb 0.046 index 0.3 tipd 0.0619 thDP [-0.1042 -0.1874  1.09  ] ixDP [-0.0504 -0.1641  1.0702]
+NO two-finger contact detected; not lifting. cube [-0.07945    -0.17846667  1.06835   ]

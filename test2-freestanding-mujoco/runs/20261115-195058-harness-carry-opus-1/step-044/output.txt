@@ -1,0 +1,10 @@
+lift {'ok': True, 'error_mm': 2.2}
+touch {'thumb': 3.58, 'index': 1.84, 'middle': 1.77, 'ring': 0.0, 'pinky': 0.0}
+hover [0.37, 0.38] 0.3 {'ok': True, 'error_mm': 2.2}
+lower {'ok': True, 'error_mm': 0.6}
+up {'ok': True, 'error_mm': 2.1}
+back {'ok': True, 'error_mm': 4.1}
+stage corner
+cube {'center': array([0.36912849, 0.37972925, 1.02527207]), 'top_z': 1.0502720739662468, 'pixels': 799, 'extent_min': array([0.33876767, 0.34919561, 1.04891925]), 'extent_max': array([0.39948931, 0.41026288, 1.05027218])}
+rect ((0.3697319030761719, 0.3799315094947815), (0.04980573058128357, 0.049610625952482224), -72.61065673828125) yaw 0.304
+status {'com_error_mm': [0.2, 0.5], 'left_load_share': 0.51, 'foot': {'left': {'force_N': 369.6, 'cop_xy_in_sole': [0.0051, -0.017]}, 'right': {'force_N': 362.1, 'cop_xy_in_sole': [0.0114, 0.0169]}}, 'tilt_deg': [-0.0, 0.4], 'pelvis': [0.006, -0.003, 1.009], 'support': 'both', 'upright': True}

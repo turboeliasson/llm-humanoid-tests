@@ -1,0 +1,1680 @@
+{
+ "id": "20261103-123405-opus-5.5-xhigh-2",
+ "task": "Pick up the orange cube from the table with the right hand, lift it at least 10 cm above the table top, and hold it there for 2 seconds. Then print TASK_COMPLETE.",
+ "model": "claude:opus:xhigh",
+ "label": "opus-5.5-xhigh-2",
+ "api": "http://127.0.0.1:18765",
+ "viewer": "http://localhost:8080",
+ "status": "complete",
+ "steps": [
+  {
+   "n": 1,
+   "status": "done",
+   "sim_time_before": 30.8,
+   "t_start": 1793705650.37428,
+   "llm": "claude:opus:xhigh",
+   "model": "claude-opus-5-5",
+   "output_tokens": 3736,
+   "input_tokens": 4710,
+   "is_error": false,
+   "llm_wall_s": 37.9,
+   "code": "obs = robot.observe()\nq = dict(obs[\"joint_pos\"])\nside = \"right\"\narm = ARM_JOINTS[side]\nprint(\"arm joints:\", arm)\nprint(\"PALM_POINT:\", PALM_POINT[side])\nhp = hand_point(obs, side)\nprint(\"pinch pt now:\", np.round(hp, 4))\nT = kin.fk(q, \"right_hand_C_MC\")\nprint(\"hand R now:\\n\", np.round(T[:3, :3], 3))\nfor j in arm:\n    print(j, round(q[j], 3), np.round(kin.limits[j], 3))\nfor f in [\"thumb\", \"index\"]:\n    for j in HAND_JOINTS[side][f]:\n        print(j, round(q[j], 3), np.round(kin.limits[j], 3))\ncube = np.array(obs[\"perceived_objects\"][\"orange_cube\"][\"position\"])\nprint(\"cube:\", cube)\n\ntips = [f\"right_{f}_DP\" for f in [\"thumb\", \"index\", \"middle\", \"ring\", \"pinky\"]] + [\"right_hand_C_MC\"]\n\ndef min_z_over_table(qq):\n    w = 9.0\n    for l in tips:\n        p = kin.position(qq, l)\n        if -0.25 < p[0] < 0.32 and -0.46 < p[1] < 0.46:\n            w = min(w, p[2])\n    return w\n\ndef path_min_z(q0, tgt, n=12):\n    w = 9.0\n    for a in np.linspace(0, 1, n):\n        qq = dict(q0)\n        for j in tgt:\n            qq[j] = q0[j] + a * (tgt[j] - q0[j])\n        w = min(w, min_z_over_table(qq))\n    return w\n\ndef solve(q0, target):\n    sol, err = kin.ik_position(q0, \"right_hand_C_MC\", np.array(target), arm, offset=PALM_POINT[side])\n    return {j: float(sol[j]) for j in arm}, err\n\n# Step 1: lift straight up 12 cm\nt1 = hp + np.array([0, 0, 0.12])\ntg1, e1 = solve(q, t1)\npm1 = path_min_z(q, tg1)\nprint(\"lift IK err\", round(e1, 4), \"path min z over table\", round(pm1, 3))\nok = False\nif e1 < 0.01 and pm1 > 1.06:\n    obs = robot.move_joints(tg1, 1.5)\n    hp1 = hand_point(obs, side)\n    print(\"after lift pinch pt:\", np.round(hp1, 4), \"target\", np.round(t1, 4))\n    ok = True\nelse:\n    print(\"lift skipped\")\n\n# Step 2: move above cube, pinch point ~13 cm above cube center\nif ok:\n    q = dict(obs[\"joint_pos\"])\n    t2 = np.array([cube[0], cube[1], cube[2] + 0.14])\n    tg2, e2 = solve(q, t2)\n    pm2 = path_min_z(q, tg2)\n    print(\"pregrasp IK err\", round(e2, 4), \"path min z over table\", round(pm2, 3))\n    if e2 < 0.015 and pm2 > 1.12:\n        obs = robot.move_joints(tg2, 2.0)\n        hp2 = hand_point(obs, side)\n        print(\"after pregrasp pinch pt:\", np.round(hp2, 4), \"target\", np.round(t2, 4))\n    else:\n        print(\"pregrasp skipped\")\n\nq = obs[\"joint_pos\"]\nprint(\"hand R:\\n\", np.round(kin.fk(q, \"right_hand_C_MC\")[:3, :3], 3))\nfor l in tips:\n    print(l, np.round(obs[\"bodies\"][l], 4))\nprint(\"arm q:\", {j: round(q[j], 3) for j in arm})\nprint(\"cube now:\", obs[\"perceived_objects\"].get(\"orange_cube\"))",
+   "explanation": "I'll start by reading the hand geometry, joint limits and orientation. Then I'll lift the right hand straight up by 12 cm and move it over the cube with clearance, checking the planned path for table and cube contact before each move.",
+   "truth_after": {
+    "sim_time": 32.3,
+    "cube_true": [
+     -0.06,
+     -0.15,
+     1.0601
+    ],
+    "cube_bottom_above_table_m": -0.0001
+   },
+   "output": "arm joints: ['right_shoulder_pitch_joint', 'right_shoulder_roll_joint', 'right_shoulder_yaw_joint', 'right_elbow_joint', 'right_wrist_roll_joint', 'right_wrist_pitch_joint', 'right_wrist_yaw_joint']\nPALM_POINT: (0.08611175437468235, 0.006718550527126339, 0.1156889716558436)\npinch pt now: [-0.351  -0.2473  1.0829]\nhand R now:\n [[ 0.742  0.021  0.67 ]\n [ 0.173 -0.972 -0.161]\n [ 0.647  0.236 -0.725]]\nright_shoulder_pitch_joint 0.091 [-2.618  1.833]\nright_shoulder_roll_joint -0.221 [-2.494  0.517]\nright_shoulder_yaw_joint -0.04 [-2.618  2.618]\nright_elbow_joint -0.471 [-0.986  3.071]\nright_wrist_roll_joint 1.558 [-2.618  2.618]\nright_wrist_pitch_joint -0.017 [-0.576  0.576]\nright_wrist_yaw_joint -0.861 [-1.22  1.22]\nright_thumb_CMC_FE 1.821 [-0.175  1.92 ]\nright_thumb_CMC_AA 0.144 [-0.349  0.349]\nright_thumb_MCP_FE -0.493 [-0.524  1.396]\nright_thumb_MCP_AA 0.074 [-0.349  0.349]\nright_thumb_IP 0.03 [0.    1.745]\nright_index_MCP_FE 0.948 [-0.175  1.571]\nright_index_MCP_AA 0.291 [-0.349  0.349]\nright_index_PIP 0.547 [0.    1.745]\nright_index_DIP 0.03 [0.    1.396]\ncube: [-0.0654 -0.1525  1.0549]\nlift IK err 0.0011 path min z over table 9.0\nafter lift pinch pt: [-0.3509 -0.247   1.1992] target [-0.351  -0.2473  1.2029]\npregrasp IK err 0.0032 path min z over table 1.1\npregrasp skipped\nhand R:\n [[ 0.494 -0.044  0.868]\n [ 0.222 -0.959 -0.175]\n [ 0.841  0.28  -0.464]]\nright_thumb_DP [-0.3752 -0.2488  1.2128]\nright_index_DP [-0.3528 -0.2547  1.1809]\nright_middle_DP [-0.355  -0.2457  1.158 ]\nright_ring_DP [-0.3567 -0.2315  1.1405]\nright_pinky_DP [-0.3595 -0.2124  1.1409]\nright_hand_C_MC [-0.4936 -0.2394  1.1786]\narm q: {'right_shoulder_pitch_joint': 0.132, 'right_shoulder_roll_joint': -0.238, 'right_shoulder_yaw_joint': -0.083, 'right_elbow_joint': -0.709, 'right_wrist_roll_joint': 1.54, 'right_wrist_pitch_joint': -0.045, 'right_wrist_yaw_joint': -0.74}\ncube now: {'position': [-0.0665, -0.1495, 1.0564], 'size_m': 0.05, 'source': 'vision estimate (noisy)'}",
+   "exec_wall_s": 14.8,
+   "sim_time_after": 32.3,
+   "events": [
+    {
+     "t": 1793705702.026,
+     "kind": "move_joints",
+     "n_joints": 7,
+     "duration": 1.5,
+     "wall_s": 13.17,
+     "error": null,
+     "sim_time": 32.3,
+     "cube": [
+      -0.0665,
+      -0.1495,
+      1.0564
+     ]
+    }
+   ],
+   "cube_after": [
+    -0.0568,
+    -0.1501,
+    1.0622
+   ]
+  },
+  {
+   "n": 2,
+   "status": "done",
+   "sim_time_before": 32.3,
+   "t_start": 1793705703.05685,
+   "llm": "claude:opus:xhigh",
+   "model": "claude-opus-5-5",
+   "output_tokens": 20724,
+   "input_tokens": 7241,
+   "is_error": false,
+   "llm_wall_s": 196.0,
+   "code": "obs = robot.observe()\nq0 = dict(obs[\"joint_pos\"])\narm = ARM_JOINTS[\"right\"]\nH = \"right_hand_C_MC\"\ncube = np.array(obs[\"perceived_objects\"][\"orange_cube\"][\"position\"])\nprint(\"cube\", np.round(cube, 4))\n\ndef fing(tc, tca, tm, tma, ti, im, ia, ip, idp):\n    return {\"right_thumb_CMC_FE\": tc, \"right_thumb_CMC_AA\": tca, \"right_thumb_MCP_FE\": tm,\n            \"right_thumb_MCP_AA\": tma, \"right_thumb_IP\": ti, \"right_index_MCP_FE\": im,\n            \"right_index_MCP_AA\": ia, \"right_index_PIP\": ip, \"right_index_DIP\": idp}\n\nclosed = fing(1.87, 0.27, -0.49, 0.0, 0.03, 0.95, 0.29, 0.55, 0.03)\ncands = {\"A\": fing(1.20, 0.27, -0.49, 0.0, 0.03, 0.35, 0.29, 0.20, 0.03),\n         \"B\": fing(0.90, 0.27, -0.49, 0.0, 0.03, 0.15, 0.29, 0.10, 0.03),\n         \"C\": fing(1.50, 0.27, -0.49, 0.0, 0.03, 0.55, 0.29, 0.30, 0.03)}\n\nT0 = kin.fk(q0, H); R0, p0 = T0[:3, :3], T0[:3, 3]\ndef tips_local(fc):\n    qq = dict(q0); qq.update(fc)\n    t = R0.T @ (kin.position(qq, \"right_thumb_DP\") - p0)\n    i = R0.T @ (kin.position(qq, \"right_index_DP\") - p0)\n    return t, i\ndef blend(a, b, s):\n    return {j: a[j] + s * (b[j] - a[j]) for j in a}\n\ntc_, ic_ = tips_local(closed)\ndc = np.linalg.norm(ic_ - tc_); dcontact = 0.05 + dc\nprint(\"closed DP dist\", round(dc, 4), \"contact dist\", round(dcontact, 4))\ninfo = {}\nfor k, fc in cands.items():\n    best = None\n    for s in np.linspace(0, 1, 41):\n        t, i = tips_local(blend(fc, closed, s)); d = np.linalg.norm(i - t)\n        if best is None or abs(d - dcontact) < abs(best[1] - dcontact):\n            best = (s, d, (t + i) / 2, (i - t) / max(d, 1e-6))\n    t, i = tips_local(fc); dopen = np.linalg.norm(i - t)\n    info[k] = (dopen, best)\n    print(k, \"open d\", round(dopen, 4), \"contact s\", round(best[0], 3), \"d\", round(best[1], 4),\n          \"mid_l\", np.round(best[2], 4), \"axis_l\", np.round(best[3], 3), \"openmid_l\", np.round((t + i) / 2, 4))\nok_c = [k for k in [\"C\", \"A\", \"B\"] if info[k][0] >= dcontact + 0.025]\nck = ok_c[0] if ok_c else max(info, key=lambda k: info[k][0])\nfopen = cands[ck]; s_c, d_c, G_l, ax_l = info[ck][1]\npp = np.array(PALM_POINT[\"right\"]); app_l = pp - (pp @ ax_l) * ax_l; app_l /= np.linalg.norm(app_l)\nprint(\"chosen\", ck, \"s_c\", round(s_c, 3), \"G_l\", list(np.round(G_l, 4)), \"ax_l\", list(np.round(ax_l, 4)), \"app_l\", list(np.round(app_l, 4)))\n\nlims = np.array([kin.limits[j] for j in arm])\nxcur = np.array([q0[j] for j in arm])\ndef pose_of(x, fc):\n    qq = dict(q0); qq.update(fc); qq.update({j: float(x[i]) for i, j in enumerate(arm)})\n    return kin.fk(qq, H), qq\ndef res(x, tgt, d_des, a_des, fc):\n    T, _ = pose_of(x, fc); R = T[:3, :3]\n    return np.concatenate([30 * (T[:3, 3] + R @ G_l - tgt), R @ app_l - d_des, R @ ax_l - a_des, 0.01 * (x - xcur)])\ndef opt(xs, tgt, d_des, a_des, fc, iters=60):\n    x = xs.copy(); lam = 1e-2; r = res(x, tgt, d_des, a_des, fc); c = r @ r\n    for _ in range(iters):\n        J = np.zeros((len(r), 7))\n        for i in range(7):\n            dx = np.zeros(7); dx[i] = 1e-5\n            J[:, i] = (res(x + dx, tgt, d_des, a_des, fc) - r) / 1e-5\n        step = -np.linalg.solve(J.T @ J + lam * np.eye(7), J.T @ r)\n        xn = np.clip(x + step, lims[:, 0] + 0.02, lims[:, 1] - 0.02)\n        rn = res(xn, tgt, d_des, a_des, fc); cn = rn @ rn\n        if cn < c: x, r, c = xn, rn, cn; lam = max(lam * 0.5, 1e-5)\n        else: lam *= 5\n    return x, c\ndef deg(a, b): return float(np.degrees(np.arccos(np.clip(a @ b / np.linalg.norm(a) / np.linalg.norm(b), -1, 1))))\nchk = [\"right_thumb_DP\", \"right_index_DP\", \"right_middle_DP\", \"right_ring_DP\", \"right_pinky_DP\", \"right_hand_C_MC\", \"right_wrist_yaw_link\"]\ndef minz(qq):\n    w = 9.0\n    for l in chk:\n        p = kin.position(qq, l)\n        if -0.26 < p[0] < 0.34 and -0.48 < p[1] < 0.48: w = min(w, p[2])\n    return w\n\ngz = max(cube[2], 1.06) + 0.005\ntgt = np.array([cube[0], cube[1], gz])\nqik, _ = kin.ik_position(q0, H, tgt, arm, offset=PALM_POINT[\"right\"])\nxik = np.array([qik[j] for j in arm])\nsols = []\nfor sgn in (-1.0, 1.0):\n    a_des = np.array([0, sgn, 0.0]); prev = None\n    for th in (85, 70, 55, 40):\n        t = np.radians(th); d_des = np.array([np.cos(t), 0, -np.sin(t)])\n        starts = [xcur, xik] + ([prev] if prev is not None else [])\n        best = None\n        for xs in starts:\n            x, c = opt(xs, tgt, d_des, a_des, fopen)\n            if best is None or c < best[1]: best = (x, c)\n        x = best[0]; prev = x\n        T, qq = pose_of(x, blend(fopen, closed, s_c)); R = T[:3, :3]\n        pe = np.linalg.norm(T[:3, 3] + R @ G_l - tgt)\n        ae, xe = deg(R @ app_l, d_des), deg(R @ ax_l, a_des)\n        clr = minz(qq); jd = float(np.linalg.norm(x - xcur))\n        sols.append((sgn, th, x, pe, ae, xe, clr, jd))\n        print(\"sgn\", sgn, \"th\", th, \"pe\", round(pe, 4), \"ae\", round(ae, 1), \"xe\", round(xe, 1), \"clr\", round(clr, 4), \"jd\", round(jd, 2))\nvalid = [s for s in sols if s[3] < 0.006 and s[4] < 10 and s[5] < 10 and s[6] > 1.045]\nif not valid:\n    print(\"NO valid grasp orientation; not moving\")\nelse:\n    valid.sort(key=lambda s: (-s[1], s[7]))\n    sgn, th, xg, pe, ae, xe, clr, jd = valid[0]\n    print(\"CHOSEN sgn\", sgn, \"th\", th, \"grasp arm\", [round(v, 4) for v in xg])\n    t = np.radians(th); d_des = np.array([np.cos(t), 0, -np.sin(t)]); a_des = np.array([0, sgn, 0.0])\n    tpre = tgt + np.array([0, 0, 0.12])\n    xp, _ = opt(xg, tpre, d_des, a_des, fopen, 80)\n    T, _ = pose_of(xp, fopen); R = T[:3, :3]\n    pe2 = np.linalg.norm(T[:3, 3] + R @ G_l - tpre)\n    qa = dict(q0); qa.update(fopen)\n    pmin = 9.0\n    for a in np.linspace(0, 1, 15):\n        qq = dict(qa); qq.update({j: xcur[i] + a * (xp[i] - xcur[i]) for i, j in enumerate(arm)})\n        pmin = min(pmin, minz(qq))\n    print(\"pregrasp arm\", [round(v, 4) for v in xp], \"pe\", round(pe2, 4), \"path minz\", round(pmin, 3))\n    if pe2 < 0.008 and pmin > 1.09:\n        obs = robot.move_joints(fopen, 0.8)\n        obs = robot.move_joints({j: float(xp[i]) for i, j in enumerate(arm)}, 2.5)\n        qn = obs[\"joint_pos\"]; T = kin.fk(qn, H); R = T[:3, :3]\n        print(\"actual G\", np.round(T[:3, 3] + R @ G_l, 4), \"target\", np.round(tpre, 4))\n        print(\"actual app\", np.round(R @ app_l, 3), \"axis\", np.round(R @ ax_l, 3))\n        print(\"actual arm\", {j: round(qn[j], 4) for j in arm})\n        for l in chk: print(l, np.round(obs[\"bodies\"][l], 4))\n        print(\"cube now\", obs[\"perceived_objects\"].get(\"orange_cube\"))\n    else:\n        print(\"pregrasp move skipped\")",
+   "explanation": "I'll set up a top-down tilted pinch. The pregrasp in turn 1 was skipped only because my clearance threshold was too strict. This turn I measure the thumb and index geometry for an open hand, solve the arm pose with orientation control (pinch axis horizontal, fingers tilted down), and then open the fingers and move to a pregrasp 12 cm above the cube if every check passes.",
+   "truth_after": {
+    "sim_time": 32.3,
+    "cube_true": [
+     -0.06,
+     -0.15,
+     1.0601
+    ],
+    "cube_bottom_above_table_m": -0.0001
+   },
+   "output": "cube [-0.0615 -0.1532  1.0596]\nclosed DP dist 0.0277 contact dist 0.0777\nA open d 0.0903 contact s 0.225 d 0.0775 mid_l [0.0594 0.0264 0.1272] axis_l [-0.418 -0.469  0.778] openmid_l [0.0523 0.0311 0.1305]\nB open d 0.1066 contact s 0.425 d 0.0778 mid_l [0.0593 0.0276 0.127 ] axis_l [-0.399 -0.499  0.769] openmid_l [0.0381 0.0396 0.1334]\nC open d 0.0695 contact s 0.0 d 0.0695 mid_l [0.0626 0.0214 0.1256] axis_l [-0.432 -0.379  0.818] openmid_l [0.0626 0.0214 0.1256]\nchosen B s_c 0.425 G_l [np.float64(0.0593), np.float64(0.0276), np.float64(0.127)] ax_l [np.float64(-0.3992), np.float64(-0.4994), np.float64(0.769)] app_l [np.float64(0.7895), np.float64(0.2393), np.float64(0.5652)]\nsgn -1.0 th 85 pe 0.0023 ae 37.3 xe 17.6 clr 1.0529 jd 3.17\nsgn -1.0 th 70 pe 0.0024 ae 22.4 xe 18.8 clr 1.0559 jd 3.23\nsgn -1.0 th 55 pe 0.0042 ae 14.4 xe 16.3 clr 1.0536 jd 3.16\nsgn -1.0 th 40 pe 0.0047 ae 13.3 xe 14.2 clr 1.0455 jd 3.08\nsgn 1.0 th 85 pe 0.0077 ae 44.2 xe 26.3 clr 1.0658 jd 2.93\nsgn 1.0 th 70 pe 0.007 ae 34.5 xe 21.0 clr 1.067 jd 2.99\nsgn 1.0 th 55 pe 0.0061 ae 25.4 xe 16.4 clr 1.0665 jd 3.07\nsgn 1.0 th 40 pe 0.005 ae 17.2 xe 12.9 clr 1.0645 jd 3.19\nNO valid grasp orientation; not moving",
+   "exec_wall_s": 2.7,
+   "sim_time_after": 32.3,
+   "events": [],
+   "cube_after": [
+    -0.06,
+    -0.1535,
+    1.0622
+   ]
+  },
+  {
+   "n": 3,
+   "status": "done",
+   "sim_time_before": 32.3,
+   "t_start": 1793705901.787049,
+   "llm": "claude:opus:xhigh",
+   "model": "claude-opus-5-5",
+   "output_tokens": 20100,
+   "input_tokens": 11608,
+   "is_error": false,
+   "llm_wall_s": 183.6,
+   "code": "obs = robot.observe()\nq0 = dict(obs[\"joint_pos\"])\narm = ARM_JOINTS[\"right\"]\nH = \"right_hand_C_MC\"\ncube = np.array(obs[\"perceived_objects\"][\"orange_cube\"][\"position\"])\ncz = max(cube[2], 1.06)\nprint(\"cube\", np.round(cube, 4))\n\ndef fing(tc, tca, tm, tma, ti, im, ia, ip, idp):\n    return {\"right_thumb_CMC_FE\": tc, \"right_thumb_CMC_AA\": tca, \"right_thumb_MCP_FE\": tm,\n            \"right_thumb_MCP_AA\": tma, \"right_thumb_IP\": ti, \"right_index_MCP_FE\": im,\n            \"right_index_MCP_AA\": ia, \"right_index_PIP\": ip, \"right_index_DIP\": idp}\ndef blend(a, b, s): return {j: a[j] + s * (b[j] - a[j]) for j in a}\nclosed = fing(1.87, 0.27, -0.49, 0.0, 0.03, 0.95, 0.29, 0.55, 0.03)\nfopen = fing(0.90, 0.27, -0.49, 0.0, 0.03, 0.15, 0.29, 0.10, 0.03)\n\nT0 = kin.fk(q0, H); R0, p0 = T0[:3, :3], T0[:3, 3]\nFL = [\"right_thumb_DP\", \"right_index_DP\", \"right_middle_DP\", \"right_ring_DP\", \"right_pinky_DP\"]\ndef local_pts(fc):\n    qq = dict(q0); qq.update(fc)\n    return {l: R0.T @ (kin.position(qq, l) - p0) for l in FL}\nbest = None\nfor s in np.linspace(0, 1, 41):\n    L = local_pts(blend(fopen, closed, s)); d = np.linalg.norm(L[\"right_index_DP\"] - L[\"right_thumb_DP\"])\n    if best is None or abs(d - 0.0777) < abs(best[1] - 0.0777): best = (s, d, L)\ns_c, d_c, Lc = best\nG_l = (Lc[\"right_thumb_DP\"] + Lc[\"right_index_DP\"]) / 2\nax_l = Lc[\"right_index_DP\"] - Lc[\"right_thumb_DP\"]; ax_l = ax_l / np.linalg.norm(ax_l)\napp_l = G_l - (G_l @ ax_l) * ax_l; app_l = app_l / np.linalg.norm(app_l)\nLo = local_pts(fopen)\nLo[\"C_MC\"] = np.zeros(3)\nLo[\"wrist\"] = R0.T @ (kin.position(q0, \"right_wrist_yaw_link\") - p0)\nfor l in FL:\n    for f in (0.35, 0.7):\n        Lo[f\"{l}_{f}\"] = Lo[l] * f\nprint(\"s_c\", round(s_c, 3), \"d_c\", round(d_c, 4), \"G_l\", np.round(G_l, 4), \"ax_l\", np.round(ax_l, 3), \"app_l\", np.round(app_l, 3))\nprint(\"open local:\", {k[6:]: list(np.round(v, 3)) for k, v in Lo.items() if k in FL})\n\nlims = np.array([kin.limits[j] for j in arm])\nxcur = np.array([q0[j] for j in arm])\ndef Tof(x):\n    qq = dict(q0); qq.update({j: float(x[i]) for i, j in enumerate(arm)})\n    return kin.fk(qq, H)\ntgt = np.array([cube[0], cube[1], cz + 0.008])\ndef mkbox(m, mt):\n    return (np.array([cube[0] - 0.025 - m, cube[1] - 0.025 - m, 1.03]),\n            np.array([cube[0] + 0.025 + m, cube[1] + 0.025 + m, cz + 0.025 + mt]))\nBOX = mkbox(0.01, 0.01)\ndef pen_terms(P, zmin=1.052, box=BOX):\n    tz, dp = [], []\n    for k, p in P.items():\n        t = 0.0\n        if -0.24 < p[0] < 0.32 and -0.46 < p[1] < 0.46: t = max(0.0, zmin - p[2])\n        tz.append(t)\n        dp.append(max(0.0, min(np.min(p - box[0]), np.min(box[1] - p))))\n    return np.array(tz), np.array(dp)\ndef geo(x):\n    T = Tof(x); R = T[:3, :3]; o = T[:3, 3]\n    return R, o, o + R @ G_l, R @ ax_l, R @ app_l, {k: o + R @ v for k, v in Lo.items()}\ndef res(x, n):\n    R, o, G, a, ap, P = geo(x)\n    perp = a[1] if n == \"x\" else a[0]\n    tz, dp = pen_terms(P)\n    return np.concatenate([30 * (G - tgt), [1.5 * a[2], 1.5 * perp, 0.7 * max(0.0, ap[2] + 0.2)],\n                           60 * tz, 60 * dp, 0.01 * (x - xcur)])\ndef opt(f, xs, iters=50):\n    x = xs.copy(); lam = 1e-2; r = f(x); c = r @ r\n    for _ in range(iters):\n        J = np.zeros((len(r), 7))\n        for i in range(7):\n            dx = np.zeros(7); dx[i] = 1e-5\n            J[:, i] = (f(x + dx) - r) / 1e-5\n        step = -np.linalg.solve(J.T @ J + lam * np.eye(7), J.T @ r)\n        xn = np.clip(x + step, lims[:, 0] + 0.02, lims[:, 1] - 0.02)\n        rn = f(xn); cn = rn @ rn\n        if cn < c: x, r, c = xn, rn, cn; lam = max(lam * 0.5, 1e-5)\n        else: lam *= 5\n        if c < 1e-7: break\n    return x, c\n\ndef inreg(p): return -0.24 < p[0] < 0.32 and -0.46 < p[1] < 0.46\ndef evaluate(x, n):\n    R, o, G, a, ap, P = geo(x)\n    pe = float(np.linalg.norm(G - tgt))\n    tilt = float(np.degrees(np.arcsin(min(1.0, abs(a[2])))))\n    ah = np.hypot(a[0], a[1]); perp = a[1] if n == \"x\" else a[0]\n    yaw = float(np.degrees(np.arcsin(min(1.0, abs(perp) / max(ah, 1e-6)))))\n    qq = dict(q0); qq.update(fopen); qq.update({j: float(x[i]) for i, j in enumerate(arm)})\n    real = {l: kin.position(qq, l) for l in FL + [H, \"right_wrist_yaw_link\", \"right_elbow_link\"]}\n    allp = dict(P); allp.update({\"real_\" + k: v for k, v in real.items()})\n    clr = min([p[2] for p in allp.values() if inreg(p)], default=9.0)\n    _, dp = pen_terms(allp)\n    return dict(pe=pe, tilt=tilt, yaw=yaw, clr=float(clr), intr=float(dp.max()), apz=float(ap[2]),\n                jd=float(np.linalg.norm(x - xcur)))\n\nqik, _ = kin.ik_position(q0, H, tgt, arm, offset=PALM_POINT[\"right\"])\nxik = np.array([qik[j] for j in arm])\niwr = arm.index(\"right_wrist_roll_joint\")\nstarts = [xcur, xik]\nfor dr in (-1.57, -3.0, 1.0):\n    xs = xik.copy(); xs[iwr] = np.clip(xs[iwr] + dr, lims[iwr, 0] + 0.02, lims[iwr, 1] - 0.02); starts.append(xs)\nsols = []\nfor n in (\"y\", \"x\"):\n    for si, xs in enumerate(starts):\n        x, c = opt(lambda z: res(z, n), xs)\n        ev = evaluate(x, n)\n        sols.append((n, si, x, ev))\n        print(\"n\", n, \"start\", si, {k: round(v, 4) for k, v in ev.items()})\nvalid = [s for s in sols if s[3][\"pe\"] < 0.005 and s[3][\"tilt\"] < 10 and s[3][\"yaw\"] < 10\n         and s[3][\"clr\"] > 1.048 and s[3][\"intr\"] < 0.002 and s[3][\"apz\"] < 0.1]\nif not valid:\n    bestinv = min(sols, key=lambda s: s[3][\"pe\"] * 100 + s[3][\"tilt\"] / 10 + s[3][\"yaw\"] / 10)\n    print(\"NO valid grasp; best invalid\", bestinv[0], bestinv[1], [round(v, 4) for v in bestinv[2]])\nelse:\n    valid.sort(key=lambda s: s[3][\"jd\"])\n    n, si, xg, ev = valid[0]\n    print(\"CHOSEN normal\", n, \"start\", si, \"grasp arm\", [round(float(v), 4) for v in xg])\n    Rg = geo(xg)[0]\n    tpre = tgt + np.array([0, 0, 0.12])\n    def resp(x):\n        R, o, G, a, ap, P = geo(x)\n        return np.concatenate([30 * (G - tpre), 1.0 * (R - Rg).ravel(), 0.01 * (x - xg)])\n    xp, _ = opt(resp, xg, 60)\n    Rp, op, Gp, ap_, _, _ = geo(xp)\n    pe2 = float(np.linalg.norm(Gp - tpre))\n    rerr = float(np.degrees(np.arccos(np.clip((np.trace(Rp.T @ Rg) - 1) / 2, -1, 1))))\n    BIG = mkbox(0.02, 0.03)\n    pmin, pint = 9.0, 0.0\n    for a in np.linspace(0, 1, 16):\n        xi = xcur + a * (xp - xcur)\n        R, o, G, ax, ap, P = geo(xi)\n        qq = dict(q0); qq.update({j: float(xi[i]) for i, j in enumerate(arm)})\n        P[\"elbow\"] = kin.position(qq, \"right_elbow_link\")\n        pmin = min(pmin, min([p[2] for p in P.values() if inreg(p)], default=9.0))\n        pint = max(pint, pen_terms(P, box=BIG)[1].max())\n    print(\"pregrasp arm\", [round(float(v), 4) for v in xp], \"pe\", round(pe2, 4), \"rot err deg\", round(rerr, 2),\n          \"path minz\", round(pmin, 3), \"path cube intr\", round(pint, 4))\n    log(\"grasp_plan\", normal=n, xg=[float(v) for v in xg], xp=[float(v) for v in xp], tgt=list(map(float, tgt)))\n    if pe2 < 0.008 and rerr < 5 and pmin > 1.10 and pint < 1e-4:\n        obs = robot.move_joints(fopen, 0.8)\n        obs = robot.move_joints({j: float(xp[i]) for i, j in enumerate(arm)}, 2.5)\n        qn = obs[\"joint_pos\"]; T = kin.fk(qn, H); R = T[:3, :3]\n        print(\"actual G\", np.round(T[:3, 3] + R @ G_l, 4), \"target\", np.round(tpre, 4))\n        print(\"actual axis\", np.round(R @ ax_l, 3), \"app\", np.round(R @ app_l, 3))\n        print(\"actual arm\", {j: round(qn[j], 4) for j in arm})\n        for l in FL + [H, \"right_wrist_yaw_link\"]: print(l, np.round(obs[\"bodies\"][l], 4))\n        print(\"cube now\", obs[\"perceived_objects\"].get(\"orange_cube\"))\n    else:\n        print(\"pregrasp move skipped\")",
+   "explanation": "The previous solver required a fully specified hand orientation, which this arm cannot reach. This turn it constrains only what the pinch needs: the thumb-index axis horizontal and aligned with a cube face, with soft penalties for table clearance and for the hand entering the cube. If a valid grasp pose exists, it opens the fingers and moves to a pregrasp 12 cm above the grasp, keeping the same orientation.",
+   "truth_after": {
+    "sim_time": 32.3,
+    "cube_true": [
+     -0.06,
+     -0.15,
+     1.0601
+    ],
+    "cube_bottom_above_table_m": -0.0001
+   },
+   "output": "cube [-0.0563 -0.1492  1.0687]\ns_c 0.425 d_c 0.0778 G_l [0.0593 0.0276 0.127 ] ax_l [-0.399 -0.499  0.769] app_l [0.643 0.445 0.623]\nopen local: {'thumb_DP': [np.float64(0.061), np.float64(0.071), np.float64(0.097)], 'index_DP': [np.float64(0.015), np.float64(0.008), np.float64(0.17)], 'middle_DP': [np.float64(0.05), np.float64(-0.006), np.float64(0.131)], 'ring_DP': [np.float64(0.037), np.float64(-0.024), np.float64(0.135)], 'pinky_DP': [np.float64(0.041), np.float64(-0.042), np.float64(0.129)]}\nn y start 0 {'pe': 0.0048, 'tilt': 4.1846, 'yaw': 9.4295, 'clr': 1.0595, 'intr': 0.0003, 'apz': -0.5414, 'jd': 2.8462}\nn y start 1 {'pe': 0.0047, 'tilt': 4.1614, 'yaw': 9.3856, 'clr': 1.0595, 'intr': 0.0003, 'apz': -0.5442, 'jd': 2.806}\nn y start 2 {'pe': 0.0122, 'tilt': 7.0775, 'yaw': 8.5252, 'clr': 1.0539, 'intr': 0.0023, 'apz': -0.3889, 'jd': 3.1933}\nn y start 3 {'pe': 0.0122, 'tilt': 7.169, 'yaw': 8.1976, 'clr': 1.0555, 'intr': 0.0019, 'apz': -0.4208, 'jd': 3.824}\nn y start 4 {'pe': 0.0209, 'tilt': 8.9316, 'yaw': 3.6586, 'clr': 1.054, 'intr': 0.0047, 'apz': -0.3431, 'jd': 2.7373}\nn x start 0 {'pe': 0.0146, 'tilt': 56.1735, 'yaw': 86.3609, 'clr': 1.0492, 'intr': 0.0021, 'apz': -0.3297, 'jd': 3.3504}\nn x start 1 {'pe': 0.0034, 'tilt': 6.9712, 'yaw': 0.7754, 'clr': 1.0678, 'intr': 0.0005, 'apz': -0.9808, 'jd': 3.4301}\nn x start 2 {'pe': 0.0035, 'tilt': 7.3036, 'yaw': 0.7443, 'clr': 1.0678, 'intr': 0.0004, 'apz': -0.9812, 'jd': 4.0701}\nn x start 3 {'pe': 0.0035, 'tilt': 7.3305, 'yaw': 0.7413, 'clr': 1.0678, 'intr': 0.0004, 'apz': -0.9812, 'jd': 4.4}\nn x start 4 {'pe': 0.0034, 'tilt': 6.9765, 'yaw': 0.7683, 'clr': 1.0678, 'intr': 0.0005, 'apz': -0.9807, 'jd': 3.428}\nCHOSEN normal y start 1 grasp arm [-1.388, -0.315, -0.7778, 1.4449, 2.0817, 0.3099, -0.8746]\npregrasp arm [-1.8843, -0.676, -0.7089, 2.2482, 1.9841, 0.3325, -0.6439] pe 0.0 rot err deg 0.0 path minz 0.993 path cube intr 0.0\npregrasp move skipped",
+   "exec_wall_s": 1.8,
+   "sim_time_after": 32.3,
+   "events": [
+    {
+     "t": 1793706086.735,
+     "kind": "grasp_plan",
+     "normal": "y",
+     "xg": [
+      -1.3880399799452747,
+      -0.31503870437521925,
+      -0.7777996294788584,
+      1.4448717043689931,
+      2.081735098084639,
+      0.30990970700529175,
+      -0.8745655432422801
+     ],
+     "xp": [
+      -1.8843430464424322,
+      -0.6759676645125068,
+      -0.7089198823683817,
+      2.2482152397992494,
+      1.9840757541921872,
+      0.33250022799839435,
+      -0.6438715302277341
+     ],
+     "tgt": [
+      -0.0563,
+      -0.1492,
+      1.0767
+     ]
+    }
+   ],
+   "cube_after": [
+    -0.0632,
+    -0.1474,
+    1.058
+   ]
+  },
+  {
+   "n": 4,
+   "status": "done",
+   "sim_time_before": 32.3,
+   "t_start": 1793706087.202793,
+   "llm": "claude:opus:xhigh",
+   "model": "claude-opus-5-5",
+   "output_tokens": 23248,
+   "input_tokens": 17086,
+   "is_error": false,
+   "llm_wall_s": 211.8,
+   "code": "obs = robot.observe()\nq0 = dict(obs[\"joint_pos\"])\narm = ARM_JOINTS[\"right\"]\nH = \"right_hand_C_MC\"\nsamp = []\nfor _ in range(10):\n    o = robot.observe(); po = o[\"perceived_objects\"].get(\"orange_cube\")\n    if po: samp.append(po[\"position\"])\nsamp = np.array(samp)\nprev = np.array([[-0.0654, -0.1525, 1.0549], [-0.0665, -0.1495, 1.0564], [-0.0615, -0.1532, 1.0596],\n                 [-0.0563, -0.1492, 1.0687], [-0.0632, -0.1474, 1.058]])\nuniq = np.unique(np.round(samp, 5), axis=0) if len(samp) else np.zeros((0, 3))\ncube = np.vstack([uniq, prev]).mean(0); cz = 1.06\nprint(\"samples\", len(samp), \"unique\", len(uniq), \"cube mean\", np.round(cube, 4))\n\ndef fing(tc, tca, tm, tma, ti, im, ia, ip, idp):\n    return {\"right_thumb_CMC_FE\": tc, \"right_thumb_CMC_AA\": tca, \"right_thumb_MCP_FE\": tm,\n            \"right_thumb_MCP_AA\": tma, \"right_thumb_IP\": ti, \"right_index_MCP_FE\": im,\n            \"right_index_MCP_AA\": ia, \"right_index_PIP\": ip, \"right_index_DIP\": idp,\n            \"right_middle_MCP_FE\": 0.10, \"right_middle_MCP_AA\": 0.30, \"right_middle_PIP\": 1.55, \"right_middle_DIP\": 1.2}\ndef blend(a, b, s): return {j: a[j] + s * (b[j] - a[j]) for j in a}\nclosed = fing(1.87, 0.27, -0.49, 0.0, 0.03, 0.95, 0.29, 0.55, 0.03)\nfopen = fing(0.90, 0.27, -0.49, 0.0, 0.03, 0.15, 0.29, 0.10, 0.03)\nT0 = kin.fk(q0, H); R0, p0 = T0[:3, :3], T0[:3, 3]\nFL = [\"right_thumb_DP\", \"right_index_DP\", \"right_middle_DP\", \"right_ring_DP\", \"right_pinky_DP\"]\ndef local_pts(fc):\n    qq = dict(q0); qq.update(fc)\n    return {l: R0.T @ (kin.position(qq, l) - p0) for l in FL}\nbest = None\nfor s in np.linspace(0, 1, 81):\n    L = local_pts(blend(fopen, closed, s)); d = np.linalg.norm(L[\"right_index_DP\"] - L[\"right_thumb_DP\"])\n    if best is None or abs(d - 0.0777) < abs(best[1] - 0.0777): best = (s, d, L)\ns_c, d_c, Lc = best\nG_l = (Lc[\"right_thumb_DP\"] + Lc[\"right_index_DP\"]) / 2\nax_l = Lc[\"right_index_DP\"] - Lc[\"right_thumb_DP\"]; ax_l = ax_l / np.linalg.norm(ax_l)\napp_l = G_l - (G_l @ ax_l) * ax_l; app_l = app_l / np.linalg.norm(app_l)\nLo = local_pts(fopen); Lo[\"C_MC\"] = np.zeros(3)\nLo[\"wrist\"] = R0.T @ (kin.position(q0, \"right_wrist_yaw_link\") - p0)\nfor l in FL:\n    for f in (0.35, 0.7): Lo[f\"{l}_{f}\"] = Lo[l] * f\nprint(\"s_c\", round(s_c, 3), \"G_l\", np.round(G_l, 4), \"ax_l\", np.round(ax_l, 3), \"middle_open_l\", np.round(Lo[\"right_middle_DP\"], 3))\n\nlims = np.array([kin.limits[j] for j in arm]); xcur = np.array([q0[j] for j in arm])\ndef Tof(x):\n    qq = dict(q0); qq.update({j: float(x[i]) for i, j in enumerate(arm)}); return kin.fk(qq, H)\ntgt = np.array([cube[0], cube[1], cz + 0.012])\ndef mkbox(m, mt):\n    return (np.array([cube[0] - 0.025 - m, cube[1] - 0.025 - m, 1.03]), np.array([cube[0] + 0.025 + m, cube[1] + 0.025 + m, cz + 0.025 + mt]))\nBOX = mkbox(0.01, 0.01); BIG = mkbox(0.025, 0.035)\ndef inreg(p): return -0.24 < p[0] < 0.32 and -0.46 < p[1] < 0.46\ndef pen(p, box): return max(0.0, min(np.min(p - box[0]), np.min(box[1] - p)))\ndef geo(x):\n    T = Tof(x); R = T[:3, :3]; o = T[:3, 3]\n    return R, o, o + R @ G_l, R @ ax_l, R @ app_l, {k: o + R @ v for k, v in Lo.items()}\ndef res(x, n):\n    R, o, G, a, ap, P = geo(x); perp = a[1] if n == \"x\" else a[0]\n    tz = [max(0.0, 1.052 - p[2]) if inreg(p) else 0.0 for p in P.values()]\n    dp = [pen(p, BOX) for p in P.values()]\n    extra = [0.25 * (ap[2] + 1.0)] if n == \"x\" else []\n    return np.concatenate([30 * (G - tgt), [1.5 * a[2], 1.5 * perp, 0.7 * max(0.0, ap[2] + 0.2)], extra,\n                           60 * np.array(tz), 60 * np.array(dp), 0.01 * (x - xcur)])\ndef opt(f, xs, iters=50):\n    x = xs.copy(); lam = 1e-2; r = f(x); c = r @ r\n    for _ in range(iters):\n        J = np.zeros((len(r), 7))\n        for i in range(7):\n            dx = np.zeros(7); dx[i] = 1e-5; J[:, i] = (f(x + dx) - r) / 1e-5\n        step = -np.linalg.solve(J.T @ J + lam * np.eye(7), J.T @ r)\n        xn = np.clip(x + step, lims[:, 0] + 0.02, lims[:, 1] - 0.02); rn = f(xn); cn = rn @ rn\n        if cn < c: x, r, c = xn, rn, cn; lam = max(lam * 0.5, 1e-5)\n        else: lam *= 5\n        if c < 1e-7: break\n    return x, c\ndef evaluate(x, n):\n    R, o, G, a, ap, P = geo(x)\n    ah = np.hypot(a[0], a[1]); perp = a[1] if n == \"x\" else a[0]\n    qq = dict(q0); qq.update(fopen); qq.update({j: float(x[i]) for i, j in enumerate(arm)})\n    allp = dict(P); allp.update({\"r_\" + l: kin.position(qq, l) for l in FL + [H, \"right_wrist_yaw_link\", \"right_elbow_link\"]})\n    return dict(pe=float(np.linalg.norm(G - tgt)), tilt=float(np.degrees(np.arcsin(min(1.0, abs(a[2]))))),\n                yaw=float(np.degrees(np.arcsin(min(1.0, abs(perp) / max(ah, 1e-6))))),\n                clr=float(min([p[2] for p in allp.values() if inreg(p)], default=9.0)),\n                intr=float(max(pen(p, BOX) for p in allp.values())), apz=float(ap[2]))\nqik, _ = kin.ik_position(q0, H, tgt, arm, offset=PALM_POINT[\"right\"])\nxik = np.array([qik[j] for j in arm])\nsols = []\nfor n in (\"x\", \"y\"):\n    for si, xs in enumerate([xik, xcur]):\n        x, c = opt(lambda z: res(z, n), xs); ev = evaluate(x, n); sols.append((n, si, x, ev))\n        print(\"n\", n, \"start\", si, {k: round(v, 4) for k, v in ev.items()})\nvalid = [s for s in sols if s[3][\"pe\"] < 0.005 and s[3][\"tilt\"] < 10 and s[3][\"yaw\"] < 10\n         and s[3][\"clr\"] > 1.048 and s[3][\"intr\"] < 0.002 and s[3][\"apz\"] < 0.1]\nvx = [s for s in valid if s[3][\"apz\"] < -0.8]\npool = sorted(vx if vx else valid, key=lambda s: s[3][\"pe\"] + 0.001 * (s[3][\"tilt\"] + s[3][\"yaw\"]))\nif not pool:\n    print(\"NO valid grasp; not moving\")\nelse:\n    n, si, xg, ev = pool[0]; Rg = geo(xg)[0]\n    print(\"CHOSEN\", n, si, \"xg\", [round(float(v), 5) for v in xg])\n    def rot_err(R): return float(np.degrees(np.arccos(np.clip((np.trace(R.T @ Rg) - 1) / 2, -1, 1))))\n    def solve_pose(Gt, xs, iters=60):\n        def f(x):\n            R, o, G, a, ap, P = geo(x); return np.concatenate([30 * (G - Gt), (R - Rg).ravel(), 0.01 * (x - xs)])\n        x, _ = opt(f, xs, iters); R, o, G, *_ = geo(x)\n        return x, float(np.linalg.norm(G - Gt)), rot_err(R)\n    HEAD = np.array(obs[\"bodies\"][\"head_pitch_link\"])\n    def seg_check(xa, xb, nn=24, cube_box=True):\n        mz, ci, bx, ey, hd = 9.0, 0.0, 9.0, -9.0, 9.0\n        for t in np.linspace(0, 1, nn):\n            xi = xa + t * (xb - xa); R, o, G, a, ap, P = geo(xi)\n            qq = dict(q0); qq.update({j: float(xi[i]) for i, j in enumerate(arm)})\n            el = kin.position(qq, \"right_elbow_link\")\n            armp = [el, el + 0.33 * (P[\"wrist\"] - el), el + 0.67 * (P[\"wrist\"] - el)]\n            for p in list(P.values()) + armp:\n                if inreg(p): mz = min(mz, p[2])\n                if cube_box: ci = max(ci, pen(p, BIG))\n            for p in P.values(): bx = min(bx, p[0]); hd = min(hd, np.linalg.norm(p - HEAD))\n            ey = max(ey, el[1])\n        return dict(minz=round(mz, 3), cube=round(ci, 4), bodyx=round(bx, 3), elby=round(ey, 3), headd=round(hd, 3))\n    def seg_ok(c): return c[\"minz\"] > 1.10 and c[\"cube\"] < 1e-6 and c[\"bodyx\"] > -0.62 and c[\"elby\"] < -0.12 and c[\"headd\"] > 0.16\n    tpre = tgt + np.array([0, 0, 0.12])\n    xP, peP, rP = solve_pose(tpre, xg, 80)\n    print(\"xP\", [round(float(v), 5) for v in xP], \"pe\", round(peP, 4), \"rot\", round(rP, 2))\n    cd = seg_check(xP, xg, cube_box=False)\n    dint = max(pen(p, mkbox(0.003, 0.003)) for t in np.linspace(0, 1, 12) for p in geo(xP + t * (xg - xP))[5].values())\n    print(\"descent check\", cd, \"cube-contact intr\", round(dint, 4))\n    plan = None; nfail = 0\n    for bx_ in (-0.30, -0.26, -0.34, -0.22):\n        for bz in (1.30, 1.36, 1.24):\n            for by in (cube[1], -0.22):\n                Bt = np.array([bx_, by, bz]); xB, peB, rB = solve_pose(Bt, xP, 60)\n                if peB > 0.01 or rB > 5: continue\n                c1 = seg_check(xcur, xB); c2 = seg_check(xB, xP)\n                if seg_ok(c1) and seg_ok(c2): plan = (Bt, xB, c1, c2); break\n                if nfail < 6: print(\"fail B\", np.round(Bt, 3), c1, c2); nfail += 1\n            if plan: break\n        if plan: break\n    if not plan:\n        print(\"NO safe transit plan; not moving\")\n    else:\n        Bt, xB, c1, c2 = plan\n        print(\"PLAN B\", np.round(Bt, 3), \"xB\", [round(float(v), 5) for v in xB], \"seg1\", c1, \"seg2\", c2)\n        log(\"transit_plan\", xg=[float(v) for v in xg], xP=[float(v) for v in xP], xB=[float(v) for v in xB], tgt=list(map(float, tgt)))\n        def rep(o, Gt, name, xc):\n            qn = o[\"joint_pos\"]; T = kin.fk(qn, H); R = T[:3, :3]; G = T[:3, 3] + R @ G_l\n            e = float(np.linalg.norm(G - Gt))\n            print(name, \"G\", np.round(G, 4), \"target\", np.round(Gt, 4), \"err\", round(e, 4), \"rot err\", round(rot_err(R), 2))\n            print(\"  joint err\", [round(qn[j] - float(xc[i]), 4) for i, j in enumerate(arm)])\n            return e\n        obs = robot.move_joints(fopen, 0.8)\n        obs = robot.move_joints({j: float(xB[i]) for i, j in enumerate(arm)}, 3.0)\n        eB = rep(obs, Bt, \"at B\", xB)\n        if eB < 0.03:\n            obs = robot.move_joints({j: float(xP[i]) for i, j in enumerate(arm)}, 2.5)\n            rep(obs, tpre, \"at P\", xP)\n        else:\n            print(\"B error too large; stopping before pregrasp\")\n        for l in FL + [H, \"right_wrist_yaw_link\", \"right_elbow_link\"]: print(l, np.round(obs[\"bodies\"][l], 4))\n        print(\"cube now\", obs[\"perceived_objects\"].get(\"orange_cube\"))\n    print(\"tgt\", [round(float(v), 4) for v in tgt])",
+   "explanation": "Turn 3's single joint-space move from the current pose to the pregrasp would have swept the hand through the table, so this turn adds a high waypoint behind the table edge and collision-checks both segments before moving there and then to the pregrasp. I'm also switching to the near-vertical grasp, with the pinch axis along x, and tucking the middle finger so it stays clear of the cube top.",
+   "truth_after": {
+    "sim_time": 32.3,
+    "cube_true": [
+     -0.06,
+     -0.15,
+     1.0601
+    ],
+    "cube_bottom_above_table_m": -0.0001
+   },
+   "output": "samples 10 unique 10 cube mean [-0.061  -0.1506  1.0603]\ns_c 0.425 G_l [0.0593 0.0276 0.127 ] ax_l [-0.399 -0.499  0.769] middle_open_l [ 0.036 -0.004  0.141]\nn x start 0 {'pe': 0.005, 'tilt': 5.5991, 'yaw': 1.063, 'clr': 1.064, 'intr': 0.0, 'apz': -0.9899}\nn x start 1 {'pe': 0.0026, 'tilt': 6.2215, 'yaw': 1.7033, 'clr': 1.0599, 'intr': 0.0, 'apz': -0.9665}\nn y start 0 {'pe': 0.0037, 'tilt': 6.6778, 'yaw': 20.3721, 'clr': 1.0506, 'intr': 0.0, 'apz': -0.1749}\nn y start 1 {'pe': 0.0037, 'tilt': 4.7244, 'yaw': 8.7279, 'clr': 1.0539, 'intr': 0.0, 'apz': -0.5459}\nCHOSEN x 1 xg [-1.62176, -0.10008, -1.48298, 1.37938, 2.598, -0.24235, 0.16371]\nxP [-2.03684, 0.07399, -1.98299, 0.77736, 2.00131, -0.556, -0.01452] pe 0.0066 rot 1.48\ndescent check {'minz': np.float64(1.06), 'cube': 0.0, 'bodyx': np.float64(-0.186), 'elby': np.float64(-0.078), 'headd': np.float64(0.489)} cube-contact intr 0.0\nfail B [-0.3  -0.22  1.24] {'minz': 9.0, 'cube': 0.0, 'bodyx': np.float64(-0.544), 'elby': np.float64(0.019), 'headd': np.float64(0.291)} {'minz': np.float64(1.182), 'cube': 0.0, 'bodyx': np.float64(-0.423), 'elby': np.float64(0.019), 'headd': np.float64(0.291)}\nfail B [-0.26 -0.22  1.24] {'minz': np.float64(1.223), 'cube': 0.0, 'bodyx': np.float64(-0.544), 'elby': np.float64(0.006), 'headd': np.float64(0.323)} {'minz': np.float64(1.182), 'cube': 0.0, 'bodyx': np.float64(-0.383), 'elby': np.float64(0.006), 'headd': np.float64(0.323)}\nfail B [-0.34 -0.22  1.24] {'minz': 9.0, 'cube': 0.0, 'bodyx': np.float64(-0.544), 'elby': np.float64(0.03), 'headd': np.float64(0.262)} {'minz': np.float64(1.182), 'cube': 0.0, 'bodyx': np.float64(-0.457), 'elby': np.float64(0.03), 'headd': np.float64(0.262)}\nfail B [-0.22  -0.151  1.24 ] {'minz': np.float64(1.211), 'cube': 0.0, 'bodyx': np.float64(-0.544), 'elby': np.float64(0.031), 'headd': np.float64(0.329)} {'minz': np.float64(1.182), 'cube': 0.0, 'bodyx': np.float64(-0.343), 'elby': np.float64(0.031), 'headd': np.float64(0.329)}\nfail B [-0.22 -0.22  1.24] {'minz': np.float64(1.212), 'cube': 0.0, 'bodyx': np.float64(-0.544), 'elby': np.float64(-0.009), 'headd': np.float64(0.337)} {'minz': np.float64(1.182), 'cube': 0.0, 'bodyx': np.float64(-0.343), 'elby': np.float64(-0.009), 'headd': np.float64(0.357)}\nNO safe transit plan; not moving\ntgt [-0.061, -0.1506, 1.072]",
+   "exec_wall_s": 7.0,
+   "sim_time_after": 32.3,
+   "events": [],
+   "cube_after": [
+    -0.0603,
+    -0.144,
+    1.0595
+   ]
+  },
+  {
+   "n": 5,
+   "status": "done",
+   "sim_time_before": 32.3,
+   "t_start": 1793706305.978486,
+   "llm": "claude:opus:xhigh",
+   "model": "claude-opus-5-5",
+   "output_tokens": 23723,
+   "input_tokens": 23588,
+   "is_error": false,
+   "llm_wall_s": 211.9,
+   "code": "obs = robot.observe()\nq0 = dict(obs[\"joint_pos\"]); arm = ARM_JOINTS[\"right\"]; H = \"right_hand_C_MC\"\nsamp = []\nfor _ in range(20):\n    po = robot.observe()[\"perceived_objects\"].get(\"orange_cube\")\n    if po: samp.append(po[\"position\"])\nsamp = np.array(samp); m4 = np.array([-0.061, -0.1506, 1.0603])\ncube = (samp.sum(0) + 15 * m4) / (len(samp) + 15) if len(samp) else m4; cz = 1.06\nprint(\"samples\", len(samp), \"cube\", np.round(cube, 4))\ndef fing(tc, tca, tm, tma, ti, im, ia, ip, idp):\n    return {\"right_thumb_CMC_FE\": tc, \"right_thumb_CMC_AA\": tca, \"right_thumb_MCP_FE\": tm, \"right_thumb_MCP_AA\": tma,\n            \"right_thumb_IP\": ti, \"right_index_MCP_FE\": im, \"right_index_MCP_AA\": ia, \"right_index_PIP\": ip, \"right_index_DIP\": idp,\n            \"right_middle_MCP_FE\": 0.10, \"right_middle_MCP_AA\": 0.30, \"right_middle_PIP\": 1.55, \"right_middle_DIP\": 1.2}\ndef blend(a, b, s): return {j: a[j] + s * (b[j] - a[j]) for j in a}\nclosed = fing(1.87, 0.27, -0.49, 0.0, 0.03, 0.95, 0.29, 0.55, 0.03)\nfopen = fing(0.90, 0.27, -0.49, 0.0, 0.03, 0.15, 0.29, 0.10, 0.03)\nT0 = kin.fk(q0, H); R0, p0 = T0[:3, :3], T0[:3, 3]\nFL = [\"right_thumb_DP\", \"right_index_DP\", \"right_middle_DP\", \"right_ring_DP\", \"right_pinky_DP\"]\ndef local_pts(fc):\n    qq = dict(q0); qq.update(fc); return {l: R0.T @ (kin.position(qq, l) - p0) for l in FL}\nbest = None\nfor s in np.linspace(0, 1, 81):\n    L = local_pts(blend(fopen, closed, s)); d = np.linalg.norm(L[\"right_index_DP\"] - L[\"right_thumb_DP\"])\n    if best is None or abs(d - 0.0777) < abs(best[1] - 0.0777): best = (s, d, L)\ns_c, d_c, Lc = best\nG_l = (Lc[\"right_thumb_DP\"] + Lc[\"right_index_DP\"]) / 2\nax_l = Lc[\"right_index_DP\"] - Lc[\"right_thumb_DP\"]; ax_l /= np.linalg.norm(ax_l)\napp_l = G_l - (G_l @ ax_l) * ax_l; app_l /= np.linalg.norm(app_l)\nLo = local_pts(fopen); Lo[\"C_MC\"] = np.zeros(3); Lo[\"wrist\"] = R0.T @ (kin.position(q0, \"right_wrist_yaw_link\") - p0)\nfor l in FL:\n    for f in (0.35, 0.7): Lo[f\"{l}_{f}\"] = Lo[l] * f\nlims = np.array([kin.limits[j] for j in arm]); xcur = np.array([q0[j] for j in arm])\ndef qa(x):\n    qq = dict(q0); qq.update({j: float(x[i]) for i, j in enumerate(arm)}); return qq\ndef geo(x):\n    T = kin.fk(qa(x), H); R = T[:3, :3]; o = T[:3, 3]\n    return R, o, o + R @ G_l, R @ ax_l, R @ app_l, {k: o + R @ v for k, v in Lo.items()}\ndef elb(x): return kin.position(qa(x), \"right_elbow_link\")\ntgt = np.array([cube[0], cube[1], cz + 0.012])\ndef mkbox(m, mt): return (np.array([cube[0] - 0.025 - m, cube[1] - 0.025 - m, 1.03]), np.array([cube[0] + 0.025 + m, cube[1] + 0.025 + m, cz + 0.025 + mt]))\nBOX = mkbox(0.01, 0.01); BIG = mkbox(0.025, 0.035); TOUCH = mkbox(0.003, 0.003)\ndef inreg(p): return -0.24 < p[0] < 0.32 and -0.46 < p[1] < 0.46\ndef pen(p, box): return max(0.0, min(np.min(p - box[0]), np.min(box[1] - p)))\ndef res(x, n, ep):\n    R, o, G, a, ap, P = geo(x); perp = a[1] if n == \"x\" else a[0]\n    tz = [max(0.0, 1.052 - p[2]) if inreg(p) else 0.0 for p in P.values()]; dp = [pen(p, BOX) for p in P.values()]\n    r = [30 * (G - tgt), [1.5 * a[2], 1.5 * perp, 0.7 * max(0.0, ap[2] + 0.2), 0.25 * (ap[2] + 1.0)], 60 * np.array(tz), 60 * np.array(dp), 0.01 * (x - xcur)]\n    if ep: r.append([3.0 * max(0.0, elb(x)[1] + 0.15)])\n    return np.concatenate(r)\ndef opt(f, xs, iters=50):\n    x = xs.copy(); lam = 1e-2; r = f(x); c = r @ r\n    for _ in range(iters):\n        J = np.zeros((len(r), 7))\n        for i in range(7):\n            dx = np.zeros(7); dx[i] = 1e-5; J[:, i] = (f(x + dx) - r) / 1e-5\n        step = -np.linalg.solve(J.T @ J + lam * np.eye(7), J.T @ r)\n        xn = np.clip(x + step, lims[:, 0] + 0.02, lims[:, 1] - 0.02); rn = f(xn); cn = rn @ rn\n        if cn < c: x, r, c = xn, rn, cn; lam = max(lam * 0.5, 1e-5)\n        else: lam *= 5\n    return x, c\ndef evaluate(x, n):\n    R, o, G, a, ap, P = geo(x); ah = np.hypot(a[0], a[1]); perp = a[1] if n == \"x\" else a[0]\n    qq = qa(x); qq.update(fopen)\n    allp = dict(P); allp.update({\"r_\" + l: kin.position(qq, l) for l in FL + [H, \"right_wrist_yaw_link\", \"right_elbow_link\"]})\n    e = elb(x)\n    return dict(pe=float(np.linalg.norm(G - tgt)), tilt=float(np.degrees(np.arcsin(min(1.0, abs(a[2]))))),\n                yaw=float(np.degrees(np.arcsin(min(1.0, abs(perp) / max(ah, 1e-6))))),\n                clr=float(min([p[2] for p in allp.values() if inreg(p)], default=9.0)),\n                intr=float(max(pen(p, BOX) for p in allp.values())), apz=float(ap[2]), elx=float(e[0]), ely=float(e[1]), elz=float(e[2]))\nqik, _ = kin.ik_position(q0, H, tgt, arm, offset=PALM_POINT[\"right\"]); xik = np.array([qik[j] for j in arm])\ncands = []\nfor ep in (True, False):\n    for n in (\"x\", \"y\"):\n        for si, xs in enumerate([xik, xcur]):\n            x, c = opt(lambda z: res(z, n, ep), xs); ev = evaluate(x, n); cands.append((ep, n, si, x, ev))\n            print(\"ep\", ep, \"n\", n, \"s\", si, {k: round(v, 3) for k, v in ev.items()})\nvalid = [c for c in cands if c[4][\"pe\"] < 0.005 and c[4][\"tilt\"] < 10 and c[4][\"yaw\"] < 10 and c[4][\"clr\"] > 1.048 and c[4][\"intr\"] < 0.002 and c[4][\"apz\"] < 0.1]\nvx = [c for c in valid if c[4][\"apz\"] < -0.8]; valid = vx if vx else valid\nvalid.sort(key=lambda c: (not c[0], c[4][\"pe\"] + 0.001 * (c[4][\"tilt\"] + c[4][\"yaw\"])))\nTA = np.array(obs[\"bodies\"][\"torso_link\"]); HEAD = np.array(obs[\"bodies\"][\"head_pitch_link\"])\nTB = np.array([HEAD[0] - 0.02, 0.0, HEAD[2] - 0.07]); HT = HEAD + np.array([0.03, 0.0, 0.12])\ndef dsg(p, a, b):\n    ab = b - a; t = np.clip((p - a) @ ab / (ab @ ab), 0, 1); return float(np.linalg.norm(p - a - t * ab))\ndef seg_check(xa, xb, nn=24, cbox=BIG):\n    mz, ci, tor, hd, my = 9.0, 0.0, 9.0, 9.0, -9.0\n    for t in np.linspace(0, 1, nn):\n        xi = xa + t * (xb - xa); R, o, G, a, ap, P = geo(xi); el = elb(xi)\n        hp_ = list(P.values()); armp = [el + s * (P[\"wrist\"] - el) for s in (0.0, 0.33, 0.67)]\n        for p in hp_ + armp:\n            if inreg(p): mz = min(mz, p[2])\n            tor = min(tor, dsg(p, TA, TB)); hd = min(hd, dsg(p, HEAD, HT)); my = max(my, p[1])\n        for p in hp_: ci = max(ci, pen(p, cbox))\n    return dict(minz=round(float(mz), 3), cube=round(float(ci), 4), torso=round(tor, 3), head=round(hd, 3), maxy=round(float(my), 3))\ndef safe(c, mz): return c[\"minz\"] > mz and c[\"cube\"] < 1e-6 and c[\"torso\"] > 0.18 and c[\"head\"] > 0.16 and c[\"maxy\"] < 0.08\ndef rot_err(R, Rg): return float(np.degrees(np.arccos(np.clip((np.trace(R.T @ Rg) - 1) / 2, -1, 1))))\ndef solve_pose(Gt, xs, Rg, iters=60):\n    def f(x):\n        R, o, G, a, ap, P = geo(x); return np.concatenate([30 * (G - Gt), (R - Rg).ravel(), 0.01 * (x - xs)])\n    x, _ = opt(f, xs, iters); R, o, G, *_ = geo(x); return x, float(np.linalg.norm(G - Gt)), rot_err(R, Rg)\nplan = None\nfor (ep, n, si, xg, ev) in valid[:4]:\n    Rg = geo(xg)[0]; ws = [xg]; hs = [0.0]\n    for h in (0.02, 0.04, 0.06, 0.08, 0.10, 0.12):\n        x, pe, r = solve_pose(tgt + np.array([0, 0, h]), ws[-1], Rg, 50)\n        if pe > 0.005 or r > 3 or np.max(np.abs(x - ws[-1])) > 0.5: break\n        ws.append(x); hs.append(h)\n    if hs[-1] < 0.08: print(\"cand\", ep, n, si, \"descent only to\", hs[-1]); continue\n    dc = [seg_check(ws[i + 1], ws[i], 8, TOUCH) for i in range(len(ws) - 1)]\n    dsafe = all(safe(c, 1.05) for c in dc)\n    print(\"cand\", ep, n, si, \"P height\", hs[-1], \"descent safe\", dsafe, dc[0], dc[-1])\n    if not dsafe: continue\n    xP = ws[-1]; tpre = tgt + np.array([0, 0, hs[-1]])\n    c0 = seg_check(xcur, xP); print(\"  direct\", c0)\n    if safe(c0, 1.10): plan = (ep, n, si, xg, Rg, ws, hs, None, None, xP, tpre); break\n    for bx_ in (-0.30, -0.26, -0.34, -0.22):\n        for bz in (1.30, 1.36, 1.24):\n            for by in (cube[1], -0.22):\n                Bt = np.array([bx_, by, bz]); xB, peB, rB = solve_pose(Bt, xP, Rg, 60)\n                if peB > 0.01 or rB > 5: continue\n                c1 = seg_check(xcur, xB); c2 = seg_check(xB, xP)\n                if safe(c1, 1.10) and safe(c2, 1.10): plan = (ep, n, si, xg, Rg, ws, hs, Bt, xB, xP, tpre); break\n            if plan: break\n        if plan: break\n    if plan: break\n    print(\"  no transit; last c1\", c1, \"c2\", c2)\nif not plan:\n    print(\"NO safe plan; not moving\")\nelse:\n    ep, n, si, xg, Rg, ws, hs, Bt, xB, xP, tpre = plan\n    print(\"PLAN\", ep, n, si, \"B\", None if Bt is None else np.round(Bt, 3))\n    def rep(o, Gt, name, xc):\n        qn = o[\"joint_pos\"]; T = kin.fk(qn, H); R = T[:3, :3]; G = T[:3, 3] + R @ G_l; e = float(np.linalg.norm(G - Gt))\n        print(name, \"G\", np.round(G, 4), \"tgt\", np.round(Gt, 4), \"err\", round(e, 4), \"rot\", round(rot_err(R, Rg), 2),\n              \"jerr\", round(max(abs(qn[j] - float(xc[i])) for i, j in enumerate(arm)), 4)); return e\n    obs = robot.move_joints(fopen, 0.8); okB = True\n    if xB is not None:\n        obs = robot.move_joints({j: float(xB[i]) for i, j in enumerate(arm)}, 3.0)\n        okB = rep(obs, Bt, \"at B\", xB) < 0.03\n    if okB:\n        obs = robot.move_joints({j: float(xP[i]) for i, j in enumerate(arm)}, 2.5); rep(obs, tpre, \"at P\", xP)\n    else: print(\"B error too large; stopped\")\n    print(\"DESCENT (height: arm joints), top to bottom:\")\n    for h, x in zip(hs[::-1], ws[::-1]): print(\" \", h, [round(float(v), 5) for v in x])\n    print(\"Rg\", [round(float(v), 5) for v in Rg.ravel()], \"G_l\", [round(float(v), 5) for v in G_l], \"s_c\", s_c)\n    for l in FL + [H, \"right_wrist_yaw_link\", \"right_elbow_link\"]: print(l, np.round(obs[\"bodies\"][l], 4))\n    print(\"cube now\", obs[\"perceived_objects\"].get(\"orange_cube\"), \"tgt\", np.round(tgt, 4))",
+   "explanation": "The last plan was rejected only by my elbow-y rule, which was too strict. This turn swaps that rule for real clearance checks against the torso, head and left arm. It also plans a straight Cartesian descent, then opens the fingers and moves to the pregrasp above the cube if every check passes.",
+   "truth_after": {
+    "sim_time": 32.3,
+    "cube_true": [
+     -0.06,
+     -0.15,
+     1.0601
+    ],
+    "cube_bottom_above_table_m": -0.0001
+   },
+   "output": "samples 20 cube [-0.0613 -0.1498  1.0599]\nep True n x s 0 {'pe': 0.005, 'tilt': 5.515, 'yaw': 1.04, 'clr': 1.064, 'intr': 0.0, 'apz': -0.99, 'elx': -0.411, 'ely': -0.169, 'elz': 1.294}\nep True n x s 1 {'pe': 0.002, 'tilt': 5.721, 'yaw': 0.45, 'clr': 1.063, 'intr': 0.0, 'apz': -0.986, 'elx': -0.412, 'ely': -0.161, 'elz': 1.292}\nep True n y s 0 {'pe': 0.004, 'tilt': 4.542, 'yaw': 8.642, 'clr': 1.054, 'intr': 0.0, 'apz': -0.566, 'elx': -0.432, 'ely': -0.225, 'elz': 1.268}\nep True n y s 1 {'pe': 0.004, 'tilt': 4.562, 'yaw': 8.666, 'clr': 1.054, 'intr': 0.0, 'apz': -0.564, 'elx': -0.429, 'ely': -0.227, 'elz': 1.275}\nep False n x s 0 {'pe': 0.005, 'tilt': 5.514, 'yaw': 1.04, 'clr': 1.064, 'intr': 0.0, 'apz': -0.99, 'elx': -0.411, 'ely': -0.169, 'elz': 1.294}\nep False n x s 1 {'pe': 0.003, 'tilt': 6.228, 'yaw': 1.884, 'clr': 1.06, 'intr': 0.0, 'apz': -0.963, 'elx': -0.414, 'ely': -0.153, 'elz': 1.289}\nep False n y s 0 {'pe': 0.004, 'tilt': 4.542, 'yaw': 8.642, 'clr': 1.054, 'intr': 0.0, 'apz': -0.566, 'elx': -0.432, 'ely': -0.225, 'elz': 1.268}\nep False n y s 1 {'pe': 0.004, 'tilt': 4.562, 'yaw': 8.666, 'clr': 1.054, 'intr': 0.0, 'apz': -0.564, 'elx': -0.429, 'ely': -0.227, 'elz': 1.275}\ncand True x 1 descent only to 0.06\ncand True x 0 P height 0.12 descent safe True {'minz': 1.064, 'cube': 0.0, 'torso': 0.32, 'head': 0.32, 'maxy': -0.124} {'minz': 1.163, 'cube': 0.0, 'torso': 0.354, 'head': 0.339, 'maxy': -0.124}\n  direct {'minz': 1.03, 'cube': 0.0, 'torso': 0.253, 'head': 0.336, 'maxy': -0.124}\n  no transit; last c1 {'minz': 1.085, 'cube': 0.0, 'torso': 0.253, 'head': 0.336, 'maxy': -0.198} c2 {'minz': 1.183, 'cube': 0.0, 'torso': 0.356, 'head': 0.339, 'maxy': -0.124}\ncand False x 1 descent only to 0.04\ncand False x 0 P height 0.12 descent safe True {'minz': 1.064, 'cube': 0.0, 'torso': 0.32, 'head': 0.32, 'maxy': -0.124} {'minz': 1.163, 'cube': 0.0, 'torso': 0.354, 'head': 0.339, 'maxy': -0.124}\n  direct {'minz': 1.03, 'cube': 0.0, 'torso': 0.253, 'head': 0.336, 'maxy': -0.124}\n  no transit; last c1 {'minz': 1.085, 'cube': 0.0, 'torso': 0.253, 'head': 0.336, 'maxy': -0.198} c2 {'minz': 1.183, 'cube': 0.0, 'torso': 0.356, 'head': 0.339, 'maxy': -0.124}\nNO safe plan; not moving",
+   "exec_wall_s": 14.6,
+   "sim_time_after": 32.3,
+   "events": [],
+   "cube_after": [
+    -0.0611,
+    -0.146,
+    1.0617
+   ]
+  },
+  {
+   "n": 6,
+   "status": "done",
+   "sim_time_before": 32.3,
+   "t_start": 1793706532.460483,
+   "llm": "claude:opus:xhigh",
+   "model": "claude-opus-5-5",
+   "output_tokens": 29705,
+   "input_tokens": 30367,
+   "is_error": false,
+   "llm_wall_s": 262.4,
+   "code": "obs = robot.observe()\nq0 = dict(obs[\"joint_pos\"]); arm = ARM_JOINTS[\"right\"]; H = \"right_hand_C_MC\"\nsamp = []\nfor _ in range(15):\n    po = robot.observe()[\"perceived_objects\"].get(\"orange_cube\")\n    if po: samp.append(po[\"position\"])\nsamp = np.array(samp); m5 = np.array([-0.0613, -0.1498, 1.0599])\nnewm = samp.mean(0) if len(samp) else m5\ncube = (samp.sum(0) + 35 * m5) / (len(samp) + 35) if len(samp) else m5; cz = 1.06\nprint(\"new mean\", np.round(newm, 4), \"cube\", np.round(cube, 4))\ndef fing(tc, tca, tm, tma, ti, im, ia, ip, idp):\n    return {\"right_thumb_CMC_FE\": tc, \"right_thumb_CMC_AA\": tca, \"right_thumb_MCP_FE\": tm, \"right_thumb_MCP_AA\": tma,\n            \"right_thumb_IP\": ti, \"right_index_MCP_FE\": im, \"right_index_MCP_AA\": ia, \"right_index_PIP\": ip, \"right_index_DIP\": idp,\n            \"right_middle_MCP_FE\": 0.10, \"right_middle_MCP_AA\": 0.30, \"right_middle_PIP\": 1.55, \"right_middle_DIP\": 1.2}\ndef blend(a, b, s): return {j: a[j] + s * (b[j] - a[j]) for j in a}\nclosed = fing(1.87, 0.27, -0.49, 0.0, 0.03, 0.95, 0.29, 0.55, 0.03)\nfopen = fing(0.90, 0.27, -0.49, 0.0, 0.03, 0.15, 0.29, 0.10, 0.03)\nT0 = kin.fk(q0, H); R0, p0 = T0[:3, :3], T0[:3, 3]\nFL = [\"right_thumb_DP\", \"right_index_DP\", \"right_middle_DP\", \"right_ring_DP\", \"right_pinky_DP\"]\ndef local_pts(fc):\n    qq = dict(q0); qq.update(fc); return {l: R0.T @ (kin.position(qq, l) - p0) for l in FL}\nbest = None\nfor s in np.linspace(0, 1, 81):\n    L = local_pts(blend(fopen, closed, s)); d = np.linalg.norm(L[\"right_index_DP\"] - L[\"right_thumb_DP\"])\n    if best is None or abs(d - 0.0777) < abs(best[1] - 0.0777): best = (s, d, L)\ns_c, d_c, Lc = best\nG_l = (Lc[\"right_thumb_DP\"] + Lc[\"right_index_DP\"]) / 2\nax_l = Lc[\"right_index_DP\"] - Lc[\"right_thumb_DP\"]; ax_l /= np.linalg.norm(ax_l)\napp_l = G_l - (G_l @ ax_l) * ax_l; app_l /= np.linalg.norm(app_l)\nLo = local_pts(fopen); Lo[\"C_MC\"] = np.zeros(3); Lo[\"wrist\"] = R0.T @ (kin.position(q0, \"right_wrist_yaw_link\") - p0)\nfor l in FL:\n    for f in (0.35, 0.7): Lo[f\"{l}_{f}\"] = Lo[l] * f\nlims = np.array([kin.limits[j] for j in arm]); xcur = np.array([q0[j] for j in arm])\ndef qa(x):\n    qq = dict(q0); qq.update({j: float(x[i]) for i, j in enumerate(arm)}); return qq\ndef geo(x):\n    T = kin.fk(qa(x), H); R = T[:3, :3]; o = T[:3, 3]\n    return R, o, o + R @ G_l, R @ ax_l, R @ app_l, {k: o + R @ v for k, v in Lo.items()}\ndef elb(x): return kin.position(qa(x), \"right_elbow_link\")\ndef GR(qd):\n    T = kin.fk(qd, H); return T[:3, 3] + T[:3, :3] @ G_l, T[:3, :3]\ndef rot_err(R, Rt): return float(np.degrees(np.arccos(np.clip((np.trace(R.T @ Rt) - 1) / 2, -1, 1))))\ntgt = np.array([cube[0], cube[1], cz + 0.015]); tpre = tgt + np.array([0, 0, 0.12])\ndef mkbox(m, mt): return (np.array([cube[0] - 0.025 - m, cube[1] - 0.025 - m, 1.03]), np.array([cube[0] + 0.025 + m, cube[1] + 0.025 + m, cz + 0.025 + mt]))\nBOX = mkbox(0.01, 0.01); BIG = mkbox(0.025, 0.035); TOUCH = mkbox(0.003, 0.003)\ndef inreg(p): return -0.24 < p[0] < 0.32 and -0.46 < p[1] < 0.46\ndef pen(p, box): return max(0.0, min(np.min(p - box[0]), np.min(box[1] - p)))\ndef opt(f, xs, iters=50):\n    x = xs.copy(); lam = 1e-2; r = f(x); c = r @ r\n    for _ in range(iters):\n        J = np.zeros((len(r), 7))\n        for i in range(7):\n            dx = np.zeros(7); dx[i] = 1e-5; J[:, i] = (f(x + dx) - r) / 1e-5\n        step = -np.linalg.solve(J.T @ J + lam * np.eye(7), J.T @ r)\n        xn = np.clip(x + step, lims[:, 0] + 0.02, lims[:, 1] - 0.02); rn = f(xn); cn = rn @ rn\n        if cn < c: x, r, c = xn, rn, cn; lam = max(lam * 0.5, 1e-5)\n        else: lam *= 5\n        if lam > 1e4: break\n    return x, c\ndef res(x):\n    R, o, G, a, ap, P = geo(x)\n    tz = [max(0.0, 1.055 - p[2]) if inreg(p) else 0.0 for p in P.values()]; dp = [pen(p, BOX) for p in P.values()]\n    return np.concatenate([30 * (G - tgt), [1.5 * a[2], 1.5 * a[1], 0.7 * max(0.0, ap[2] + 0.2), 0.25 * (ap[2] + 1.0)],\n                           60 * np.array(tz), 60 * np.array(dp), 0.01 * (x - xcur)])\ndef evaluate(x):\n    R, o, G, a, ap, P = geo(x); ah = np.hypot(a[0], a[1]); qq = qa(x); qq.update(fopen)\n    allp = dict(P); allp.update({\"r_\" + l: kin.position(qq, l) for l in FL + [H, \"right_wrist_yaw_link\", \"right_elbow_link\"]})\n    return dict(pe=float(np.linalg.norm(G - tgt)), tilt=float(np.degrees(np.arcsin(min(1.0, abs(a[2]))))),\n                yaw=float(np.degrees(np.arcsin(min(1.0, abs(a[1]) / max(ah, 1e-6))))),\n                clr=float(min([p[2] for p in allp.values() if inreg(p)], default=9.0)),\n                intr=float(max(pen(p, BOX) for p in allp.values())), apz=float(ap[2]))\nqik, _ = kin.ik_position(q0, H, tgt, arm, offset=PALM_POINT[\"right\"]); xik = np.array([qik[j] for j in arm])\ngs = []\nfor xs in (xik, xcur):\n    x, c = opt(res, xs, 60); ev = evaluate(x); gs.append((x, ev)); print(\"grasp cand\", {k: round(v, 4) for k, v in ev.items()})\ngv = sorted([g for g in gs if g[1][\"pe\"] < 0.006 and g[1][\"tilt\"] < 10 and g[1][\"yaw\"] < 10 and g[1][\"clr\"] > 1.05\n             and g[1][\"intr\"] < 0.002 and g[1][\"apz\"] < -0.8], key=lambda g: g[1][\"pe\"])\nTA = np.array(obs[\"bodies\"][\"torso_link\"]); HEAD = np.array(obs[\"bodies\"][\"head_pitch_link\"])\nTB = np.array([HEAD[0] - 0.02, 0.0, HEAD[2] - 0.07]); HT = HEAD + np.array([0.03, 0.0, 0.12])\ndef dsg(p, a, b):\n    ab = b - a; t = np.clip((p - a) @ ab / (ab @ ab), 0, 1); return float(np.linalg.norm(p - a - t * ab))\ndef seg_check(xa, xb, nn=12, cbox=BIG):\n    mz, ci, tor, hd, my = 9.0, 0.0, 9.0, 9.0, -9.0\n    for t in np.linspace(0, 1, nn):\n        xi = xa + t * (xb - xa); R, o, G, a, ap, P = geo(xi); el = elb(xi)\n        hp_ = list(P.values()); armp = [el + s * (P[\"wrist\"] - el) for s in (0.0, 0.33, 0.67)]\n        for p in hp_ + armp:\n            if inreg(p): mz = min(mz, p[2])\n            tor = min(tor, dsg(p, TA, TB)); hd = min(hd, dsg(p, HEAD, HT)); my = max(my, p[1])\n        for p in hp_: ci = max(ci, pen(p, cbox))\n    return dict(minz=round(float(mz), 3), cube=round(float(ci), 4), torso=round(tor, 3), head=round(hd, 3), maxy=round(float(my), 3))\ndef safe(c, mz): return c[\"minz\"] > mz and c[\"cube\"] < 1e-6 and c[\"torso\"] > 0.18 and c[\"head\"] > 0.16 and c[\"maxy\"] < 0.08\ndef downsample(path, mz, cbox, maxd):\n    idx = [0]; i = 0\n    while i < len(path) - 1:\n        j = i + 1; c = seg_check(path[i], path[j], 8, cbox)\n        if not safe(c, mz): return None, (i, c)\n        while j + 1 < len(path) and np.max(np.abs(path[j + 1] - path[i])) < maxd and safe(seg_check(path[i], path[j + 1], 14, cbox), mz): j += 1\n        idx.append(j); i = j\n    return idx, None\ndef logR(R):\n    th = np.arccos(np.clip((np.trace(R) - 1) / 2, -1, 1))\n    if th < 1e-6: return np.zeros(3)\n    if th > np.pi - 1e-3:\n        i = int(np.argmax(np.diag(R))); v = R[:, i] + np.eye(3)[i]; return v / np.linalg.norm(v) * th\n    return np.array([R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1]]) / (2 * np.sin(th)) * th\ndef expR(w):\n    th = np.linalg.norm(w)\n    if th < 1e-9: return np.eye(3)\n    k = w / th; K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]]); return np.eye(3) + np.sin(th) * K + (1 - np.cos(th)) * K @ K\ndef ik_pose(Gt, Rt, xs, wR, iters=40):\n    def f(x):\n        G, R = GR(qa(x)); return np.concatenate([30 * (G - Gt), wR * (R - Rt).ravel(), 0.03 * (x - xs)])\n    x, _ = opt(f, xs, iters); G, R = GR(qa(x)); return x, float(np.linalg.norm(G - Gt)), rot_err(R, Rt)\nif not gv:\n    print(\"NO valid grasp pose; not moving\")\nelse:\n    xg = gv[0][0]; Rg = geo(xg)[0]\n    Gc, Rc = GR(q0); wrel = logR(Rc.T @ Rg); ang = float(np.degrees(np.linalg.norm(wrel)))\n    print(\"xg\", [round(float(v), 4) for v in xg], \"Gc\", np.round(Gc, 4), \"rotation to grasp deg\", round(ang, 1))\n    def build(zh, sA, wmid):\n        kp = [(Gc, 0.0), (np.array([Gc[0], Gc[1], zh]), sA), (np.array([cube[0], cube[1], zh]), 1.0), (tpre, 1.0)]\n        path = [xcur.copy()]; x = xcur.copy()\n        for (Ga, sa), (Gb, sb) in zip(kp[:-1], kp[1:]):\n            n = int(max(2, np.ceil(np.linalg.norm(Gb - Ga) / 0.012), np.ceil(ang * (sb - sa) / 4.0)))\n            for k in range(1, n + 1):\n                t = k / n; Gt = Ga + t * (Gb - Ga); s = sa + t * (sb - sa)\n                Rt = Rc @ expR(s * wrel); wR = 1.0 if s > 0.999 else wmid + (1 - wmid) * s * s\n                xn, pe, re = ik_pose(Gt, Rt, x, wR); jump = float(np.max(np.abs(xn - x)))\n                if pe > 0.006 or jump > 0.4 or (s > 0.999 and re > 3.0) or re > (30 if wmid >= 0.5 else 70):\n                    return None, dict(at=list(np.round(Gt, 3)), s=round(s, 2), pe=round(pe, 4), re=round(re, 1), jump=round(jump, 3))\n                x = xn; path.append(x.copy())\n        return path, None\n    plan = None\n    for (zh, sA, wmid) in [(1.25, 0.3, 0.5), (1.25, 0.0, 0.5), (1.25, 0.3, 0.1), (1.22, 0.3, 0.1), (1.30, 0.3, 0.1)]:\n        path, why = build(zh, sA, wmid)\n        if path is None: print(\"variant\", zh, sA, wmid, \"IK fail\", why); continue\n        idx, why = downsample(path, 1.075, BIG, 0.6)\n        if idx is None: print(\"variant\", zh, sA, wmid, \"unsafe at\", why[0], why[1]); continue\n        plan = (zh, sA, wmid, path, idx); break\n    if plan is None:\n        print(\"NO safe transit; not moving\")\n    else:\n        zh, sA, wmid, path, idx = plan\n        print(\"PLAN zh\", zh, \"sA\", sA, \"wmid\", wmid, \"dense\", len(path), \"moves\", len(idx) - 1)\n        log(\"transit\", zh=zh, idx=idx, xg=[float(v) for v in xg])\n        obs = robot.move_joints(fopen, 0.8); xprev = xcur; ok = True\n        for k in idx[1:]:\n            xt = path[k]; d = float(np.max(np.abs(xt - xprev))); dur = max(1.2, d / 0.35)\n            obs = robot.move_joints({j: float(xt[i]) for i, j in enumerate(arm)}, dur)\n            Ga_, _ = GR(obs[\"joint_pos\"]); Gp_, _ = GR(qa(xt)); e = float(np.linalg.norm(Ga_ - Gp_))\n            print(\"wp\", k, \"dur\", round(dur, 2), \"G\", np.round(Ga_, 4), \"plan\", np.round(Gp_, 4), \"err\", round(e, 4)); xprev = xt\n            if e > 0.025: ok = False; print(\"tracking error too large; stopping\"); break\n        if ok:\n            qn = obs[\"joint_pos\"]; xa = np.array([qn[j] for j in arm]); Ga_, Ra_ = GR(qn)\n            eP = float(np.linalg.norm(Ga_ - tpre)); rP = rot_err(Ra_, Rg)\n            po = robot.observe()[\"perceived_objects\"].get(\"orange_cube\"); cnow = np.array(po[\"position\"]) if po else cube\n            print(\"at P err\", round(eP, 4), \"rot\", round(rP, 2), \"cube now\", np.round(cnow, 4))\n            if eP < 0.012 and rP < 5 and np.linalg.norm(cnow[:2] - cube[:2]) < 0.015:\n                dpath = [xa]; x = xa; dok = True\n                for h in (0.10, 0.08, 0.06, 0.04, 0.02, 0.0):\n                    xn, pe, re = ik_pose(tgt + np.array([0, 0, h]), Rg, x, 1.0, 60)\n                    if pe > 0.004 or re > 3 or np.max(np.abs(xn - x)) > 0.3: dok = False; print(\"descent IK fail\", h, round(pe, 4), round(re, 2)); break\n                    dpath.append(xn); x = xn\n                if dok:\n                    didx, why = downsample(dpath, 1.05, TOUCH, 0.5)\n                    if didx is None: print(\"descent unsafe\", why)\n                    else:\n                        xprev = xa\n                        for k in didx[1:]:\n                            xt = dpath[k]; dur = max(1.5, float(np.max(np.abs(xt - xprev))) / 0.25)\n                            obs = robot.move_joints({j: float(xt[i]) for i, j in enumerate(arm)}, dur); xprev = xt\n                            Ga_, Ra_ = GR(obs[\"joint_pos\"]); print(\"descent wp\", k, \"G\", np.round(Ga_, 4), \"rot\", round(rot_err(Ra_, Rg), 2))\n                        Ga_, _ = GR(obs[\"joint_pos\"]); print(\"AT GRASP err\", round(float(np.linalg.norm(Ga_ - tgt)), 4), \"G\", np.round(Ga_, 4), \"tgt\", np.round(tgt, 4))\n            else: print(\"not descending\")\n        qn = obs[\"joint_pos\"]\n        print(\"arm\", {j: round(qn[j], 4) for j in arm})\n        for l in FL + [H, \"right_wrist_yaw_link\", \"right_elbow_link\"]: print(l, np.round(obs[\"bodies\"][l], 4))\n        print(\"cube now\", obs[\"perceived_objects\"].get(\"orange_cube\"), \"s_c\", s_c, \"G_l\", np.round(G_l, 4))",
+   "explanation": "I'll plan the transit as a dense Cartesian path that lifts, moves over, and rotates to the top-down grasp orientation, using incremental IK. Each joint-linear segment is checked against the table, cube, torso and head before it runs, and I descend onto the cube only if the hand reaches the pregrasp pose accurately.",
+   "truth_after": {
+    "sim_time": 32.3,
+    "cube_true": [
+     -0.06,
+     -0.15,
+     1.0601
+    ],
+    "cube_bottom_above_table_m": -0.0001
+   },
+   "output": "new mean [-0.0622 -0.1524  1.0596] cube [-0.0616 -0.1506  1.0598]\ngrasp cand {'pe': 0.0025, 'tilt': 5.7211, 'yaw': 1.8883, 'clr': 1.0628, 'intr': 0.0, 'apz': -0.9626}\ngrasp cand {'pe': 0.0019, 'tilt': 5.1598, 'yaw': 0.1586, 'clr': 1.0666, 'intr': 0.0, 'apz': -0.9894}\nxg [-1.6404, -0.1541, -1.5971, 1.3936, 2.598, -0.3055, 0.139] Gc [-0.3552 -0.2751  1.1773] rotation to grasp deg 146.5\nvariant 1.25 0.3 0.5 IK fail {'at': [np.float64(-0.192), np.float64(-0.206), np.float64(1.25)], 's': 0.69, 'pe': 0.0023, 're': 31.7, 'jump': 0.057}\nvariant 1.25 0.0 0.5 IK fail {'at': [np.float64(-0.141), np.float64(-0.184), np.float64(1.25)], 's': 0.73, 'pe': 0.0029, 're': 31.4, 'jump': 0.064}\nvariant 1.25 0.3 0.1 IK fail {'at': [np.float64(-0.062), np.float64(-0.151), np.float64(1.25)], 's': 1.0, 'pe': 0.0015, 're': 21.1, 'jump': 0.153}\nvariant 1.22 0.3 0.1 IK fail {'at': [np.float64(-0.062), np.float64(-0.151), np.float64(1.22)], 's': 1.0, 'pe': 0.0012, 're': 18.0, 'jump': 0.127}\nvariant 1.3 0.3 0.1 IK fail {'at': [np.float64(-0.355), np.float64(-0.275), np.float64(1.267)], 's': 0.22, 'pe': 0.0075, 're': 8.2, 'jump': 0.083}\nNO safe transit; not moving",
+   "exec_wall_s": 18.0,
+   "sim_time_after": 32.3,
+   "events": [],
+   "cube_after": [
+    -0.0583,
+    -0.1514,
+    1.0543
+   ]
+  },
+  {
+   "n": 7,
+   "status": "done",
+   "sim_time_before": 32.3,
+   "t_start": 1793706812.895474,
+   "llm": "claude:opus:xhigh",
+   "model": "claude-opus-5-5",
+   "output_tokens": 24905,
+   "input_tokens": 37617,
+   "is_error": false,
+   "llm_wall_s": 219.0,
+   "code": "obs = robot.observe()\nq0 = dict(obs[\"joint_pos\"]); arm = ARM_JOINTS[\"right\"]; H = \"right_hand_C_MC\"\nsamp = []\nfor _ in range(10):\n    po = robot.observe()[\"perceived_objects\"].get(\"orange_cube\")\n    if po: samp.append(po[\"position\"])\nsamp = np.array(samp); m6 = np.array([-0.0616, -0.1506, 1.0598])\ncube = (samp.sum(0) + 50 * m6) / (len(samp) + 50) if len(samp) else m6; cz = 1.06\nprint(\"new mean\", np.round(samp.mean(0), 4) if len(samp) else None, \"cube\", np.round(cube, 4))\ndef fing(tc, tca, tm, tma, ti, im, ia, ip, idp):\n    return {\"right_thumb_CMC_FE\": tc, \"right_thumb_CMC_AA\": tca, \"right_thumb_MCP_FE\": tm, \"right_thumb_MCP_AA\": tma,\n            \"right_thumb_IP\": ti, \"right_index_MCP_FE\": im, \"right_index_MCP_AA\": ia, \"right_index_PIP\": ip, \"right_index_DIP\": idp,\n            \"right_middle_MCP_FE\": 0.10, \"right_middle_MCP_AA\": 0.30, \"right_middle_PIP\": 1.55, \"right_middle_DIP\": 1.2}\ndef blend(a, b, s): return {j: a[j] + s * (b[j] - a[j]) for j in a}\nclosed = fing(1.87, 0.27, -0.49, 0.0, 0.03, 0.95, 0.29, 0.55, 0.03)\nfopen = fing(0.90, 0.27, -0.49, 0.0, 0.03, 0.15, 0.29, 0.10, 0.03)\nT0 = kin.fk(q0, H); R0, p0 = T0[:3, :3], T0[:3, 3]\nFL = [\"right_thumb_DP\", \"right_index_DP\", \"right_middle_DP\", \"right_ring_DP\", \"right_pinky_DP\"]\ndef local_pts(fc):\n    qq = dict(q0); qq.update(fc); return {l: R0.T @ (kin.position(qq, l) - p0) for l in FL}\nbest = None\nfor s in np.linspace(0, 1, 81):\n    L = local_pts(blend(fopen, closed, s)); d = np.linalg.norm(L[\"right_index_DP\"] - L[\"right_thumb_DP\"])\n    if best is None or abs(d - 0.0777) < abs(best[1] - 0.0777): best = (s, d, L)\ns_c, d_c, Lc = best\nG_l = (Lc[\"right_thumb_DP\"] + Lc[\"right_index_DP\"]) / 2\nax_l = Lc[\"right_index_DP\"] - Lc[\"right_thumb_DP\"]; ax_l /= np.linalg.norm(ax_l)\napp_l = G_l - (G_l @ ax_l) * ax_l; app_l /= np.linalg.norm(app_l)\nLo = local_pts(fopen); Lo[\"C_MC\"] = np.zeros(3); Lo[\"wrist\"] = R0.T @ (kin.position(q0, \"right_wrist_yaw_link\") - p0)\nfor l in FL:\n    for f in (0.35, 0.7): Lo[f\"{l}_{f}\"] = Lo[l] * f\nlims = np.array([kin.limits[j] for j in arm]); xcur = np.array([q0[j] for j in arm])\ndef qa(x):\n    qq = dict(q0); qq.update({j: float(x[i]) for i, j in enumerate(arm)}); return qq\ndef armd(x): return {j: float(x[i]) for i, j in enumerate(arm)}\ndef geo(x):\n    T = kin.fk(qa(x), H); R = T[:3, :3]; o = T[:3, 3]\n    return R, o, o + R @ G_l, R @ ax_l, R @ app_l, {k: o + R @ v for k, v in Lo.items()}\ndef elb(x): return kin.position(qa(x), \"right_elbow_link\")\ndef GR(qd):\n    T = kin.fk(qd, H); return T[:3, 3] + T[:3, :3] @ G_l, T[:3, :3]\ndef rot_err(R, Rt): return float(np.degrees(np.arccos(np.clip((np.trace(R.T @ Rt) - 1) / 2, -1, 1))))\ntgt = np.array([cube[0], cube[1], cz + 0.015])\ndef mkbox(m, mt): return (np.array([cube[0] - 0.025 - m, cube[1] - 0.025 - m, 1.03]), np.array([cube[0] + 0.025 + m, cube[1] + 0.025 + m, cz + 0.025 + mt]))\nBOX = mkbox(0.01, 0.01); BIG = mkbox(0.025, 0.035); TOUCH = mkbox(0.003, 0.003)\ndef inreg(p): return -0.24 < p[0] < 0.32 and -0.46 < p[1] < 0.46\ndef pen(p, box): return max(0.0, min(np.min(p - box[0]), np.min(box[1] - p)))\ndef opt(f, xs, iters=50):\n    x = xs.copy(); lam = 1e-2; r = f(x); c = r @ r\n    for _ in range(iters):\n        J = np.zeros((len(r), 7))\n        for i in range(7):\n            dx = np.zeros(7); dx[i] = 1e-5; J[:, i] = (f(x + dx) - r) / 1e-5\n        step = -np.linalg.solve(J.T @ J + lam * np.eye(7), J.T @ r)\n        xn = np.clip(x + step, lims[:, 0] + 0.02, lims[:, 1] - 0.02); rn = f(xn); cn = rn @ rn\n        if cn < c: x, r, c = xn, rn, cn; lam = max(lam * 0.5, 1e-5)\n        else: lam *= 5\n        if lam > 1e4: break\n    return x, c\ndef res(x, n):\n    R, o, G, a, ap, P = geo(x); perp = a[1] if n == \"x\" else a[0]\n    tz = [max(0.0, 1.055 - p[2]) if inreg(p) else 0.0 for p in P.values()]; dp = [pen(p, BOX) for p in P.values()]\n    return np.concatenate([30 * (G - tgt), [1.5 * a[2], 1.5 * perp, 0.7 * max(0.0, ap[2] + 0.2), 0.25 * (ap[2] + 1.0)],\n                           60 * np.array(tz), 60 * np.array(dp), 0.01 * (x - xcur)])\ndef evaluate(x, n):\n    R, o, G, a, ap, P = geo(x); ah = np.hypot(a[0], a[1]); perp = a[1] if n == \"x\" else a[0]; qq = qa(x); qq.update(fopen)\n    allp = dict(P); allp.update({\"r_\" + l: kin.position(qq, l) for l in FL + [H, \"right_wrist_yaw_link\", \"right_elbow_link\"]})\n    return dict(pe=float(np.linalg.norm(G - tgt)), tilt=float(np.degrees(np.arcsin(min(1.0, abs(a[2]))))),\n                yaw=float(np.degrees(np.arcsin(min(1.0, abs(perp) / max(ah, 1e-6))))),\n                clr=float(min([p[2] for p in allp.values() if inreg(p)], default=9.0)),\n                intr=float(max(pen(p, BOX) for p in allp.values())), apz=float(ap[2]))\nqik, _ = kin.ik_position(q0, H, tgt, arm, offset=PALM_POINT[\"right\"]); xik = np.array([qik[j] for j in arm])\ngs = []\nfor n in (\"x\", \"y\"):\n    for xs in (xik, xcur):\n        x, c = opt(lambda z, n=n: res(z, n), xs, 60); ev = evaluate(x, n); gs.append((n, x, ev))\n        print(\"grasp cand\", n, {k: round(v, 4) for k, v in ev.items()})\ngv = [g for g in gs if g[2][\"pe\"] < 0.006 and g[2][\"tilt\"] < 10 and g[2][\"yaw\"] < 10 and g[2][\"clr\"] > 1.05\n      and g[2][\"intr\"] < 0.002 and g[2][\"apz\"] < 0.1]\ngv.sort(key=lambda g: (g[2][\"apz\"] > -0.8, g[2][\"pe\"] + 0.001 * (g[2][\"tilt\"] + g[2][\"yaw\"])))\nTA = np.array(obs[\"bodies\"][\"torso_link\"]); HEAD = np.array(obs[\"bodies\"][\"head_pitch_link\"])\nTB = np.array([HEAD[0] - 0.02, 0.0, HEAD[2] - 0.07]); HT = HEAD + np.array([0.03, 0.0, 0.12])\ndef dsg(p, a, b):\n    ab = b - a; t = np.clip((p - a) @ ab / (ab @ ab), 0, 1); return float(np.linalg.norm(p - a - t * ab))\ndef seg_check(xa, xb, nn=12, cbox=BIG):\n    mz, ci, tor, hd, my, gz = 9.0, 0.0, 9.0, 9.0, -9.0, 9.0\n    for t in np.linspace(0, 1, nn):\n        xi = xa + t * (xb - xa); R, o, G, a, ap, P = geo(xi); el = elb(xi)\n        hp_ = list(P.values()); armp = [el + s * (P[\"wrist\"] - el) for s in (0.0, 0.33, 0.67)]\n        for p in hp_ + armp:\n            if inreg(p): mz = min(mz, p[2])\n            tor = min(tor, dsg(p, TA, TB)); hd = min(hd, dsg(p, HEAD, HT)); my = max(my, p[1]); gz = min(gz, p[2])\n        for p in hp_: ci = max(ci, pen(p, cbox))\n    return dict(minz=round(float(mz), 3), cube=round(float(ci), 4), torso=round(tor, 3), head=round(hd, 3), maxy=round(float(my), 3), gz=round(float(gz), 3))\ndef marg(c, mz):\n    if c[\"cube\"] > 1e-6: return -1.0\n    return min(c[\"minz\"] - mz, c[\"torso\"] - 0.18, c[\"head\"] - 0.16, 0.08 - c[\"maxy\"], c[\"gz\"] - 0.98)\ndef downsample(path, mz, cbox, maxd):\n    idx = [0]; i = 0\n    while i < len(path) - 1:\n        j = i + 1; c = seg_check(path[i], path[j], 8, cbox)\n        if marg(c, mz) <= 0: return None, (i, c)\n        while j + 1 < len(path) and np.max(np.abs(path[j + 1] - path[i])) < maxd and marg(seg_check(path[i], path[j + 1], 14, cbox), mz) > 0: j += 1\n        idx.append(j); i = j\n    return idx, None\ndef ik_pose(Gt, Rt, xs, wR, iters=40):\n    def f(x):\n        G, R = GR(qa(x)); return np.concatenate([30 * (G - Gt), wR * (R - Rt).ravel(), 0.03 * (x - xs)])\n    x, _ = opt(f, xs, iters); G, R = GR(qa(x)); return x, float(np.linalg.norm(G - Gt)), rot_err(R, Rt)\ndef Lj(u, v): return float(np.sum(np.abs(v - u)))\ndef plan_transit(xa, xb, mz):\n    c = seg_check(xa, xb, 20)\n    if marg(c, mz) > 0: return [xb], [c]\n    mids = []\n    for mask in range(1, 127):\n        xm = xa.copy()\n        for i in range(7):\n            if (mask >> i) & 1: xm[i] = xb[i]\n        mids.append(xm)\n    rng = np.random.default_rng(7)\n    lo = np.maximum(np.minimum(xa, xb) - 0.4, lims[:, 0] + 0.02); hi = np.minimum(np.maximum(xa, xb) + 0.4, lims[:, 1] - 0.02)\n    for _ in range(80): mids.append(rng.uniform(lo, hi))\n    m1 = [marg(seg_check(xa, xm, 8), mz) for xm in mids]; m2 = [marg(seg_check(xm, xb, 8), mz) for xm in mids]\n    A = [i for i in range(len(mids)) if m1[i] > 0.005]; B = [i for i in range(len(mids)) if m2[i] > 0.005]\n    two = sorted(set(A) & set(B), key=lambda i: Lj(xa, mids[i]) + Lj(mids[i], xb) - 5 * min(m1[i], m2[i]))\n    print(\"direct\", c, \"safe first\", len(A), \"safe second\", len(B), \"two-seg\", len(two))\n    for i in two[:6]:\n        ca = seg_check(xa, mids[i], 24); cb = seg_check(mids[i], xb, 24)\n        if marg(ca, mz) > 0 and marg(cb, mz) > 0: return [mids[i], xb], [ca, cb]\n    pairs = sorted([(i, k) for i in A for k in B if i != k], key=lambda p: Lj(xa, mids[p[0]]) + Lj(mids[p[0]], mids[p[1]]) + Lj(mids[p[1]], xb))\n    for i, k in pairs[:80]:\n        if marg(seg_check(mids[i], mids[k], 10), mz) > 0.005:\n            ca = seg_check(xa, mids[i], 24); cm = seg_check(mids[i], mids[k], 24); cb = seg_check(mids[k], xb, 24)\n            if min(marg(ca, mz), marg(cm, mz), marg(cb, mz)) > 0: return [mids[i], mids[k], xb], [ca, cm, cb]\n    return None, None\nplan = None\nfor (n, xg, ev) in gv[:3]:\n    Rg = geo(xg)[0]; chain = [xg]; hs = [0.0]\n    for h in (0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.14, 0.16):\n        xn, pe, re = ik_pose(tgt + np.array([0, 0, h]), Rg, chain[-1], 1.0, 50)\n        if pe > 0.005 or re > (3.0 if h <= 0.04 else 6.0) or np.max(np.abs(xn - chain[-1])) > 0.4:\n            print(\"cand\", n, \"chain stop at\", h, round(pe, 4), round(re, 2)); break\n        chain.append(xn); hs.append(h)\n    if hs[-1] < 0.10: print(\"cand\", n, \"chain only to\", hs[-1]); continue\n    down = chain[::-1]; hsd = hs[::-1]\n    didx, why = downsample(down, 1.05, TOUCH, 0.5)\n    if didx is None: print(\"cand\", n, \"descent unsafe\", why); continue\n    wps, cks = plan_transit(xcur, down[0], 1.08)\n    if wps is None: print(\"cand\", n, \"no transit\"); continue\n    plan = (n, xg, Rg, hsd, down, wps, cks); break\nif plan is None:\n    print(\"NO plan; not moving\")\nelse:\n    n, xg, Rg, hsd, down, wps, cks = plan\n    print(\"PLAN n\", n, \"top h\", hsd[0], \"transit segs\", len(wps), cks)\n    log(\"plan7\", n=n, xg=[float(v) for v in xg], wps=[[float(v) for v in w] for w in wps])\n    obs = robot.move_joints(fopen, 0.8); xprev = xcur; ok = True\n    for xt in wps:\n        d = float(np.max(np.abs(xt - xprev))); dur = max(1.5, d / 0.45)\n        obs = robot.move_joints(armd(xt), dur)\n        Ga, _ = GR(obs[\"joint_pos\"]); Gp, _ = GR(qa(xt)); e = float(np.linalg.norm(Ga - Gp)); xprev = xt\n        print(\"transit dur\", round(dur, 2), \"G\", np.round(Ga, 4), \"plan\", np.round(Gp, 4), \"err\", round(e, 4))\n        if e > 0.03: ok = False; print(\"tracking error; stop\"); break\n    if ok:\n        qn = obs[\"joint_pos\"]; xa = np.array([qn[j] for j in arm]); Ga, Ra = GR(qn)\n        eT = float(np.linalg.norm(Ga - (tgt + np.array([0, 0, hsd[0]])))); rT = rot_err(Ra, Rg)\n        cs = [robot.observe()[\"perceived_objects\"].get(\"orange_cube\") for _ in range(5)]\n        cs = np.array([c[\"position\"] for c in cs if c]); cnow = cs.mean(0) if len(cs) else cube\n        mv = float(np.linalg.norm(cnow[:2] - cube[:2]))\n        print(\"at top err\", round(eT, 4), \"rot\", round(rT, 2), \"cube now\", np.round(cnow, 4), \"moved\", round(mv, 4))\n        if eT < 0.015 and rT < 8 and mv < 0.015:\n            i04 = hsd.index(0.04); stop = False\n            for part, spd in (([xa] + down[1:i04 + 1], 0.3), (down[i04:], 0.15)):\n                pidx, why = downsample(part, 1.05, TOUCH, 0.5)\n                if pidx is None: print(\"descent part unsafe\", why); break\n                xprev = part[0]\n                for k in pidx[1:]:\n                    xt = part[k]; dur = max(1.5, float(np.max(np.abs(xt - xprev))) / spd)\n                    obs = robot.move_joints(armd(xt), dur); xprev = xt\n                    Ga, Ra = GR(obs[\"joint_pos\"]); Gp, _ = GR(qa(xt)); e = float(np.linalg.norm(Ga - Gp))\n                    print(\"descent wp\", k, \"dur\", round(dur, 2), \"G\", np.round(Ga, 4), \"err\", round(e, 4), \"rot\", round(rot_err(Ra, Rg), 2))\n                    if e > 0.012: stop = True; print(\"descent tracking error; stop\"); break\n                if stop: break\n            Ga, Ra = GR(obs[\"joint_pos\"])\n            print(\"FINAL G\", np.round(Ga, 4), \"tgt\", np.round(tgt, 4), \"err\", round(float(np.linalg.norm(Ga - tgt)), 4), \"rot\", round(rot_err(Ra, Rg), 2))\n        else: print(\"not descending\")\n    qn = obs[\"joint_pos\"]\n    print(\"arm\", {j: round(qn[j], 4) for j in arm})\n    for l in FL + [H, \"right_wrist_yaw_link\", \"right_elbow_link\"]: print(l, np.round(obs[\"bodies\"][l], 4))\n    print(\"cube now\", obs[\"perceived_objects\"].get(\"orange_cube\"), \"s_c\", s_c, \"G_l\", np.round(G_l, 4), \"tgt\", np.round(tgt, 4))",
+   "explanation": "Planning failed last turn because the 146\u00b0 reorientation was forced along a Cartesian path. This turn I plan the transit in joint space instead: try the direct move, then one or two intermediate joint waypoints (staged joint subsets and random samples), and check each segment for clearance from the table, cube, torso and head. If a safe plan exists, the code moves above the cube, checks the cube is still in place, and descends with a fixed orientation in two stages to the open-hand grasp pose.",
+   "truth_after": {
+    "sim_time": 45.825,
+    "cube_true": [
+     -0.06,
+     -0.15,
+     1.0601
+    ],
+    "cube_bottom_above_table_m": -0.0001
+   },
+   "output": "new mean [-0.0621 -0.1513  1.061 ] cube [-0.0617 -0.1507  1.06  ]\ngrasp cand x {'pe': 0.0025, 'tilt': 5.6873, 'yaw': 1.8781, 'clr': 1.0628, 'intr': 0.0, 'apz': -0.9624}\ngrasp cand x {'pe': 0.0019, 'tilt': 5.1201, 'yaw': 0.1571, 'clr': 1.0666, 'intr': 0.0, 'apz': -0.9894}\ngrasp cand y {'pe': 0.004, 'tilt': 5.6647, 'yaw': 22.1942, 'clr': 1.0535, 'intr': 0.0, 'apz': -0.1793}\ngrasp cand y {'pe': 0.0034, 'tilt': 4.2344, 'yaw': 8.1084, 'clr': 1.0566, 'intr': 0.0, 'apz': -0.5657}\ncand x chain stop at 0.1 0.0021 7.78\ncand x chain only to 0.08\ndirect {'minz': 1.071, 'cube': 0.0, 'torso': 0.253, 'head': 0.331, 'maxy': -0.12, 'gz': 1.071} safe first 94 safe second 97 two-seg 73\nPLAN n x top h 0.16 transit segs 2 [{'minz': 1.127, 'cube': 0.0, 'torso': 0.253, 'head': 0.331, 'maxy': -0.129, 'gz': 1.113}, {'minz': 1.222, 'cube': 0.0, 'torso': 0.355, 'head': 0.331, 'maxy': -0.12, 'gz': 1.222}]\ntransit dur 6.22 G [-0.0114 -0.235   1.3782] plan [-0.0133 -0.2351  1.3899] err 0.0119\ntransit dur 2.35 G [-0.0627 -0.1506  1.2251] plan [-0.0617 -0.1507  1.235 ] err 0.01\nat top err 0.01 rot 1.15 cube now [-0.0622 -0.1491  1.0624] moved 0.0017\ndescent wp 6 dur 1.5 G [-0.0645 -0.1502  1.1051] err 0.0104 rot 1.21\ndescent wp 2 dur 2.65 G [-0.0634 -0.1518  1.0776] err 0.0017 rot 0.24\nFINAL G [-0.0634 -0.1518  1.0776] tgt [-0.0617 -0.1507  1.075 ] err 0.0032 rot 0.24\narm {'right_shoulder_pitch_joint': -1.6293, 'right_shoulder_roll_joint': -0.1235, 'right_shoulder_yaw_joint': -1.4715, 'right_elbow_joint': 1.4395, 'right_wrist_roll_joint': 2.5989, 'right_wrist_pitch_joint': -0.2172, 'right_wrist_yaw_joint': 0.1982}\nright_thumb_DP [-0.1085 -0.1277  1.0646]\nright_index_DP [-0.0048 -0.1276  1.0885]\nright_middle_DP [-0.0298 -0.1515  1.1024]\nright_ring_DP [-0.0261 -0.1647  1.1186]\nright_pinky_DP [-0.024  -0.1779  1.1323]\nright_hand_C_MC [-0.1371 -0.1209  1.1959]\nright_wrist_yaw_link [-0.1856 -0.1211  1.2282]\nright_elbow_link [-0.412  -0.1586  1.2943]\ncube now {'position': [-0.0674, -0.1482, 1.0586], 'size_m': 0.05, 'source': 'vision estimate (noisy)'} s_c 0.42500000000000004 G_l [0.0593 0.0276 0.127 ] tgt [-0.0617 -0.1507  1.075 ]",
+   "exec_wall_s": 133.7,
+   "sim_time_after": 45.825,
+   "events": [
+    {
+     "t": 1793707043.117,
+     "kind": "plan7",
+     "n": "x",
+     "xg": [
+      -1.6301560953129164,
+      -0.12384224585249921,
+      -1.4714073609166076,
+      1.43920539284814,
+      2.598000030517578,
+      -0.22008108944352148,
+      0.19945084057028015
+     ],
+     "wps": [
+      [
+       -1.935271019647794,
+       -0.5326855080250936,
+       -1.594097129648524,
+       2.0923841648504133,
+       1.5401,
+       -0.045,
+       0.5925658965743144
+      ],
+      [
+       -1.935271019647794,
+       -0.5326855080250936,
+       -1.594097129648524,
+       2.0923841648504133,
+       2.598000030517578,
+       -0.18336404947697005,
+       0.5925658965743144
+      ]
+     ]
+    },
+    {
+     "t": 1793707049.751,
+     "kind": "move_joints",
+     "n_joints": 13,
+     "duration": 0.8,
+     "wall_s": 6.63,
+     "error": null,
+     "sim_time": 33.1,
+     "cube": [
+      -0.059,
+      -0.1487,
+      1.0533
+     ]
+    },
+    {
+     "t": 1793707102.256,
+     "kind": "move_joints",
+     "n_joints": 7,
+     "duration": 6.224631477445363,
+     "wall_s": 52.5,
+     "error": null,
+     "sim_time": 39.325,
+     "cube": [
+      -0.0619,
+      -0.1548,
+      1.0611
+     ]
+    },
+    {
+     "t": 1793707123.108,
+     "kind": "move_joints",
+     "n_joints": 7,
+     "duration": 2.350888956705729,
+     "wall_s": 20.85,
+     "error": null,
+     "sim_time": 41.675,
+     "cube": [
+      -0.0627,
+      -0.1502,
+      1.0597
+     ]
+    },
+    {
+     "t": 1793707138.949,
+     "kind": "move_joints",
+     "n_joints": 7,
+     "duration": 1.5,
+     "wall_s": 14.02,
+     "error": null,
+     "sim_time": 43.175,
+     "cube": [
+      -0.0639,
+      -0.1505,
+      1.0659
+     ]
+    },
+    {
+     "t": 1793707164.842,
+     "kind": "move_joints",
+     "n_joints": 7,
+     "duration": 2.650392934826703,
+     "wall_s": 25.88,
+     "error": null,
+     "sim_time": 45.825,
+     "cube": [
+      -0.0674,
+      -0.1482,
+      1.0586
+     ]
+    }
+   ],
+   "cube_after": [
+    -0.0644,
+    -0.1493,
+    1.0631
+   ]
+  },
+  {
+   "n": 8,
+   "status": "done",
+   "sim_time_before": 45.825,
+   "t_start": 1793707165.669255,
+   "llm": "claude:opus:xhigh",
+   "model": "claude-opus-5-5",
+   "output_tokens": 11510,
+   "input_tokens": 43262,
+   "is_error": false,
+   "llm_wall_s": 106.7,
+   "code": "obs = robot.observe()\nq0 = dict(obs[\"joint_pos\"]); arm = ARM_JOINTS[\"right\"]; H = \"right_hand_C_MC\"\ndef cube_est(n=6):\n    s = [robot.observe()[\"perceived_objects\"].get(\"orange_cube\") for _ in range(n)]\n    s = np.array([c[\"position\"] for c in s if c]); return s.mean(0) if len(s) else None\ndef fing(tc, tca, tm, tma, ti, im, ia, ip, idp):\n    return {\"right_thumb_CMC_FE\": tc, \"right_thumb_CMC_AA\": tca, \"right_thumb_MCP_FE\": tm, \"right_thumb_MCP_AA\": tma,\n            \"right_thumb_IP\": ti, \"right_index_MCP_FE\": im, \"right_index_MCP_AA\": ia, \"right_index_PIP\": ip, \"right_index_DIP\": idp,\n            \"right_middle_MCP_FE\": 0.10, \"right_middle_MCP_AA\": 0.30, \"right_middle_PIP\": 1.55, \"right_middle_DIP\": 1.2}\ndef blend(a, b, s): return {j: a[j] + s * (b[j] - a[j]) for j in a}\nclosed = fing(1.87, 0.27, -0.49, 0.0, 0.03, 0.95, 0.29, 0.55, 0.03)\nfopen = fing(0.90, 0.27, -0.49, 0.0, 0.03, 0.15, 0.29, 0.10, 0.03)\nG_l = np.array([0.0593, 0.0276, 0.127])\ndef GR(qd):\n    T = kin.fk(qd, H); return T[:3, 3] + T[:3, :3] @ G_l, T[:3, :3]\ndef lags(cmd, qn):\n    lt = cmd[\"right_thumb_CMC_FE\"] - qn[\"right_thumb_CMC_FE\"]\n    li = (cmd[\"right_index_MCP_FE\"] - qn[\"right_index_MCP_FE\"]) + (cmd[\"right_index_PIP\"] - qn[\"right_index_PIP\"])\n    return np.array([lt, li])\ndef tipd(o):\n    b = o[\"bodies\"]; return float(np.linalg.norm(np.array(b[\"right_thumb_DP\"]) - np.array(b[\"right_index_DP\"])))\nbase = lags(fopen, q0)\nc0 = cube_est(8); G0, R0 = GR(q0)\nprint(\"cube start\", np.round(c0, 4), \"G\", np.round(G0, 4), \"base lags\", np.round(base, 3), \"tipd\", round(tipd(obs), 4))\n\ncs = None\nfor s in (0.15, 0.28, 0.36, 0.43, 0.5, 0.58, 0.66, 0.76, 0.88, 1.0):\n    cmd = blend(fopen, closed, s); obs = robot.move_joints(cmd, 0.6)\n    lt, li = lags(cmd, obs[\"joint_pos\"]) - base\n    print(\"s\", s, \"lag thumb\", round(float(lt), 3), \"index\", round(float(li), 3), \"tipd\", round(tipd(obs), 4),\n          \"thDP\", np.round(obs[\"bodies\"][\"right_thumb_DP\"], 4), \"ixDP\", np.round(obs[\"bodies\"][\"right_index_DP\"], 4))\n    if lt > 0.06 and li > 0.06: cs = s; break\n\nif cs is None:\n    print(\"NO two-finger contact detected; not lifting. cube\", cube_est(6))\nelse:\n    ssq = min(1.0, cs + 0.2); cmd = blend(fopen, closed, ssq)\n    obs = robot.move_joints(cmd, 0.6); obs = robot.move_joints(cmd, 0.5)\n    qn = obs[\"joint_pos\"]; lt, li = lags(cmd, qn) - base\n    c1 = cube_est(6); G1, R1 = GR(qn)\n    off = float(np.linalg.norm(c1[:2] - G1[:2])); mv = float(np.linalg.norm(c1[:2] - c0[:2]))\n    print(\"SQUEEZE s\", round(ssq, 3), \"contact s\", cs, \"lag thumb\", round(float(lt), 3), \"index\", round(float(li), 3),\n          \"tipd\", round(tipd(obs), 4), \"cube\", np.round(c1, 4), \"G\", np.round(G1, 4), \"cube-G xy\", round(off, 4), \"cube moved\", round(mv, 4))\n    try:\n        jv = jev.ask({\"thumb_joint_lag_rad\": float(lt), \"index_joint_lag_rad\": float(li), \"fingertip_link_distance_m\": tipd(obs),\n                      \"cube_size_m\": 0.05, \"cube_center_offset_from_pinch_center_xy_m\": off, \"cube_slid_during_close_m\": mv},\n                     {\"secure\": (\"noul\", \"Do these numbers indicate thumb and index are both pressing on opposite sides of the cube firmly enough to lift it?\")})\n        print(\"jev\", jv)\n    except Exception as e:\n        print(\"jev error\", e)\n    ok = lt > 0.08 and li > 0.08 and off < 0.03\n    if not ok:\n        print(\"grip not confirmed; not lifting\")\n    else:\n        lims = np.array([kin.limits[j] for j in arm]); xa = np.array([qn[j] for j in arm])\n        def opt(f, xs, iters=60):\n            x = xs.copy(); lam = 1e-2; r = f(x); c = r @ r\n            for _ in range(iters):\n                J = np.zeros((len(r), 7))\n                for i in range(7):\n                    dx = np.zeros(7); dx[i] = 1e-5; J[:, i] = (f(x + dx) - r) / 1e-5\n                step = -np.linalg.solve(J.T @ J + lam * np.eye(7), J.T @ r)\n                xn = np.clip(x + step, lims[:, 0] + 0.02, lims[:, 1] - 0.02); rn = f(xn); cn = rn @ rn\n                if cn < c: x, r, c = xn, rn, cn; lam = max(lam * 0.5, 1e-5)\n                else: lam *= 5\n                if lam > 1e4: break\n            return x, c\n        Gt = G1 + np.array([0, 0, 0.04])\n        def f(x):\n            qq = dict(qn); qq.update({j: float(x[i]) for i, j in enumerate(arm)}); G, R = GR(qq)\n            return np.concatenate([30 * (G - Gt), (R - R1).ravel(), 0.03 * (x - xa)])\n        xl, _ = opt(f, xa)\n        qq = dict(qn); qq.update({j: float(xl[i]) for i, j in enumerate(arm)}); Gp, Rp = GR(qq)\n        pe = float(np.linalg.norm(Gp - Gt)); jump = float(np.max(np.abs(xl - xa)))\n        print(\"lift IK pe\", round(pe, 4), \"jump\", round(jump, 3))\n        if pe < 0.006 and jump < 0.4:\n            obs = robot.move_joints({j: float(xl[i]) for i, j in enumerate(arm)}, 2.0)\n            qn2 = obs[\"joint_pos\"]; G2, _ = GR(qn2); lt2, li2 = lags(cmd, qn2) - base\n            c2 = cube_est(6); rise = float(c2[2] - c0[2]); hrise = float(G2[2] - G1[2])\n            print(\"after lift G\", np.round(G2, 4), \"hand rise\", round(hrise, 4), \"cube\", np.round(c2, 4), \"cube rise\", round(rise, 4),\n                  \"lags\", round(float(lt2), 3), round(float(li2), 3))\n            print(\"LIFT_TEST_OK\" if rise > 0.025 else \"LIFT_TEST_FAIL\")\n        else:\n            print(\"lift IK bad; not lifting\")\n        print(\"squeeze cmd s\", round(ssq, 3))\n    qn = obs[\"joint_pos\"]\n    print(\"arm\", {j: round(qn[j], 4) for j in arm})\n    print(\"fingers\", {j: round(qn[j], 4) for j in cmd})\n    for l in [\"right_thumb_DP\", \"right_index_DP\", \"right_middle_DP\", H]: print(l, np.round(obs[\"bodies\"][l], 4))",
+   "explanation": "The hand is in pinch position around the cube. I'll close the thumb and index in small steps until both fingers show they are blocked by the cube, squeeze a little more, check the grip, and then do a 4 cm lift test to see whether the cube comes up with the hand.",
+   "truth_after": {
+    "sim_time": 63.825,
+    "cube_true": [
+     -0.0794,
+     -0.1789,
+     1.0692
+    ],
+    "cube_bottom_above_table_m": 0.009
+   },
+   "output": "cube start [-0.0648 -0.1487  1.0635] G [-0.0633 -0.1518  1.0776] base lags [-0.016 -0.001] tipd 0.1064\ns 0.15 lag thumb 0.055 index 0.0 tipd 0.0978 thDP [-0.1073 -0.1286  1.0649] ixDP [-0.0113 -0.1323  1.0834]\ns 0.28 lag thumb 0.092 index 0.008 tipd 0.0899 thDP [-0.1058 -0.1304  1.0652] ixDP [-0.0173 -0.1362  1.0801]\ns 0.36 lag thumb 0.097 index 0.022 tipd 0.0845 thDP [-0.1038 -0.1337  1.0657] ixDP [-0.0205 -0.1393  1.0788]\ns 0.43 lag thumb 0.047 index 0.023 tipd 0.0767 thDP [-0.1012 -0.1447  1.0662] ixDP [-0.025  -0.1455  1.0749]\ns 0.5 lag thumb 0.019 index 0.032 tipd 0.0747 thDP [-0.1037 -0.1555  1.0672] ixDP [-0.0293 -0.1506  1.0721]\ns 0.58 lag thumb 0.027 index 0.037 tipd 0.0714 thDP [-0.1057 -0.1618  1.0686] ixDP [-0.0347 -0.1549  1.0703]\ns 0.66 lag thumb 0.03 index 0.051 tipd 0.0677 thDP [-0.1061 -0.1675  1.0716] ixDP [-0.0391 -0.1581  1.07  ]\ns 0.76 lag thumb 0.035 index 0.103 tipd 0.064 thDP [-0.1051 -0.1731  1.076 ] ixDP [-0.0427 -0.1602  1.0704]\ns 0.88 lag thumb 0.05 index 0.174 tipd 0.0623 thDP [-0.1056 -0.1801  1.0818] ixDP [-0.0468 -0.1624  1.071 ]\ns 1.0 lag thumb 0.046 index 0.3 tipd 0.0619 thDP [-0.1042 -0.1874  1.09  ] ixDP [-0.0504 -0.1641  1.0702]\nNO two-finger contact detected; not lifting. cube [-0.07945    -0.17846667  1.06835   ]",
+   "exec_wall_s": 182.0,
+   "sim_time_after": 63.825,
+   "events": [
+    {
+     "t": 1793707282.146,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 33,
+      "hand_moved_mm": 4,
+      "cube_moved_horizontally_mm": 7,
+      "cube_moved_vertically_mm": -12,
+      "cube_bottom_above_table_mm": -2,
+      "pinch_point_to_cube_center_mm": 39,
+      "lowest_fingertip_above_table_mm": 30,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.36,
+     "wall_s": 0.321
+    },
+    {
+     "t": 1793707288.245,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 67,
+      "hand_moved_mm": 4,
+      "cube_moved_horizontally_mm": 7,
+      "cube_moved_vertically_mm": -10,
+      "cube_bottom_above_table_mm": 0,
+      "pinch_point_to_cube_center_mm": 40,
+      "lowest_fingertip_above_table_mm": 30,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.22,
+     "wall_s": 0.205
+    },
+    {
+     "t": 1793707294.217,
+     "kind": "move_joints",
+     "n_joints": 13,
+     "duration": 0.6,
+     "wall_s": 18.58,
+     "sim_time": 47.625,
+     "cube": [
+      -0.0597,
+      -0.1504,
+      1.0606
+     ],
+     "intent": "",
+     "watchdog": {
+      "stopped": false,
+      "checks": 2
+     }
+    },
+    {
+     "t": 1793707300.806,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 33,
+      "hand_moved_mm": 4,
+      "cube_moved_horizontally_mm": 5,
+      "cube_moved_vertically_mm": 1,
+      "cube_bottom_above_table_mm": -6,
+      "pinch_point_to_cube_center_mm": 46,
+      "lowest_fingertip_above_table_mm": 30,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.3,
+     "wall_s": 0.196
+    },
+    {
+     "t": 1793707306.433,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 67,
+      "hand_moved_mm": 3,
+      "cube_moved_horizontally_mm": 14,
+      "cube_moved_vertically_mm": 4,
+      "cube_bottom_above_table_mm": -3,
+      "pinch_point_to_cube_center_mm": 38,
+      "lowest_fingertip_above_table_mm": 30,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.36,
+     "wall_s": 0.184
+    },
+    {
+     "t": 1793707311.966,
+     "kind": "move_joints",
+     "n_joints": 13,
+     "duration": 0.6,
+     "wall_s": 17.75,
+     "sim_time": 49.425,
+     "cube": [
+      -0.0581,
+      -0.1554,
+      1.0618
+     ],
+     "intent": "",
+     "watchdog": {
+      "stopped": false,
+      "checks": 2
+     }
+    },
+    {
+     "t": 1793707318.244,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 33,
+      "hand_moved_mm": 2,
+      "cube_moved_horizontally_mm": 4,
+      "cube_moved_vertically_mm": 10,
+      "cube_bottom_above_table_mm": 8,
+      "pinch_point_to_cube_center_mm": 41,
+      "lowest_fingertip_above_table_mm": 30,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.26,
+     "wall_s": 0.213
+    },
+    {
+     "t": 1793707323.885,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 67,
+      "hand_moved_mm": 2,
+      "cube_moved_horizontally_mm": 4,
+      "cube_moved_vertically_mm": 16,
+      "cube_bottom_above_table_mm": 14,
+      "pinch_point_to_cube_center_mm": 33,
+      "lowest_fingertip_above_table_mm": 31,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.38,
+     "wall_s": 0.189
+    },
+    {
+     "t": 1793707329.562,
+     "kind": "move_joints",
+     "n_joints": 13,
+     "duration": 0.6,
+     "wall_s": 17.59,
+     "sim_time": 51.225,
+     "cube": [
+      -0.0511,
+      -0.1545,
+      1.0644
+     ],
+     "intent": "",
+     "watchdog": {
+      "stopped": false,
+      "checks": 2
+     }
+    },
+    {
+     "t": 1793707336.056,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 33,
+      "hand_moved_mm": 1,
+      "cube_moved_horizontally_mm": 4,
+      "cube_moved_vertically_mm": 0,
+      "cube_bottom_above_table_mm": 1,
+      "pinch_point_to_cube_center_mm": 38,
+      "lowest_fingertip_above_table_mm": 31,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.15,
+     "wall_s": 0.222
+    },
+    {
+     "t": 1793707341.965,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 67,
+      "hand_moved_mm": 1,
+      "cube_moved_horizontally_mm": 7,
+      "cube_moved_vertically_mm": 1,
+      "cube_bottom_above_table_mm": 1,
+      "pinch_point_to_cube_center_mm": 40,
+      "lowest_fingertip_above_table_mm": 32,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.14,
+     "wall_s": 0.199
+    },
+    {
+     "t": 1793707347.597,
+     "kind": "move_joints",
+     "n_joints": 13,
+     "duration": 0.6,
+     "wall_s": 18.03,
+     "sim_time": 53.025,
+     "cube": [
+      -0.0636,
+      -0.1478,
+      1.0679
+     ],
+     "intent": "",
+     "watchdog": {
+      "stopped": false,
+      "checks": 2
+     }
+    },
+    {
+     "t": 1793707353.952,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 33,
+      "hand_moved_mm": 1,
+      "cube_moved_horizontally_mm": 13,
+      "cube_moved_vertically_mm": -6,
+      "cube_bottom_above_table_mm": -5,
+      "pinch_point_to_cube_center_mm": 36,
+      "lowest_fingertip_above_table_mm": 33,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.39,
+     "wall_s": 0.197
+    },
+    {
+     "t": 1793707359.82,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 67,
+      "hand_moved_mm": 2,
+      "cube_moved_horizontally_mm": 13,
+      "cube_moved_vertically_mm": -2,
+      "cube_bottom_above_table_mm": -1,
+      "pinch_point_to_cube_center_mm": 35,
+      "lowest_fingertip_above_table_mm": 33,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.26,
+     "wall_s": 0.21
+    },
+    {
+     "t": 1793707365.473,
+     "kind": "move_joints",
+     "n_joints": 13,
+     "duration": 0.6,
+     "wall_s": 17.87,
+     "sim_time": 54.825,
+     "cube": [
+      -0.0665,
+      -0.1597,
+      1.0658
+     ],
+     "intent": "",
+     "watchdog": {
+      "stopped": false,
+      "checks": 2
+     }
+    },
+    {
+     "t": 1793707371.636,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 33,
+      "hand_moved_mm": 1,
+      "cube_moved_horizontally_mm": 12,
+      "cube_moved_vertically_mm": -3,
+      "cube_bottom_above_table_mm": 0,
+      "pinch_point_to_cube_center_mm": 26,
+      "lowest_fingertip_above_table_mm": 34,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.17,
+     "wall_s": 0.197
+    },
+    {
+     "t": 1793707377.256,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 67,
+      "hand_moved_mm": 2,
+      "cube_moved_horizontally_mm": 7,
+      "cube_moved_vertically_mm": -9,
+      "cube_bottom_above_table_mm": -6,
+      "pinch_point_to_cube_center_mm": 35,
+      "lowest_fingertip_above_table_mm": 34,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.38,
+     "wall_s": 0.198
+    },
+    {
+     "t": 1793707382.752,
+     "kind": "move_joints",
+     "n_joints": 13,
+     "duration": 0.6,
+     "wall_s": 17.28,
+     "sim_time": 56.625,
+     "cube": [
+      -0.0662,
+      -0.1623,
+      1.064
+     ],
+     "intent": "",
+     "watchdog": {
+      "stopped": false,
+      "checks": 2
+     }
+    },
+    {
+     "t": 1793707388.962,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 33,
+      "hand_moved_mm": 0,
+      "cube_moved_horizontally_mm": 8,
+      "cube_moved_vertically_mm": 4,
+      "cube_bottom_above_table_mm": 0,
+      "pinch_point_to_cube_center_mm": 24,
+      "lowest_fingertip_above_table_mm": 35,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.12,
+     "wall_s": 0.247
+    },
+    {
+     "t": 1793707394.632,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 67,
+      "hand_moved_mm": 0,
+      "cube_moved_horizontally_mm": 7,
+      "cube_moved_vertically_mm": -4,
+      "cube_bottom_above_table_mm": -8,
+      "pinch_point_to_cube_center_mm": 29,
+      "lowest_fingertip_above_table_mm": 35,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.24,
+     "wall_s": 0.221
+    },
+    {
+     "t": 1793707400.194,
+     "kind": "move_joints",
+     "n_joints": 13,
+     "duration": 0.6,
+     "wall_s": 17.44,
+     "sim_time": 58.425,
+     "cube": [
+      -0.0679,
+      -0.1603,
+      1.0585
+     ],
+     "intent": "",
+     "watchdog": {
+      "stopped": false,
+      "checks": 2
+     }
+    },
+    {
+     "t": 1793707406.408,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 33,
+      "hand_moved_mm": 0,
+      "cube_moved_horizontally_mm": 9,
+      "cube_moved_vertically_mm": 2,
+      "cube_bottom_above_table_mm": 7,
+      "pinch_point_to_cube_center_mm": 18,
+      "lowest_fingertip_above_table_mm": 35,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.18,
+     "wall_s": 0.223
+    },
+    {
+     "t": 1793707411.876,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 67,
+      "hand_moved_mm": 0,
+      "cube_moved_horizontally_mm": 3,
+      "cube_moved_vertically_mm": 0,
+      "cube_bottom_above_table_mm": 5,
+      "pinch_point_to_cube_center_mm": 17,
+      "lowest_fingertip_above_table_mm": 35,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.13,
+     "wall_s": 0.234
+    },
+    {
+     "t": 1793707417.22,
+     "kind": "move_joints",
+     "n_joints": 13,
+     "duration": 0.6,
+     "wall_s": 17.02,
+     "sim_time": 60.225,
+     "cube": [
+      -0.0744,
+      -0.1711,
+      1.05
+     ],
+     "intent": "",
+     "watchdog": {
+      "stopped": false,
+      "checks": 2
+     }
+    },
+    {
+     "t": 1793707423.325,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 33,
+      "hand_moved_mm": 0,
+      "cube_moved_horizontally_mm": 6,
+      "cube_moved_vertically_mm": 13,
+      "cube_bottom_above_table_mm": 6,
+      "pinch_point_to_cube_center_mm": 15,
+      "lowest_fingertip_above_table_mm": 36,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.37,
+     "wall_s": 0.186
+    },
+    {
+     "t": 1793707428.848,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 67,
+      "hand_moved_mm": 0,
+      "cube_moved_horizontally_mm": 10,
+      "cube_moved_vertically_mm": 15,
+      "cube_bottom_above_table_mm": 9,
+      "pinch_point_to_cube_center_mm": 10,
+      "lowest_fingertip_above_table_mm": 36,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.35,
+     "wall_s": 0.193
+    },
+    {
+     "t": 1793707434.378,
+     "kind": "move_joints",
+     "n_joints": 13,
+     "duration": 0.6,
+     "wall_s": 17.16,
+     "sim_time": 62.025,
+     "cube": [
+      -0.0738,
+      -0.1692,
+      1.0736
+     ],
+     "intent": "",
+     "watchdog": {
+      "stopped": false,
+      "checks": 2
+     }
+    },
+    {
+     "t": 1793707440.519,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 33,
+      "hand_moved_mm": 0,
+      "cube_moved_horizontally_mm": 12,
+      "cube_moved_vertically_mm": -10,
+      "cube_bottom_above_table_mm": 4,
+      "pinch_point_to_cube_center_mm": 14,
+      "lowest_fingertip_above_table_mm": 36,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.22,
+     "wall_s": 0.211
+    },
+    {
+     "t": 1793707446.206,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 67,
+      "hand_moved_mm": 0,
+      "cube_moved_horizontally_mm": 6,
+      "cube_moved_vertically_mm": 1,
+      "cube_bottom_above_table_mm": 16,
+      "pinch_point_to_cube_center_mm": 13,
+      "lowest_fingertip_above_table_mm": 35,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.14,
+     "wall_s": 0.244
+    },
+    {
+     "t": 1793707451.555,
+     "kind": "move_joints",
+     "n_joints": 13,
+     "duration": 0.6,
+     "wall_s": 17.18,
+     "sim_time": 63.825,
+     "cube": [
+      -0.0771,
+      -0.1819,
+      1.0665
+     ],
+     "intent": "",
+     "watchdog": {
+      "stopped": false,
+      "checks": 2
+     }
+    }
+   ],
+   "cube_after": [
+    -0.086,
+    -0.1773,
+    1.076
+   ]
+  },
+  {
+   "n": 9,
+   "status": "done",
+   "sim_time_before": 63.825,
+   "t_start": 1793707454.392365,
+   "llm": "claude:opus:xhigh",
+   "model": "claude-opus-5-5",
+   "output_tokens": 13517,
+   "input_tokens": 42647,
+   "is_error": false,
+   "llm_wall_s": 128.8,
+   "code": "obs = robot.observe()\nqn = dict(obs[\"joint_pos\"]); arm = ARM_JOINTS[\"right\"]; H = \"right_hand_C_MC\"\nG_l = np.array([0.0593, 0.0276, 0.127])\nclosed = {\"right_thumb_CMC_FE\": 1.87, \"right_thumb_CMC_AA\": 0.27, \"right_thumb_MCP_FE\": -0.49, \"right_thumb_MCP_AA\": 0.0,\n          \"right_thumb_IP\": 0.03, \"right_index_MCP_FE\": 0.95, \"right_index_MCP_AA\": 0.29, \"right_index_PIP\": 0.55, \"right_index_DIP\": 0.03,\n          \"right_middle_MCP_FE\": 0.10, \"right_middle_MCP_AA\": 0.30, \"right_middle_PIP\": 1.55, \"right_middle_DIP\": 1.2}\ndef cube_est(n=8):\n    s = [robot.observe()[\"perceived_objects\"].get(\"orange_cube\") for _ in range(n)]\n    s = np.array([c[\"position\"] for c in s if c]); return (s.mean(0), float(s.std(0).max())) if len(s) else (None, None)\ndef GR(qd):\n    T = kin.fk(qd, H); return T[:3, 3] + T[:3, :3] @ G_l, T[:3, :3]\ndef rot_err(R, Rt): return float(np.degrees(np.arccos(np.clip((np.trace(R.T @ Rt) - 1) / 2, -1, 1))))\ndef qa(x):\n    qq = dict(qn); qq.update({j: float(x[i]) for i, j in enumerate(arm)}); return qq\ndef armd(x): return {j: float(x[i]) for i, j in enumerate(arm)}\ndef lagstr(q): return {k[6:]: round(closed[k] - q[k], 3) for k in closed if \"thumb\" in k or \"index\" in k}\nlims = np.array([kin.limits[j] for j in arm])\ndef opt(f, xs, iters=50):\n    x = xs.copy(); lam = 1e-2; r = f(x); c = r @ r\n    for _ in range(iters):\n        J = np.zeros((len(r), 7))\n        for i in range(7):\n            dx = np.zeros(7); dx[i] = 1e-5; J[:, i] = (f(x + dx) - r) / 1e-5\n        step = -np.linalg.solve(J.T @ J + lam * np.eye(7), J.T @ r)\n        xn = np.clip(x + step, lims[:, 0] + 0.02, lims[:, 1] - 0.02); rn = f(xn); cn = rn @ rn\n        if cn < c: x, r, c = xn, rn, cn; lam = max(lam * 0.5, 1e-5)\n        else: lam *= 5\n        if lam > 1e4: break\n    return x, c\nxa = np.array([qn[j] for j in arm]); G0, R0 = GR(qn)\nc0, sd0 = cube_est(10)\nprint(\"start sim\", obs[\"sim_time\"], \"G\", np.round(G0, 4), \"cube\", np.round(c0, 4), \"sd\", round(sd0, 4), \"lags\", lagstr(qn))\nchain = [xa]; hs = [0.0]; x = xa.copy()\nfor h in (0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.14, 0.16):\n    Gt = G0 + np.array([0, 0, h])\n    def f(z, Gt=Gt, xs=x.copy()):\n        G, R = GR(qa(z)); return np.concatenate([30 * (G - Gt), (R - R0).ravel(), 0.03 * (z - xs)])\n    xn, _ = opt(f, x, 50); G, R = GR(qa(xn))\n    pe = float(np.linalg.norm(G - Gt)); re = rot_err(R, R0); jump = float(np.max(np.abs(xn - x)))\n    if pe > 0.005 or re > 8 or jump > 0.35: print(\"chain stop at\", h, round(pe, 4), round(re, 2), round(jump, 3)); break\n    chain.append(xn); hs.append(h); x = xn\nprint(\"chain heights\", hs)\nxprev = [xa]\ndef go(xt, spd=0.25, mn=1.5):\n    d = float(np.max(np.abs(xt - xprev[0]))); dur = max(mn, d / spd)\n    o = robot.move_joints(armd(xt), dur); xprev[0] = xt; return o, dur\ndef check(o, name):\n    q = o[\"joint_pos\"]; G, _ = GR(q); c, sd = cube_est(8)\n    hr = float(G[2] - G0[2]); cr = float(c[2] - c0[2]) if c is not None else float(\"nan\")\n    drift = float(np.linalg.norm((c[:2] - G[:2]) - (c0[:2] - G0[:2]))) if c is not None else float(\"nan\")\n    print(name, \"sim\", o[\"sim_time\"], \"G\", np.round(G, 4), \"hand rise\", round(hr, 4), \"cube\", None if c is None else np.round(c, 4),\n          \"cube rise\", round(cr, 4), \"rel xy drift\", round(drift, 4), \"lags\", lagstr(q))\n    return hr, cr, c, drift\nif 0.04 not in hs or hs[-1] < 0.12:\n    print(\"lift chain insufficient; not moving\")\nelse:\n    obs, d1 = go(chain[hs.index(0.04)]); hr, cr, c, dr = check(obs, \"TEST +0.04\")\n    if c is None or not (hr > 0.025 and cr > 0.6 * hr and dr < 0.02):\n        print(\"LIFT_TEST_FAIL: cube not following hand; stopping here\")\n    else:\n        print(\"LIFT_TEST_OK\")\n        okc = True\n        for h in (0.08, hs[-1]):\n            obs, d = go(chain[hs.index(h)], 0.25, 1.5); hr, cr, c, dr = check(obs, f\"LIFT +{h}\")\n            if c is None or cr < 0.6 * hr or dr > 0.025: okc = False; print(\"cube lost during lift; stopping\"); break\n        if okc:\n            t0 = obs[\"sim_time\"]; zs = []\n            for k in range(2):\n                obs = robot.move_joints({**armd(chain[-1]), **closed}, 1.0)\n                c, sd = cube_est(6); zs.append(None if c is None else float(c[2]))\n                print(\"HOLD\", k, \"sim\", obs[\"sim_time\"], \"cube\", None if c is None else np.round(c, 4), \"lags\", lagstr(obs[\"joint_pos\"]))\n            held = obs[\"sim_time\"] - t0\n            ok = all(z is not None and z >= 1.16 for z in zs) and held >= 1.95\n            print(\"hold time\", round(held, 3), \"cube z during hold\", zs, \"required center z >= 1.16 (bottom >= 1.135)\")\n            if ok: print(\"TASK_COMPLETE\")\n            else: print(\"hold check not satisfied\")\nqf = obs[\"joint_pos\"]\nprint(\"arm\", {j: round(qf[j], 4) for j in arm})\nfor l in [\"right_thumb_DP\", \"right_index_DP\", \"right_middle_DP\", H]: print(l, np.round(obs[\"bodies\"][l], 4))",
+   "explanation": "The cube now sits about 3 cm off its start, close to the thumb-index midpoint, and the index is blocked (lag 0.3), so it may already be pinched. I'll test this by lifting 4 cm while watching whether the cube rises with the hand. If it does, I'll lift to +14 to 16 cm, hold for 2 s of robot time, and check the height throughout.",
+   "truth_after": {
+    "sim_time": 114.1375,
+    "cube_true": [
+     -0.079,
+     -0.1896,
+     1.2144
+    ],
+    "cube_bottom_above_table_m": 0.1542
+   },
+   "output": "start sim 63.825 G [-0.0669 -0.1513  1.066 ] cube [-0.0816 -0.1782  1.0689] sd 0.0054 lags {'thumb_CMC_FE': 0.03, 'thumb_CMC_AA': 0.181, 'thumb_MCP_FE': 0.034, 'thumb_MCP_AA': 0.015, 'thumb_IP': 0.01, 'index_MCP_FE': 0.148, 'index_MCP_AA': 0.013, 'index_PIP': 0.15, 'index_DIP': 0.013}\nchain heights [0.0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12, 0.14, 0.16]\nTEST +0.04 sim 80.1375 G [-0.0702 -0.151   1.1004] hand rise 0.0345 cube [-0.0848 -0.1783  1.104 ] cube rise 0.0351 rel xy drift 0.0005 lags {'thumb_CMC_FE': 0.022, 'thumb_CMC_AA': 0.186, 'thumb_MCP_FE': 0.034, 'thumb_MCP_AA': 0.022, 'thumb_IP': 0.01, 'index_MCP_FE': 0.148, 'index_MCP_AA': 0.017, 'index_PIP': 0.125, 'index_DIP': 0.012}\nLIFT_TEST_OK\nLIFT +0.08 sim 92.1375 G [-0.0699 -0.1511  1.1404] hand rise 0.0744 cube [-0.0798 -0.1789  1.1366] cube rise 0.0677 rel xy drift 0.005 lags {'thumb_CMC_FE': 0.026, 'thumb_CMC_AA': 0.183, 'thumb_MCP_FE': 0.034, 'thumb_MCP_AA': 0.021, 'thumb_IP': 0.01, 'index_MCP_FE': 0.145, 'index_MCP_AA': 0.013, 'index_PIP': 0.14, 'index_DIP': 0.014}\nLIFT +0.16 sim 104.1375 G [-0.0692 -0.1514  1.2204] hand rise 0.1545 cube [-0.0795 -0.1819  1.2155] cube rise 0.1465 rel xy drift 0.0057 lags {'thumb_CMC_FE': 0.024, 'thumb_CMC_AA': 0.179, 'thumb_MCP_FE': 0.034, 'thumb_MCP_AA': 0.023, 'thumb_IP': 0.009, 'index_MCP_FE': 0.141, 'index_MCP_AA': 0.014, 'index_PIP': 0.162, 'index_DIP': 0.012}\nHOLD 0 sim 109.1375 cube [-0.0819 -0.1851  1.2174] lags {'thumb_CMC_FE': 0.027, 'thumb_CMC_AA': 0.177, 'thumb_MCP_FE': 0.034, 'thumb_MCP_AA': 0.022, 'thumb_IP': 0.01, 'index_MCP_FE': 0.139, 'index_MCP_AA': 0.01, 'index_PIP': 0.163, 'index_DIP': 0.011}\nHOLD 1 sim 114.1375 cube [-0.0783 -0.1866  1.2104] lags {'thumb_CMC_FE': 0.03, 'thumb_CMC_AA': 0.174, 'thumb_MCP_FE': 0.034, 'thumb_MCP_AA': 0.019, 'thumb_IP': 0.01, 'index_MCP_FE': 0.137, 'index_MCP_AA': 0.006, 'index_PIP': 0.17, 'index_DIP': 0.011}\nhold time 10.0 cube z during hold [1.2173666666666667, 1.2103833333333334] required center z >= 1.16 (bottom >= 1.135)\nTASK_COMPLETE\narm {'right_shoulder_pitch_joint': -1.9183, 'right_shoulder_roll_joint': -0.5581, 'right_shoulder_yaw_joint': -1.5999, 'right_elbow_joint': 2.1494, 'right_wrist_roll_joint': 2.5994, 'right_wrist_pitch_joint': -0.1726, 'right_wrist_yaw_joint': 0.6128}\nright_thumb_DP [-0.1055 -0.1872  1.245 ]\nright_index_DP [-0.0525 -0.1646  1.225 ]\nright_middle_DP [-0.0348 -0.1508  1.244 ]\nright_hand_C_MC [-0.1387 -0.1209  1.3415]",
+   "exec_wall_s": 507.5,
+   "sim_time_after": 114.1375,
+   "events": [
+    {
+     "t": 1793707604.265,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 11,
+      "hand_moved_mm": 35,
+      "cube_moved_horizontally_mm": 14,
+      "cube_moved_vertically_mm": 27,
+      "cube_bottom_above_table_mm": 35,
+      "pinch_point_to_cube_center_mm": 18,
+      "lowest_fingertip_above_table_mm": 70,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.39,
+     "wall_s": 0.246
+    },
+    {
+     "t": 1793707620.405,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 22,
+      "hand_moved_mm": 35,
+      "cube_moved_horizontally_mm": 14,
+      "cube_moved_vertically_mm": 35,
+      "cube_bottom_above_table_mm": 44,
+      "pinch_point_to_cube_center_mm": 15,
+      "lowest_fingertip_above_table_mm": 69,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.26,
+     "wall_s": 0.24
+    },
+    {
+     "t": 1793707635.925,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 33,
+      "hand_moved_mm": 35,
+      "cube_moved_horizontally_mm": 9,
+      "cube_moved_vertically_mm": 49,
+      "cube_bottom_above_table_mm": 57,
+      "pinch_point_to_cube_center_mm": 12,
+      "lowest_fingertip_above_table_mm": 69,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.28,
+     "wall_s": 0.229
+    },
+    {
+     "t": 1793707651.847,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 44,
+      "hand_moved_mm": 35,
+      "cube_moved_horizontally_mm": 3,
+      "cube_moved_vertically_mm": 43,
+      "cube_bottom_above_table_mm": 52,
+      "pinch_point_to_cube_center_mm": 4,
+      "lowest_fingertip_above_table_mm": 69,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.36,
+     "wall_s": 0.196
+    },
+    {
+     "t": 1793707668.061,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 56,
+      "hand_moved_mm": 35,
+      "cube_moved_horizontally_mm": 9,
+      "cube_moved_vertically_mm": 32,
+      "cube_bottom_above_table_mm": 40,
+      "pinch_point_to_cube_center_mm": 13,
+      "lowest_fingertip_above_table_mm": 69,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.36,
+     "wall_s": 0.376
+    },
+    {
+     "t": 1793707683.694,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 67,
+      "hand_moved_mm": 35,
+      "cube_moved_horizontally_mm": 13,
+      "cube_moved_vertically_mm": 31,
+      "cube_bottom_above_table_mm": 39,
+      "pinch_point_to_cube_center_mm": 16,
+      "lowest_fingertip_above_table_mm": 69,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.27,
+     "wall_s": 0.183
+    },
+    {
+     "t": 1793707699.361,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 78,
+      "hand_moved_mm": 35,
+      "cube_moved_horizontally_mm": 13,
+      "cube_moved_vertically_mm": 29,
+      "cube_bottom_above_table_mm": 37,
+      "pinch_point_to_cube_center_mm": 17,
+      "lowest_fingertip_above_table_mm": 69,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.34,
+     "wall_s": 0.177
+    },
+    {
+     "t": 1793707716.223,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 89,
+      "hand_moved_mm": 35,
+      "cube_moved_horizontally_mm": 15,
+      "cube_moved_vertically_mm": 24,
+      "cube_bottom_above_table_mm": 33,
+      "pinch_point_to_cube_center_mm": 21,
+      "lowest_fingertip_above_table_mm": 69,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.25,
+     "wall_s": 0.228
+    },
+    {
+     "t": 1793707731.485,
+     "kind": "move_joints",
+     "n_joints": 7,
+     "duration": 1.8128649779608228,
+     "wall_s": 144.06,
+     "sim_time": 80.1375,
+     "cube": [
+      -0.0868,
+      -0.182,
+      1.0953
+     ],
+     "intent": "",
+     "watchdog": {
+      "stopped": false,
+      "checks": 8
+     }
+    },
+    {
+     "t": 1793707749.019,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 12,
+      "hand_moved_mm": 40,
+      "cube_moved_horizontally_mm": 16,
+      "cube_moved_vertically_mm": 40,
+      "cube_bottom_above_table_mm": 78,
+      "pinch_point_to_cube_center_mm": 21,
+      "lowest_fingertip_above_table_mm": 109,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.24,
+     "wall_s": 0.182
+    },
+    {
+     "t": 1793707765.073,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 25,
+      "hand_moved_mm": 40,
+      "cube_moved_horizontally_mm": 11,
+      "cube_moved_vertically_mm": 52,
+      "cube_bottom_above_table_mm": 90,
+      "pinch_point_to_cube_center_mm": 14,
+      "lowest_fingertip_above_table_mm": 109,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.42,
+     "wall_s": 0.195
+    },
+    {
+     "t": 1793707780.409,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 38,
+      "hand_moved_mm": 40,
+      "cube_moved_horizontally_mm": 12,
+      "cube_moved_vertically_mm": 35,
+      "cube_bottom_above_table_mm": 73,
+      "pinch_point_to_cube_center_mm": 17,
+      "lowest_fingertip_above_table_mm": 110,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.28,
+     "wall_s": 0.205
+    },
+    {
+     "t": 1793707795.345,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 50,
+      "hand_moved_mm": 40,
+      "cube_moved_horizontally_mm": 18,
+      "cube_moved_vertically_mm": 42,
+      "cube_bottom_above_table_mm": 81,
+      "pinch_point_to_cube_center_mm": 12,
+      "lowest_fingertip_above_table_mm": 110,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.3,
+     "wall_s": 0.2
+    },
+    {
+     "t": 1793707810.461,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 62,
+      "hand_moved_mm": 40,
+      "cube_moved_horizontally_mm": 14,
+      "cube_moved_vertically_mm": 53,
+      "cube_bottom_above_table_mm": 91,
+      "pinch_point_to_cube_center_mm": 9,
+      "lowest_fingertip_above_table_mm": 110,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.33,
+     "wall_s": 0.196
+    },
+    {
+     "t": 1793707826.45,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 75,
+      "hand_moved_mm": 40,
+      "cube_moved_horizontally_mm": 10,
+      "cube_moved_vertically_mm": 42,
+      "cube_bottom_above_table_mm": 80,
+      "pinch_point_to_cube_center_mm": 10,
+      "lowest_fingertip_above_table_mm": 110,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.39,
+     "wall_s": 0.188
+    },
+    {
+     "t": 1793707841.542,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 88,
+      "hand_moved_mm": 40,
+      "cube_moved_horizontally_mm": 12,
+      "cube_moved_vertically_mm": 36,
+      "cube_bottom_above_table_mm": 75,
+      "pinch_point_to_cube_center_mm": 17,
+      "lowest_fingertip_above_table_mm": 110,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.33,
+     "wall_s": 0.235
+    },
+    {
+     "t": 1793707856.032,
+     "kind": "move_joints",
+     "n_joints": 7,
+     "duration": 1.5,
+     "wall_s": 121.51,
+     "sim_time": 92.1375,
+     "cube": [
+      -0.083,
+      -0.1871,
+      1.1399
+     ],
+     "intent": "",
+     "watchdog": {
+      "stopped": false,
+      "checks": 7
+     }
+    },
+    {
+     "t": 1793707874.81,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 12,
+      "hand_moved_mm": 80,
+      "cube_moved_horizontally_mm": 3,
+      "cube_moved_vertically_mm": 67,
+      "cube_bottom_above_table_mm": 153,
+      "pinch_point_to_cube_center_mm": 16,
+      "lowest_fingertip_above_table_mm": 190,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.43,
+     "wall_s": 0.189
+    },
+    {
+     "t": 1793707889.749,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 25,
+      "hand_moved_mm": 80,
+      "cube_moved_horizontally_mm": 9,
+      "cube_moved_vertically_mm": 73,
+      "cube_bottom_above_table_mm": 159,
+      "pinch_point_to_cube_center_mm": 12,
+      "lowest_fingertip_above_table_mm": 190,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.37,
+     "wall_s": 0.25
+    },
+    {
+     "t": 1793707904.863,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 38,
+      "hand_moved_mm": 80,
+      "cube_moved_horizontally_mm": 16,
+      "cube_moved_vertically_mm": 81,
+      "cube_bottom_above_table_mm": 167,
+      "pinch_point_to_cube_center_mm": 16,
+      "lowest_fingertip_above_table_mm": 190,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.35,
+     "wall_s": 0.199
+    },
+    {
+     "t": 1793707920.157,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 50,
+      "hand_moved_mm": 80,
+      "cube_moved_horizontally_mm": 11,
+      "cube_moved_vertically_mm": 74,
+      "cube_bottom_above_table_mm": 160,
+      "pinch_point_to_cube_center_mm": 9,
+      "lowest_fingertip_above_table_mm": 190,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.34,
+     "wall_s": 0.204
+    },
+    {
+     "t": 1793707935.872,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 62,
+      "hand_moved_mm": 80,
+      "cube_moved_horizontally_mm": 16,
+      "cube_moved_vertically_mm": 62,
+      "cube_bottom_above_table_mm": 148,
+      "pinch_point_to_cube_center_mm": 27,
+      "lowest_fingertip_above_table_mm": 190,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.25,
+     "wall_s": 0.223
+    },
+    {
+     "t": 1793707951.494,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 75,
+      "hand_moved_mm": 80,
+      "cube_moved_horizontally_mm": 3,
+      "cube_moved_vertically_mm": 78,
+      "cube_bottom_above_table_mm": 164,
+      "pinch_point_to_cube_center_mm": 8,
+      "lowest_fingertip_above_table_mm": 190,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.33,
+     "wall_s": 0.18
+    },
+    {
+     "t": 1793707966.955,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 88,
+      "hand_moved_mm": 80,
+      "cube_moved_horizontally_mm": 14,
+      "cube_moved_vertically_mm": 71,
+      "cube_bottom_above_table_mm": 157,
+      "pinch_point_to_cube_center_mm": 13,
+      "lowest_fingertip_above_table_mm": 190,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.25,
+     "wall_s": 0.192
+    },
+    {
+     "t": 1793707982.043,
+     "kind": "move_joints",
+     "n_joints": 7,
+     "duration": 1.5,
+     "wall_s": 122.73,
+     "sim_time": 104.1375,
+     "cube": [
+      -0.0823,
+      -0.1831,
+      1.2217
+     ],
+     "intent": "",
+     "watchdog": {
+      "stopped": false,
+      "checks": 7
+     }
+    },
+    {
+     "t": 1793707996.188,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 20,
+      "hand_moved_mm": 0,
+      "cube_moved_horizontally_mm": 7,
+      "cube_moved_vertically_mm": 2,
+      "cube_bottom_above_table_mm": 151,
+      "pinch_point_to_cube_center_mm": 19,
+      "lowest_fingertip_above_table_mm": 190,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.21,
+     "wall_s": 0.234
+    },
+    {
+     "t": 1793708006.667,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 40,
+      "hand_moved_mm": 0,
+      "cube_moved_horizontally_mm": 5,
+      "cube_moved_vertically_mm": 3,
+      "cube_bottom_above_table_mm": 152,
+      "pinch_point_to_cube_center_mm": 16,
+      "lowest_fingertip_above_table_mm": 190,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.2,
+     "wall_s": 0.208
+    },
+    {
+     "t": 1793708016.574,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 60,
+      "hand_moved_mm": 0,
+      "cube_moved_horizontally_mm": 15,
+      "cube_moved_vertically_mm": 8,
+      "cube_bottom_above_table_mm": 157,
+      "pinch_point_to_cube_center_mm": 16,
+      "lowest_fingertip_above_table_mm": 190,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.41,
+     "wall_s": 0.238
+    },
+    {
+     "t": 1793708026.176,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 80,
+      "hand_moved_mm": 0,
+      "cube_moved_horizontally_mm": 7,
+      "cube_moved_vertically_mm": 10,
+      "cube_bottom_above_table_mm": 159,
+      "pinch_point_to_cube_center_mm": 10,
+      "lowest_fingertip_above_table_mm": 190,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.21,
+     "wall_s": 0.2
+    },
+    {
+     "t": 1793708036.135,
+     "kind": "move_joints",
+     "n_joints": 20,
+     "duration": 1.0,
+     "wall_s": 50.99,
+     "sim_time": 109.1375,
+     "cube": [
+      -0.0772,
+      -0.1838,
+      1.2103
+     ],
+     "intent": "",
+     "watchdog": {
+      "stopped": false,
+      "checks": 4
+     }
+    },
+    {
+     "t": 1793708048.705,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 20,
+      "hand_moved_mm": 0,
+      "cube_moved_horizontally_mm": 4,
+      "cube_moved_vertically_mm": 9,
+      "cube_bottom_above_table_mm": 163,
+      "pinch_point_to_cube_center_mm": 11,
+      "lowest_fingertip_above_table_mm": 190,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.24,
+     "wall_s": 0.261
+    },
+    {
+     "t": 1793708058.674,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 40,
+      "hand_moved_mm": 0,
+      "cube_moved_horizontally_mm": 15,
+      "cube_moved_vertically_mm": 5,
+      "cube_bottom_above_table_mm": 160,
+      "pinch_point_to_cube_center_mm": 13,
+      "lowest_fingertip_above_table_mm": 190,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.35,
+     "wall_s": 0.199
+    },
+    {
+     "t": 1793708068.361,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 60,
+      "hand_moved_mm": 0,
+      "cube_moved_horizontally_mm": 5,
+      "cube_moved_vertically_mm": 7,
+      "cube_bottom_above_table_mm": 161,
+      "pinch_point_to_cube_center_mm": 7,
+      "lowest_fingertip_above_table_mm": 190,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.17,
+     "wall_s": 0.202
+    },
+    {
+     "t": 1793708078.076,
+     "kind": "watchdog",
+     "state": {
+      "intent": "(not given)",
+      "expected": "(not given)",
+      "move_progress_percent": 80,
+      "hand_moved_mm": 0,
+      "cube_moved_horizontally_mm": 9,
+      "cube_moved_vertically_mm": -4,
+      "cube_bottom_above_table_mm": 150,
+      "pinch_point_to_cube_center_mm": 18,
+      "lowest_fingertip_above_table_mm": 190,
+      "arm_tracking_error_deg": 0.0,
+      "vision_noise_note": "cube readings are noisy by about 5 mm, so changes under about 12 mm can be noise"
+     },
+     "p_stop": 0.15,
+     "wall_s": 0.252
+    },
+    {
+     "t": 1793708087.553,
+     "kind": "move_joints",
+     "n_joints": 20,
+     "duration": 1.0,
+     "wall_s": 49.1,
+     "sim_time": 114.1375,
+     "cube": [
+      -0.0846,
+      -0.1899,
+      1.216
+     ],
+     "intent": "",
+     "watchdog": {
+      "stopped": false,
+      "checks": 4
+     }
+    }
+   ],
+   "cube_after": [
+    -0.073,
+    -0.1934,
+    1.203
+   ]
+  }
+ ],
+ "started": 1793705645.3704362,
+ "video_on_pod": "/srv/h2sim-results/20261103-123405-opus-5.5-xhigh-2.mp4",
+ "max_lift_m": 0.1542,
+ "referee": {
+  "lift_end_m": 0.1542,
+  "lift_after_hold_m": 0.1537,
+  "success": true,
+  "ai_claimed_complete": true
+ },
+ "finished": 1793708110.797188
+}

@@ -1,0 +1,16 @@
+base [ 0.23 -1.42]
+aa 0.19 gap [-0.    -0.004  0.044]
+aa 0.1 gap [-0.004 -0.002  0.054]
+aa 0.0 gap [-0.009 -0.001  0.066]
+aa -0.1 gap [-0.013 -0.001  0.077]
+bottom edge y -1.028 z 0.506 top z 0.648
+pre left perr 0.0000 rerr 0.627 thumb [ 0.027 -1.069  0.573] index [ 0.03  -1.098  0.528]
+pre right perr 0.0000 rerr 0.608 thumb [ 0.431 -1.069  0.574] index [ 0.43  -1.098  0.528]
+ins left perr 0.0000 rerr 0.507 thumb [ 0.03  -0.969  0.567] index [ 0.03  -0.993  0.518]
+ins right perr 0.0000 rerr 0.483 thumb [ 0.429 -0.97   0.567] index [ 0.43  -0.993  0.518]
+inserted lag {'thumb': 0.02, 'index': 0.339, 'middle': 0.003, 'ring': 0.004, 'pinky': 0.008} duvet min [-0.421 -1.115  0.397] cover min [-0.418 -1.132  0.355]
+    {'cover_opening_top_1': [0.013, -0.009, -0.056], 'cover_opening_top_3': [-0.003, -0.009, -0.076], 'cover_opening_bottom_1': [-0.003, 0.008, -0.003], 'cover_opening_bottom_3': [0.005, 0.01, -0.012]}
+closed lag {'thumb': 0.096, 'index': 0.13, 'middle': 0.011, 'ring': 0.011, 'pinky': 0.006} duvet min [-0.423 -1.115  0.393] cover min [-0.437 -1.132  0.355]
+    {'cover_opening_top_1': [0.01, -0.008, -0.088], 'cover_opening_top_3': [-0.006, 0.003, -0.084], 'cover_opening_bottom_1': [0.001, 0.026, -0.013], 'cover_opening_bottom_3': [0.005, 0.013, -0.011]}
+pulled lag {'thumb': 0.091, 'index': 0.108, 'middle': 0.01, 'ring': 0.011, 'pinky': 0.012} duvet min [-0.418 -1.116  0.394] cover min [-0.426 -1.138  0.355]
+    {'cover_opening_top_1': [0.007, -0.003, -0.091], 'cover_opening_top_3': [0.0, 0.001, -0.092], 'cover_opening_bottom_1': [-0.003, -0.02, 0.0], 'cover_opening_bottom_3': [0.006, -0.016, 0.003]}

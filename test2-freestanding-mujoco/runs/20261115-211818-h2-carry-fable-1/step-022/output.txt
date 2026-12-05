@@ -1,0 +1,7 @@
+stance S [-0.05786994  0.14691641] staging B [-0.85930704  0.16100808]
+walk to B: {'ok': False, 'odometry': {'x': -1.1319, 'y': 0.4933, 'yaw': -0.0102}, 'error_m': 0.434, 'yaw_error_rad': -0.19}
+at B: pose [-1.1319  0.4933] -0.0102 along-remaining 1.098 cross-track 0.259 heading err -0.070
+not in capture region for the final leg; stopping to re-plan
+{'upright': True, 'tilt_deg': [-0.2, -0.5], 'odometry': {'x': -1.1319, 'y': 0.4933, 'yaw': -0.0102}, 'speed_m_per_s': 0.09, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+cube: None
+tips right [-0.87560794  0.25190448  0.91020486] left [-0.86132908  0.72540876  0.90881652]

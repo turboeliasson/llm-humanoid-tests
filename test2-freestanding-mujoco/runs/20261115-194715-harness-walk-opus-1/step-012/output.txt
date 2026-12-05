@@ -1,0 +1,13 @@
+swing starts [190, 671, 1157] ends [276, 756, 1241]
+--- swing left: dur=1.70s odo yaw range in swing [-0.037,0.050] pre-swing yaw range [-0.005,0.022] pre stance force 675
+   post-landing fl every 0.1s: [139, 122, 65, 0, 36, 61, 0, 25, 0, 0, 0, 0, 0, 0, 7, 0, 0, 7, 28, 69, 126, 195, 274, 340, 402, 453, 494, 504, 491, 461]
+   post-landing foot pos x/y range (mm): [14.7, 10.2]
+   pre-swing roll/pitch mean (deg): 0.55 -0.11
+--- swing right: dur=1.68s odo yaw range in swing [-0.081,-0.011] pre-swing yaw range [-0.063,-0.042] pre stance force 697
+   post-landing fr every 0.1s: [64, 26, 0, 0, 39, 71, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 113, 197, 287, 391, 467, 509, 536, 539, 513, 471]
+   post-landing foot pos x/y range (mm): [72.8, 24.0]
+   pre-swing roll/pitch mean (deg): -0.53 0.11
+--- swing left: dur=1.66s odo yaw range in swing [-0.006,0.088] pre-swing yaw range [0.035,0.065] pre stance force 697
+   post-landing fl every 0.1s: [81, 0, 78, 69, 13, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 21, 69, 90, 107, 155, 211, 261, 315, 387, 449, 498, 516, 501]
+   post-landing foot pos x/y range (mm): [38.5, 16.3]
+   pre-swing roll/pitch mean (deg): 0.61 0.1
