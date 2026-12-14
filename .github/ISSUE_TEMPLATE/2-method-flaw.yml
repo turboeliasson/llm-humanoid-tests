@@ -1,0 +1,60 @@
+name: Method or referee flaw
+description: Something in the method, the referee, the timing or the README numbers is wrong or misleading.
+title: "[Method] "
+labels: ["method"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [docs/methodology.md](https://github.com/turboeliasson/llm-humanoid-tests/blob/main/docs/methodology.md)
+        lists the flaws already known. If yours is there, a comment on the matching open issue may be enough.
+        Security problems go through
+        [SECURITY.md](https://github.com/turboeliasson/llm-humanoid-tests/blob/main/SECURITY.md), not here.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Referee (pass or fail rule)
+        - Timing numbers
+        - What the model is given (prompt, SDK, harness)
+        - Simulation setup
+        - README or docs claim
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: test
+    attributes:
+      label: Test
+      options:
+        - Test 1
+        - Test 2
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What is wrong
+      description: The claim, rule or number, and why it is wrong or misleading.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: File and line in the code, and run ids or fields in the logs that show it. Include any script you used.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: affected
+    attributes:
+      label: Affected runs
+      description: Which published runs or README numbers would change, and how, if you know.
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: Optional. For a stricter referee, give the rule with exact thresholds.
