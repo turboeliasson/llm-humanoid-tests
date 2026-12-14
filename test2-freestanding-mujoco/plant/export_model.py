@@ -1,9 +1,12 @@
-"""Build the test scene once (on the Mac, in fable-robot's venv) and export a self-contained model.
+"""Build the test scene from the files in vendor/ and export a self-contained model.
 
-    ~/projects/fable-robot/.venv/bin/python plant/export_model.py
+    python plant/export_model.py              # writes all four files into model/
+    python plant/export_model.py --mjb-only   # writes only the two .mjb files, checks the committed json/npy
 
 Writes model/scene.mjb (robot + scene, binary, meshes included), model/robot_only.mjb (robot alone, for
-the harness kinematics) and model/kinematics.json (the manufacturer-style kinematic description the AI gets).
+the harness kinematics), model/kinematics.json (the manufacturer-style kinematic description the AI gets) and
+model/standing_qpos.npy (the start pose). The json and npy files are committed; the .mjb files are not (about
+100 MB each). With --mjb-only the committed json and npy are left alone and compared with what this build gives.
 The robot is the frozen copy of fable-robot's builder (plant/h2_build.py, commit dd63e22): Unitree H2 body
 + two Sharpa Wave hands, 75 actuated joints, floating base.
 """
@@ -21,10 +24,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import h2_build as hb  # noqa: E402
 
-hb.V = Path.home() / "projects/fable-robot/vendor"
-hb.H2_XML = hb.V / "unitree_rl_mjlab/src/assets/robots/unitree_h2/xmls/h2.xml"
-hb.HAND_XML = {s: hb.V / f"sharpa-urdf-usd-xml/wave_01/{s}_sharpa_wave/{s}_sharpa_wave.xml" for s in ("right", "left")}
-OUT = HERE.parent / "model"
+OUT = HERE.parent / "model"     # h2_build reads the robot files from test2-freestanding-mujoco/vendor/
 
 TABLE_Z = 1.00
 CUBE = 0.05          # 5 cm cube, 80 g (same object as the 3 Nov test)
@@ -164,15 +164,37 @@ def standing_qpos(m):
     return d.qpos.copy()
 
 
+def check_committed(m, q):
+    """Compare this build's kinematics.json and standing pose with the committed copies. Returns True if they match."""
+    ok = True
+    kin_path, q_path = OUT / "kinematics.json", OUT / "standing_qpos.npy"
+    if kin_path.exists():
+        same = json.loads(kin_path.read_text()) == json.loads(json.dumps(kinematics_json(m), indent=0))
+        print("kinematics.json", "matches the committed file" if same else "DIFFERS from the committed file")
+        ok &= same
+    if q_path.exists():
+        q0 = np.load(q_path)
+        diff = float(np.abs(q0 - q).max()) if q0.shape == q.shape else float("inf")
+        print("standing_qpos.npy", "matches the committed file" if diff == 0.0 else f"DIFFERS from the committed file (max abs diff {diff:.3g})")
+        ok &= diff == 0.0
+    return ok
+
+
 if __name__ == "__main__":
+    mjb_only = "--mjb-only" in sys.argv
     OUT.mkdir(exist_ok=True)
     m = build(True)
     mujoco.mj_saveModel(m, str(OUT / "scene.mjb"))
     r = build(False)
     mujoco.mj_saveModel(r, str(OUT / "robot_only.mjb"))
-    (OUT / "kinematics.json").write_text(json.dumps(kinematics_json(m), indent=0))
     q = standing_qpos(m)
-    np.save(OUT / "standing_qpos.npy", q)
+    if mjb_only:
+        if not check_committed(m, q):
+            print("warning: this MuJoCo build differs from the one the committed files came from; the plant keeps using "
+                  "the committed standing pose")
+    else:
+        (OUT / "kinematics.json").write_text(json.dumps(kinematics_json(m), indent=0))
+        np.save(OUT / "standing_qpos.npy", q)
     d = mujoco.MjData(m)
     d.qpos[:] = q
     mujoco.mj_forward(m, d)
