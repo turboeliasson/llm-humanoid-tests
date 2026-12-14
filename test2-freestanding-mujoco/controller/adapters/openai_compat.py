@@ -25,6 +25,11 @@ environment variable:
                           image_url content parts. 0: for text-only models; the model is told how many frames it
                           was not shown and their file names.
 
+What run.json records (controller/provenance.py): prompt.txt is the task message (the prompt file goes as the system
+message, so prompt_via is system_prompt), agent_cli_version is null because there is no CLI, and adapter_settings
+holds settings(): the base URL's host and whether it is this machine, the model name sent, the image switch, the
+extra request fields and whether a key was sent. Never the key, and no hash of it.
+
 --effort is not sent to the server. run.py records it in run.json as part of the model field, so for this adapter
 it is a label. To send a reasoning effort, put "reasoning_effort" in OPENAI_COMPAT_EXTRA; it must then equal
 --effort, or the session refuses to start, so run.json cannot record an effort that was not sent.
@@ -441,8 +446,9 @@ class Chat:
             self.log("session", format=FORMAT, endpoint=self.url, model=self.model, effort_label=self.s.effort,
                      extra=self.extra, images=self.images, api_key=bool(self.key), max_calls=self.s.max_calls,
                      max_turns=self.max_turns, timeout_s=self.s.timeout_s, tools=[self.tool])
-            self.add("prompt", {"role": "system", "content": self.s.system_prompt})
-            self.add("prompt", {"role": "user", "content": self.s.first_message})
+            system, first = sent_prompt(self.s)
+            self.add("prompt", {"role": "system", "content": system})
+            self.add("prompt", {"role": "user", "content": first})
             reason, detail, stop_next = "turn_limit", "", None
             try:
                 while self.turns < self.max_turns:
@@ -490,6 +496,27 @@ class Chat:
             self.log("end", reason=reason, detail=detail, turns=self.turns, calls=self.calls, steps=self.steps,
                      final=self.final)
         self.say(f"session ended: {reason}{' (' + detail + ')' if detail else ''}, {self.steps} programs run")
+
+
+def sent_prompt(s: Session) -> tuple[str | None, str]:
+    """(system prompt, first user message) as run() sends them: the prompt file as the system message, the task as
+    the first user message."""
+    return s.system_prompt, s.first_message
+
+
+def cli_version() -> str:
+    """There is no agent CLI to ask: this module sends the requests itself."""
+    raise NotImplementedError("no agent CLI: the openai_compat adapter sends the chat requests itself")
+
+
+def settings(s: Session) -> dict:
+    """The settings run() will use, read exactly as run() reads them, minus anything secret: never the key and no
+    hash of it; any text that contains the key is redacted. Raises ValueError for settings run() would refuse."""
+    chat = Chat(s, None, None)
+    host = urllib.parse.urlsplit(chat.url).hostname or ""
+    out = {"base_url_host": host, "base_url_local": is_local(host), "model_sent": chat.model, "images": chat.images,
+           "extra": chat.extra, "api_key_sent": chat.key is not None}
+    return json.loads(chat.redact(json.dumps(out)))
 
 
 def run(s: Session) -> None:

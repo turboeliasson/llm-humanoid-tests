@@ -20,6 +20,8 @@ from the code and the published logs; [methodology.md](methodology.md) has the b
 
 ## 1. Repeat every cell and record the seeds
 
+**Status:** partly done. Test 2 takes `--seed` and records it in `run.json`; test 1 has no seed option, and no cell has repeat runs yet.
+
 **Why it matters.** Every cell in the README tables is one run, except Harness 2 pick with two. One pass or one fail
 says little about how often a model succeeds. Both plants seed their noise with 0, but the noise a run sees depends on
 how many observations came before, and the seed is not written to the run log.
@@ -130,6 +132,8 @@ tested on. No run shows what a model does with only the robot's description and 
 - The README says which prompt and scene every result used.
 
 ## 7. Freeze and record the code and settings of every run
+
+**Status:** done for test 2 (`provenance` in `run.json`, see [run-format.md](run-format.md#runjson-provenance)); test 1 is not done.
 
 **Why it matters.** The code changed under runs. In test 1 the SDK changed during three v1 runs and inflated their
 timing. In test 2 Harness 2 was fixed between the first and second Fable runs (the note in

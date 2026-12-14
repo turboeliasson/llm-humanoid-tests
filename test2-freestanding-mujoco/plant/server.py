@@ -1,6 +1,6 @@
 """The robot: a free-standing Unitree H2 Plus with two Sharpa Wave hands in MuJoCo. Stands in for the real machine.
 
-    python plant/server.py --name NAME [--scenario pick]
+    python plant/server.py --name NAME [--scenario pick] [--seed 0]
 
 Two Unix sockets under /run/robot (or $ROBOT_RUN_DIR, which local mode sets, see plant/localplant.py):
   NAME.sock     what the robot itself offers (sensors, motor commands, camera, operator reset). World-writable.
@@ -58,7 +58,7 @@ def send(conn, obj):
 
 
 class Plant:
-    def __init__(self, name, scenario):
+    def __init__(self, name, scenario, seed=0):
         self.name = name
         self.m = mujoco.MjModel.from_binary_path(str(ROOT / "model" / "scene.mjb"))
         self.m.opt.noslip_iterations = 4      # held objects must not creep out of a firm grip (soft-contact artefact)
@@ -94,7 +94,7 @@ class Plant:
                 if n.startswith(f"{side}_foot") and n.endswith("_collision"):
                     self.foot_geoms[g] = side
         self.sole = {s: m.site(f"{s}_sole").id for s in ("left", "right")}
-        self.rng = np.random.default_rng(0)
+        self.rng = np.random.default_rng(seed)   # sensor noise (odometry); --seed, 0 in every published run
         self.lock = threading.Lock()
         self.rq, self.rout = queue.Queue(), queue.Queue()
         threading.Thread(target=self._render_loop, daemon=True).start()
@@ -407,10 +407,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
     ap.add_argument("--scenario", default="pick")
+    ap.add_argument("--seed", type=int, default=0, help="seed of the sensor noise generator (default %(default)s)")
     a = ap.parse_args()
     RUN.mkdir(exist_ok=True)
     os.chmod(RUN, 0o755)
-    p = Plant(a.name, a.scenario)
+    p = Plant(a.name, a.scenario, a.seed)
     threading.Thread(target=serve, args=(p, str(RUN / f"{a.name}.op.sock"), True, 0o600), daemon=True).start()
-    print(f"robot {a.name} ready, scenario {a.scenario}", flush=True)
+    print(f"robot {a.name} ready, scenario {a.scenario}, seed {a.seed}", flush=True)
     serve(p, str(RUN / f"{a.name}.sock"), False, 0o666)
