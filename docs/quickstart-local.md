@@ -5,8 +5,8 @@ machine, no SSH and no model. A hand-written robot program from `test2-freestand
 the same path a model's program takes, and the referee gives its verdict. Use it to check that your install works
 before you change anything.
 
-Tested on macOS on Apple silicon (M5, 24 GB) with Python 3.12. Linux should work the same way, but nobody has
-tried it yet (see "Linux" below).
+Tested on macOS on Apple silicon (M5, 24 GB) with Python 3.12. On Linux, CI runs steps 1 to 3 on Ubuntu 24.04
+(x86-64, no GPU) on every push and pull request. Linux needs one extra package for the camera; see "Linux" below.
 
 From a fresh clone to the first verdict took about 3 minutes here: 2 min 17 s to install with pip (mostly
 downloads), 15 s to build the model and 27 s for the stand check.
@@ -18,6 +18,7 @@ Read the last section before you let a model drive the local robot. Local mode i
 - git, and [uv](https://docs.astral.sh/uv/) or Python 3.11 or newer with pip
 - about 600 MB of disk: about 330 MB of Python packages and two compiled model files of about 100 MB each
 - no GPU
+- on Linux, for the pick programs only: `libegl1` (see "Linux" below)
 
 ## 1. Install
 
@@ -94,7 +95,7 @@ Each program in `tests/` was written for one setup. Pass the matching `--cond`:
 
 | Programs | `--cond` | Run locally so far |
 |---|---|---|
-| `stand.py`, `pick.py`, `step.py`, `turn.py`, `walk*.py`, `*_dbg.py` | `harness` | `stand.py` (stand), `pick.py` (pick): pass |
+| `stand.py`, `pick.py`, `step.py`, `turn.py`, `walk*.py`, `*_dbg.py` | `harness` | `stand.py` (stand), `pick.py` (pick): pass, on the Mac and in Linux CI |
 | `pick2.py`, `carry2.py`, `carry3.py`, `carry4.py` | `harness2` | `pick2.py` (pick): pass |
 | `loco.py` to `loco4.py` | `bare` | not yet |
 
@@ -119,9 +120,56 @@ down.
 
 ## Linux
 
-Not tried yet. The plant needs an offscreen OpenGL context only for the head camera (the stand check does not use
-it). On Linux the local plant sets `MUJOCO_GL=egl` unless you set it yourself. If EGL is not available, install
-OSMesa (`apt-get install libosmesa6`, which is what the cloud setup used) and run with `MUJOCO_GL=osmesa`.
+CI runs this page on Linux on every push and pull request: the `local-runner` job in
+[.github/workflows/ci.yml](../.github/workflows/ci.yml), on GitHub's Ubuntu 24.04 machines (x86-64, 4 CPUs, no GPU).
+It installs with `python -m venv .venv` and `.venv/bin/pip install ".[ai]"`, builds the model and fails unless both
+committed files match, runs the stand check twice and the pick check once, and fails unless the referee passes every
+run. It runs the stand check a third time in a `python:3.12-slim` container, which has no `ps` and no OpenGL
+libraries, and fails unless all three stand runs recorded exactly the same trajectory. Each workflow run keeps the
+run folders and the plant log for 30 days as the artifact `local-runner-linux`, and its summary page lists the
+verdict and end positions of every run. The job takes about 2 minutes.
+
+The one extra thing Linux needs is OpenGL for the head camera, which the pick programs use. The local plant sets
+`MUJOCO_GL=egl` unless you set it yourself. Without a GPU, Mesa's software renderer does the job:
+
+```
+sudo apt-get install libegl1 libgl1-mesa-dri
+```
+
+On the CI machines `libgl1-mesa-dri` was already installed and `libegl1` was not. Without `libegl1` the stand check
+still runs, and the pick check fails at its first camera picture with "PyOpenGL found no EGL library to bind to".
+OSMesa (`apt-get install libosmesa6` and `MUJOCO_GL=osmesa`, which the cloud setup used) also rendered a test picture
+on these machines, but CI does not run the pick check with it.
+
+### Same verdicts, different last digits
+
+This is what the Mac and the CI machines gave, read from `run.json` and `traj.npz` of two runs on the Mac and of the
+run folders CI uploaded:
+
+| | macOS, Apple M5 | Linux CI, x86-64 |
+|---|---|---|
+| model build | both files match | both files match |
+| stand: verdict, robot time, falls | PASS, 11.0 s, 0 | PASS, 11.0 s, 0 |
+| stand: pelvis at the end (m) | -1.0018, -0.0084, 1.0086 | the same |
+| pick: verdict, robot time, longest lift hold | PASS, 31.16 s, 4.64 s | PASS, 31.16 s, 4.64 s |
+| pick: highest lift, time a hand touched the table | 0.1156 m, 0.74 s | the same |
+| pick: cube at the end (m) | 0.4015, -0.1704, 1.1399 | the same |
+| pick: pelvis at the end (m) | -0.0184, -0.0023, 1.0084 | -0.0183, -0.0023, 1.0084 on CPUs with AVX-512; -0.0184, -0.0022, 1.0084 on an AMD EPYC 7763, which has no AVX-512 |
+| wall time, stand and pick | 6 s and 19 s, with the laptop otherwise idle | 4 to 10 s and 13 to 21 s |
+
+So the results are not bit for bit the same. The trajectories in `traj.npz` differ from the first 20 ms tick on. In
+the stand check the largest difference over the whole run is below 1e-7 (in the orientation of the cube, which just
+sits on the table), and the 4 decimals `run.json` keeps hide it. In the pick check the grasp makes it grow: against a
+CI run on an AVX-512 machine, one finger joint differs by up to 0.03 rad for a moment and the pelvis by up to 0.05
+mm, which is enough to change the fourth decimal of the pelvis end position.
+
+Two things contribute. MuJoCo itself: a 10 s rollout of `model/scene.mjb` with fixed motor targets, one arm move and
+one push, and no harness code in the loop, gave different bits on the Mac and on Linux (the pelvis ended 0.0004 mm
+apart) and the same bits on all three CPU models CI ran on (Intel Xeon 6975P-C, AMD EPYC 7763 and AMD EPYC 9V74). And
+NumPy: `np.linalg.solve` and matrix products, which the harness uses for its kinematics, give different last bits on
+CPUs with and without AVX-512, so the harness sends slightly different motor commands. That is why CI machines with
+and without AVX-512 end the pick with different pelvis positions. On any one machine the runs repeat exactly, and CI
+checks that for the stand check. The Mac had NumPy 2.5.4 and CI had NumPy 2.5.5.
 
 ## The risk: local mode is not a sandbox
 
