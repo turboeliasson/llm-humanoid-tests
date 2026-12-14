@@ -11,3 +11,5 @@ tools/scan.py
 **/runs/jev_log.jsonl
 # results site build output
 _site/
+# run folders written by the local runner (controller/run_scripted.py, docs/quickstart-local.md)
+test2-freestanding-mujoco/runs-local/
