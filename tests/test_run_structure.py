@@ -188,6 +188,35 @@ def test_test1_summary_fields_follow_from_the_steps(run_dir):
         assert len(run["steps"]) <= run["max_calls"]
 
 
+def run_end(run: dict) -> float:
+    if "finished" in run:
+        return run["finished"]
+    if "last_tool_return" in run:
+        return run["last_tool_return"]
+    last = run["steps"][-1]
+    return last["t_start"] + last.get("llm_wall_s", 0.0) + last.get("exec_wall_s", 0.0)
+
+
+def overlapping_runs_on_one_robot():
+    runs = [load_run(d) for d in RUN_DIRS1]
+    return [(a["id"], b["id"]) for i, a in enumerate(runs) for b in runs[i + 1:]
+            if a["api"] == b["api"] and a["started"] < run_end(b) and b["started"] < run_end(a)]
+
+
+@pytest.mark.xfail(strict=True, reason="runs/20261103-194030-opus-5.5-xhigh-cover-off-4 started at 19:40:33, while "
+                   "runs/20261103-183803-opus-5.5-xhigh-cover-off-3 was still running, on the same robot "
+                   "(api 127.0.0.1:18769). Its start reset the bed scene between cover-off-3 turns 30 and 31 (the sim "
+                   "clock jumps 107.6 -> 108.1 s), and for 8 minutes both sessions sent programs to one simulator, so "
+                   "cover-off-3 turns 31-33 and cover-off-4 turns 1-4 did not run on a clean scene")
+def test_test1_no_two_runs_drove_one_robot_at_once():
+    assert overlapping_runs_on_one_robot() == []
+
+
+def test_test1_only_the_known_pair_overlaps():
+    assert overlapping_runs_on_one_robot() == [("20261103-183803-opus-5.5-xhigh-cover-off-3",
+                                                "20261103-194030-opus-5.5-xhigh-cover-off-4")]
+
+
 @pytest.mark.parametrize("run_dir", [d for d in RUN_DIRS1 if "referee" in load_run(d)], **ids)
 def test_test1_referee_verdict_follows_from_its_numbers(run_dir):
     """Cube referee (run_episode.py / run_harness.py): pass when the cube bottom is at least 10 cm above the table at

@@ -282,7 +282,8 @@ def test_duvet_best_cover_value_of_the_70_minute_run():
 
 @pytest.mark.xfail(strict=True, reason="README says after 70 minutes the cover 'still covered 97%'. At the end of "
                    "runs/20261103-183803-opus-5.5-xhigh-cover-off-3 (70.4 min) it covered 100%: step 33 "
-                   "truth_after.cover_on_duvet = 1.0. 97% (0.969, step 22) was the best it got")
+                   "truth_after.cover_on_duvet = 1.0. 97% (0.969, step 22) was the best it got. Turns 31-33 also ran "
+                   "after cover-off-4 had reset the same simulator (see test_run_structure.py)")
 def test_duvet_cover_at_the_end_of_the_70_minute_run():
     pct = claim(r"the cover still covered (\d+)% of the duvet").group(1)
     run = seventy_minute_duvet_run()
