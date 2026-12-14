@@ -136,38 +136,38 @@ to `runs-local/`, which is not published.
 | File | Meaning | Written by |
 |---|---|---|
 | `run.json` | See below | |
-| `system.md` | The prompt file the run loaded, `prompts/<cond>.md`, unchanged. Not in the published runs | [`run.py:47-48`](../test2-freestanding-mujoco/controller/run.py#L47-L48) |
-| `prompt.txt` | The first user message exactly as the adapter sent it. With Claude Code that is just `Task: <task>` and the line asking the model to start by observing, because the prompt file went in as the system prompt. Codex has no system prompt option, so there it is a one-line preamble, the prompt file, a `---` line and the task. `provenance.prompt_via` says which. Not in the published runs | [`run.py:52`](../test2-freestanding-mujoco/controller/run.py#L52), [`adapters/__init__.py:65-72`](../test2-freestanding-mujoco/controller/adapters/__init__.py#L65-L72) |
+| `system.md` | The prompt file the run loaded, `prompts/<cond>.md`, unchanged. Not in the published runs | [`run.py:49-50`](../test2-freestanding-mujoco/controller/run.py#L49-L50) |
+| `prompt.txt` | The first user message exactly as the adapter sent it. With Claude Code that is just `Task: <task>` and the line asking the model to start by observing, because the prompt file went in as the system prompt. The OpenAI-compatible adapter sends the prompt file as a system message, so its `prompt.txt` is the same. Codex has no system prompt option, so there it is a one-line preamble, the prompt file, a `---` line and the task. `provenance.prompt_via` says which. Not in the published runs | [`run.py:54`](../test2-freestanding-mujoco/controller/run.py#L54), [`adapters/__init__.py:68-75`](../test2-freestanding-mujoco/controller/adapters/__init__.py#L68-L75) |
 | `agent_transcript.jsonl` | The Claude Code session, see [Transcripts](#transcripts) | [`adapters/claude_code.py:34-36`](../test2-freestanding-mujoco/controller/adapters/claude_code.py#L34-L36) |
-| `step-NNN/code.py` | The `code` argument of the tool call, exactly as sent (no preamble in test 2) | [`core.py:151`](../test2-freestanding-mujoco/controller/core.py#L151) |
-| `step-NNN/output.txt` | Everything the program printed. If it exited with an error, `[error]` and the last 3500 characters of standard error follow; if it ran over 900 s, a `[stopped: ...]` line. Untruncated, and without the `[call n of 60; k left]` line the model saw | [`core.py:164-165`](../test2-freestanding-mujoco/controller/core.py#L164-L165), [`exec_code.py:77-84`](../test2-freestanding-mujoco/plant/exec_code.py#L77-L84) |
-| `step-NNN/<k>_<name>.png` | Images the program attached with `robot.show()`, at most 4, also sent to the model | [`core.py:166-168`](../test2-freestanding-mujoco/controller/core.py#L166-L168), [`sdk/robot_sdk.py:81-94`](../test2-freestanding-mujoco/sdk/robot_sdk.py#L81-L94) |
+| `step-NNN/code.py` | The `code` argument of the tool call, exactly as sent (no preamble in test 2) | [`core.py:161`](../test2-freestanding-mujoco/controller/core.py#L161) |
+| `step-NNN/output.txt` | Everything the program printed. If it exited with an error, `[error]` and the last 3500 characters of standard error follow; if it ran over 900 s, a `[stopped: ...]` line. Untruncated, and without the `[call n of 60; k left]` line the model saw | [`core.py:174-175`](../test2-freestanding-mujoco/controller/core.py#L174-L175), [`exec_code.py:79-86`](../test2-freestanding-mujoco/plant/exec_code.py#L79-L86) |
+| `step-NNN/<k>_<name>.png` | Images the program attached with `robot.show()`, at most 4, also sent to the model | [`core.py:176-178`](../test2-freestanding-mujoco/controller/core.py#L176-L178), [`sdk/robot_sdk.py:81-94`](../test2-freestanding-mujoco/sdk/robot_sdk.py#L81-L94) |
 
 ### `run.json`, top level
 
 | Field | Meaning | Written at |
 |---|---|---|
-| `id` | Run id, also the folder name | [`run.py:43`](../test2-freestanding-mujoco/controller/run.py#L43) |
-| `name` | Name of the plant instance (sockets `/run/robot/<name>.sock`) | [`run.py:46`](../test2-freestanding-mujoco/controller/run.py#L46) |
-| `pod` | Id of the robot machine, or `local` | [`run.py:56`](../test2-freestanding-mujoco/controller/run.py#L56) |
+| `id` | Run id, also the folder name | [`run.py:45`](../test2-freestanding-mujoco/controller/run.py#L45) |
+| `name` | Name of the plant instance (sockets `/run/robot/<name>.sock`) | [`run.py:48`](../test2-freestanding-mujoco/controller/run.py#L48) |
+| `pod` | Id of the robot machine, or `local` | [`run.py:58`](../test2-freestanding-mujoco/controller/run.py#L58) |
 | `cond` | Setup: `bare`, `harness` (Harness 1) or `harness2` | same |
 | `scenario` | `pick`, `walk`, `carry` (or `stand`) | same |
 | `task` | Task text given to the model | same |
-| `model` | `model:effort`, for example `opus:xhigh` or `claude-fable-5-2:high`; `scripted` in scripted runs | [`run.py:57`](../test2-freestanding-mujoco/controller/run.py#L57) |
-| `adapter`, `session_error` | The adapter module that ran the session, and the error it raised if the session ended abnormally. Not in the published runs | [`run.py:57`](../test2-freestanding-mujoco/controller/run.py#L57), [`run.py:78-79`](../test2-freestanding-mujoco/controller/run.py#L78-L79) |
-| `status` | `running`, then `complete` or `failed` (the model printed `TASK_COMPLETE` or `TASK_FAILED`), `out_of_calls`, or `stopped` (session ended any other way). `stopped_by_operator` was added by hand | [`run.py:57`](../test2-freestanding-mujoco/controller/run.py#L57), [`core.py:147`](../test2-freestanding-mujoco/controller/core.py#L147), [`core.py:177-180`](../test2-freestanding-mujoco/controller/core.py#L177-L180), [`run.py:76-77`](../test2-freestanding-mujoco/controller/run.py#L76-L77) |
+| `model` | `model:effort`, for example `opus:xhigh` or `claude-fable-5-2:high`; `scripted` in scripted runs | [`run.py:59`](../test2-freestanding-mujoco/controller/run.py#L59) |
+| `adapter`, `session_error` | The adapter module that ran the session, and the error it raised if the session ended abnormally. Not in the published runs | [`run.py:59`](../test2-freestanding-mujoco/controller/run.py#L59), [`run.py:80-81`](../test2-freestanding-mujoco/controller/run.py#L80-L81) |
+| `status` | `running`, then `complete` or `failed` (the model printed `TASK_COMPLETE` or `TASK_FAILED`), `out_of_calls`, or `stopped` (session ended any other way). `stopped_by_operator` was added by hand | [`run.py:59`](../test2-freestanding-mujoco/controller/run.py#L59), [`core.py:157`](../test2-freestanding-mujoco/controller/core.py#L157), [`core.py:187-190`](../test2-freestanding-mujoco/controller/core.py#L187-L190), [`run.py:78-79`](../test2-freestanding-mujoco/controller/run.py#L78-L79) |
 | `steps` | One entry per tool call, see below | |
-| `started` | Start time, after the plant was started | [`run.py:58`](../test2-freestanding-mujoco/controller/run.py#L58) |
+| `started` | Start time, after the plant was started | [`run.py:60`](../test2-freestanding-mujoco/controller/run.py#L60) |
 | `max_calls` | Call budget | same |
-| `provenance` | What the run was made with: commit, file hashes, versions, limits and seed, see [below](#runjson-provenance). Not in the published runs | [`run.py:55`](../test2-freestanding-mujoco/controller/run.py#L55), [`run_scripted.py:58`](../test2-freestanding-mujoco/controller/run_scripted.py#L58) |
+| `provenance` | What the run was made with: commit, file hashes, versions, limits and seed, see [below](#runjson-provenance). Not in the published runs | [`run.py:57`](../test2-freestanding-mujoco/controller/run.py#L57), [`run_scripted.py:58`](../test2-freestanding-mujoco/controller/run_scripted.py#L58) |
 | `programs`, `total_wall_s` | Scripted runs only: the programs in the order they ran, and the wall time from before the plant start to the verdict | [`run_scripted.py:60`](../test2-freestanding-mujoco/controller/run_scripted.py#L60), [`run_scripted.py:85`](../test2-freestanding-mujoco/controller/run_scripted.py#L85) |
-| `last_tool_return` | When the last tool call returned | [`core.py:181`](../test2-freestanding-mujoco/controller/core.py#L181) |
+| `last_tool_return` | When the last tool call returned | [`core.py:191`](../test2-freestanding-mujoco/controller/core.py#L191) |
 | `referee` | The verdict and end state, see below | [`referee.py:57-63`](../test2-freestanding-mujoco/controller/referee.py#L57-L63) |
-| `finished` | When the referee finished | [`run.py:81`](../test2-freestanding-mujoco/controller/run.py#L81) |
-| `llm_wall_s`, `exec_wall_s` | Sums of the per-step values, in seconds | [`run.py:82-83`](../test2-freestanding-mujoco/controller/run.py#L82-L83) |
+| `finished` | When the referee finished | [`run.py:83`](../test2-freestanding-mujoco/controller/run.py#L83) |
+| `llm_wall_s`, `exec_wall_s` | Sums of the per-step values, in seconds | [`run.py:84-85`](../test2-freestanding-mujoco/controller/run.py#L84-L85) |
 | `note` | Operator note added by hand (one run) | none |
 
-`referee` ([`run.py:69-80`](../test2-freestanding-mujoco/controller/run.py#L69-L80); thresholds in
+`referee` ([`run.py:71-82`](../test2-freestanding-mujoco/controller/run.py#L71-L82); thresholds in
 [methodology.md](methodology.md#referee-1)):
 
 | Field | Meaning |
@@ -190,16 +190,16 @@ to `runs-local/`, which is not published.
 
 | Field | Meaning | Written at |
 |---|---|---|
-| `n` | Call number, from 1 | [`core.py:153`](../test2-freestanding-mujoco/controller/core.py#L153) |
-| `status` | `running`, then `done` | [`core.py:153`](../test2-freestanding-mujoco/controller/core.py#L153), [`core.py:173`](../test2-freestanding-mujoco/controller/core.py#L173) |
-| `note` | The `note` argument of the tool call | [`core.py:153`](../test2-freestanding-mujoco/controller/core.py#L153) |
-| `llm_wall_s` | Time from the previous tool return (or `started`) to this call | [`core.py:152-153`](../test2-freestanding-mujoco/controller/core.py#L152-L153) |
-| `t_start` | When the call arrived | [`core.py:153`](../test2-freestanding-mujoco/controller/core.py#L153) |
-| `exec_wall_s` | Wall time on the robot machine, see [methodology.md](methodology.md#timing-numbers); 0 if the harness itself failed | [`core.py:173`](../test2-freestanding-mujoco/controller/core.py#L173), [`exec_code.py:89`](../test2-freestanding-mujoco/plant/exec_code.py#L89) |
-| `robot_time_before`, `robot_time_after` | Robot clock before and after the program | [`core.py:173-174`](../test2-freestanding-mujoco/controller/core.py#L173-L174) |
-| `images` | File names of attached images | [`core.py:174`](../test2-freestanding-mujoco/controller/core.py#L174) |
-| `truth_after` | Ground truth after the program: `pelvis`, `pelvis_up`, `cube`, `cube_bottom_above_table_m`, `fallen_now`, `leaning`, `stats` | [`core.py:175`](../test2-freestanding-mujoco/controller/core.py#L175) |
-| `output_chars` | Length of the untruncated output | [`core.py:176`](../test2-freestanding-mujoco/controller/core.py#L176) |
+| `n` | Call number, from 1 | [`core.py:163`](../test2-freestanding-mujoco/controller/core.py#L163) |
+| `status` | `running`, then `done` | [`core.py:163`](../test2-freestanding-mujoco/controller/core.py#L163), [`core.py:183`](../test2-freestanding-mujoco/controller/core.py#L183) |
+| `note` | The `note` argument of the tool call | [`core.py:163`](../test2-freestanding-mujoco/controller/core.py#L163) |
+| `llm_wall_s` | Time from the previous tool return (or `started`) to this call | [`core.py:162-163`](../test2-freestanding-mujoco/controller/core.py#L162-L163) |
+| `t_start` | When the call arrived | [`core.py:163`](../test2-freestanding-mujoco/controller/core.py#L163) |
+| `exec_wall_s` | Wall time on the robot machine, see [methodology.md](methodology.md#timing-numbers); 0 if the harness itself failed | [`core.py:183`](../test2-freestanding-mujoco/controller/core.py#L183), [`exec_code.py:91`](../test2-freestanding-mujoco/plant/exec_code.py#L91) |
+| `robot_time_before`, `robot_time_after` | Robot clock before and after the program | [`core.py:183-184`](../test2-freestanding-mujoco/controller/core.py#L183-L184) |
+| `images` | File names of attached images | [`core.py:184`](../test2-freestanding-mujoco/controller/core.py#L184) |
+| `truth_after` | Ground truth after the program: `pelvis`, `pelvis_up`, `cube`, `cube_bottom_above_table_m`, `fallen_now`, `leaning`, `stats` | [`core.py:185`](../test2-freestanding-mujoco/controller/core.py#L185) |
+| `output_chars` | Length of the untruncated output | [`core.py:186`](../test2-freestanding-mujoco/controller/core.py#L186) |
 
 `truth_after.stats` holds the running counters `resets`, `falls`, `ticks`, `camera` (pictures taken), `first_fall_t`,
 `max_cube_lift`, `max_lift_hold_s` and, once a hand has touched furniture, `hand_furniture_ticks`
@@ -210,7 +210,7 @@ to `runs-local/`, which is not published.
 ### `run.json`, `provenance`
 
 Runs made with the current code record what they were made with, at the start of the run, before the first tool call
-([`run.py:55`](../test2-freestanding-mujoco/controller/run.py#L55), [`run_scripted.py:58`](../test2-freestanding-mujoco/controller/run_scripted.py#L58), both through
+([`run.py:57`](../test2-freestanding-mujoco/controller/run.py#L57), [`run_scripted.py:58`](../test2-freestanding-mujoco/controller/run_scripted.py#L58), both through
 [`controller/provenance.py`](../test2-freestanding-mujoco/controller/provenance.py)). None of the published runs has this block. Every key is always
 there. A value that could not be found out is `null`, and `null_reasons` says why, keyed by the field name or the
 file path. File paths are relative to `test2-freestanding-mujoco/`.
@@ -225,10 +225,12 @@ file path. File paths are relative to `test2-freestanding-mujoco/`.
 | `seed_plant_reported` | The seed the plant printed in its start line. `null` for plant code from before the `--seed` option |
 | `max_calls` | The tool-call budget, or the number of programs in a scripted run |
 | `session_timeout_s` | Wall time after which the adapter ends the agent session (`--timeout-h`). `null` in scripted runs |
-| `program_robot_s`, `program_wall_s` | Robot seconds and wall seconds one program may use: `BUDGET` and `WALL` read from the plant side's `plant/exec_code.py` without running it |
-| `adapter`, `agent_cli_version` | The adapter module, and what its `cli_version()` printed (`claude --version` or `codex --version`, which make no model call) |
+| `program_robot_s`, `program_wall_s` | Robot seconds and wall seconds one program may use in this setup: `rules(cond)` and `WALL_S` from the plant side's [`plant/setups.py`](../test2-freestanding-mujoco/plant/setups.py), the values `plant/exec_code.py` sends to the plant before every program. `null` with the reason for plant code from before that file |
+| `walking_policy_allowed` | Whether this setup's programs could switch on the trained walking policy (`rules(cond)` in `plant/setups.py`); only `harness2` can |
+| `adapter`, `agent_cli_version` | The adapter module, and what its `cli_version()` printed (`claude --version` or `codex --version`, which make no model call). `null` for `openai_compat`, which has no CLI |
+| `adapter_settings` | The adapter's non-secret settings besides `--model` and `--effort`, or `null` for an adapter that reads none. For `openai_compat`: `base_url_host`, `base_url_local` (the server is this machine), `model_sent`, `images`, `extra` (the extra request fields) and `api_key_sent`. Never the key or a hash of it; text that contains the key is replaced by `[REDACTED:api-key]` |
 | `prompt_file` | `prompts/<cond>.md`. Its hash is in `sha256`, and the run folder has it as `system.md` |
-| `prompt_via` | `system_prompt`: the CLI got the prompt file as its system prompt (Claude Code). `first_message`: the CLI has no system prompt option, so the prompt file is inside the first message (Codex) |
+| `prompt_via` | `system_prompt`: the model got the prompt file as its system prompt (Claude Code's `--system-prompt`, the OpenAI-compatible adapter's system message). `first_message`: there is no system prompt option, so the prompt file is inside the first message (Codex) |
 | `first_message_sha256` | SHA-256 of the first user message as sent, which is `prompt.txt` |
 | `controller_python` | Python version of the controller |
 | `plant_side` | `local`: the plant ran from this checkout and the plant-side values were read here. `pod`: they were read on the pod, from the copies it used |
@@ -240,9 +242,9 @@ file path. File paths are relative to `test2-freestanding-mujoco/`.
 
 - the controller: `controller/core.py`, `controller/referee.py` and the entry script, and for model runs also
   `controller/robot_mcp.py`, `controller/adapters/__init__.py`, the adapter module and the prompt file;
-- the plant: `plant/server.py`, `plant/exec_code.py`, `plant/opclient.py`, `plant/walk/walker.py`, the walking policy
-  `plant/walk/policy.onnx` and `policy_spec.json`, `model/scene.mjb` and `model/standing_qpos.npy`, and for a local
-  plant `plant/localplant.py`;
+- the plant: `plant/server.py`, `plant/exec_code.py`, `plant/setups.py`, `plant/opclient.py`, `plant/walk/walker.py`,
+  the walking policy `plant/walk/policy.onnx` and `policy_spec.json`, `model/scene.mjb` and `model/standing_qpos.npy`,
+  and for a local plant `plant/localplant.py`;
 - what the programs can import or read: `sdk/robot_sdk.py`, every file in the setup's harness folder (`harness/` or
   `harness2/`; none for bare), `model/kinematics.json` and `model/robot_only.mjb`.
 
@@ -276,13 +278,13 @@ the one asked for, and exits with 1 if anything differs. A run without the block
 reported as "no provenance recorded" and does not fail.
 
 The block of a scripted local run (`run_scripted.py --cond harness --scenario stand tests/stand.py`, seed 0), with
-`sha256` cut to 4 of its 18 entries:
+`sha256` cut to 4 of its 19 entries:
 
 ```json
 "provenance": {
  "format": 1,
  "entry_point": "run_scripted.py",
- "git_commit": "f774ab70adac550930f9ae18b3dc279f18792218",
+ "git_commit": "fefb87768343a93ce6bc8d5cef07308463214632",
  "git_dirty": false,
  "git_changed": [],
  "seed": 0,
@@ -291,8 +293,10 @@ The block of a scripted local run (`run_scripted.py --cond harness --scenario st
  "session_timeout_s": null,
  "program_robot_s": 300.0,
  "program_wall_s": 900,
+ "walking_policy_allowed": false,
  "adapter": null,
  "agent_cli_version": null,
+ "adapter_settings": null,
  "prompt_file": null,
  "prompt_via": null,
  "first_message_sha256": null,
@@ -306,10 +310,11 @@ The block of a scripted local run (`run_scripted.py --cond harness --scenario st
   "controller/referee.py": "8dcc47aa0b71557719abd567516882a1d2240afc81842bdddb8f92fc33f2d809",
   "harness/h2.py": "cd37be1c0f87d8e04d796cb5c93f92e55d430902e3ab6ec25aa6972086600004",
   "model/scene.mjb": "fba281497cf30af0ddab7ef6c037e8412eb85a417ab7db4ae1592ad48f3ef1de",
-  "plant/server.py": "a37a2a72d6b17a06900c9a299b19262baabf2dd0fe9e29556c3355b0bb013102"
+  "plant/setups.py": "42dd074896ebdba4133cd9dfdd6e20018ae6d3cdd53d002eed641cb6c059f68f"
  },
  "null_reasons": {
   "adapter": "scripted run: no model, no agent CLI and no prompt",
+  "adapter_settings": "scripted run: no model, no agent CLI and no prompt",
   "agent_cli_version": "scripted run: no model, no agent CLI and no prompt",
   "first_message_sha256": "scripted run: no model, no agent CLI and no prompt",
   "prompt_file": "scripted run: no model, no agent CLI and no prompt",
@@ -348,19 +353,19 @@ folders contains it. Turn-based runs have no session; `prompt.md` and `response.
 - `system.md` in each run folder, a copy of the system prompt
   ([`run_episode.py:180`](../test1-arms-isaaclab/controller/run_episode.py#L180),
   [`run_harness.py:56`](../test1-arms-isaaclab/controller/run_harness.py#L56),
-  [`run.py:48`](../test2-freestanding-mujoco/controller/run.py#L48)), and in test 2 `prompt.txt`, the first message as
+  [`run.py:50`](../test2-freestanding-mujoco/controller/run.py#L50)), and in test 2 `prompt.txt`, the first message as
   sent. The Codex adapter wrote `prompt.txt` for the Astra runs; run.py now writes it for every adapter.
 - Test 1 continuous `agent_transcript.jsonl` and `step-NN/events.jsonl`.
 - Test 1 plant session logs, one line per request with the gap since the previous reply
   ([`sim/server.py:309-311`](../test1-arms-isaaclab/sim/server.py#L309-L311),
   [`sim/server.py:586-593`](../test1-arms-isaaclab/sim/server.py#L586-L593)), and the MP4 recordings.
 - Test 2 trajectory dumps `/srv/out/<run id>/traj.npz` (robot time and full `qpos` every tick,
-  [`core.py:110-115`](../test2-freestanding-mujoco/controller/core.py#L110-L115),
-  [`plant/server.py:365-369`](../test2-freestanding-mujoco/plant/server.py#L365-L369)). Without them the cube's path
+  [`core.py:120-125`](../test2-freestanding-mujoco/controller/core.py#L120-L125),
+  [`plant/server.py:367-371`](../test2-freestanding-mujoco/plant/server.py#L367-L371)). Without them the cube's path
   cannot be checked after the fact.
 - Test 2 per-step result files on the robot machine
-  ([`plant/exec_code.py:32-35`](../test2-freestanding-mujoco/plant/exec_code.py#L32-L35),
-  [`plant/exec_code.py:91`](../test2-freestanding-mujoco/plant/exec_code.py#L91)) and the Jev proxy log
+  ([`plant/exec_code.py:34-37`](../test2-freestanding-mujoco/plant/exec_code.py#L34-L37),
+  [`plant/exec_code.py:93`](../test2-freestanding-mujoco/plant/exec_code.py#L93)) and the Jev proxy log
   ([`controller/jev_proxy.py:20`](../test2-freestanding-mujoco/controller/jev_proxy.py#L20)).
 
 ## Recomputing the README numbers
