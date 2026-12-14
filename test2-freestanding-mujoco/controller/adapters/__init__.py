@@ -21,12 +21,16 @@ and, so that a run records what the model was given (controller/provenance.py), 
 
 Rules every adapter follows:
 
-- The model acts only through the run_robot_code tool. Start session.mcp_server (controller/robot_mcp.py)
-  as an MCP stdio server with RUN_DIR=session.run_dir in its environment, and turn off every other tool the
-  agent CLI has (shell, file edits, web search, sub-agents).
-- Subscription login only: run the vendor's CLI with its normal plan login and keep API keys out of its
-  environment.
-- Do not touch the robot, the referee or run.json. robot_mcp.py records every tool call and run.py
+- The model acts only through the run_robot_code tool, and every call goes through core.call_tool, which
+  records it. An adapter around an agent CLI (claude_code, codex) starts session.mcp_server
+  (controller/robot_mcp.py, which calls core.call_tool) as an MCP stdio server with RUN_DIR=session.run_dir
+  in its environment, and turns off every other tool the CLI has (shell, file edits, web search, sub-agents).
+  An adapter without a CLI (openai_compat) runs the tool loop itself and calls core.call_tool directly; it
+  does not use session.mcp_server.
+- No paid API use behind the user's back: an adapter around a vendor's CLI runs it with its normal plan login
+  and keeps API keys out of its environment. openai_compat talks to a server the user points it at, and sends
+  an API key only if the user sets one (see its docstring); it never writes the key to the run folder.
+- Do not touch the robot, the referee or run.json. core.call_tool records every tool call and run.py
   scores the episode.
 
 Adapters only use the standard library at import time, so `run.py --help` works without any agent CLI
