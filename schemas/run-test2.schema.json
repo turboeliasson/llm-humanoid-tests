@@ -13,8 +13,8 @@
     "cond": {"enum": ["bare", "harness", "harness2"], "description": "Setup: prompts/<cond>.md and the matching SDK."},
     "scenario": {"enum": ["pick", "walk", "carry", "stand"]},
     "task": {"type": "string", "minLength": 1},
-    "model": {"type": "string", "pattern": "^[A-Za-z0-9._-]+:[A-Za-z0-9._-]+$", "description": "model:effort as given to run.py, for example opus:xhigh or gpt-6.3-astra:medium."},
-    "adapter": {"type": "string", "pattern": "^[a-z0-9_]+$", "description": "controller/adapters module that ran the session (codex or claude_code). Written by run.py since the adapters were added; not in published runs."},
+    "model": {"type": "string", "anyOf": [{"pattern": "^[A-Za-z0-9._-]+:[A-Za-z0-9._-]+$"}, {"pattern": "^openai-compat(:[A-Za-z0-9._/@+-]+)*:[A-Za-z0-9._-]+$"}], "description": "model:effort as given to run.py, for example opus:xhigh or gpt-6.3-astra:medium. Through the OpenAI-compatible adapter it is openai-compat:<model name>:<effort>, and the model name may contain colons and slashes (not in published runs)."},
+    "adapter": {"type": "string", "pattern": "^[a-z0-9_]+$", "description": "controller/adapters module that ran the session (codex, claude_code or openai_compat). Written by run.py since the adapters were added; not in published runs."},
     "session_error": {"type": "string", "minLength": 1, "description": "The exception the adapter raised, when the session ended abnormally; run.py still runs the referee. Not in published runs."},
     "status": {
       "enum": ["running", "complete", "failed", "out_of_calls", "stopped", "stopped_by_operator", "cancelled"],
@@ -120,6 +120,91 @@
         "ai_claimed_complete": {"type": "boolean"},
         "traj_frames": {"type": ["integer", "null"], "minimum": 0, "description": "Frames in the trajectory dump on the pod (not published)."}
       }
+    },
+    "openai_compat_transcript_line": {
+      "type": "object",
+      "description": "Not part of run.json: one line of agent_transcript.jsonl as controller/adapters/openai_compat.py writes it (format openai-compat-chat/1; the adapter's docstring explains each field). tests/test_openai_compat.py checks transcripts against it. Not in published runs.",
+      "required": ["type", "t"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"enum": ["session", "message", "request", "response", "end"]},
+        "t": {"type": "number", "description": "Unix time the line was written."},
+        "format": {"const": "openai-compat-chat/1"},
+        "endpoint": {"type": "string", "pattern": "^https?://[^/@?#]+/.*chat/completions$"},
+        "model": {"type": ["string", "null"]},
+        "effort_label": {"type": "string"},
+        "extra": {"type": "object", "not": {"anyOf": [{"required": ["model"]}, {"required": ["messages"]}, {"required": ["tools"]}]}},
+        "images": {"type": "boolean"},
+        "api_key": {"type": "boolean", "description": "Whether a key was sent. The key itself is never written."},
+        "max_calls": {"type": "integer", "minimum": 1},
+        "max_turns": {"type": "integer", "minimum": 1},
+        "timeout_s": {"type": "number", "minimum": 0},
+        "tools": {"type": "array", "minItems": 1, "maxItems": 1, "items": {
+          "type": "object", "required": ["type", "function"],
+          "properties": {"type": {"const": "function"},
+                         "function": {"type": "object", "required": ["name", "description", "parameters"],
+                                      "properties": {"name": {"const": "run_robot_code"}}}}}},
+        "index": {"type": "integer", "minimum": 0},
+        "origin": {"enum": ["prompt", "model", "tool", "adapter"]},
+        "message": {
+          "type": "object", "required": ["role", "content"],
+          "properties": {
+            "role": {"enum": ["system", "user", "assistant", "tool"]},
+            "content": {"anyOf": [{"type": "string"}, {"type": "array", "items": {"oneOf": [
+              {"type": "object", "required": ["type", "text"], "additionalProperties": false,
+               "properties": {"type": {"const": "text"}, "text": {"type": "string"}}},
+              {"type": "object", "required": ["type", "image_url", "file", "sha256"], "additionalProperties": false,
+               "properties": {"type": {"const": "image_url"},
+                              "image_url": {"type": "object", "required": ["url"], "properties": {"url": {"const": "data:image/png;base64,[omitted]"}}},
+                              "file": {"type": "string", "pattern": "^step-[0-9]{3,}/[^/]+\\.png$"},
+                              "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}]}}]},
+            "tool_calls": {"type": "array", "minItems": 1, "items": {
+              "type": "object", "required": ["id", "type", "function"],
+              "properties": {"id": {"type": "string", "minLength": 1}, "type": {"const": "function"},
+                             "function": {"type": "object", "required": ["name", "arguments"],
+                                          "properties": {"name": {"type": ["string", "null"]}, "arguments": {"type": "string"}}}}}},
+            "tool_call_id": {"type": "string", "minLength": 1}
+          }
+        },
+        "step": {"type": ["integer", "null"], "minimum": 1, "description": "Tool messages: the step core.py recorded for the call, or null if it did not run."},
+        "is_error": {"type": "boolean"},
+        "turn": {"type": "integer", "minimum": 1},
+        "attempt": {"type": "integer", "minimum": 1},
+        "messages": {"type": "integer", "minimum": 2, "description": "The request carried the first this many messages."},
+        "status": {"type": ["integer", "null"]},
+        "latency_s": {"type": "number", "minimum": 0},
+        "id": {"type": ["string", "null"]},
+        "finish_reason": {"type": ["string", "null"]},
+        "usage": {"type": ["object", "null"]},
+        "stream": {"type": "boolean"},
+        "reasoning": {"type": ["string", "null"]},
+        "error": {"type": "string"},
+        "retry_in_s": {"type": ["number", "null"], "minimum": 0},
+        "reason": {"enum": ["final_answer", "call_limit", "task_finished", "turn_limit", "time_limit", "error"]},
+        "detail": {"type": "string"},
+        "turns": {"type": "integer", "minimum": 0},
+        "calls": {"type": "integer", "minimum": 0},
+        "steps": {"type": "integer", "minimum": 0},
+        "final": {"type": ["string", "null"]}
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"const": "session"}}},
+         "then": {"required": ["format", "endpoint", "model", "effort_label", "extra", "images", "api_key", "max_calls", "max_turns", "timeout_s", "tools"],
+                  "properties": {"model": {"type": "string", "minLength": 1}}}},
+        {"if": {"properties": {"type": {"const": "message"}}},
+         "then": {"required": ["index", "origin", "message"]}},
+        {"if": {"properties": {"type": {"const": "message"}, "message": {"properties": {"role": {"const": "tool"}}}}},
+         "then": {"required": ["step", "is_error"], "properties": {"message": {"required": ["tool_call_id"], "properties": {"content": {"type": "string"}}}}},
+         "else": {"not": {"anyOf": [{"required": ["step"]}, {"required": ["is_error"]}]}}},
+        {"if": {"properties": {"type": {"const": "request"}}},
+         "then": {"required": ["turn", "attempt", "messages"]}},
+        {"if": {"properties": {"type": {"const": "response"}}},
+         "then": {"required": ["turn", "attempt", "status", "latency_s"],
+                  "oneOf": [{"required": ["id", "model", "finish_reason", "usage", "stream", "reasoning"], "not": {"required": ["error"]}},
+                            {"required": ["error", "retry_in_s"]}]}},
+        {"if": {"properties": {"type": {"const": "end"}}},
+         "then": {"required": ["reason", "detail", "turns", "calls", "steps", "final"]}}
+      ]
     }
   }
 }

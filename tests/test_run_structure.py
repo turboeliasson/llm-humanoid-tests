@@ -10,6 +10,7 @@ Both: ids match folder names, there are no orphan step folders, and the timings 
 """
 from __future__ import annotations
 
+import hashlib
 import json
 
 import pytest
@@ -246,6 +247,11 @@ def is_codex(run: dict) -> bool:
     return run["model"].startswith("gpt-")
 
 
+def is_openai_compat(run: dict) -> bool:
+    """Runs made through the OpenAI-compatible adapter (controller/adapters/openai_compat.py). None is published."""
+    return run.get("adapter") == "openai_compat" or run["model"].startswith("openai-compat")
+
+
 def finished_steps(run: dict) -> list[dict]:
     return [s for s in run["steps"] if s["status"] != "cancelled"]
 
@@ -322,7 +328,78 @@ def check_reply(run, s, run_dir, texts, images):
     assert len(images) == len(s["images"]), s["n"]
 
 
-@pytest.mark.parametrize("run_dir", [d for d in RUN_DIRS2 if not is_codex(load_run(d))], **ids)
+OPENAI_COMPAT_FORMAT = "openai-compat-chat/1"
+# How a tool message starts when the call did not run as a program: the adapter refused it (malformed arguments,
+# time limit), core.py refused it (budget used up, task already marked finished) or the harness failed.
+NOT_RUN = ("Not run: ", "Tool-call budget used up.", "The task is already marked finished.", "harness error: ")
+
+
+def check_openai_compat_transcript(run_dir, run: dict) -> None:
+    """The OpenAI-compatible adapter's JSON lines (format in controller/adapters/openai_compat.py): a session line,
+    every message of the conversation once and in order, the HTTP requests and responses, and an end line. Every
+    tool call gets exactly one tool message before the next model reply. The calls that ran are the steps, in
+    order, with the same code and note, and each one's tool message is exactly what core.py returned for it. Every
+    camera frame of a step went back to the model once, with the hash of its file, unless the session was text
+    only."""
+    lines = [json.loads(x) for x in (run_dir / "agent_transcript.jsonl").read_text().splitlines()]
+    session, end = lines[0], lines[-1]
+    assert session["type"] == "session" and session["format"] == OPENAI_COMPAT_FORMAT
+    assert end["type"] == "end" and [x["type"] for x in lines].count("end") == 1
+    assert run["model"] in (f"openai-compat:{session['model']}:{session['effort_label']}",
+                            f"openai-compat:{session['effort_label']}")
+    assert session["max_calls"] == run["max_calls"]
+    assert [t["function"]["name"] for t in session["tools"]] == ["run_robot_code"]
+    lines_m = [x for x in lines if x["type"] == "message"]
+    msgs = [x["message"] for x in lines_m]
+    assert [x["index"] for x in lines_m] == list(range(len(msgs)))
+    assert [m["role"] for m in msgs[:2]] == ["system", "user"] and {x["origin"] for x in lines_m[:2]} == {"prompt"}
+    if (run_dir / "system.md").is_file():
+        assert msgs[0]["content"] == (run_dir / "system.md").read_text()
+    assert msgs[1]["content"].startswith(f"Task: {run['task']}\n\n")
+    replies = [x for x in lines if x["type"] == "response" and x["status"] == 200 and "error" not in x]
+    assert len(replies) == sum(m["role"] == "assistant" for m in msgs) == end["turns"]
+    for x in (x for x in lines if x["type"] == "request"):
+        assert x["messages"] <= len(msgs)
+
+    open_calls, seen, ran = {}, set(), []
+    for x, m in zip(lines_m[2:], msgs[2:]):
+        if m["role"] == "assistant":
+            assert x["origin"] == "model" and not open_calls, open_calls      # all calls answered before this reply
+            for c in m.get("tool_calls", []):
+                assert c["id"] not in seen
+                seen.add(c["id"])
+                open_calls[c["id"]] = c
+        elif m["role"] == "tool":
+            c = open_calls.pop(m["tool_call_id"])
+            if x["step"] is None:
+                assert m["content"].startswith(NOT_RUN), m["content"][:200]
+                continue
+            assert x["origin"] == "tool" and not x["is_error"] and c["function"]["name"] == "run_robot_code"
+            ran.append((x["step"], json.loads(c["function"]["arguments"]), m["content"]))
+        else:
+            assert m["role"] == "user" and x["origin"] == "adapter", x["index"]
+    assert not open_calls
+    assert end["calls"] == len(seen) and end["steps"] == len(ran)
+    assert [n for n, _, _ in ran] == [s["n"] for s in run["steps"]]
+    for (n, args, content), s in zip(ran, run["steps"]):
+        d = step_dir(run_dir, n)
+        assert (d / "code.py").read_text() == args["code"] + "\n", n
+        assert s["note"] == args.get("note", ""), n
+        assert content == tool_reply((d / "output.txt").read_text(), n, run["max_calls"]), n
+
+    sent = [p for m in msgs if isinstance(m["content"], list) for p in m["content"] if p["type"] == "image_url"]
+    frames = [f"{step_dir(run_dir, s['n']).name}/{im}" for s in run["steps"] for im in s.get("images", [])]
+    if session["images"]:
+        assert [p["file"] for p in sent] == frames
+        for p in sent:
+            assert p["image_url"]["url"] == "data:image/png;base64,[omitted]"
+            assert p["sha256"] == hashlib.sha256((run_dir / p["file"]).read_bytes()).hexdigest()
+    else:
+        assert sent == []
+
+
+@pytest.mark.parametrize("run_dir", [d for d in RUN_DIRS2 if not is_codex(load_run(d)) and not is_openai_compat(load_run(d))],
+                         **ids)
 def test_test2_claude_transcript_has_one_call_per_step_with_the_same_code(run_dir):
     run = load_run(run_dir)
     first = json.loads((run_dir / "agent_transcript.jsonl").read_text().splitlines()[0])
@@ -374,8 +451,12 @@ def test_test2_codex_transcript_has_one_call_per_step_with_the_same_code(run_dir
 
 @pytest.mark.parametrize("run_dir", RUN_DIRS2, **ids)
 def test_test2_transcript_format_follows_the_adapter(run_dir):
+    run = load_run(run_dir)
     first = json.loads((run_dir / "agent_transcript.jsonl").read_text().splitlines()[0])
-    assert (first["type"] == "thread.started") == is_codex(load_run(run_dir))
+    assert (first["type"] == "thread.started") == is_codex(run)
+    assert (first["type"] == "session") == is_openai_compat(run)
+    if is_openai_compat(run):
+        check_openai_compat_transcript(run_dir, run)
 
 
 @pytest.mark.parametrize("run_dir", RUN_DIRS2, **ids)

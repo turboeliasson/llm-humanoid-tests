@@ -46,11 +46,13 @@ def test_controller_modules_import_with_the_standard_library_only(bare_env):
         import sys
         sys.path.insert(0, {str(CONTROLLER)!r})
         before = set(sys.modules)
-        import core, referee, adapters, adapters.codex, adapters.claude_code
+        import core, referee, adapters, adapters.codex, adapters.claude_code, adapters.openai_compat
         from adapters import for_model
         assert for_model("gpt-6.3-astra").__name__ == "adapters.codex"
         assert for_model("opus").__name__ == "adapters.claude_code"
         assert for_model("claude-fable-5-2").__name__ == "adapters.claude_code"
+        assert for_model("openai-compat:some/model:q4").__name__ == "adapters.openai_compat"
+        assert adapters.openai_compat.tool_definition()["function"]["parameters"] is core.TOOL_INPUT_SCHEMA
         assert core.referee.__module__ == "core" and core.referee_record is referee.referee_record
         local = {{"core", "referee", "adapters"}}
         extra = sorted(m for m in set(sys.modules) - before

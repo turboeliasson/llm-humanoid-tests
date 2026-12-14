@@ -8,7 +8,8 @@ cond harness2 = trained walking and balance with hand-written manipulation and J
 A referee reads the simulator's ground truth at the end.
 
 The model name picks the session adapter in controller/adapters/: gpt-* runs through Codex (adapters/codex.py),
-everything else through Claude Code (adapters/claude_code.py). See docs/adding-a-model.md.
+openai-compat:<name> talks to an OpenAI-compatible server directly (adapters/openai_compat.py), everything else
+runs through Claude Code (adapters/claude_code.py). See docs/adding-a-model.md.
 """
 from __future__ import annotations
 
@@ -31,7 +32,8 @@ ap.add_argument("--pod", required=True, help='robot machine id, or "local" to ru
 ap.add_argument("--cond", choices=["bare", "harness", "harness2"], required=True)
 ap.add_argument("--scenario", choices=list(TASKS), required=True)
 ap.add_argument("--label", required=True)
-ap.add_argument("--model", default="opus", help="model name; it also picks the adapter: gpt-* uses Codex, anything else Claude Code")
+ap.add_argument("--model", default="opus", help="model name; it also picks the adapter: gpt-* uses Codex, openai-compat:<name> an "
+                                         "OpenAI-compatible server (OPENAI_COMPAT_* settings), anything else Claude Code")
 ap.add_argument("--effort", default="xhigh", help="reasoning effort, passed to the agent CLI as is")
 ap.add_argument("--max-calls", type=int, default=60)
 ap.add_argument("--timeout-h", type=float, default=3.0)

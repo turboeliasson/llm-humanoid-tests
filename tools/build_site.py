@@ -346,6 +346,9 @@ def model_info(run: Run) -> None:
     if len(parts) > 1:
         run.via = parts[0]
     run.model_name = parts[-1] if parts else "unknown"
+    if parts and parts[0] == "openai-compat":    # openai-compat:<model name>:<effort>; the name may hold colons
+        run.via = parts[0]
+        run.model_name = ":".join(parts[1:]) or run.model_exact or "unknown"
     label = str(run.raw.get("label") or run.raw.get("name") or run.run_id)
     pretty = None
     for cand in (run.model_exact, run.model_name):
@@ -423,11 +426,14 @@ def setup_info(run: Run, root: Path) -> None:
 def load_transcript(path: Path):
     """Read program calls, the messages before them and the final message.
 
-    Handles the Claude Code stream-json format (assistant text and tool_use blocks) and the
-    Codex exec event format (item.* events with agent_message and mcp_tool_call items).
+    Handles the Claude Code stream-json format (assistant text and tool_use blocks), the
+    Codex exec event format (item.* events with agent_message and mcp_tool_call items) and the
+    OpenAI-compatible adapter's format (session, message and response lines, see
+    controller/adapters/openai_compat.py). For the last, only calls that ran as a step count.
     """
     tool_uses, pending, seen_items = [], [], set()
     final = exact = None
+    oc_calls, oc_final, oc_replied = {}, None, False
     with path.open(encoding="utf-8", errors="replace") as fh:
         for line in fh:
             line = line.strip()
@@ -472,6 +478,35 @@ def load_transcript(path: Path):
                         final = item["text"]
                     else:
                         pending.append(item["text"])
+            elif kind == "session" and str(obj.get("format", "")).startswith("openai-compat"):
+                exact = obj.get("model") if isinstance(obj.get("model"), str) else exact
+            elif kind == "response" and obj.get("status") == 200 and "error" not in obj and not oc_replied:
+                oc_replied = True
+                if isinstance(obj.get("model"), str) and obj["model"]:
+                    exact = obj["model"]        # the first reply's model, as the server reported it
+            elif kind == "message" and isinstance(obj.get("message"), dict):
+                msg = obj["message"]
+                text = msg.get("content") if isinstance(msg.get("content"), str) else ""
+                if msg.get("role") == "assistant":
+                    calls = msg.get("tool_calls") if isinstance(msg.get("tool_calls"), list) else []
+                    if text.strip():
+                        pending.append(text)
+                        if not calls:
+                            oc_final = text
+                    for call in calls:
+                        if not isinstance(call, dict) or not isinstance(call.get("function"), dict):
+                            continue
+                        try:
+                            args = json.loads(call["function"].get("arguments") or "")
+                        except (TypeError, ValueError):
+                            args = None
+                        if isinstance(args, dict) and isinstance(args.get("code"), str):
+                            oc_calls[call.get("id")] = {"code": args["code"], "texts": pending}
+                            pending = []
+                elif msg.get("role") == "tool" and obj.get("step") is not None and msg.get("tool_call_id") in oc_calls:
+                    tool_uses.append(oc_calls.pop(msg["tool_call_id"]))
+    if oc_final is not None:
+        final = oc_final
     if final is None and pending:
         final = "\n\n".join(pending)
     return tool_uses, final, exact
