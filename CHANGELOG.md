@@ -9,6 +9,84 @@ say which published runs they would have affected.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
+Two changes alter what a future test 2 run is allowed to do or records: the bare and Harness 1 setups now match their
+prompts (#20), and the referee gives a second, stricter verdict (#24). Neither would have changed a published run. No
+published bare or Harness 1 program called `robot.locomotion()`, the longest published bare program used 49.84 s of
+robot time, and the original verdict is unchanged, so every stored verdict still replays (`tests/test_referee.py`).
+Prompts, harnesses and test 1 did not change.
+
+### Added
+
+- A second, stricter verdict next to the original one, stored as `referee.strict` for pick, walk and carry (#24). It
+  asks only for what the task text or the setup's prompt asks for: in pick the right hand holds the cube for the
+  2 seconds, in walk the robot stands still for the 3 seconds (pelvis slower than 0.05 m/s, each sole carrying at least
+  73 N, inside the target area), in carry the hand lets go of the cube over the bin's footprint, and in Harness 2 no
+  hand touches the furniture, because its prompt says so. A strict pass is always also an original pass, and a rule
+  whose measurement is missing gives "cannot be decided" instead of a guess. The plant records what the rules need on
+  every tick (`Plant.strict_tick` in `plant/server.py`), and `controller/run.py` and `controller/run_scripted.py` pass
+  the setup to the referee. `docs/strict-referee.md` has the rules and where each threshold comes from, the log
+  browser shows the strict verdict where a run has one, and `tests/test_strict_referee.py` tests the rules and pins the
+  re-score of the published runs. This changes what a future run records: its referee block gets the `strict` entry,
+  and the per-step plant counters get `max_hand_hold_s` and `max_pinch_hold_s`. `strict_tick` only reads the
+  simulation state, so the physics and the original verdict are the same as before.
+- A third model adapter for test 2, `controller/adapters/openai_compat.py`, for models you host yourself behind any
+  server that speaks the OpenAI chat completions protocol with tool calls (`--model openai-compat:<name>`) (#21). It
+  runs the tool loop itself, offers the same `run_robot_code` tool (its name, description and arguments now live in
+  `controller/core.py`, unchanged), refuses to send a key over plain http to another machine and keeps the key out of
+  every file it writes. It has only been tested against a scripted fake server, not a real model. No published run
+  used it.
+- Run provenance (#23). `run.py` and `run_scripted.py` write a `provenance` block into every new test 2 `run.json`:
+  the git commit and whether the tree had changes, SHA-256 of the prompt, the SDK and harness, the referee, the plant
+  code and the model files, the Python, MuJoCo, NumPy and onnxruntime versions on the plant side, the adapter and agent
+  CLI version, the call and time limits, whether the walking policy was allowed, and the noise seed. Every model run
+  also saves the first message exactly as sent, as `prompt.txt`. `tools/verify_run.py <run folder>` compares a run with
+  a checkout, hash by hash. The published runs were made before this and have no such record; `verify_run.py` reports
+  them as "no provenance recorded", which is not a failure.
+- `--seed` on `run.py` and `run_scripted.py` (#23): the seed of the plant's sensor noise (the odometry noise programs
+  see). The default is 0, the fixed seed every published run had, and with it nothing changes. Another seed changes
+  that noise and nothing else.
+- A `local-runner` CI job (#22). On every change it runs the local quickstart on Ubuntu 24.04: it installs with
+  `pip install ".[ai]"`, builds the model from `vendor/` and checks it against the committed files, runs the stand check
+  twice on the runner and once more in a slim Debian container and fails unless the three runs agree exactly, and runs
+  the pick check with the head camera rendered through EGL.
+
+### Changed
+
+- The bare and Harness 1 setups now match their prompts (#20). The plant refuses `robot.locomotion()` in both, so only
+  Harness 2 can switch on the trained walking policy; the program gets a `RobotError` and nothing in that step is
+  applied. Bare programs get 180 s of robot time, as `prompts/bare.md` has always said; until now the plant gave every
+  setup 300 s. Harness 1 and Harness 2 keep 300 s. The limits live in `plant/setups.py`, the plant learns them over the
+  operator socket before each program, and `tests/test_setups.py` fails if a prompt and the code disagree. This changes
+  what a future bare or Harness 1 program may do. It would not have changed a published run: no published bare or
+  Harness 1 program called `locomotion()`, and the longest published bare program used 49.84 s of robot time
+  (`20261115-201514-bare-carry-opus-1`, step 47). No prompt changed. The SDK's docstring for `robot.locomotion()` now
+  says that a robot without a walking controller refuses it.
+- `plant/localplant.py` reads `/proc` on Linux to see whether the plant is running, because slim containers have no
+  `ps` (#22). Before, the runner crashed after the episode there and left the plant running. macOS still uses `ps`.
+
+### Findings
+
+What this round learned about the published results.
+
+- The stricter verdict, applied to the 13 published test 2 passes as far as their logs allow
+  (`docs/strict-referee.md`): 2 pass it (Astra low and max), 5 fail it and 6 cannot be decided. The bare carry fails
+  because the robot threw the cube: its own log has the hand opening at y = 0.849 m, moving at 2.3 m/s, and the bin's
+  footprint starts at y = 1.10 m. The Fable Harness 2 carry fails on 11.1 s of hand contact with the furniture, and the
+  Astra medium, high and xhigh carries on 0.48, 6.88 and 2.72 s. The four pick passes and the two walk passes cannot be
+  decided, because those runs did not record per-tick contacts or pelvis speed. The two passes and the thrown cube come
+  from what the programs printed (the harness's own release estimate, the bare program's own kinematics), not from the
+  simulator's ground truth.
+- Until #20 the published bare runs were allowed 300 s of robot time per program while their prompt said 180 s, and
+  the trained walking policy was reachable in the bare and Harness 1 setups. Neither was used.
+- The local simulation repeats exactly on one machine, and CI checks that for the stand check. Between a Mac (Apple
+  silicon) and the Linux CI machines (x86-64) the verdicts, robot times, falls and lift holds matched, but the
+  trajectories differ from the first 20 ms tick: by less than 1e-7 in the stand check, and in the pick check by up to
+  0.03 rad in one finger joint and 0.05 mm at the pelvis, enough to change the fourth decimal of the pelvis end
+  position on CI machines with AVX-512. A plain MuJoCo rollout already differs between the Mac and Linux, and NumPy's
+  linear algebra differs between x86 CPUs with and without AVX-512 (`docs/quickstart-local.md`).
+
 ## [0.2.0] - 2026-12-14
 
 None of the changes below changes what a published run measured. The referee decides exactly as before
