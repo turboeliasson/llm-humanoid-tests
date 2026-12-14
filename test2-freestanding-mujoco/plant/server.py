@@ -18,6 +18,7 @@ import queue
 import socket
 import struct
 import threading
+from collections import deque
 from pathlib import Path
 
 import sys
@@ -108,6 +109,7 @@ class Plant:
         self.events = []
         self.furniture = {"table_top", "table_leg", "bin_stand", "bin_floor", "bin_wall0", "bin_wall1", "bin_wall2", "bin_wall3"}
         self.hand_hits = set()
+        self.strict_setup()
         self.walker = Walker(self.m, self.d)
         self.legs = np.array([self.idx[j] for j in self.walker.action_joints])
         self.loco, self.vel = False, (0.0, 0.0, 0.0)
@@ -132,6 +134,7 @@ class Plant:
         mujoco.mj_forward(m, d)
         self.fallen = False
         self.hold = 0.0
+        self.strict_reset()
         self.loco, self.vel = False, (0.0, 0.0, 0.0)
         self.walker.reset()
         if count:
@@ -185,6 +188,112 @@ class Plant:
         ok = lift >= 0.10 and z > 0.80 and up > 0.90
         self.hold = self.hold + TICK if ok else 0.0
         self.stats["max_lift_hold_s"] = round(max(self.stats.get("max_lift_hold_s", 0.0), self.hold), 2)
+        self.strict_tick(ok)
+
+    # ---------- measurements for the strict referee (controller/referee.py, strict_record) ----------
+    # Where each number comes from is in docs/strict-referee.md. controller/referee.py repeats these values and
+    # tests/test_strict_referee.py checks that the two files agree.
+    STILL_MAX_SPEED = 0.05      # m/s of horizontal pelvis speed; settled standing in local episodes stayed below 0.04
+    STILL_MIN_SOLE_N = 73.0     # N on each sole: 10% of the robot's weight (74.58 kg * 9.81 m/s^2 = 732 N)
+    WINDOW_TICKS = 150          # 3 s of 20 ms ticks: the walk task's "at least 3 seconds"
+
+    def strict_setup(self):
+        """Geoms the per-tick contact checks need. Called once, before the first reset."""
+        m = self.m
+        self.cube_geom = m.geom("cube_geom").id
+        self.cube_dof = int(m.jnt_dofadr[m.joint("cube_free").id])
+        self.hand_side = {}             # every geom of the two hands -> "left" or "right"
+        for g in range(m.ngeom):
+            bn = m.body(m.geom_bodyid[g]).name
+            if bn[:3] in ("rh_", "lh_"):
+                self.hand_side[g] = "right" if bn[0] == "r" else "left"
+
+    def strict_reset(self):
+        """A reset puts the robot and the cube back at the start, so holds, releases and standing start over."""
+        self.hand_hold = self.pinch_hold = self.still = 0.0
+        self.pelvis_xy = deque(maxlen=self.WINDOW_TICKS)
+        self.pelvis_prev = None
+        self.in_hand = None             # (t, cube centre, cube speed) on the last tick a hand touched the cube
+        self.release = None             # the last time the hands let go of the cube
+        self.flight, self.flight_ticks = None, 0   # the release whose free flight is still being followed
+        self.bin_release = None         # the release that put the cube into the bin
+        self.bin_pending = False        # the cube went into the bin in a hand; its next release is the one
+        self.was_in_bin = False
+
+    def strict_tick(self, ok):
+        """One tick of the strict referee's measurements. ok: this tick extends the original lift hold."""
+        m, d = self.m, self.d
+        right = other = hand = any_touch = False
+        first, pads, f6 = None, set(), np.zeros(6)
+        sole = {"left": 0.0, "right": 0.0}
+        for i in range(d.ncon):
+            c = d.contact[i]
+            if self.cube_geom in (c.geom1, c.geom2):
+                o = c.geom2 if c.geom1 == self.cube_geom else c.geom1
+                side = self.hand_side.get(o)
+                any_touch, hand = True, hand or side is not None
+                if side == "right":
+                    right = True
+                    if o in self.pads:
+                        pads.add(self.pads[o][1])
+                else:
+                    other = True
+                if side is None and first is None:
+                    first = m.geom(o).name or m.body(m.geom_bodyid[o]).name
+            for g in (c.geom1, c.geom2):
+                if g in self.foot_geoms:
+                    mujoco.mj_contactForce(m, d, i, f6)
+                    sole[self.foot_geoms[g]] += abs(f6[0])
+        st = self.stats
+        # pick: the lift hold, with the cube touching the right hand and nothing else, and no leaning, on every tick
+        held = ok and right and not other and not self.leaning()
+        self.hand_hold = self.hand_hold + TICK if held else 0.0
+        st["max_hand_hold_s"] = round(max(st.get("max_hand_hold_s", 0.0), self.hand_hold), 2)
+        pinch = held and "thumb" in pads and len(pads) > 1        # measured only: thumb pad and a finger pad on it
+        self.pinch_hold = self.pinch_hold + TICK if pinch else 0.0
+        st["max_pinch_hold_s"] = round(max(st.get("max_pinch_hold_s", 0.0), self.pinch_hold), 2)
+        # walk: standing still = slow pelvis, both soles loaded, nothing else of the robot touching anything
+        xy = d.xpos[self.pelvis][:2].copy()
+        speed = 0.0 if self.pelvis_prev is None else float(np.linalg.norm(xy - self.pelvis_prev)) / TICK
+        self.pelvis_prev = xy
+        self.pelvis_xy.append((float(xy[0]), float(xy[1])))
+        still = speed < self.STILL_MAX_SPEED and min(sole.values()) >= self.STILL_MIN_SOLE_N and not self.leaning()
+        self.still = self.still + TICK if still else 0.0
+        # carry: where the cube was when the hands let go of it, and its free flight after that
+        cube = [round(float(x), 4) for x in d.xpos[self.cube]]
+        if hand:
+            v = float(np.linalg.norm(d.qvel[self.cube_dof:self.cube_dof + 3]))
+            self.in_hand, self.flight = (round(d.time, 2), cube, round(v, 3)), None
+        elif self.in_hand is not None:      # the last hand let go on this tick
+            t0, p0, v0 = self.in_hand
+            self.release = {"t": t0, "cube": p0, "speed_mps": v0, "flight_s": None, "flight_xy_m": None, "first_touch": None}
+            self.in_hand, self.flight, self.flight_ticks = None, self.release, 0
+            if self.bin_pending:
+                self.bin_release, self.bin_pending = self.release, False
+        if self.flight is not None:
+            if any_touch:                   # the first thing the cube touches after the release
+                f = self.flight
+                f.update(flight_s=round(self.flight_ticks * TICK, 2), first_touch=first,
+                         flight_xy_m=round(math.hypot(cube[0] - f["cube"][0], cube[1] - f["cube"][1]), 3))
+                self.flight = None
+            else:
+                self.flight_ticks += 1
+        in_bin = bool(abs(d.xpos[self.cube][0]) < 0.19 and abs(d.xpos[self.cube][1] - 1.30) < 0.19 and 0.78 < d.xpos[self.cube][2] < 0.95)
+        if in_bin and not self.was_in_bin:  # the cube enters the bin: free, or still in a hand
+            self.bin_release, self.bin_pending = (None, True) if hand else (self.release, False)
+        if not in_bin:
+            self.bin_pending = False
+        self.was_in_bin = in_bin
+
+    def strict_truth(self):
+        xy = list(self.pelvis_xy)
+        box = None
+        if xy:
+            xs, ys = [p[0] for p in xy], [p[1] for p in xy]
+            box = {"x": [round(min(xs), 4), round(max(xs), 4)], "y": [round(min(ys), 4), round(max(ys), 4)], "ticks": len(xy)}
+        return {"hand_hold_now_s": round(self.hand_hold, 2), "still_now_s": round(self.still, 2), "pelvis_last_3s": box,
+                "cube_in_hand": self.in_hand is not None, "last_release": dict(self.release) if self.release else None,
+                "bin_release": dict(self.bin_release) if self.bin_release else None}
 
     # ---------- sensors ----------
     def obs(self):
@@ -295,7 +404,8 @@ class Plant:
                 "cube": [round(float(x), 4) for x in d.xpos[self.cube]],
                 "cube_bottom_above_table_m": round(float(d.xpos[self.cube][2]) - 0.025 - 1.00, 4),
                 "cube_in_bin": bool(abs(d.xpos[self.cube][0]) < 0.19 and abs(d.xpos[self.cube][1] - 1.30) < 0.19 and 0.78 < d.xpos[self.cube][2] < 0.95),
-                "fallen_now": self.fallen, "stats": self.stats, "events": self.events[-50:], "scenario": self.scenario}
+                "fallen_now": self.fallen, "stats": self.stats, "events": self.events[-50:], "scenario": self.scenario,
+                "strict": self.strict_truth()}
 
     # ---------- requests ----------
     def handle(self, r, op=False):
