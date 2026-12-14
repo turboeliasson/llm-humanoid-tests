@@ -252,11 +252,13 @@ None of the four published duvet runs has a `referee` block.
 - Limits: 60 calls ([`controller/run.py:36`](../test2-freestanding-mujoco/controller/run.py#L36),
   [`controller/core.py:92-94`](../test2-freestanding-mujoco/controller/core.py#L92-L94)); a 3-hour session
   ([`controller/run.py:37`](../test2-freestanding-mujoco/controller/run.py#L37),
-  [`controller/adapters/claude_code.py:34-38`](../test2-freestanding-mujoco/controller/adapters/claude_code.py#L34-L38)); per program 300 s of robot
-  time and 900 s of wall time ([`plant/exec_code.py:22`](../test2-freestanding-mujoco/plant/exec_code.py#L22),
-  [`plant/exec_code.py:49`](../test2-freestanding-mujoco/plant/exec_code.py#L49),
-  [`plant/exec_code.py:56-64`](../test2-freestanding-mujoco/plant/exec_code.py#L56-L64)). When the robot-time budget
-  is used up, the next `step` returns an error ([`plant/server.py:341-346`](../test2-freestanding-mujoco/plant/server.py#L341-L346)).
+  [`controller/adapters/claude_code.py:34-38`](../test2-freestanding-mujoco/controller/adapters/claude_code.py#L34-L38)); per program 180 s of robot
+  time in bare and 300 s in the harness setups, and 900 s of wall time
+  ([`plant/setups.py:16-17`](../test2-freestanding-mujoco/plant/setups.py#L16-L17),
+  [`plant/exec_code.py:59`](../test2-freestanding-mujoco/plant/exec_code.py#L59),
+  [`plant/exec_code.py:79-86`](../test2-freestanding-mujoco/plant/exec_code.py#L79-L86)). The published runs had 300 s
+  in every setup. When the robot-time budget is used up, the next `step` returns an error
+  ([`plant/server.py:343-348`](../test2-freestanding-mujoco/plant/server.py#L343-L348)).
 - The working folder `/srv/ai/<run id>` survives between programs
   ([`plant/exec_code.py:25`](../test2-freestanding-mujoco/plant/exec_code.py#L25),
   [`plant/exec_code.py:38-41`](../test2-freestanding-mujoco/plant/exec_code.py#L38-L41)). Both harnesses keep their
@@ -296,10 +298,16 @@ None of the four published duvet runs has a `referee` block.
 | Harness 2 | [`prompts/harness2.md`](../test2-freestanding-mujoco/prompts/harness2.md) | `h2` | Trained walking policy for the legs, hand-written servo and skills, Jev watching every skill ([`harness2/h2.py:1-10`](../test2-freestanding-mujoco/harness2/h2.py#L1-L10)) |
 
 The bare SDK also has `robot.locomotion()`, which switches on the trained walking policy
-([`sdk/robot_sdk.py:137-147`](../test2-freestanding-mujoco/sdk/robot_sdk.py#L137-L147)), and the plant accepts it
-from any setup ([`plant/server.py:154-156`](../test2-freestanding-mujoco/plant/server.py#L154-L156),
-[`plant/server.py:319-328`](../test2-freestanding-mujoco/plant/server.py#L319-L328)). The bare prompt does not
-mention it. No published bare program calls it.
+([`sdk/robot_sdk.py:137-147`](../test2-freestanding-mujoco/sdk/robot_sdk.py#L137-L147)); Harness 2 uses the same SDK.
+Only Harness 2 may switch the policy on ([`plant/setups.py:18`](../test2-freestanding-mujoco/plant/setups.py#L18)).
+Before every program, `exec_code.py` sends the plant the rules of the run's setup over the operator socket
+([`plant/exec_code.py:59`](../test2-freestanding-mujoco/plant/exec_code.py#L59),
+[`plant/server.py:364-366`](../test2-freestanding-mujoco/plant/server.py#L364-L366)), and the plant refuses a `step`
+that would switch the policy on, before it applies anything in it
+([`plant/server.py:312-314`](../test2-freestanding-mujoco/plant/server.py#L312-L314)). The program gets a `RobotError`
+that says so. The bare prompt does not mention the call. The published runs had a plant that would have run the policy
+for any setup ([`plant/server.py:321-330`](../test2-freestanding-mujoco/plant/server.py#L321-L330)); no published bare
+or Harness 1 program calls it.
 
 ### Physics is frozen while the model thinks
 
@@ -413,7 +421,7 @@ the logs.
 | Setup | Hand-written | Trained or learned |
 |---|---|---|
 | Test 1 (all prompt versions) | Plant PD control, cosine joint interpolation ([`server.py:521-560`](../test1-arms-isaaclab/sim/server.py#L521-L560)); FK and position IK in numpy ([`kin.py`](../test1-arms-isaaclab/controller/kin.py)); hand geometry helpers ([`robot_sdk.py:273-304`](../test1-arms-isaaclab/controller/robot_sdk.py#L273-L304)) | Jev, an external judgment model, watches every move by default and answers `jev.ask` ([`robot_sdk.py:195-267`](../test1-arms-isaaclab/controller/robot_sdk.py#L195-L267)). The pelvis is fixed, so no balance controller is needed |
-| Test 2 bare | Plant PD motors only ([`plant/server.py:149-158`](../test2-freestanding-mujoco/plant/server.py#L149-L158)). Everything else is written by the model during the run | None used in the published runs. The trained walking policy is reachable through `robot.locomotion()` |
+| Test 2 bare | Plant PD motors only ([`plant/server.py:149-158`](../test2-freestanding-mujoco/plant/server.py#L149-L158)). Everything else is written by the model during the run | None. The plant refuses the trained walking policy in this setup; in the published runs `robot.locomotion()` could have reached it, and no program called it |
 | Test 2 Harness 1 | Balance (centre of mass and capture point with ankle torques, [`harness/h2.py:319-378`](../test2-freestanding-mujoco/harness/h2.py#L319-L378)), slow stepping ([`harness/h2.py:472-552`](../test2-freestanding-mujoco/harness/h2.py#L472-L552)), MuJoCo-Jacobian IK, pinch grasp from a precomputed table, colour threshold cube finder ([`harness/h2.py:799-817`](../test2-freestanding-mujoco/harness/h2.py#L799-L817)) | Jev, only when the program asks |
 | Test 2 Harness 2 | Hand servo, grip reflex, `walk_to` steering on top of the policy, `pick`, `carry`, `place_in_box`, cube finder ([`harness2/h2.py:283-351`](../test2-freestanding-mujoco/harness2/h2.py#L283-L351), [`harness2/h2.py:471-579`](../test2-freestanding-mujoco/harness2/h2.py#L471-L579), [`harness2/h2.py:811-964`](../test2-freestanding-mujoco/harness2/h2.py#L811-L964)) | Leg policy `plant/walk/policy.onnx`, run by the plant every tick while locomotion is on ([`plant/walk/walker.py:155-168`](../test2-freestanding-mujoco/plant/walk/walker.py#L155-L168)); Jev watching every skill |
 
@@ -463,15 +471,18 @@ Test 2:
 
 ## Where the README or a prompt disagrees with the code
 
-1. **Bare robot-time budget.** The bare prompt says 180 s of robot time per program
-   ([`prompts/bare.md:9`](../test2-freestanding-mujoco/prompts/bare.md#L9)). The code gives every setup 300 s
-   ([`plant/exec_code.py:22`](../test2-freestanding-mujoco/plant/exec_code.py#L22),
-   [`plant/exec_code.py:49`](../test2-freestanding-mujoco/plant/exec_code.py#L49)).
-2. **"Nothing trained" in bare.** The bare prompt says there is no walking controller
+1. **Bare robot-time budget (fixed).** The bare prompt says 180 s of robot time per program
+   ([`prompts/bare.md:9`](../test2-freestanding-mujoco/prompts/bare.md#L9)). The published runs had 300 s in every
+   setup. The code now gives bare 180 s and the harness setups 300 s, as their prompts say
+   ([`plant/setups.py:16`](../test2-freestanding-mujoco/plant/setups.py#L16)), and `tests/test_setups.py` fails if a
+   prompt and the code disagree. No published bare program used more than 49.84 s of robot time (step 47 of
+   `runs/20261115-201514-bare-carry-opus-1`), so none would have run differently.
+2. **"Nothing trained" in bare (fixed).** The bare prompt says there is no walking controller
    ([`prompts/bare.md:3`](../test2-freestanding-mujoco/prompts/bare.md#L3)) and the README says nothing in bare is
-   trained ([`README.md:35-36`](../README.md#L35-L36)). The bare SDK exposes the trained walking policy through
-   `robot.locomotion()` and the plant runs it for any setup (see [The three setups](#the-three-setups)). The published
-   bare runs never call it, so their results stand, but the setup does not prevent it.
+   trained ([`README.md:53-54`](../README.md#L53-L54)). The bare SDK exposes the trained walking policy through
+   `robot.locomotion()`, and in the published runs the plant ran it for any setup. It now refuses it in bare and
+   Harness 1 (see [The three setups](#the-three-setups)). The published bare runs never call it, so their results
+   stand.
 3. **Touch sensing in test 1.** The test 1 README says fingertip touch is not exposed
    ([`test1-arms-isaaclab/README.md:38`](../test1-arms-isaaclab/README.md#L38)). Every observation includes
    `right_hand_touch_N` ([`sim/server.py:355`](../test1-arms-isaaclab/sim/server.py#L355)), and the v3 prompt documents
