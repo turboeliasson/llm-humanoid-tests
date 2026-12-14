@@ -1,6 +1,7 @@
 """Codex adapter: one `codex exec` session signed in with a ChatGPT plan, subscription login only.
 
-This produced the GPT-6.3 Astra runs in runs/*-astra63-carry-*. What it does:
+The GPT-6.3 Astra runs in runs/*-astra63-carry-* were made with the script this adapter was ported from, before
+adapters existed, which is why their run.json has no adapter field. What it does:
 
 - Runs `codex exec --json` with the user's Codex config and rules ignored, a read-only sandbox, web search off,
   and the shell, sub-agents, apps and hooks disabled. The run_robot_code MCP server is the only extra tool, and

@@ -1,4 +1,4 @@
-"""Minimal MCP server (stdio, newline-delimited JSON-RPC) exposing run_robot_code. Started by Claude Code with RUN_DIR set."""
+"""Minimal MCP server (stdio, newline-delimited JSON-RPC) exposing run_robot_code. Started by the agent CLI (Claude Code or Codex) with RUN_DIR set."""
 from __future__ import annotations
 
 import json
