@@ -94,11 +94,11 @@ def op(pod_id: str, name: str, req: dict) -> dict:
     return json.loads(pod(pod_id, f"{PY} plant/opclient.py {shlex.quote(name)} {shlex.quote(json.dumps(req))}"))
 
 
-def start_robot(pod_id: str, name: str, scenario: str) -> str:
-    """(Re)start the plant NAME with SCENARIO. Returns the last lines of its log."""
+def start_robot(pod_id: str, name: str, scenario: str, seed: int = 0) -> str:
+    """(Re)start the plant NAME with SCENARIO and noise SEED. Returns the last lines of its log."""
     if pod_id == LOCAL:
-        return _local().start(name, scenario)
-    return pod(pod_id, f"bash pod/start_robot.sh {name} {scenario}")
+        return _local().start(name, scenario, seed=seed)
+    return pod(pod_id, f"bash pod/start_robot.sh {name} {scenario} {int(seed)}")
 
 
 def stop_robot(pod_id: str, name: str) -> None:

@@ -1,6 +1,6 @@
 """Local mode: the plant and the AI's programs on this machine, without SSH or a cloud machine.
 
-    python plant/localplant.py start NAME [SCENARIO]       start (or restart) a plant in the background
+    python plant/localplant.py start NAME [SCENARIO [SEED]]  start (or restart) a plant in the background
     python plant/localplant.py op NAME '{"op":"truth"}'    operator request, prints the JSON reply
     python plant/localplant.py exec NAME RUN_ID STEP COND < program.py
     python plant/localplant.py stop NAME
@@ -103,8 +103,9 @@ def stop(name: str, timeout: float = 15.0) -> bool:
     return True
 
 
-def start(name: str, scenario: str = "pick", timeout: float = 180.0) -> str:
-    """(Re)start one plant in the background, like pod/start_robot.sh. Returns the last lines of its log."""
+def start(name: str, scenario: str = "pick", timeout: float = 180.0, seed: int = 0) -> str:
+    """(Re)start one plant in the background, like pod/start_robot.sh. Returns the last lines of its log.
+    SEED seeds the plant's sensor noise (plant/server.py --seed)."""
     for f in ("scene.mjb", "robot_only.mjb"):
         if not (ROOT / "model" / f).exists():
             raise RuntimeError(f"model/{f} is missing. Build it first: python {ROOT.name}/plant/export_model.py --mjb-only")
@@ -113,7 +114,7 @@ def start(name: str, scenario: str = "pick", timeout: float = 180.0) -> str:
     log = state_dir() / "logs" / f"{name}.log"
     log.parent.mkdir(exist_ok=True)
     with log.open("w") as out:
-        p = subprocess.Popen([sys.executable, str(HERE / "server.py"), "--name", name, "--scenario", scenario],
+        p = subprocess.Popen([sys.executable, str(HERE / "server.py"), "--name", name, "--scenario", scenario, "--seed", str(int(seed))],
                              stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT, env=_env(),
                              cwd=str(log.parent), start_new_session=True)   # MuJoCo writes MUJOCO_LOG.TXT here
     (run_dir() / f"{name}.pid").write_text(str(p.pid))
@@ -147,7 +148,7 @@ def running() -> list[str]:
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["start"]:
-        print(start(a[1], a[2] if len(a) > 2 else "pick"))
+        print(start(a[1], a[2] if len(a) > 2 else "pick", seed=int(a[3]) if len(a) > 3 else 0))
     elif a[:1] == ["stop"]:
         print("stopped" if stop(a[1]) else "not running")
     elif a[:1] == ["op"]:
