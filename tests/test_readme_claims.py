@@ -610,10 +610,16 @@ def test_gemini_ran_only_in_test1():
 
 
 def test_quickstart_platform_note_matches_the_quickstart():
-    claim(r"I have tested it on macOS on Apple silicon; Linux is untested\.")
+    claim(r"I have tested it on macOS on Apple silicon, and CI runs its stand and pick checks on Linux \(Ubuntu 24\.04\) "
+          r"on every change\.")
     quick = " ".join((ROOT / "docs" / "quickstart-local.md").read_text().split())
-    assert "Apple silicon" in quick or "macOS" in quick
-    assert "Not tried yet" in quick
+    assert "Apple silicon" in quick and "Ubuntu 24.04" in quick and "Not tried yet" not in quick
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
+    assert "push:" in ci and "pull_request:" in ci
+    job = re.split(r"\n  [\w-]+:\n", ci.split("\n  local-runner:\n", 1)[1], maxsplit=1)[0]    # up to the next job
+    assert "runs-on: ubuntu-24.04" in job and 'pip install ".[ai]"' in job and "export_model.py --mjb-only" in job
+    for scenario in ("stand", "pick"):
+        assert f"--scenario {scenario}" in job and f"tests/{scenario}.py" in job
 
 
 def test_checks_run_on_every_change_and_corrections_are_listed():

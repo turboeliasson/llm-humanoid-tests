@@ -32,3 +32,117 @@ jobs:
         run: python tools/effort_sweep.py --check
       - name: Log browser builds with no broken pages or links
         run: python tools/build_site.py --check
+
+  # docs/quickstart-local.md on Linux, for real: install, build the robot model, run scripted episodes through
+  # controller/run_scripted.py and fail unless the referee passes them. No model calls; Jev is never reached.
+  local-runner:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      PIP_PROGRESS_BAR: "off"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install (quickstart step 1)
+        run: |
+          lscpu | grep -E "Model name|^CPU\(s\)" || true
+          python -m venv .venv
+          .venv/bin/pip install ".[ai]"
+          .venv/bin/pip freeze
+      - name: EGL for the head camera (Mesa's software renderer, no GPU)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libegl1 libgl1-mesa-dri
+      - name: Build the robot model and check it against the committed files (quickstart step 2)
+        run: |
+          .venv/bin/python test2-freestanding-mujoco/plant/export_model.py --mjb-only | tee "$RUNNER_TEMP/build.txt"
+          for f in kinematics.json standing_qpos.npy; do
+            grep -qx "$f matches the committed file" "$RUNNER_TEMP/build.txt" \
+              || { echo "::error::the build does not reproduce the committed model/$f"; exit 1; }
+          done
+      - name: Stand check, twice (quickstart step 3)
+        run: |
+          for i in 1 2; do
+            .venv/bin/python test2-freestanding-mujoco/controller/run_scripted.py --cond harness --scenario stand \
+              --label stand-$i --out ci-out/runs test2-freestanding-mujoco/tests/stand.py
+          done
+      - name: Stand check once more, in a slim container (Debian, no ps, no OpenGL libraries)
+        run: |
+          docker run --rm -v "$PWD:/repo" -w /repo -e PIP_DISABLE_PIP_VERSION_CHECK=1 -e PIP_PROGRESS_BAR=off \
+            python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 sh -ec '
+              command -v ps || echo "this image has no ps"
+              python -m venv /venv
+              /venv/bin/pip install -q .
+              /venv/bin/python test2-freestanding-mujoco/controller/run_scripted.py --cond harness --scenario stand \
+                --label stand-slim --out ci-out/runs test2-freestanding-mujoco/tests/stand.py'
+      - name: The stand runs agree exactly (referee, robot times, ground truth, whole trajectory)
+        run: |
+          .venv/bin/python - ci-out/runs/*-stand-1 ci-out/runs/*-stand-2 ci-out/runs/*-stand-slim <<'EOF'
+          import json, sys
+          from pathlib import Path
+          import numpy as np
+          first, *others = map(Path, sys.argv[1:])
+          a, ta = json.loads((first / "run.json").read_text()), np.load(first / "traj.npz")
+          bad = []
+          for run in others:
+              b, tb = json.loads((run / "run.json").read_text()), np.load(run / "traj.npz")
+              if a["referee"] != b["referee"]:
+                  bad.append(f"{run.name} referee: {a['referee']} != {b['referee']}")
+              if len(a["steps"]) != len(b["steps"]):
+                  bad.append(f"{run.name}: number of steps")
+              for sa, sb in zip(a["steps"], b["steps"]):
+                  for k in ("status", "robot_time_before", "robot_time_after", "truth_after"):
+                      if sa.get(k) != sb.get(k):
+                          bad.append(f"{run.name} step {sa['n']} {k}: {sa.get(k)} != {sb.get(k)}")
+              for k in ("t", "qpos"):
+                  if ta[k].shape != tb[k].shape or not np.array_equal(ta[k], tb[k]):
+                      diff = np.abs(ta[k] - tb[k]).max() if ta[k].shape == tb[k].shape else "shape"
+                      bad.append(f"{run.name} traj.npz {k} differs (max abs diff {diff})")
+          print("\n".join(bad) or f"{len(others) + 1} runs identical: referee, {len(a['steps'])} step(s) and "
+                f"{ta['qpos'].shape[0]} trajectory frames")
+          sys.exit(1 if bad else 0)
+          EOF
+      - name: Pick check with the head camera, rendered through EGL (quickstart step 3)
+        run: |
+          .venv/bin/python test2-freestanding-mujoco/controller/run_scripted.py --cond harness --scenario pick \
+            --label pick --out ci-out/runs test2-freestanding-mujoco/tests/pick.py
+      - name: Results
+        if: always()
+        run: |
+          .venv/bin/python - ci-out/runs/* <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import hashlib, json, sys
+          from pathlib import Path
+          import numpy as np
+          print("| run | verdict | robot time s | wall s | falls | upright | max lift hold s | pelvis end | cube end | qpos sha256 |")
+          print("|---|---|---|---|---|---|---|---|---|---|")
+          for p in map(Path, sys.argv[1:]):
+              r = json.loads((p / "run.json").read_text())
+              ref = r.get("referee", {})
+              q = np.load(p / "traj.npz")["qpos"] if (p / "traj.npz").exists() else None
+              sha = hashlib.sha256(q.tobytes()).hexdigest()[:16] if q is not None else "-"
+              verdict = "no verdict" if not ref else "PASS" if ref["success"] else "FAIL"
+              print(f"| {p.name} | {verdict} | {ref.get('robot_time_s')} | {r.get('total_wall_s')} | {ref.get('falls')} | "
+                    f"{ref.get('upright_at_end')} | {ref.get('max_lift_hold_s')} | {ref.get('pelvis_end')} | "
+                    f"{ref.get('cube_end')} | {sha} |")
+          EOF
+          mkdir -p ci-out/plant-logs
+          state=$(.venv/bin/python -c "import sys; sys.path.insert(0, 'test2-freestanding-mujoco/plant'); import localplant; print(localplant.state_dir())")
+          cp -r "$state/logs/." ci-out/plant-logs/ || true
+      - name: Upload the run folders and plant logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: local-runner-linux
+          path: ci-out/
+          if-no-files-found: warn
+          retention-days: 30

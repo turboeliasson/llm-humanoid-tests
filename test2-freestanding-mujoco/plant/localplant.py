@@ -58,6 +58,18 @@ def _env() -> dict:
     return env
 
 
+def _command(pid: int) -> str:
+    """The process state and command line, "STAT COMMAND", or "" if the process is gone."""
+    if sys.platform.startswith("linux"):        # read /proc: slim Linux containers have no ps
+        try:
+            stat = Path(f"/proc/{pid}/stat").read_text()
+            args = Path(f"/proc/{pid}/cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace")
+        except FileNotFoundError:
+            return ""
+        return stat[stat.rindex(")") + 1:].split()[0] + " " + args
+    return subprocess.run(["ps", "-p", str(pid), "-o", "stat=,command="], capture_output=True, text=True).stdout
+
+
 def _pid(name: str) -> int | None:
     f = run_dir() / f"{name}.pid"
     if not f.exists():
@@ -65,7 +77,7 @@ def _pid(name: str) -> int | None:
     try:
         pid = int(f.read_text())
         os.kill(pid, 0)
-        cmd = subprocess.run(["ps", "-p", str(pid), "-o", "stat=,command="], capture_output=True, text=True).stdout
+        cmd = _command(pid)
         if "server.py" in cmd and f"--name {name}" in cmd and not cmd.lstrip().startswith("Z"):
             return pid
     except (ValueError, ProcessLookupError, PermissionError):
