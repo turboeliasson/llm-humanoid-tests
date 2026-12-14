@@ -183,7 +183,7 @@ def _content_text(content) -> str | None:
 
 
 def _reasoning(obj: dict):
-    r = obj.get("reasoning_content", obj.get("reasoning"))
+    r = obj.get("reasoning_content") or obj.get("reasoning")
     return r if isinstance(r, str) and r else None
 
 
