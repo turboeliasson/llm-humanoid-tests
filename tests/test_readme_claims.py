@@ -616,8 +616,7 @@ def test_checks_run_on_every_change_and_corrections_are_listed():
     assert "push:" in ci and "pull_request:" in ci and "python -m pytest" in ci
     claim(r"Corrections to earlier versions of this page are listed in \[CHANGELOG\.md\]\(CHANGELOG\.md\)\.")
     changelog = (ROOT / "CHANGELOG.md").read_text()
-    unreleased = changelog.split("## [Unreleased]", 1)[1].split("\n## [", 1)[0]
-    assert "### Corrections" in unreleased
+    assert "### Corrections" in changelog.split("## [0.2.0]", 1)[1].split("\n## [", 1)[0]
 
 
 # ================================================================ links

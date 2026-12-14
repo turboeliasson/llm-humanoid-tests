@@ -9,6 +9,8 @@ say which published runs they would have affected.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
 None of the changes below changes what a published run measured. The referee decides exactly as before
 (`tests/test_referee.py` replays the stored verdict of every run), and the plant changes only move where its sockets
 and the model files are found.
