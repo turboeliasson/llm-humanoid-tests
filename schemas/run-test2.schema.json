@@ -53,7 +53,46 @@
         "first_fall_t": {"type": ["number", "null"]},
         "max_cube_lift": {"type": "number"},
         "max_lift_hold_s": {"type": "number", "minimum": 0, "description": "Missing until the first tick."},
-        "hand_furniture_ticks": {"type": "integer", "minimum": 0, "description": "Missing until a hand first touches furniture."}
+        "hand_furniture_ticks": {"type": "integer", "minimum": 0, "description": "Missing until a hand first touches furniture."},
+        "max_hand_hold_s": {"type": "number", "minimum": 0, "description": "Longest lift hold with the cube touching the right hand and nothing else, and no leaning, on every tick (strict pick rule, docs/strict-referee.md). Missing until the first tick; not in published runs."},
+        "max_pinch_hold_s": {"type": "number", "minimum": 0, "description": "The same with the thumb pad and a finger pad on the cube (measured only). Missing until the first tick; not in published runs."}
+      }
+    },
+    "strict_rule": {
+      "type": "object",
+      "description": "One strict rule: ok is null when its measurement is missing, and missing then says what is missing.",
+      "required": ["ok", "value", "threshold"],
+      "additionalProperties": false,
+      "properties": {
+        "ok": {"type": ["boolean", "null"]},
+        "value": {"description": "The measured value the rule compared (a number, a position, a range, or null)."},
+        "threshold": {"type": ["number", "string"]},
+        "missing": {"type": "string", "minLength": 1}
+      }
+    },
+    "strict": {
+      "type": "object",
+      "description": "The strict verdict (controller/referee.py strict_record, docs/strict-referee.md) for pick, walk and carry. It never changes success. Not in published runs.",
+      "required": ["version", "success", "cond", "rules", "measured"],
+      "additionalProperties": false,
+      "properties": {
+        "version": {"type": "integer", "minimum": 1},
+        "success": {"type": ["boolean", "null"], "description": "false if a rule failed, null if none failed but one could not be decided, true if all passed."},
+        "cond": {"enum": ["bare", "harness", "harness2", null], "description": "The setup as given to the referee; null when the caller did not pass it."},
+        "rules": {
+          "type": "object",
+          "required": ["original"],
+          "additionalProperties": false,
+          "properties": {
+            "original": {"$ref": "#/$defs/strict_rule"},
+            "held_in_right_hand": {"$ref": "#/$defs/strict_rule"},
+            "still_at_end": {"$ref": "#/$defs/strict_rule"},
+            "in_target_while_still": {"$ref": "#/$defs/strict_rule"},
+            "released_over_bin": {"$ref": "#/$defs/strict_rule"},
+            "no_hand_on_furniture": {"$ref": "#/$defs/strict_rule"}
+          }
+        },
+        "measured": {"type": "object", "description": "Recorded measurements the task text does not ask about; they decide nothing."}
       }
     },
     "truth": {
@@ -118,7 +157,8 @@
         "hand_on_furniture_s": {"type": ["number", "null"], "minimum": 0, "description": "Only in the two runs made after this field was added to the plant."},
         "hand_hits": {"type": ["array", "null"], "items": {"type": "string"}, "description": "Only in the two runs made after this field was added to the plant."},
         "ai_claimed_complete": {"type": "boolean"},
-        "traj_frames": {"type": ["integer", "null"], "minimum": 0, "description": "Frames in the trajectory dump on the pod (not published)."}
+        "traj_frames": {"type": ["integer", "null"], "minimum": 0, "description": "Frames in the trajectory dump on the pod (not published)."},
+        "strict": {"$ref": "#/$defs/strict"}
       }
     },
     "openai_compat_transcript_line": {
