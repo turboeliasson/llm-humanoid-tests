@@ -79,7 +79,7 @@ if data["status"] == "running":
     data["status"] = "stopped"
 if session_error:
     data["session_error"] = session_error
-data["referee"] = referee_record(a.scenario, truth, data["status"], dump.get("frames"))
+data["referee"] = referee_record(a.scenario, truth, data["status"], dump.get("frames"), cond=a.cond)
 data["finished"] = time.time()
 data["llm_wall_s"] = round(sum(s.get("llm_wall_s", 0) for s in data["steps"]), 1)
 data["exec_wall_s"] = round(sum(s.get("exec_wall_s", 0) for s in data["steps"]), 1)
