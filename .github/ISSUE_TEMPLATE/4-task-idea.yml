@@ -1,0 +1,47 @@
+name: Task idea
+description: Propose a new task, scene or setup for one of the tests.
+title: "[Task] "
+labels: ["task idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A task is only as good as its referee. Please describe the pass rule as exactly as you can, and what
+        simulator state it reads. [CONTRIBUTING.md](https://github.com/turboeliasson/llm-humanoid-tests/blob/main/CONTRIBUTING.md) has more on proposing tasks
+        and stricter referees.
+  - type: dropdown
+    id: test
+    attributes:
+      label: Test
+      options:
+        - "Test 1 (arms and hands, Isaac Lab)"
+        - "Test 2 (free-standing, MuJoCo)"
+        - New test
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: Task text
+      description: The exact words the model would get.
+    validations:
+      required: true
+  - type: textarea
+    id: scene
+    attributes:
+      label: Scene changes
+      description: Objects, positions, sizes, masses, and anything the robot or SDK would need.
+  - type: textarea
+    id: referee
+    attributes:
+      label: Pass rule
+      description: The referee rule with exact thresholds, and how it rules out passing without doing the task.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is worth adding
+      description: What this measures that the current tasks do not.
+    validations:
+      required: true
