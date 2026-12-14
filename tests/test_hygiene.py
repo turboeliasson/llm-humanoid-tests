@@ -20,7 +20,7 @@ TLDS = ("com|org|net|io|ai|dev|app|co|no|se|dk|fi|is|de|uk|us|eu|nz|au|ca|fr|nl|
 # Each pattern starts with a fixed character so the scan over ~40 MB of logs stays fast. Word boundaries in front
 # are checked by hand (BEFORE): a hit must not continue a longer word.
 PATTERNS = {
-    # /Users/<name>, /home/<name>, C:\Users\<name> (also JSON-escaped), ~/... and ~user/...
+    # home directories on macOS, Linux and Windows (also JSON-escaped), and paths that start with a tilde
     "home_path": re.compile(r"/(?:Users|home)/[A-Za-z0-9._-]+|\\+Users\\+[A-Za-z0-9._-]+|~[A-Za-z0-9._-]*/[A-Za-z0-9._-]"),
     "private_key": re.compile(r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"),
     "api_key": re.compile(r"sk-(?:ant-)?[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36}"
@@ -54,7 +54,7 @@ def find(text: str) -> list[tuple[str, int, str]]:
         for m in matches:
             start, hit = m.start(), text[m.start():m.end()]
             if kind == "home_path" and hit.startswith("\\"):
-                start -= 2                                    # the drive letter: C:\Users\...
+                start -= 2                                    # the drive letter in front of a Windows home path
                 if start < 0 or not re.fullmatch(r"[A-Za-z]:", text[start:start + 2]):
                     continue
                 hit = text[start:m.end()]
