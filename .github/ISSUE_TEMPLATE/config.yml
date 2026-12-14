@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem or a secret in the logs
+    url: https://github.com/turboeliasson/llm-humanoid-tests/security/policy
+    about: Please report these privately. The security policy explains how.

@@ -1,0 +1,46 @@
+# Known hits of tests/test_hygiene.py: "<kind> <path>", one per line. Everything else in the repo must stay clean.
+# Remove a line once its file is fixed; the test fails on lines that no longer match.
+
+# Test 1 run logs (must stay byte-identical): home-relative paths in tracebacks and model-written code,
+# pointing at the author's private source checkout and the local uv Python install.
+home_path test1-arms-isaaclab/runs/20261103-125650-gemini-4-argon-high-1v/run.json
+home_path test1-arms-isaaclab/runs/20261103-125650-gemini-4-argon-high-1v/step-06/output.txt
+home_path test1-arms-isaaclab/runs/20261103-125650-gemini-4-argon-high-1v/step-07/output.txt
+home_path test1-arms-isaaclab/runs/20261103-125650-gemini-4-argon-high-1v/step-07/prompt.md
+home_path test1-arms-isaaclab/runs/20261103-125650-gemini-4-argon-high-1v/step-08/output.txt
+home_path test1-arms-isaaclab/runs/20261103-125650-gemini-4-argon-high-1v/step-08/prompt.md
+home_path test1-arms-isaaclab/runs/20261103-125650-gemini-4-argon-high-1v/step-09/prompt.md
+home_path test1-arms-isaaclab/runs/20261103-125650-gemini-4-argon-high-1v/step-10/prompt.md
+home_path test1-arms-isaaclab/runs/20261103-125650-gemini-4-argon-high-1v/step-11/prompt.md
+home_path test1-arms-isaaclab/runs/20261103-125650-gemini-4-argon-high-1v/step-12/prompt.md
+home_path test1-arms-isaaclab/runs/20261103-125650-gemini-4-argon-high-1v/step-13/output.txt
+home_path test1-arms-isaaclab/runs/20261103-125650-gemini-4-argon-high-1v/step-13/prompt.md
+home_path test1-arms-isaaclab/runs/20261103-125650-gemini-4-argon-high-1v/step-14/prompt.md
+home_path test1-arms-isaaclab/runs/20261103-133152-astra-xhigh-h1/run.json
+home_path test1-arms-isaaclab/runs/20261103-133152-astra-xhigh-h1/step-07/output.txt
+home_path test1-arms-isaaclab/runs/20261103-145529-opus-5.5-xhigh-fullhand-1/run.json
+home_path test1-arms-isaaclab/runs/20261103-145529-opus-5.5-xhigh-fullhand-1/step-05/output.txt
+home_path test1-arms-isaaclab/runs/20261103-145529-opus-5.5-xhigh-fullhand-1/step-15/output.txt
+home_path test1-arms-isaaclab/runs/20261103-174537-opus-5.5-xhigh-cover-off-2/run.json
+home_path test1-arms-isaaclab/runs/20261103-174537-opus-5.5-xhigh-cover-off-2/step-03/output.txt
+home_path test1-arms-isaaclab/runs/20261103-174537-opus-5.5-xhigh-cover-off-2/step-04/output.txt
+home_path test1-arms-isaaclab/runs/20261103-183803-opus-5.5-xhigh-cover-off-3/run.json
+home_path test1-arms-isaaclab/runs/20261103-183803-opus-5.5-xhigh-cover-off-3/step-03/output.txt
+home_path test1-arms-isaaclab/runs/20261103-194030-opus-5.5-xhigh-cover-off-4/run.json
+home_path test1-arms-isaaclab/runs/20261103-194030-opus-5.5-xhigh-cover-off-4/step-13/output.txt
+home_path test1-arms-isaaclab/runs/20261103-194030-opus-5.5-xhigh-cover-off-4/step-14/output.txt
+home_path test1-arms-isaaclab/runs/20261103-194030-opus-5.5-xhigh-cover-off-4/step-37/output.txt
+
+# Test 2 run logs (must stay byte-identical): the Claude Code init event on line 3 of each transcript lists a
+# home-relative memory path.
+home_path test2-freestanding-mujoco/runs/20261115-192310-bare-pick-opus-1/agent_transcript.jsonl
+home_path test2-freestanding-mujoco/runs/20261115-192314-bare-walk-opus-1/agent_transcript.jsonl
+home_path test2-freestanding-mujoco/runs/20261115-194710-harness-pick-opus-1/agent_transcript.jsonl
+home_path test2-freestanding-mujoco/runs/20261115-194715-harness-walk-opus-1/agent_transcript.jsonl
+home_path test2-freestanding-mujoco/runs/20261115-195058-harness-carry-opus-1/agent_transcript.jsonl
+home_path test2-freestanding-mujoco/runs/20261115-201514-bare-carry-opus-1/agent_transcript.jsonl
+home_path test2-freestanding-mujoco/runs/20261115-211818-h2-carry-fable-1/agent_transcript.jsonl
+home_path test2-freestanding-mujoco/runs/20261115-211824-h2-pick-fable-1/agent_transcript.jsonl
+home_path test2-freestanding-mujoco/runs/20261115-211929-h2-walk-fable-1/agent_transcript.jsonl
+home_path test2-freestanding-mujoco/runs/20261115-214114-h2-pick-fable-2/agent_transcript.jsonl
+home_path test2-freestanding-mujoco/runs/20261115-214121-h2-carry-fable-2/agent_transcript.jsonl

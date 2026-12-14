@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import socket
 import struct
 import sys
@@ -9,7 +10,7 @@ import sys
 
 def op(name, req, sock=None):
     s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-    s.connect(sock or f"/run/robot/{name}.op.sock")
+    s.connect(sock or os.path.join(os.environ.get("ROBOT_RUN_DIR", "/run/robot"), f"{name}.op.sock"))
     b = json.dumps(req).encode()
     s.sendall(struct.pack(">I", len(b)) + b)
     h = b""

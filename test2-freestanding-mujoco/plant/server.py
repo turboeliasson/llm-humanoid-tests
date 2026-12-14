@@ -2,7 +2,7 @@
 
     python plant/server.py --name NAME [--scenario pick]
 
-Two Unix sockets under /run/robot:
+Two Unix sockets under /run/robot (or $ROBOT_RUN_DIR, which local mode sets, see plant/localplant.py):
   NAME.sock     what the robot itself offers (sensors, motor commands, camera, operator reset). World-writable.
   NAME.op.sock  operator only (root): ground truth, scenario reset, trajectory dump, shutdown.
 Physics advances only on "step". One tick = 20 ms = 10 physics steps of 2 ms. Motor PD runs at the physics rate.
@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "walk"))
 from walker import Walker  # noqa: E402  (trained leg policy: the robot's built-in locomotion)
 
 ROOT = Path(__file__).resolve().parent.parent
-RUN = Path("/run/robot")
+RUN = Path(os.environ.get("ROBOT_RUN_DIR", "/run/robot"))
 TICK = 0.02
 FINGERS = ("thumb", "index", "middle", "ring", "pinky")
 SCENARIOS = {"pick": {"base_x": 0.0}, "walk": {"base_x": -1.0}, "carry": {"base_x": 0.0}, "stand": {"base_x": -1.0}}

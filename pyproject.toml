@@ -1,0 +1,47 @@
+# Dependencies for running the test rigs from a checkout. Nothing here is packaged: the code runs by path
+# (python test2-freestanding-mujoco/...), and vendor/ and runs/ stay where they are.
+# Test 2 local quickstart: docs/quickstart-local.md
+# Test 1 needs Isaac Lab on a Linux GPU machine and is installed by test1-arms-isaaclab/pod/setup.sh, not from here.
+
+[project]
+name = "llm-humanoid-tests"
+version = "0.1.0"
+description = "Can a general LLM drive a simulated humanoid robot just by writing Python? Test rigs, prompts and run logs."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    # The MuJoCo plant (test2-freestanding-mujoco/plant/), the model build and the scripted runner.
+    # MuJoCo is pinned exactly: it is the version the published test 2 runs used, and the build reproduces the
+    # committed model/kinematics.json and model/standing_qpos.npy with it. Other versions can change contact physics.
+    "mujoco==4.0.1",
+    "numpy>=2.0,<3",
+    # Built-in walking policy, plant/walk/policy.onnx (ONNX IR 8, opset 18).
+    "onnxruntime>=1.17,<2",
+]
+
+[project.optional-dependencies]
+# What the robot programs may import, as on the pod (pod/setup.sh): the harness camera code uses OpenCV,
+# robot.show() uses Pillow, and models were allowed SciPy. The pick and carry test programs need this extra.
+ai = [
+    "opencv-python-headless>=4.8",
+    "pillow>=10",
+    "scipy>=1.11",
+]
+# Rendering a run's traj.npz to MP4 with plant/render_film.py.
+film = [
+    "imageio>=2.30",
+    "imageio-ffmpeg>=0.5",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+# Metadata only: installing this project pulls in the dependencies above and packages no code or data.
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.sdist]
+only-include = ["pyproject.toml", "README.md", "LICENSE"]
