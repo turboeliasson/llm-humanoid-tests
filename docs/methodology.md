@@ -210,38 +210,38 @@ None of the four published duvet runs has a `referee` block.
 
 - MuJoCo 4.0.1 on CPU ([`pod/setup.sh:9-10`](../test2-freestanding-mujoco/pod/setup.sh#L9-L10)). One tick is 20 ms,
   ten physics steps of 2 ms ([`plant/server.py:8`](../test2-freestanding-mujoco/plant/server.py#L8),
-  [`plant/server.py:34`](../test2-freestanding-mujoco/plant/server.py#L34),
-  [`plant/server.py:69`](../test2-freestanding-mujoco/plant/server.py#L69),
-  [`plant/export_model.py:105`](../test2-freestanding-mujoco/plant/export_model.py#L105)). The plant sets
+  [`plant/server.py:33`](../test2-freestanding-mujoco/plant/server.py#L33),
+  [`plant/server.py:68`](../test2-freestanding-mujoco/plant/server.py#L68),
+  [`plant/export_model.py:104`](../test2-freestanding-mujoco/plant/export_model.py#L104)). The plant sets
   `noslip_iterations = 4` so a held object does not creep out of a firm grip
-  ([`plant/server.py:65`](../test2-freestanding-mujoco/plant/server.py#L65)).
+  ([`plant/server.py:64`](../test2-freestanding-mujoco/plant/server.py#L64)).
 - Scene: table top at z = 1.00 spanning x 0.30 to 0.90 and y -0.45 to 0.45; a 5 cm, 80 g cube at (0.40, -0.17); a
   bin 0.40 m square with its floor at 0.80 m and 0.10 m walls, centred at (0, 1.30)
-  ([`plant/export_model.py:29-33`](../test2-freestanding-mujoco/plant/export_model.py#L29-L33),
-  [`plant/export_model.py:50-62`](../test2-freestanding-mujoco/plant/export_model.py#L50-L62)).
+  ([`plant/export_model.py:28-32`](../test2-freestanding-mujoco/plant/export_model.py#L28-L32),
+  [`plant/export_model.py:49-61`](../test2-freestanding-mujoco/plant/export_model.py#L49-L61)).
 - The pelvis starts at x = 0 for pick and carry and at x = -1.0 for walk
-  ([`plant/server.py:36`](../test2-freestanding-mujoco/plant/server.py#L36),
-  [`plant/server.py:126`](../test2-freestanding-mujoco/plant/server.py#L126)).
-- Sensors ([`plant/server.py:191-237`](../test2-freestanding-mujoco/plant/server.py#L191-L237)): joint position,
+  ([`plant/server.py:35`](../test2-freestanding-mujoco/plant/server.py#L35),
+  [`plant/server.py:125`](../test2-freestanding-mujoco/plant/server.py#L125)).
+- Sensors ([`plant/server.py:190-236`](../test2-freestanding-mujoco/plant/server.py#L190-L236)): joint position,
   velocity and torque, pelvis IMU, sole force and centre of pressure, normal force on each fingertip pad, and odometry.
   Odometry is the true pelvis position with 5 mm Gaussian noise on x and y and 0.004 rad on yaw
-  ([`plant/server.py:234-236`](../test2-freestanding-mujoco/plant/server.py#L234-L236)), seeded with 0
-  ([`plant/server.py:98`](../test2-freestanding-mujoco/plant/server.py#L98)). Joint, IMU and touch readings are
+  ([`plant/server.py:233-235`](../test2-freestanding-mujoco/plant/server.py#L233-L235)), seeded with 0
+  ([`plant/server.py:97`](../test2-freestanding-mujoco/plant/server.py#L97)). Joint, IMU and touch readings are
   exact.
 - The cube's position is not in the observation. The only way to find it is the head camera: 480 x 640 RGB and depth
-  ([`plant/server.py:257-270`](../test2-freestanding-mujoco/plant/server.py#L257-L270)).
+  ([`plant/server.py:256-269`](../test2-freestanding-mujoco/plant/server.py#L256-L269)).
 
 ### How the model is run
 
 - Only Claude models, through Claude Code: `claude -p` with one MCP tool, no other tools, no settings files, in an
   empty temporary folder, with `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` removed from its environment
-  ([`controller/run.py:56-69`](../test2-freestanding-mujoco/controller/run.py#L56-L69)). Defaults are model `opus` and
-  effort `xhigh` ([`controller/run.py:38-39`](../test2-freestanding-mujoco/controller/run.py#L38-L39)); the Harness 2
+  ([`controller/adapters/claude_code.py:24-36`](../test2-freestanding-mujoco/controller/adapters/claude_code.py#L24-L36)). Defaults are model `opus` and
+  effort `xhigh` ([`controller/run.py:34-35`](../test2-freestanding-mujoco/controller/run.py#L34-L35)); the Harness 2
   runs record `claude-fable-5-2:high`.
-- System prompt: `prompts/<setup>.md` ([`controller/run.py:48`](../test2-freestanding-mujoco/controller/run.py#L48)).
+- System prompt: `prompts/<setup>.md` ([`controller/run.py:45`](../test2-freestanding-mujoco/controller/run.py#L45)).
   First user message: `Task: <task>` and "Start by observing the robot with run_robot_code."
-  ([`controller/run.py:57`](../test2-freestanding-mujoco/controller/run.py#L57)). The task texts are in
-  [`controller/run.py:22-31`](../test2-freestanding-mujoco/controller/run.py#L22-L31).
+  ([`controller/run.py:54`](../test2-freestanding-mujoco/controller/run.py#L54)). The task texts are in
+  [`controller/core.py:25-34`](../test2-freestanding-mujoco/controller/core.py#L25-L34).
 - Each tool call sends the code over SSH to the robot machine, where `plant/exec_code.py` runs it
   ([`controller/core.py:84-102`](../test2-freestanding-mujoco/controller/core.py#L84-L102)). The tool returns the
   printed output, cut to the first 2500 and last 6000 characters when it is over 9000, followed by
@@ -249,14 +249,14 @@ None of the four published duvet runs has a `referee` block.
   ([`controller/core.py:127-130`](../test2-freestanding-mujoco/controller/core.py#L127-L130),
   [`plant/exec_code.py:60-68`](../test2-freestanding-mujoco/plant/exec_code.py#L60-L68),
   [`controller/robot_mcp.py:47-54`](../test2-freestanding-mujoco/controller/robot_mcp.py#L47-L54)).
-- Limits: 60 calls ([`controller/run.py:40`](../test2-freestanding-mujoco/controller/run.py#L40),
+- Limits: 60 calls ([`controller/run.py:36`](../test2-freestanding-mujoco/controller/run.py#L36),
   [`controller/core.py:92-94`](../test2-freestanding-mujoco/controller/core.py#L92-L94)); a 3-hour session
-  ([`controller/run.py:41`](../test2-freestanding-mujoco/controller/run.py#L41),
-  [`controller/run.py:67-71`](../test2-freestanding-mujoco/controller/run.py#L67-L71)); per program 300 s of robot
+  ([`controller/run.py:37`](../test2-freestanding-mujoco/controller/run.py#L37),
+  [`controller/adapters/claude_code.py:34-38`](../test2-freestanding-mujoco/controller/adapters/claude_code.py#L34-L38)); per program 300 s of robot
   time and 900 s of wall time ([`plant/exec_code.py:22`](../test2-freestanding-mujoco/plant/exec_code.py#L22),
   [`plant/exec_code.py:49`](../test2-freestanding-mujoco/plant/exec_code.py#L49),
   [`plant/exec_code.py:56-64`](../test2-freestanding-mujoco/plant/exec_code.py#L56-L64)). When the robot-time budget
-  is used up, the next `step` returns an error ([`plant/server.py:342-347`](../test2-freestanding-mujoco/plant/server.py#L342-L347)).
+  is used up, the next `step` returns an error ([`plant/server.py:341-346`](../test2-freestanding-mujoco/plant/server.py#L341-L346)).
 - The working folder `/srv/ai/<run id>` survives between programs
   ([`plant/exec_code.py:25`](../test2-freestanding-mujoco/plant/exec_code.py#L25),
   [`plant/exec_code.py:38-41`](../test2-freestanding-mujoco/plant/exec_code.py#L38-L41)). Both harnesses keep their
@@ -280,7 +280,7 @@ None of the four published duvet runs has a `referee` block.
   (`runs/20261115-194710-harness-pick-opus-1/step-003/code.py`,
   `runs/20261115-194715-harness-walk-opus-1/step-005/code.py`).
 - `robot_only.mjb` is the robot alone on a floor plane with full dynamics
-  ([`plant/export_model.py:96-115`](../test2-freestanding-mujoco/plant/export_model.py#L96-L115),
+  ([`plant/export_model.py:95-114`](../test2-freestanding-mujoco/plant/export_model.py#L95-L114),
   [`plant/export_model.py:171-172`](../test2-freestanding-mujoco/plant/export_model.py#L171-L172)). The harnesses load
   it with contacts switched off for kinematics, centre of mass and gravity torques
   ([`harness/h2.py:25-26`](../test2-freestanding-mujoco/harness/h2.py#L25-L26)). In the harness setups, where MuJoCo is
@@ -297,16 +297,16 @@ None of the four published duvet runs has a `referee` block.
 
 The bare SDK also has `robot.locomotion()`, which switches on the trained walking policy
 ([`sdk/robot_sdk.py:137-147`](../test2-freestanding-mujoco/sdk/robot_sdk.py#L137-L147)), and the plant accepts it
-from any setup ([`plant/server.py:155-157`](../test2-freestanding-mujoco/plant/server.py#L155-L157),
-[`plant/server.py:320-329`](../test2-freestanding-mujoco/plant/server.py#L320-L329)). The bare prompt does not
+from any setup ([`plant/server.py:154-156`](../test2-freestanding-mujoco/plant/server.py#L154-L156),
+[`plant/server.py:319-328`](../test2-freestanding-mujoco/plant/server.py#L319-L328)). The bare prompt does not
 mention it. No published bare program calls it.
 
 ### Physics is frozen while the model thinks
 
 - The plant advances time only on a `step` request, by `n` ticks
-  ([`plant/server.py:313-348`](../test2-freestanding-mujoco/plant/server.py#L313-L348)). `obs`, `camera` and `info` do
+  ([`plant/server.py:312-347`](../test2-freestanding-mujoco/plant/server.py#L312-L347)). `obs`, `camera` and `info` do
   not step. The only background thread renders camera images on request
-  ([`plant/server.py:239-255`](../test2-freestanding-mujoco/plant/server.py#L239-L255)).
+  ([`plant/server.py:238-254`](../test2-freestanding-mujoco/plant/server.py#L238-L254)).
 - The SDK's `step()` and `move_joints()` are the only calls that send `step`
   ([`sdk/robot_sdk.py:113-135`](../test2-freestanding-mujoco/sdk/robot_sdk.py#L113-L135)). Between programs nothing
   sends it.
@@ -320,52 +320,52 @@ mention it. No published bare program calls it.
 
 - **Fall.** On any tick, if the robot is not already marked fallen and the pelvis is lower than 0.55 m or its up axis
   has a vertical component below 0.5, `falls` goes up by one and the first fall time is kept
-  ([`plant/server.py:162-169`](../test2-freestanding-mujoco/plant/server.py#L162-L169)). The mark stays until a reset
-  ([`plant/server.py:134`](../test2-freestanding-mujoco/plant/server.py#L134)), so one fall counts once however long
+  ([`plant/server.py:161-168`](../test2-freestanding-mujoco/plant/server.py#L161-L168)). The mark stays until a reset
+  ([`plant/server.py:133`](../test2-freestanding-mujoco/plant/server.py#L133)), so one fall counts once however long
   the robot lies on the floor.
 - **Reset.** `robot.reset()` sends `reset` on the robot socket
   ([`sdk/robot_sdk.py:149-152`](../test2-freestanding-mujoco/sdk/robot_sdk.py#L149-L152)). The plant puts the robot
   standing at the scenario start, puts the cube back on the table, keeps the clock running and adds one to `resets`
-  ([`plant/server.py:118-141`](../test2-freestanding-mujoco/plant/server.py#L118-L141),
-  [`plant/server.py:351-353`](../test2-freestanding-mujoco/plant/server.py#L351-L353)). A reset during carry
+  ([`plant/server.py:117-140`](../test2-freestanding-mujoco/plant/server.py#L117-L140),
+  [`plant/server.py:350-352`](../test2-freestanding-mujoco/plant/server.py#L350-L352)). A reset during carry
   therefore also undoes any progress with the cube.
 - A reset asked for before the pelvis crosses the fall thresholds counts as a reset and not as a fall. That is why the
   bare walk run has 22 resets and 1 fall.
-- Each run gets a fresh plant process ([`controller/run.py:50`](../test2-freestanding-mujoco/controller/run.py#L50),
+- Each run gets a fresh plant process ([`controller/run.py:47`](../test2-freestanding-mujoco/controller/run.py#L47),
   [`pod/start_robot.sh:7-9`](../test2-freestanding-mujoco/pod/start_robot.sh#L7-L9)), so counters and clock start at
-  zero. The initial reset is not counted ([`plant/server.py:115`](../test2-freestanding-mujoco/plant/server.py#L115)).
+  zero. The initial reset is not counted ([`plant/server.py:114`](../test2-freestanding-mujoco/plant/server.py#L114)).
 
 ### Referee
 
-The referee runs after the session ends ([`controller/run.py:73-96`](../test2-freestanding-mujoco/controller/run.py#L73-L96)).
+The referee runs after the session ends ([`controller/run.py:64-78`](../test2-freestanding-mujoco/controller/run.py#L64-L78)).
 
 - `upright` = not marked fallen, pelvis up-axis vertical component > 0.95 and pelvis height > 0.85 m
-  ([`controller/run.py:81`](../test2-freestanding-mujoco/controller/run.py#L81)).
+  ([`controller/referee.py:29`](../test2-freestanding-mujoco/controller/referee.py#L29)).
 - **Pick** passes if `max_lift_hold_s >= 2.0`, `upright` and not leaning at the end
-  ([`controller/run.py:82-83`](../test2-freestanding-mujoco/controller/run.py#L82-L83)). `max_lift_hold_s` is the
+  ([`controller/referee.py:36-37`](../test2-freestanding-mujoco/controller/referee.py#L36-L37)). `max_lift_hold_s` is the
   longest unbroken stretch of ticks with the cube's bottom at least 0.10 m above z = 1.00, the pelvis above 0.80 m and
-  its up-axis component above 0.90 ([`plant/server.py:184-188`](../test2-freestanding-mujoco/plant/server.py#L184-L188)).
+  its up-axis component above 0.90 ([`plant/server.py:183-187`](../test2-freestanding-mujoco/plant/server.py#L183-L187)).
 - **Walk** passes if `upright`, |pelvis x| < 0.15 m, |pelvis y| < 0.20 m and not leaning
-  ([`controller/run.py:84-85`](../test2-freestanding-mujoco/controller/run.py#L84-L85)).
+  ([`controller/referee.py:38-40`](../test2-freestanding-mujoco/controller/referee.py#L38-L40)).
 - **Carry** passes if the cube is in the bin and the robot is `upright`
-  ([`controller/run.py:86-87`](../test2-freestanding-mujoco/controller/run.py#L86-L87)). In the bin means |x| < 0.19,
+  ([`controller/referee.py:41-42`](../test2-freestanding-mujoco/controller/referee.py#L41-L42)). In the bin means |x| < 0.19,
   |y - 1.30| < 0.19 and 0.78 < z < 0.95 for the cube centre
-  ([`plant/server.py:298`](../test2-freestanding-mujoco/plant/server.py#L298)).
+  ([`plant/server.py:297`](../test2-freestanding-mujoco/plant/server.py#L297)).
 - **Leaning** is any contact between a robot part other than the soles and the hands and anything outside the robot,
-  floor and cube included ([`plant/server.py:272-288`](../test2-freestanding-mujoco/plant/server.py#L272-L288)). It is
+  floor and cube included ([`plant/server.py:271-287`](../test2-freestanding-mujoco/plant/server.py#L271-L287)). It is
   checked only at the end.
 - Recorded but not used for the verdict: falls, resets, first fall time, highest cube lift, time with a hand on the
   furniture, which hand parts touched which furniture, and whether the model claimed success
-  ([`controller/run.py:90-93`](../test2-freestanding-mujoco/controller/run.py#L90-L93),
-  [`plant/server.py:170-183`](../test2-freestanding-mujoco/plant/server.py#L170-L183)).
-- A `stand` task exists in the code with its own rule ([`controller/run.py:29-30`](../test2-freestanding-mujoco/controller/run.py#L29-L30),
-  [`controller/run.py:88-89`](../test2-freestanding-mujoco/controller/run.py#L88-L89)). There are no published runs
+  ([`controller/referee.py:57-63`](../test2-freestanding-mujoco/controller/referee.py#L57-L63),
+  [`plant/server.py:169-182`](../test2-freestanding-mujoco/plant/server.py#L169-L182)).
+- A `stand` task exists in the code with its own rule ([`controller/core.py:32-33`](../test2-freestanding-mujoco/controller/core.py#L32-L33),
+  [`controller/referee.py:43-44`](../test2-freestanding-mujoco/controller/referee.py#L43-L44)). There are no published runs
   of it.
 
 What the referee does not check:
 
 - The walk task says "stand still on its own feet for at least 3 seconds"
-  ([`controller/run.py:25-26`](../test2-freestanding-mujoco/controller/run.py#L25-L26)). Nothing measures stillness.
+  ([`controller/core.py:28-29`](../test2-freestanding-mujoco/controller/core.py#L28-L29)). Nothing measures stillness.
 - In pick, the 2-second hold does not require the hand to touch the cube or the robot to be free of the table during
   the hold.
 - In carry, how the cube reached the bin. In the bare carry run the cube rose to 0.7542 m above the table top
@@ -401,8 +401,8 @@ Things to know when reading them:
   `opus-5.5-xhigh-2` (from turn 8), `astra-xhigh-2` (from turn 13) and `gemini-4-argon-high-1v` (from turn 2) are
   inflated. The Gemini pass in the README (95 minutes) is one of these runs.
 - Test 2 robot time includes time before resets. A reset keeps the clock
-  ([`plant/server.py:122`](../test2-freestanding-mujoco/plant/server.py#L122),
-  [`plant/server.py:128`](../test2-freestanding-mujoco/plant/server.py#L128)).
+  ([`plant/server.py:121`](../test2-freestanding-mujoco/plant/server.py#L121),
+  [`plant/server.py:127`](../test2-freestanding-mujoco/plant/server.py#L127)).
 - The test 1 referee's 2-second hold happens after the last program and is not in any step's robot time.
 
 [run-format.md](run-format.md#recomputing-the-readme-numbers) has a script that recomputes every README number from
@@ -413,7 +413,7 @@ the logs.
 | Setup | Hand-written | Trained or learned |
 |---|---|---|
 | Test 1 (all prompt versions) | Plant PD control, cosine joint interpolation ([`server.py:521-560`](../test1-arms-isaaclab/sim/server.py#L521-L560)); FK and position IK in numpy ([`kin.py`](../test1-arms-isaaclab/controller/kin.py)); hand geometry helpers ([`robot_sdk.py:273-304`](../test1-arms-isaaclab/controller/robot_sdk.py#L273-L304)) | Jev, an external judgment model, watches every move by default and answers `jev.ask` ([`robot_sdk.py:195-267`](../test1-arms-isaaclab/controller/robot_sdk.py#L195-L267)). The pelvis is fixed, so no balance controller is needed |
-| Test 2 bare | Plant PD motors only ([`plant/server.py:150-159`](../test2-freestanding-mujoco/plant/server.py#L150-L159)). Everything else is written by the model during the run | None used in the published runs. The trained walking policy is reachable through `robot.locomotion()` |
+| Test 2 bare | Plant PD motors only ([`plant/server.py:149-158`](../test2-freestanding-mujoco/plant/server.py#L149-L158)). Everything else is written by the model during the run | None used in the published runs. The trained walking policy is reachable through `robot.locomotion()` |
 | Test 2 Harness 1 | Balance (centre of mass and capture point with ankle torques, [`harness/h2.py:319-378`](../test2-freestanding-mujoco/harness/h2.py#L319-L378)), slow stepping ([`harness/h2.py:472-552`](../test2-freestanding-mujoco/harness/h2.py#L472-L552)), MuJoCo-Jacobian IK, pinch grasp from a precomputed table, colour threshold cube finder ([`harness/h2.py:799-817`](../test2-freestanding-mujoco/harness/h2.py#L799-L817)) | Jev, only when the program asks |
 | Test 2 Harness 2 | Hand servo, grip reflex, `walk_to` steering on top of the policy, `pick`, `carry`, `place_in_box`, cube finder ([`harness2/h2.py:283-351`](../test2-freestanding-mujoco/harness2/h2.py#L283-L351), [`harness2/h2.py:471-579`](../test2-freestanding-mujoco/harness2/h2.py#L471-L579), [`harness2/h2.py:811-964`](../test2-freestanding-mujoco/harness2/h2.py#L811-L964)) | Leg policy `plant/walk/policy.onnx`, run by the plant every tick while locomotion is on ([`plant/walk/walker.py:155-168`](../test2-freestanding-mujoco/plant/walk/walker.py#L155-L168)); Jev watching every skill |
 
@@ -498,8 +498,8 @@ Test 2:
    `cover-off-4` (53 calls, lowest value 0.982, status still `running`), is not mentioned in the README.
 8. **Furniture contact in Harness 2.** The Harness 2 prompt says "The hand must never touch the furniture; the referee
    measures it" ([`prompts/harness2.md:46`](../test2-freestanding-mujoco/prompts/harness2.md#L46)). The referee records
-   it but does not use it for the verdict ([`controller/run.py:86-87`](../test2-freestanding-mujoco/controller/run.py#L86-L87),
-   [`controller/run.py:93`](../test2-freestanding-mujoco/controller/run.py#L93)); the passing carry run had 11.1 s of
+   it but does not use it for the verdict ([`controller/referee.py:41-42`](../test2-freestanding-mujoco/controller/referee.py#L41-L42),
+   [`controller/referee.py:61`](../test2-freestanding-mujoco/controller/referee.py#L61)); the passing carry run had 11.1 s of
    hand contact.
 9. **"It cannot touch the simulator."** ([`README.md:10`](../README.md#L10)) In test 1 the program can reach every
    plant endpoint, including ground truth and reset; only the prompt forbids it. In test 2 the operator socket is
@@ -512,15 +512,15 @@ Test 2:
     test has the `system.md` the controllers write
     ([`controller/run_episode.py:180`](../test1-arms-isaaclab/controller/run_episode.py#L180),
     [`controller/run_harness.py:56`](../test1-arms-isaaclab/controller/run_harness.py#L56),
-    [`controller/run.py:49`](../test2-freestanding-mujoco/controller/run.py#L49)). Continuous test 1 runs also lack the
+    [`controller/run.py:46`](../test2-freestanding-mujoco/controller/run.py#L46)). Continuous test 1 runs also lack the
     `agent_transcript.jsonl` that [`controller/run_harness.py:72`](../test1-arms-isaaclab/controller/run_harness.py#L72)
     writes.
 12. **Pick aim point in Harness 1.** The prompt says about 18 mm below the box's top face
     ([`prompts/harness.md:42`](../test2-freestanding-mujoco/prompts/harness.md#L42)); the code's docstring says about
     15 mm ([`harness/h2.py:704`](../test2-freestanding-mujoco/harness/h2.py#L704)).
 13. **`run.py` docstring.** It lists only `bare` and `harness` and says nothing in either is trained
-    ([`controller/run.py:3-7`](../test2-freestanding-mujoco/controller/run.py#L3-L7)); the script also runs `harness2`
-    ([`controller/run.py:35`](../test2-freestanding-mujoco/controller/run.py#L35)).
+    ([`controller/run.py:3-8`](../test2-freestanding-mujoco/controller/run.py#L3-L8)); the script also runs `harness2`
+    ([`controller/run.py:31`](../test2-freestanding-mujoco/controller/run.py#L31)).
 14. **Rebuilding the MuJoCo scene.** The README says the build script makes the `.mjb` files from `vendor/`
     ([`README.md:76-79`](../README.md#L76-L79)). [`plant/export_model.py:24-26`](../test2-freestanding-mujoco/plant/export_model.py#L24-L26)
     points `h2_build` at a vendor folder outside the repository, so it needs that line changed before it runs from a
@@ -598,10 +598,10 @@ of it.
   involved ([`sim/server.py:457-499`](../test1-arms-isaaclab/sim/server.py#L457-L499)).
 - The walking policy reads exact simulator state ([`plant/walk/walker.py:135-153`](../test2-freestanding-mujoco/plant/walk/walker.py#L135-L153)).
 - Motors are ideal PD loops with a torque clip; a joint without a force range in the model gets 5 Nm
-  ([`plant/server.py:80-81`](../test2-freestanding-mujoco/plant/server.py#L80-L81)). There is no motor latency,
+  ([`plant/server.py:79-80`](../test2-freestanding-mujoco/plant/server.py#L79-L80)). There is no motor latency,
   backlash or heating.
 - The cube is a rigid box, and contact is MuJoCo's soft contact with extra no-slip iterations
-  ([`plant/server.py:65`](../test2-freestanding-mujoco/plant/server.py#L65)).
+  ([`plant/server.py:64`](../test2-freestanding-mujoco/plant/server.py#L64)).
 
 **Thinking time is not model compute.** It was measured through subscription CLIs over the network and includes
 rate-limit waits (the test 2 transcripts contain `rate_limit_event` lines). The test 1 README's "36x faster within a

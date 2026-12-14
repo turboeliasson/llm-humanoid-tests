@@ -113,17 +113,17 @@ The pieces:
   machine, started by [`pod/start_robot.sh`](../test2-freestanding-mujoco/pod/start_robot.sh). It loads the compiled
   scene `model/scene.mjb` and serves two Unix sockets with length-prefixed JSON messages
   ([`plant/server.py:5-9`](../test2-freestanding-mujoco/plant/server.py#L5-L9),
-  [`plant/server.py:39-58`](../test2-freestanding-mujoco/plant/server.py#L39-L58)):
+  [`plant/server.py:38-57`](../test2-freestanding-mujoco/plant/server.py#L38-L57)):
   - `/run/robot/<name>.sock`, mode 0666: `info`, `obs`, `step`, `camera`, `reset`
-    ([`plant/server.py:305-353`](../test2-freestanding-mujoco/plant/server.py#L305-L353),
-    [`plant/server.py:415`](../test2-freestanding-mujoco/plant/server.py#L415)).
+    ([`plant/server.py:304-352`](../test2-freestanding-mujoco/plant/server.py#L304-L352),
+    [`plant/server.py:414`](../test2-freestanding-mujoco/plant/server.py#L414)).
   - `/run/robot/<name>.op.sock`, mode 0600 (root): additionally `truth`, `scenario`, `budget`, `dump`, `shutdown`
-    ([`plant/server.py:354-372`](../test2-freestanding-mujoco/plant/server.py#L354-L372),
-    [`plant/server.py:413`](../test2-freestanding-mujoco/plant/server.py#L413)).
-  A lock serialises requests from both sockets ([`plant/server.py:304`](../test2-freestanding-mujoco/plant/server.py#L304)).
+    ([`plant/server.py:353-371`](../test2-freestanding-mujoco/plant/server.py#L353-L371),
+    [`plant/server.py:412`](../test2-freestanding-mujoco/plant/server.py#L412)).
+  A lock serialises requests from both sockets ([`plant/server.py:303`](../test2-freestanding-mujoco/plant/server.py#L303)).
   While locomotion is on, the plant runs the walking policy
   ([`plant/walk/walker.py`](../test2-freestanding-mujoco/plant/walk/walker.py)) every tick before stepping physics
-  ([`plant/server.py:155-159`](../test2-freestanding-mujoco/plant/server.py#L155-L159)).
+  ([`plant/server.py:154-158`](../test2-freestanding-mujoco/plant/server.py#L154-L158)).
 - **Controller** ([`controller/run.py`](../test2-freestanding-mujoco/controller/run.py)) starts the plant over SSH,
   starts one Claude Code session with the MCP server, and after the session ends reads `truth` and dumps the trajectory
   through [`plant/opclient.py`](../test2-freestanding-mujoco/plant/opclient.py) on the operator socket.

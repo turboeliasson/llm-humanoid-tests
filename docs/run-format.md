@@ -133,7 +133,7 @@ All runs come from [`controller/run.py`](../test2-freestanding-mujoco/controller
 | File | Meaning | Written by |
 |---|---|---|
 | `run.json` | See below | |
-| `agent_transcript.jsonl` | The Claude Code session, see [Transcripts](#transcripts) | [`run.py:67-69`](../test2-freestanding-mujoco/controller/run.py#L67-L69) |
+| `agent_transcript.jsonl` | The Claude Code session, see [Transcripts](#transcripts) | [`adapters/claude_code.py:34-36`](../test2-freestanding-mujoco/controller/adapters/claude_code.py#L34-L36) |
 | `step-NNN/code.py` | The `code` argument of the tool call, exactly as sent (no preamble in test 2) | [`core.py:97`](../test2-freestanding-mujoco/controller/core.py#L97) |
 | `step-NNN/output.txt` | Everything the program printed. If it exited with an error, `[error]` and the last 3500 characters of standard error follow; if it ran over 900 s, a `[stopped: ...]` line. Untruncated, and without the `[call n of 60; k left]` line the model saw | [`core.py:107-108`](../test2-freestanding-mujoco/controller/core.py#L107-L108), [`exec_code.py:59-64`](../test2-freestanding-mujoco/plant/exec_code.py#L59-L64) |
 | `step-NNN/<k>_<name>.png` | Images the program attached with `robot.show()`, at most 4, also sent to the model | [`core.py:109-111`](../test2-freestanding-mujoco/controller/core.py#L109-L111), [`sdk/robot_sdk.py:81-94`](../test2-freestanding-mujoco/sdk/robot_sdk.py#L81-L94) |
@@ -142,24 +142,24 @@ All runs come from [`controller/run.py`](../test2-freestanding-mujoco/controller
 
 | Field | Meaning | Written at |
 |---|---|---|
-| `id` | Run id, also the folder name | [`run.py:44`](../test2-freestanding-mujoco/controller/run.py#L44) |
-| `name` | Name of the plant instance (sockets `/run/robot/<name>.sock`) | [`run.py:47`](../test2-freestanding-mujoco/controller/run.py#L47) |
-| `pod` | Id of the robot machine | [`run.py:51`](../test2-freestanding-mujoco/controller/run.py#L51) |
+| `id` | Run id, also the folder name | [`run.py:41`](../test2-freestanding-mujoco/controller/run.py#L41) |
+| `name` | Name of the plant instance (sockets `/run/robot/<name>.sock`) | [`run.py:44`](../test2-freestanding-mujoco/controller/run.py#L44) |
+| `pod` | Id of the robot machine | [`run.py:48`](../test2-freestanding-mujoco/controller/run.py#L48) |
 | `cond` | Setup: `bare`, `harness` (Harness 1) or `harness2` | same |
 | `scenario` | `pick`, `walk`, `carry` (or `stand`) | same |
 | `task` | Task text given to the model | same |
-| `model` | `model:effort`, for example `opus:xhigh` or `claude-fable-5-2:high` | [`run.py:52`](../test2-freestanding-mujoco/controller/run.py#L52) |
-| `status` | `running`, then `complete` or `failed` (the model printed `TASK_COMPLETE` or `TASK_FAILED`), `out_of_calls`, or `stopped` (session ended any other way). `stopped_by_operator` was added by hand | [`core.py:93`](../test2-freestanding-mujoco/controller/core.py#L93), [`core.py:120-123`](../test2-freestanding-mujoco/controller/core.py#L120-L123), [`run.py:78-79`](../test2-freestanding-mujoco/controller/run.py#L78-L79) |
+| `model` | `model:effort`, for example `opus:xhigh` or `claude-fable-5-2:high` | [`run.py:49`](../test2-freestanding-mujoco/controller/run.py#L49) |
+| `status` | `running`, then `complete` or `failed` (the model printed `TASK_COMPLETE` or `TASK_FAILED`), `out_of_calls`, or `stopped` (session ended any other way). `stopped_by_operator` was added by hand | [`core.py:93`](../test2-freestanding-mujoco/controller/core.py#L93), [`core.py:120-123`](../test2-freestanding-mujoco/controller/core.py#L120-L123), [`run.py:71-72`](../test2-freestanding-mujoco/controller/run.py#L71-L72) |
 | `steps` | One entry per tool call, see below | |
-| `started` | Start time, after the plant was started | [`run.py:52`](../test2-freestanding-mujoco/controller/run.py#L52) |
+| `started` | Start time, after the plant was started | [`run.py:50`](../test2-freestanding-mujoco/controller/run.py#L50) |
 | `max_calls` | Call budget | same |
 | `last_tool_return` | When the last tool call returned | [`core.py:124`](../test2-freestanding-mujoco/controller/core.py#L124) |
-| `referee` | The verdict and end state, see below | [`run.py:90-93`](../test2-freestanding-mujoco/controller/run.py#L90-L93) |
-| `finished` | When the referee finished | [`run.py:94`](../test2-freestanding-mujoco/controller/run.py#L94) |
-| `llm_wall_s`, `exec_wall_s` | Sums of the per-step values, in seconds | [`run.py:95-96`](../test2-freestanding-mujoco/controller/run.py#L95-L96) |
+| `referee` | The verdict and end state, see below | [`referee.py:57-63`](../test2-freestanding-mujoco/controller/referee.py#L57-L63) |
+| `finished` | When the referee finished | [`run.py:76`](../test2-freestanding-mujoco/controller/run.py#L76) |
+| `llm_wall_s`, `exec_wall_s` | Sums of the per-step values, in seconds | [`run.py:77-78`](../test2-freestanding-mujoco/controller/run.py#L77-L78) |
 | `note` | Operator note added by hand (one run) | none |
 
-`referee` ([`run.py:73-93`](../test2-freestanding-mujoco/controller/run.py#L73-L93); thresholds in
+`referee` ([`run.py:64-75`](../test2-freestanding-mujoco/controller/run.py#L64-L75); thresholds in
 [methodology.md](methodology.md#referee-1)):
 
 | Field | Meaning |
@@ -195,14 +195,14 @@ All runs come from [`controller/run.py`](../test2-freestanding-mujoco/controller
 
 `truth_after.stats` holds the running counters `resets`, `falls`, `ticks`, `camera` (pictures taken), `first_fall_t`,
 `max_cube_lift`, `max_lift_hold_s` and, once a hand has touched furniture, `hand_furniture_ticks`
-([`plant/server.py:107`](../test2-freestanding-mujoco/plant/server.py#L107),
-[`plant/server.py:175`](../test2-freestanding-mujoco/plant/server.py#L175),
-[`plant/server.py:188`](../test2-freestanding-mujoco/plant/server.py#L188)).
+([`plant/server.py:106`](../test2-freestanding-mujoco/plant/server.py#L106),
+[`plant/server.py:174`](../test2-freestanding-mujoco/plant/server.py#L174),
+[`plant/server.py:187`](../test2-freestanding-mujoco/plant/server.py#L187)).
 
 ## Transcripts
 
 **Test 2** `agent_transcript.jsonl` is the standard output of `claude -p --output-format stream-json --verbose`
-([`run.py:63-69`](../test2-freestanding-mujoco/controller/run.py#L63-L69)), one JSON object per line. The published
+([`adapters/claude_code.py:30-36`](../test2-freestanding-mujoco/controller/adapters/claude_code.py#L30-L36)), one JSON object per line. The published
 files contain these `type` values:
 
 | `type` | What it is |
@@ -228,14 +228,14 @@ folders contains it. Turn-based runs have no session; `prompt.md` and `response.
 - `system.md` in each run folder, a copy of the system prompt
   ([`run_episode.py:180`](../test1-arms-isaaclab/controller/run_episode.py#L180),
   [`run_harness.py:56`](../test1-arms-isaaclab/controller/run_harness.py#L56),
-  [`run.py:49`](../test2-freestanding-mujoco/controller/run.py#L49)).
+  [`run.py:46`](../test2-freestanding-mujoco/controller/run.py#L46)).
 - Test 1 continuous `agent_transcript.jsonl` and `step-NN/events.jsonl`.
 - Test 1 plant session logs, one line per request with the gap since the previous reply
   ([`sim/server.py:309-311`](../test1-arms-isaaclab/sim/server.py#L309-L311),
   [`sim/server.py:586-593`](../test1-arms-isaaclab/sim/server.py#L586-L593)), and the MP4 recordings.
 - Test 2 trajectory dumps `/srv/out/<run id>/traj.npz` (robot time and full `qpos` every tick,
-  [`run.py:75-76`](../test2-freestanding-mujoco/controller/run.py#L75-L76),
-  [`plant/server.py:366-370`](../test2-freestanding-mujoco/plant/server.py#L366-L370)). Without them the cube's path
+  [`core.py:114-115`](../test2-freestanding-mujoco/controller/core.py#L114-L115),
+  [`plant/server.py:365-369`](../test2-freestanding-mujoco/plant/server.py#L365-L369)). Without them the cube's path
   cannot be checked after the fact.
 - Test 2 per-step result files on the robot machine
   ([`plant/exec_code.py:26-28`](../test2-freestanding-mujoco/plant/exec_code.py#L26-L28),
