@@ -1,0 +1,638 @@
+{
+ "id": "20261211-215305-astra63-carry-high",
+ "name": "astra63-carry-high",
+ "pod": "3meorwnfimuus3",
+ "cond": "harness2",
+ "scenario": "carry",
+ "task": "Pick up the orange cube from the table, carry it to the blue bin that stands 1.3 m to the robot's left, and drop the cube into the bin. The robot must still be standing at the end.",
+ "model": "gpt-6.3-astra:high",
+ "status": "complete",
+ "steps": [
+  {
+   "n": 1,
+   "status": "done",
+   "note": "Check balance, odometry and fingertip contact, then look down and measure the cube on the table.",
+   "llm_wall_s": 8.7,
+   "t_start": 1797022395.456172,
+   "exec_wall_s": 3.9,
+   "robot_time_before": 0.0,
+   "robot_time_after": 4.0,
+   "images": [
+    "1_Table and initial stance.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0809,
+     0.0568,
+     1.0056
+    ],
+    "pelvis_up": 0.9999,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 200,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 569
+  },
+  {
+   "n": 2,
+   "status": "done",
+   "note": "Measure the cube again once steady, then use the right hand for a palm-down grasp and check the lift and fingertip forces.",
+   "llm_wall_s": 4.6,
+   "t_start": 1797022404.764097,
+   "exec_wall_s": 25.8,
+   "robot_time_before": 4.0,
+   "robot_time_after": 24.72,
+   "images": [
+    "1_Right hand and cube after reach.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0775,
+     0.0799,
+     1.0015
+    ],
+    "pelvis_up": 0.9979,
+    "cube": [
+     0.3988,
+     -0.1774,
+     1.1377
+    ],
+    "cube_bottom_above_table_m": 0.1127,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 1236,
+     "camera": 3,
+     "first_fall_t": null,
+     "max_cube_lift": 0.1151,
+     "max_lift_hold_s": 2.22
+    }
+   },
+   "output_chars": 1324
+  },
+  {
+   "n": 3,
+   "status": "done",
+   "note": "Bring the cube close to the torso and check that it stays in the right hand as it clears the table.",
+   "llm_wall_s": 3.1,
+   "t_start": 1797022434.347853,
+   "exec_wall_s": 5.9,
+   "robot_time_before": 24.72,
+   "robot_time_after": 29.72,
+   "images": [
+    "1_Carry pose.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.1368,
+     0.1092,
+     1.0045
+    ],
+    "pelvis_up": 0.9954,
+    "cube": [
+     0.075,
+     -0.1515,
+     1.1734
+    ],
+    "cube_bottom_above_table_m": 0.1484,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 1486,
+     "camera": 5,
+     "first_fall_t": null,
+     "max_cube_lift": 0.1508,
+     "max_lift_hold_s": 7.22
+    }
+   },
+   "output_chars": 1042
+  },
+  {
+   "n": 4,
+   "status": "done",
+   "note": "Walk facing the route to a position short of the bin, then check clearance, balance, grip and the opening.",
+   "llm_wall_s": 5.7,
+   "t_start": 1797022446.667635,
+   "exec_wall_s": 13.7,
+   "robot_time_before": 29.72,
+   "robot_time_after": 41.64,
+   "images": [
+    "1_Approach to the bin.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.4323,
+     0.6408,
+     1.0037
+    ],
+    "pelvis_up": 0.9971,
+    "cube": [
+     -0.1918,
+     0.8796,
+     1.1699
+    ],
+    "cube_bottom_above_table_m": 0.1449,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 2082,
+     "camera": 6,
+     "first_fall_t": null,
+     "max_cube_lift": 0.1557,
+     "max_lift_hold_s": 19.14
+    }
+   },
+   "output_chars": 1028
+  },
+  {
+   "n": 5,
+   "status": "done",
+   "note": "Use the placement skill to release only if a point safely inside the bin is reachable, then check the hand and the cube.",
+   "llm_wall_s": 4.6,
+   "t_start": 1797022465.715596,
+   "exec_wall_s": 12.3,
+   "robot_time_before": 41.64,
+   "robot_time_after": 41.64,
+   "images": [
+    "1_Reach and grip at bin.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.4323,
+     0.6408,
+     1.0037
+    ],
+    "pelvis_up": 0.9971,
+    "cube": [
+     -0.1918,
+     0.8796,
+     1.1699
+    ],
+    "cube_bottom_above_table_m": 0.1449,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 2082,
+     "camera": 7,
+     "first_fall_t": null,
+     "max_cube_lift": 0.1557,
+     "max_lift_hold_s": 19.14
+    }
+   },
+   "output_chars": 808
+  },
+  {
+   "n": 6,
+   "status": "done",
+   "note": "Take a short step toward the near side of the bin and measure both furniture clearances before reaching again.",
+   "llm_wall_s": 5.5,
+   "t_start": 1797022484.267736,
+   "exec_wall_s": 7.2,
+   "robot_time_before": 41.64,
+   "robot_time_after": 49.28,
+   "images": [
+    "1_Updated stance.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.546,
+     0.6343,
+     1.0052
+    ],
+    "pelvis_up": 0.9975,
+    "cube": [
+     -0.3162,
+     0.8841,
+     1.1692
+    ],
+    "cube_bottom_above_table_m": 0.1442,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 2464,
+     "camera": 8,
+     "first_fall_t": null,
+     "max_cube_lift": 0.1557,
+     "max_lift_hold_s": 19.84
+    }
+   },
+   "output_chars": 512
+  },
+  {
+   "n": 7,
+   "status": "done",
+   "note": "Turn toward the clear strip of floor alongside the bin to line up a forward approach and check for drift.",
+   "llm_wall_s": 3.0,
+   "t_start": 1797022495.216855,
+   "exec_wall_s": 5.5,
+   "robot_time_before": 49.28,
+   "robot_time_after": 57.68,
+   "images": [],
+   "truth_after": {
+    "pelvis": [
+     -1.6794,
+     0.7069,
+     1.0051
+    ],
+    "pelvis_up": 0.9986,
+    "cube": [
+     -1.351,
+     0.6036,
+     1.1664
+    ],
+    "cube_bottom_above_table_m": 0.1414,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 2884,
+     "camera": 8,
+     "first_fall_t": null,
+     "max_cube_lift": 0.1557,
+     "max_lift_hold_s": 19.84
+    }
+   },
+   "output_chars": 331
+  },
+  {
+   "n": 8,
+   "status": "done",
+   "note": "Approach from the open side with the right hand aligned to the bin and check actual position and cube contact.",
+   "llm_wall_s": 5.5,
+   "t_start": 1797022506.8764548,
+   "exec_wall_s": 19.3,
+   "robot_time_before": 57.68,
+   "robot_time_after": 73.26,
+   "images": [
+    "1_Side approach.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -1.168,
+     2.0271,
+     1.0061
+    ],
+    "pelvis_up": 0.998,
+    "cube": [
+     -0.8524,
+     1.8877,
+     1.1749
+    ],
+    "cube_bottom_above_table_m": 0.1499,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 3663,
+     "camera": 9,
+     "first_fall_t": null,
+     "max_cube_lift": 0.172,
+     "max_lift_hold_s": 30.76
+    }
+   },
+   "output_chars": 699
+  },
+  {
+   "n": 9,
+   "status": "done",
+   "note": "Check the carrying posture and turn toward the bin with the head centered to measure the sideways drift separately.",
+   "llm_wall_s": 3.8,
+   "t_start": 1797022530.710003,
+   "exec_wall_s": 7.1,
+   "robot_time_before": 73.26,
+   "robot_time_after": 82.06,
+   "images": [
+    "1_View ahead after turn.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -1.3398,
+     3.0795,
+     1.0062
+    ],
+    "pelvis_up": 0.998,
+    "cube": [
+     -1.3744,
+     2.7363,
+     1.1787
+    ],
+    "cube_bottom_above_table_m": 0.1537,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 4103,
+     "camera": 10,
+     "first_fall_t": null,
+     "max_cube_lift": 0.172,
+     "max_lift_hold_s": 39.56
+    }
+   },
+   "output_chars": 2857
+  },
+  {
+   "n": 10,
+   "status": "done",
+   "note": "Walk directly toward a point short of the bin without a final turn and measure the actual direction of travel.",
+   "llm_wall_s": 4.1,
+   "t_start": 1797022542.658902,
+   "exec_wall_s": 14.0,
+   "robot_time_before": 82.06,
+   "robot_time_after": 93.42,
+   "images": [
+    "1_Path to bin.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.1553,
+     1.7965,
+     1.0051
+    ],
+    "pelvis_up": 0.9995,
+    "cube": [
+     -0.4463,
+     1.5874,
+     1.1721
+    ],
+    "cube_bottom_above_table_m": 0.1471,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 4671,
+     "camera": 11,
+     "first_fall_t": null,
+     "max_cube_lift": 0.172,
+     "max_lift_hold_s": 50.92,
+     "hand_furniture_ticks": 170
+    }
+   },
+   "output_chars": 437
+  },
+  {
+   "n": 11,
+   "status": "done",
+   "note": "Check where the robot settles after overshooting the planned stopping point and inspect the remaining grip before moving.",
+   "llm_wall_s": 3.8,
+   "t_start": 1797022561.201359,
+   "exec_wall_s": 3.5,
+   "robot_time_before": 93.42,
+   "robot_time_after": 96.42,
+   "images": [
+    "1_Bin and fingers at rest.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.1598,
+     1.8012,
+     1.0038
+    ],
+    "pelvis_up": 0.9992,
+    "cube": [
+     -0.4527,
+     1.5965,
+     1.1738
+    ],
+    "cube_bottom_above_table_m": 0.1488,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 4821,
+     "camera": 12,
+     "first_fall_t": null,
+     "max_cube_lift": 0.172,
+     "max_lift_hold_s": 53.92,
+     "hand_furniture_ticks": 306
+    }
+   },
+   "output_chars": 586
+  },
+  {
+   "n": 12,
+   "status": "done",
+   "note": "Turn slightly left to face the opening and check whether the pelvis has moved back from the rim.",
+   "llm_wall_s": 4.4,
+   "t_start": 1797022569.7944388,
+   "exec_wall_s": 2.7,
+   "robot_time_before": 96.42,
+   "robot_time_after": 98.74,
+   "images": [
+    "1_Alignment with opening.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.081,
+     1.8631,
+     1.0039
+    ],
+    "pelvis_up": 0.9972,
+    "cube": [
+     -0.2657,
+     1.5601,
+     1.1823
+    ],
+    "cube_bottom_above_table_m": 0.1573,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 4937,
+     "camera": 13,
+     "first_fall_t": null,
+     "max_cube_lift": 0.172,
+     "max_lift_hold_s": 56.24,
+     "hand_furniture_ticks": 321
+    }
+   },
+   "output_chars": 331
+  },
+  {
+   "n": 13,
+   "status": "done",
+   "note": "Use the right hand to drop the cube over the opening now that the measured edge clearance is 35.8 cm, then inspect the result.",
+   "llm_wall_s": 3.2,
+   "t_start": 1797022576.464712,
+   "exec_wall_s": 8.9,
+   "robot_time_before": 98.74,
+   "robot_time_after": 103.74,
+   "images": [
+    "1_Placement result.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.1126,
+     1.8782,
+     0.9987
+    ],
+    "pelvis_up": 0.9996,
+    "cube": [
+     -0.0843,
+     1.4531,
+     0.825
+    ],
+    "cube_bottom_above_table_m": -0.2,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 5187,
+     "camera": 14,
+     "first_fall_t": null,
+     "max_cube_lift": 0.172,
+     "max_lift_hold_s": 57.02,
+     "hand_furniture_ticks": 321
+    }
+   },
+   "output_chars": 625
+  },
+  {
+   "n": 14,
+   "status": "done",
+   "note": "Relax the arms out of the camera view, look into the bin and measure where the cube came to rest.",
+   "llm_wall_s": 3.8,
+   "t_start": 1797022589.888791,
+   "exec_wall_s": 3.5,
+   "robot_time_before": 103.74,
+   "robot_time_after": 108.34,
+   "images": [
+    "1_Unobstructed bin after release.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     0.0264,
+     1.8591,
+     1.003
+    ],
+    "pelvis_up": 0.9979,
+    "cube": [
+     -0.0843,
+     1.4531,
+     0.825
+    ],
+    "cube_bottom_above_table_m": -0.2,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 5417,
+     "camera": 15,
+     "first_fall_t": null,
+     "max_cube_lift": 0.172,
+     "max_lift_hold_s": 57.02,
+     "hand_furniture_ticks": 344
+    }
+   },
+   "output_chars": 569
+  },
+  {
+   "n": 15,
+   "status": "done",
+   "note": "Give Jev a fresh depth measurement, the bin boundaries, fingertip readings and balance data, and mark completion only if the checks agree.",
+   "llm_wall_s": 8.2,
+   "t_start": 1797022602.390336,
+   "exec_wall_s": 1.6,
+   "robot_time_before": 108.34,
+   "robot_time_after": 108.34,
+   "images": [
+    "1_Final orange cube location.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     0.0264,
+     1.8591,
+     1.003
+    ],
+    "pelvis_up": 0.9979,
+    "cube": [
+     -0.0843,
+     1.4531,
+     0.825
+    ],
+    "cube_bottom_above_table_m": -0.2,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 5417,
+     "camera": 16,
+     "first_fall_t": null,
+     "max_cube_lift": 0.172,
+     "max_lift_hold_s": 57.02,
+     "hand_furniture_ticks": 344
+    }
+   },
+   "output_chars": 603
+  }
+ ],
+ "started": 1797022386.7128289,
+ "max_calls": 60,
+ "last_tool_return": 1797022604.700808,
+ "referee": {
+  "success": true,
+  "upright_at_end": true,
+  "falls": 0,
+  "resets": 0,
+  "first_fall_t": null,
+  "max_cube_lift_m": 0.172,
+  "max_lift_hold_s": 57.02,
+  "leaning_at_end": [],
+  "pelvis_end": [
+   0.0264,
+   1.8591,
+   1.003
+  ],
+  "cube_end": [
+   -0.0843,
+   1.4531,
+   0.825
+  ],
+  "cube_in_bin": true,
+  "robot_time_s": 108.34,
+  "hand_on_furniture_s": 6.88,
+  "hand_hits": [
+   "left_index_DP on bin_wall2",
+   "left_middle_DP on bin_wall2",
+   "left_middle_MP on bin_wall2",
+   "right_index_DP on bin_wall1"
+  ],
+  "ai_claimed_complete": true,
+  "traj_frames": 5418
+ },
+ "finished": 1797022611.402883,
+ "llm_wall_s": 72.0,
+ "exec_wall_s": 134.9
+}

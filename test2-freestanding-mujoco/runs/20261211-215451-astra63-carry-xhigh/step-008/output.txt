@@ -1,0 +1,4 @@
+blue 6787 [[-0.19488186  1.10057781  0.80029723]
+ [ 0.02654875  1.30439355  0.84368459]
+ [ 0.1931235   1.48857835  0.90029888]]
+state {'upright': True, 'tilt_deg': [-1.8, -3.2], 'odometry': {'x': -1.696, 'y': 0.4277, 'yaw': 0.5421}, 'speed_m_per_s': 0.0, 'holding': {'right': True}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 12.04, 'index': 0.0, 'middle': 4.5, 'ring': 5.44, 'pinky': 5.52}}}

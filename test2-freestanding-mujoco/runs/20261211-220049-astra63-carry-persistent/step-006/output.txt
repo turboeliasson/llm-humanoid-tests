@@ -1,0 +1,6 @@
+Resume {'upright': True, 'tilt_deg': [-0.4, -3.3], 'odometry': {'x': -1.167, 'y': 0.1864, 'yaw': -0.0425}, 'speed_m_per_s': 0.0, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}} pose (array([-1.16374955,  0.19045205,  1.00376112]), array([[ 0.99745695,  0.04267137, -0.05708574],
+       [-0.04219349,  0.99906381,  0.00955105],
+       [ 0.05743985, -0.00711812,  0.99832359]]))
+Before walking {'upright': True, 'tilt_deg': [-0.9, -3.5], 'odometry': {'x': -1.1598, 'y': 0.2171, 'yaw': -0.0403}, 'speed_m_per_s': 0.08, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}} None
+Approach {'ok': False, 'odometry': {'x': -0.0246, 'y': 0.3715, 'yaw': -0.3603}, 'error_m': 0.331, 'yaw_error_rad': 0.24}
+Stance {'x': -0.0213, 'y': 0.3575, 'yaw': -0.3607} tilt [-1.2, -2.5] speed 0.07 cube [ 0.39845153 -0.17625546  1.02535057] relative forward and left 0.581 -0.351 table edge distance 0.321

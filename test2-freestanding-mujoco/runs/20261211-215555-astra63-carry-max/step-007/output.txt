@@ -1,0 +1,6 @@
+Withdraw toward [np.float64(-0.131280520890237), np.float64(1.0236901189648855), 1.17]
+Draw back {'ok': True, 'error_mm': 3.7}
+Fingertips [[-0.162, 0.982, 1.167], [-0.127, 1.068, 1.169], [-0.111, 1.061, 1.166], [-0.093, 1.051, 1.162], [-0.075, 1.04, 1.158]]
+Arms relaxed
+Cube None
+State {'upright': True, 'tilt_deg': [-1.2, -4.4], 'odometry': {'x': -0.5237, 'y': 0.8914, 'yaw': 1.0865}, 'speed_m_per_s': 0.07, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}

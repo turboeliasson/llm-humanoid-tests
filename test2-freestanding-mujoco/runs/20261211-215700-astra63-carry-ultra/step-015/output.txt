@@ -1,0 +1,3 @@
+clearance [0.20355741 1.08586666 0.97809333] {'upright': True, 'tilt_deg': [-1.4, -3.9], 'odometry': {'x': -0.1624, 'y': 0.8423, 'yaw': 0.0587}, 'speed_m_per_s': 0.06, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+turn True
+after {'upright': True, 'tilt_deg': [-1.9, -1.9], 'odometry': {'x': -0.5592, 'y': 1.4293, 'yaw': -1.356}, 'speed_m_per_s': 0.13, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}} [-0.27607529  1.10354409  0.96012371] [-0.74640224  1.11247356  0.91782584]

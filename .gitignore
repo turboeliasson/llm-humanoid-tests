@@ -5,3 +5,11 @@ __pycache__/
 # local tools (they name the private source repos)
 tools/build_staging.py
 tools/scan.py
+# written by controller/ during runs: per-pod SSH settings, the latest-run pointer, the local Jev log
+**/runs/.ssh_*
+**/runs/LATEST
+**/runs/jev_log.jsonl
+# results site build output
+_site/
+# run folders written by the local runner (controller/run_scripted.py, docs/quickstart-local.md)
+test2-freestanding-mujoco/runs-local/

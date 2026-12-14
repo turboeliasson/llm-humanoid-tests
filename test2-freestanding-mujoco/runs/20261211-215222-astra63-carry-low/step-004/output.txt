@@ -1,0 +1,2 @@
+{'ok': True, 'odometry': {'x': -0.0952, 'y': 0.5511, 'yaw': 1.6422}, 'error_m': 0.177, 'yaw_error_rad': -0.072}
+{'upright': True, 'tilt_deg': [-2.4, -2.6], 'odometry': {'x': -0.0952, 'y': 0.5511, 'yaw': 1.6422}, 'speed_m_per_s': 0.07, 'holding': {'right': True}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 7.87, 'index': 5.63, 'middle': 4.36, 'ring': 0.34, 'pinky': 0.0}}}

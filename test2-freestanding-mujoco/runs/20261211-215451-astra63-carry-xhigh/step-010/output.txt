@@ -1,0 +1,3 @@
+{'upright': True, 'tilt_deg': [0.1, -5.3], 'odometry': {'x': -0.4459, 'y': 1.5001, 'yaw': -0.2817}, 'speed_m_per_s': 0.09, 'holding': {'right': True}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 11.75, 'index': 0.0, 'middle': 6.16, 'ring': 5.15, 'pinky': 7.5}}}
+rim clearance 0.24590002033346806
+hand [-0.32399536  1.16018236  1.26451207]

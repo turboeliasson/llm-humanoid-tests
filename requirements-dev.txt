@@ -1,0 +1,6 @@
+# Everything the checks need: python -m pip install -r requirements-dev.txt
+# No simulator, GPU, network access or model calls are needed to run them.
+jsonschema==4.26.0
+numpy==2.5.5
+pytest==9.2.0
+ruff==0.17.7

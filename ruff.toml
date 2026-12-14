@@ -1,0 +1,18 @@
+# Lenient on purpose: only real errors, no style. The code is not formatted with ruff; do not reformat it.
+target-version = "py312"
+# Third-party robot files, NVIDIA's reference scripts and the run logs (code the models wrote) are not linted.
+# runs-local is where the local quickstart writes its run folders.
+extend-exclude = ["vendor", "ref", "runs", "runs-local"]
+
+[lint]
+select = [
+    "E9",    # syntax errors
+    "F63",   # invalid comparisons
+    "F7",    # misplaced statements (return outside a function, break outside a loop)
+    "F82",   # undefined names
+    "F401",  # unused imports
+]
+
+[lint.per-file-ignores]
+# Robot programs from the test 2 development runs: they import the whole harness by habit.
+"test2-freestanding-mujoco/tests/*.py" = ["F401"]

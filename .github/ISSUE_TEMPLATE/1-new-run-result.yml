@@ -1,0 +1,90 @@
+name: New run result
+description: Report one or more runs of an existing task with a model or setting that is not in the repo yet.
+title: "[Run] <model> on <test, setup, task>"
+labels: ["run result"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for running it. Please read [CONTRIBUTING.md](https://github.com/turboeliasson/llm-humanoid-tests/blob/main/CONTRIBUTING.md#submit-a-new-model-run) first.
+        Only the referee's verdict counts as a pass, and every run you started for this cell should be listed,
+        failures included.
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: Model id, effort or thinking setting, and the CLI or API it ran through, with version.
+      placeholder: "example: claude-opus-5-5, effort xhigh, Claude Code 2.1.x"
+    validations:
+      required: true
+  - type: dropdown
+    id: test
+    attributes:
+      label: Test and setup
+      options:
+        - "Test 1, prompt v1 (turn-based)"
+        - "Test 1, prompt v2 (continuous)"
+        - "Test 1, prompt v3 whole hand"
+        - "Test 1, prompt v4 duvet"
+        - "Test 2, bare"
+        - "Test 2, Harness 1"
+        - "Test 2, Harness 2"
+        - "Other (explain below)"
+    validations:
+      required: true
+  - type: dropdown
+    id: task
+    attributes:
+      label: Task
+      options:
+        - Pick the cube
+        - Walk 1 m
+        - Carry the cube to the bin
+        - Duvet cover off
+        - Other (explain below)
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Repository commit
+      description: The commit you ran from.
+    validations:
+      required: true
+  - type: textarea
+    id: runs
+    attributes:
+      label: Runs
+      description: One line per run you started for this cell, including failed, crashed and stopped ones. Give the run id, the referee's `success`, the `status`, and the README-style numbers (wall time, falls, resets).
+      placeholder: |
+        20270110-101500-bare-pick-mymodel-1  success=false  status=out_of_calls  wall 61.2 min  falls 3  resets 7
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: Local changes and settings
+      description: A diff of any change to code or prompts, the plant's launch flags, the controller's flags, whether Jev was reachable, and the machines used.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where the logs are
+      description: Link to the pull request that adds the run folders, or explain why they are not attached.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The run folders are complete and unedited, as the code wrote them.
+          required: true
+        - label: Every redaction is marked `[REDACTED:<kind>]` and listed in the run folder's `REDACTIONS.md` (or there are none).
+          required: true
+        - label: I have listed every run I started for this cell, not only the best one.
+          required: true
+        - label: No keys, tokens, email addresses, home-directory paths or real names are in the files.
+          required: true

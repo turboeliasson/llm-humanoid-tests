@@ -1,0 +1,6 @@
+{'upright': True, 'tilt_deg': [0.8, -1.6], 'odometry': {'x': -0.4658, 'y': 1.4609, 'yaw': -0.268}, 'speed_m_per_s': 0.0, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+retract target [-0.3115352982844305, 1.1540981065824294, 1.19]
+withdraw {'ok': True, 'error_mm': 2.9}
+post {'upright': True, 'tilt_deg': [-0.0, -4.1], 'odometry': {'x': -0.5, 'y': 1.464, 'yaw': -0.2277}, 'speed_m_per_s': 0.09, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}} [-0.33180297  1.1415639   1.27687448]
+finger positions [array([-0.34983476,  1.18342543,  1.18729776]), array([-0.26494595,  1.17072512,  1.18792221]), array([-0.26901761,  1.1531579 ,  1.1861508 ]), array([-0.27474224,  1.13303547,  1.18298127]), array([-0.28057276,  1.11275342,  1.17958824])]
+{'center': array([-0.08777252,  1.28347361,  0.82543057]), 'top_z': 0.85043057265698, 'surface_z': 0.8004305726569799, 'pixels': 722, 'extent_min': array([-0.12130243,  1.2501358 ,  0.84522093]), 'extent_max': array([-0.05424261,  1.31681142,  0.85043468])}
