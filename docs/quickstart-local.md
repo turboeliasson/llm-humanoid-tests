@@ -155,7 +155,7 @@ run folders CI uploaded:
 | pick: highest lift, time a hand touched the table | 0.1156 m, 0.74 s | the same |
 | pick: cube at the end (m) | 0.4015, -0.1704, 1.1399 | the same |
 | pick: pelvis at the end (m) | -0.0184, -0.0023, 1.0084 | -0.0183, -0.0023, 1.0084 on CPUs with AVX-512; -0.0184, -0.0022, 1.0084 on an AMD EPYC 7763, which has no AVX-512 |
-| wall time, stand and pick | 6 s and 19 s, with the laptop otherwise idle | 4 to 10 s and 13 to 21 s |
+| wall time, stand and pick | 6 s and 19 s, with the laptop otherwise idle | 4 to 10 s and 12 to 21 s |
 
 So the results are not bit for bit the same. The trajectories in `traj.npz` differ from the first 20 ms tick on. In
 the stand check the largest difference over the whole run is below 1e-7 (in the orientation of the cube, which just
@@ -165,11 +165,11 @@ mm, which is enough to change the fourth decimal of the pelvis end position.
 
 Two things contribute. MuJoCo itself: a 10 s rollout of `model/scene.mjb` with fixed motor targets, one arm move and
 one push, and no harness code in the loop, gave different bits on the Mac and on Linux (the pelvis ended 0.0004 mm
-apart) and the same bits on all three CPU models CI ran on (Intel Xeon 6975P-C, AMD EPYC 7763 and AMD EPYC 9V74). And
-NumPy: `np.linalg.solve` and matrix products, which the harness uses for its kinematics, give different last bits on
-CPUs with and without AVX-512, so the harness sends slightly different motor commands. That is why CI machines with
-and without AVX-512 end the pick with different pelvis positions. On any one machine the runs repeat exactly, and CI
-checks that for the stand check. The Mac had NumPy 2.5.4 and CI had NumPy 2.5.5.
+apart) and the same bits on the three CPU models I ran it on in CI (Intel Xeon 6975P-C, AMD EPYC 7763 and AMD EPYC
+9V74). And NumPy: `np.linalg.solve` and matrix products, which the harness uses for its kinematics, give different
+last bits on CPUs with and without AVX-512, so the harness sends slightly different motor commands. That is why CI
+machines with and without AVX-512 end the pick with different pelvis positions. On any one machine the runs repeat
+exactly, and CI checks that for the stand check. The Mac had NumPy 2.5.4 and CI had NumPy 2.5.5.
 
 ## The risk: local mode is not a sandbox
 
