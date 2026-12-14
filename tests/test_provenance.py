@@ -21,7 +21,7 @@ from jsonschema import Draft202012Validator
 CONTROLLER = TEST2 / "controller"
 sys.path.insert(0, str(CONTROLLER))
 import provenance as prov  # noqa: E402
-from adapters import Session, claude_code, codex, save_prompt  # noqa: E402
+from adapters import Session, claude_code, codex, openai_compat, save_prompt  # noqa: E402
 
 verify_run = load_module(ROOT / "tools" / "verify_run.py", "_bench_verify_run")
 while str(CONTROLLER) in sys.path:
@@ -307,6 +307,57 @@ def test_codex_prompt_file_is_the_message_it_sends(tmp_path):
     text = (run_dir / "prompt.txt").read_text(encoding="utf-8")
     assert text == codex.build_prompt(s.system_prompt, s.first_message) == codex.sent_prompt(s)[1]
     assert codex.sent_prompt(s)[0] is None and s.system_prompt in text and text.endswith(s.first_message)
+
+
+def test_openai_compat_records_its_settings_and_never_the_key(tmp_path, monkeypatch, capsys):
+    """run.py's order for the OpenAI-compatible adapter against a fake local server: prompt.txt, the provenance block,
+    the session. The key is really sent, and pasted into the extra request fields too, yet neither it nor its hash
+    is anywhere in the run folder, the block or the console output."""
+    from test_openai_compat import FakeServer, completion
+    key = "prov-" + "k3y" * 8                        # made up at runtime, like the adapter tests' key
+    for k in list(os.environ):
+        if k.startswith("OPENAI_COMPAT_"):
+            monkeypatch.delenv(k)
+    monkeypatch.setenv("OPENAI_COMPAT_API_KEY", key)
+    monkeypatch.setenv("OPENAI_COMPAT_EXTRA", json.dumps({"temperature": 0.2, "user": "agent-" + key}))
+    monkeypatch.setenv("OPENAI_COMPAT_IMAGES", "0")
+    run_dir = tmp_path / "20261214-120000-oc-provenance"
+    run_dir.mkdir()
+    s = Session(system_prompt=(TEST2 / "prompts" / "harness2.md").read_text(), first_message="Task: stand.\n\nStart.",
+                run_dir=run_dir, mcp_server=CONTROLLER / "robot_mcp.py", model="openai-compat:fake/model:q4", effort="none",
+                timeout_s=60.0, max_calls=5)
+    with FakeServer([completion("Nothing to do.")]) as srv:
+        monkeypatch.setenv("OPENAI_COMPAT_BASE_URL", srv.url)
+        (run_dir / "system.md").write_text(s.system_prompt)
+        assert save_prompt(openai_compat, s)
+        block = prov.collect("run.py", "harness2", "local", 0, 5, "robot r ready, scenario carry, seed 0",
+                             adapter=openai_compat, session=s)
+        (run_dir / "run.json").write_text(json.dumps({"provenance": block}))
+        openai_compat.run(s)
+    assert srv.requests[0]["headers"]["Authorization"] == f"Bearer {key}"          # the key was really in use
+    system, first = openai_compat.sent_prompt(s)
+    assert srv.requests[0]["body"]["messages"][:2] == [{"role": "system", "content": system}, {"role": "user", "content": first}]
+    assert (run_dir / "prompt.txt").read_text(encoding="utf-8") == first
+    assert block["prompt_via"] == "system_prompt" and block["first_message_sha256"] == prov.sha256_text(first)
+    assert block["agent_cli_version"] is None
+    assert block["null_reasons"]["agent_cli_version"] == "no agent CLI: the openai_compat adapter sends the chat requests itself"
+    assert block["adapter_settings"] == {"base_url_host": "127.0.0.1", "base_url_local": True, "model_sent": "fake/model:q4",
+                                         "images": False, "extra": {"temperature": 0.2, "user": "agent-[REDACTED:api-key]"},
+                                         "api_key_sent": True}
+    assert block["sha256"]["controller/adapters/openai_compat.py"] and nulls_without_reason(block) == []
+    assert errors(dict(json.loads(json.dumps(load_run(RUN_DIRS2[0]))), provenance=block)) == []
+    digest = hashlib.sha256(key.encode()).hexdigest()
+    forms = (key, key[:12], digest, digest[:12])
+    printed = capsys.readouterr()
+    files = [p for p in run_dir.rglob("*") if p.is_file()]
+    assert {p.name for p in files} >= {"run.json", "prompt.txt", "system.md", "agent_transcript.jsonl"}
+    assert "[REDACTED:api-key]" in (run_dir / "agent_transcript.jsonl").read_text()     # it was there to leak
+    for text in [p.read_bytes().decode("utf-8", "replace") for p in files] + [json.dumps(block), printed.out, printed.err]:
+        assert not [f for f in forms if f in text]
+    monkeypatch.setenv("OPENAI_COMPAT_EXTRA", "{not json " + key)                   # settings the session would refuse
+    block = prov.collect("run.py", "harness2", "local", 0, 5, "", adapter=openai_compat, session=s)
+    assert block["adapter_settings"] is None and "failed (ValueError)" in block["null_reasons"]["adapter_settings"]
+    assert key not in json.dumps(block) and digest not in json.dumps(block)
 
 
 def test_an_adapter_without_sent_prompt_leaves_no_prompt_file(tmp_path):

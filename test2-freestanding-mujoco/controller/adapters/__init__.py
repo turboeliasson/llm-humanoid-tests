@@ -7,14 +7,17 @@ An adapter is a module in this package that defines two names:
                      event log to session.run_dir / "agent_transcript.jsonl". It may raise if the session
                      could not start or ended abnormally; run.py records the error and still runs the referee.
 
-and, so that a run records what the model was given, two more:
+and, so that a run records what the model was given (controller/provenance.py), up to three more:
 
-    sent_prompt(session)  (system prompt or None, first user message): exactly the text run() gives the CLI.
-                          None means the CLI has no system prompt option and the prompt is inside the first
+    sent_prompt(session)  (system prompt or None, first user message): exactly the text run() gives the model.
+                          None means there is no system prompt option and the prompt is inside the first
                           message. run.py saves the first message as prompt.txt (save_prompt below) and its
                           hash in run.json.
     cli_version()         the agent CLI's version string, read without a model call (for example `--version`).
-                          It may raise; run.py then records why the version is missing.
+                          It may raise; run.py then records why the version is missing. An adapter without a
+                          CLI raises NotImplementedError with a short explanation, which is recorded as is.
+    settings(session)     optional: the non-secret settings run() reads besides --model and --effort (for
+                          example from environment variables), as a JSON object. Never a key or a hash of one.
 
 Rules every adapter follows:
 
