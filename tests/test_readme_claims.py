@@ -895,6 +895,39 @@ def test_checks_run_on_every_change_and_corrections_are_listed():
     assert "### Corrections" in changelog.split("## [0.2.0]", 1)[1].split("\n## [", 1)[0]
 
 
+def changelog_section(version: str) -> str:
+    text = (ROOT / "CHANGELOG.md").read_text()
+    return text.split(f"## [{version}]", 1)[1].split("\n## [", 1)[0]
+
+
+def test_changelog_version_matches_pyproject_and_unreleased_is_empty():
+    text = (ROOT / "CHANGELOG.md").read_text()
+    released = re.findall(r"^## \[(\d+\.\d+\.\d+)\] - \d{4}-\d{2}-\d{2}$", text, re.M)
+    assert released[0] == re.search(r'^version = "([^"]+)"$', (ROOT / "pyproject.toml").read_text(), re.M).group(1)
+    assert changelog_section("Unreleased").strip() == ""
+
+
+def test_changelog_0_3_0_numbers_come_from_the_logs():
+    """The numbers the 0.3.0 entry states about the published runs, recomputed."""
+    text = " ".join(changelog_section("0.3.0").split())
+    bare = [(round(st["robot_time_after"] - st["robot_time_before"], 2), r["id"], st["n"])
+            for r in runs2() if r["cond"] == "bare" for st in done_steps(r)]
+    longest = max(bare)
+    assert f"the longest published bare program used {longest[0]} s of robot time" in text
+    assert f"(`{longest[1]}`, step {longest[2]})" in text
+    verdicts = [strict_rescore(r)["success"] for r in published_passes()]
+    assert (f"applied to the {len(verdicts)} published test 2 passes as far as their logs allow (`docs/strict-referee.md`): "
+            f"{verdicts.count(True)} pass it (Astra low and max), {verdicts.count(False)} fail it and "
+            f"{verdicts.count(None)} cannot be decided") in text
+    rel = log_release("20261115-201514-bare-carry-opus-1")
+    assert f"the hand opening at y = {rel[1]} m" in text and not ref_mod.in_bin_footprint(rel)
+    hf = {e: sweep_runs()[e]["referee"]["hand_on_furniture_s"] for e in ("medium", "high", "xhigh")}
+    assert f"medium, high and xhigh carries on {hf['medium']}, {hf['high']} and {hf['xhigh']} s" in text
+    no_loco = [str(c) for d in RUN_DIRS2 if load_run(d)["cond"] in ("bare", "harness") for c in d.glob("step-*/code.py")
+               if "loco" in c.read_text()]
+    assert no_loco == [] and "No published bare or Harness 1 program called `robot.locomotion()`" in text
+
+
 # ================================================================ links
 
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)\)")
