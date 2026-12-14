@@ -107,5 +107,6 @@ def module(key: str):
         "harness_core": TEST1 / "controller" / "harness_core.py",
         "bed": TEST1 / "sim" / "bed.py",
         "referee": TEST2 / "controller" / "referee.py",
+        "setups": TEST2 / "plant" / "setups.py",
     }
     return load_module(paths[key], f"_bench_{key}")
