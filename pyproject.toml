@@ -5,7 +5,7 @@
 
 [project]
 name = "llm-humanoid-tests"
-version = "0.1.0"
+version = "0.2.0"
 description = "Can a general LLM drive a simulated humanoid robot just by writing Python? Test rigs, prompts and run logs."
 readme = "README.md"
 license = "MIT"
