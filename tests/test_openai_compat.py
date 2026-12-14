@@ -564,11 +564,16 @@ def test_reasoning_effort_is_sent_when_it_matches(tmp_path, oc, monkeypatch):
 
 
 def test_robot_mcp_serves_the_shared_tool_definition(tmp_path):
-    """robot_mcp.py lists the same tool the adapter sends: one definition in core.py."""
-    p = subprocess.run([sys.executable, str(CONTROLLER / "robot_mcp.py")], input=json.dumps(
-        {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}) + "\n", capture_output=True, text=True, timeout=60,
-        env={**os.environ, "RUN_DIR": str(tmp_path)})
-    tool = json.loads(p.stdout)["result"]["tools"][0]
+    """robot_mcp.py lists the same tool the adapter sends: one definition in core.py. A call that the harness cannot
+    run (here: no run.json) still comes back as a harness error, as before core.call_tool existed."""
+    asks = [{"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
+            {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "run_robot_code", "arguments": {"code": "print(1)"}}}]
+    p = subprocess.run([sys.executable, str(CONTROLLER / "robot_mcp.py")], input="".join(json.dumps(a) + "\n" for a in asks),
+                       capture_output=True, text=True, timeout=60, env={**os.environ, "RUN_DIR": str(tmp_path)})
+    listed, called = (json.loads(x) for x in p.stdout.splitlines())
+    tool = listed["result"]["tools"][0]
+    assert called["result"]["isError"] is True and called["result"]["content"][0]["text"].startswith("harness error: ")
+    assert list(tmp_path.iterdir()) == []
     sys.path.insert(0, str(CONTROLLER))
     try:
         import core
