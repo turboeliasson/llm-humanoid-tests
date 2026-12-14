@@ -34,25 +34,25 @@ def run(args, env, **kw):
 def test_help_works_without_agent_clis(script, bare_env):
     p = run([str(CONTROLLER / script), "--help"], bare_env, cwd=str(TEST2.parent))
     assert p.returncode == 0, p.stderr
-    assert "--scenario" in p.stdout and "--cond" in p.stdout
+    assert "--scenario" in p.stdout and "--cond" in p.stdout and "--seed" in p.stdout
     if script == "run.py":
         assert "--model" in p.stdout and "--effort" in p.stdout and "local" in p.stdout
 
 
 def test_controller_modules_import_with_the_standard_library_only(bare_env):
-    """core, referee and the adapters import nothing outside the standard library, so the Mac side needs no
+    """core, referee, provenance and the adapters import nothing outside the standard library, so the Mac side needs no
     installs (localplant, which needs MuJoCo, is only imported for --pod local)."""
     code = textwrap.dedent(f"""
         import sys
         sys.path.insert(0, {str(CONTROLLER)!r})
         before = set(sys.modules)
-        import core, referee, adapters, adapters.codex, adapters.claude_code
+        import core, referee, provenance, adapters, adapters.codex, adapters.claude_code
         from adapters import for_model
         assert for_model("gpt-6.3-astra").__name__ == "adapters.codex"
         assert for_model("opus").__name__ == "adapters.claude_code"
         assert for_model("claude-fable-5-2").__name__ == "adapters.claude_code"
         assert core.referee.__module__ == "core" and core.referee_record is referee.referee_record
-        local = {{"core", "referee", "adapters"}}
+        local = {{"core", "referee", "provenance", "adapters"}}
         extra = sorted(m for m in set(sys.modules) - before
                        if m.split(".")[0] not in sys.stdlib_module_names and m.split(".")[0] not in local)
         print(extra)
@@ -94,7 +94,7 @@ def test_run_py_uses_the_local_aware_helpers():
     """run.py starts the robot, places the trajectory dump and stops the robot through core, which is what makes
     --pod local work; on a pod these do exactly what run.py used to do inline."""
     src = (CONTROLLER / "run.py").read_text()
-    for call in ("start_robot(a.pod, name, a.scenario)", "traj_path(a.pod, run_id, run)", "stop_robot(a.pod, name)",
+    for call in ("start_robot(a.pod, name, a.scenario, seed=a.seed)", "traj_path(a.pod, run_id, run)", "stop_robot(a.pod, name)",
                  'referee_record(a.scenario, truth, data["status"], dump.get("frames"))'):
         assert call in src, call
     assert "pod/start_robot.sh" not in src and "/srv/out/" not in src and "TASKS = {" not in src
