@@ -11,7 +11,7 @@ This produced the GPT-6.3 Astra runs in runs/*-astra63-carry-*. What it does:
 - forced_login_method=chatgpt plus a minimal environment (HOME, PATH, USER, LANG, TMPDIR, CODEX_HOME; no
   OPENAI_API_KEY) keep it on the ChatGPT plan login.
 - While and after the session it reads Codex's own session record ($CODEX_HOME/sessions, default
-  ~/.codex/sessions) and checks that the model and reasoning effort Codex actually used are the ones asked
+  $HOME/.codex/sessions) and checks that the model and reasoning effort Codex actually used are the ones asked
   for. The result goes to verified.json. A mismatch stops the session, so an effort level that Codex silently
   replaced can never end up in the results.
 
