@@ -650,6 +650,9 @@ def load_run(test: dict, path: Path, root: Path, caveats: dict) -> Run:
             run.verdict = "pass"
         elif referee.get("success") is False:
             run.verdict = "fail"
+        strict = referee.get("strict")
+        if isinstance(strict, dict):     # only runs whose referee wrote a strict verdict (docs/strict-referee.md)
+            run.notes.append("strict verdict: " + {True: "pass", False: "fail"}.get(strict.get("success"), "cannot be decided"))
 
     started = num(run.raw.get("started"))
     if started is not None:
@@ -787,6 +790,30 @@ def text_block(text: str, wrap: bool = False) -> str:
 def kv_table(data: dict) -> str:
     rows = "".join(f"<tr><td>{esc(k)}</td><td>{esc(fmt_json(v))}</td></tr>" for k, v in data.items())
     return f'<div class="table-wrap"><table class="kv"><tbody>{rows}</tbody></table></div>'
+
+
+def strict_html(referee) -> str:
+    """The strict verdict (referee.strict, docs/strict-referee.md), for runs whose referee wrote one. Older runs have
+    none, and nothing is shown for them."""
+    s = (referee or {}).get("strict")
+    if not isinstance(s, dict):
+        return ""
+    word = {True: "PASS", False: "FAIL", None: "CANNOT BE DECIDED"}
+    cls = {True: "pass", False: "fail", None: "none"}
+    ok = s.get("success")
+    head = (f'<h3>Strict verdict</h3><p><span class="verdict {cls.get(ok, "none")}">{esc(word.get(ok, ok))}</span> '
+            f'A second, stricter verdict next to the one above, which it does not change. Rules: '
+            f'<a href="{esc(gh("docs/strict-referee.md"))}">docs/strict-referee.md</a>.</p>')
+    rows = []
+    for name, r in (s.get("rules") or {}).items():
+        r = r if isinstance(r, dict) else {}
+        note = f' <span class="small muted">(missing: {esc(r["missing"])})</span>' if r.get("missing") else ""
+        rows.append(f"<tr><td>{esc(name)}</td><td>{esc(word.get(r.get('ok'), r.get('ok')))}{note}</td>"
+                    f"<td>{esc(fmt_json(r.get('value')))}</td><td>{esc(fmt_json(r.get('threshold')))}</td></tr>")
+    table = ('<div class="table-wrap"><table class="kv"><thead><tr><th>Rule</th><th>Result</th><th>Measured</th>'
+             f'<th>Threshold</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+    extra = {k: v for k, v in s.items() if k not in ("success", "rules")}
+    return head + table + "<p>Measured but not part of any rule, and the setup the referee was given:</p>" + kv_table(extra)
 
 
 def nice_step(vmax: float) -> float:
@@ -1013,7 +1040,8 @@ def render_run_page(run: Run, commit) -> str:
     b.append("<h2>Referee and ground truth</h2>")
     if run.referee:
         b.append("<p>The <code>referee</code> object in run.json, written by the referee script after the run:</p>")
-        b.append(kv_table(run.referee))
+        b.append(kv_table({k: v for k, v in run.referee.items() if k != "strict"}))
+        b.append(strict_html(run.referee))
     else:
         b.append("<p>run.json has no <code>referee</code> object for this run.</p>")
     if run.extras:

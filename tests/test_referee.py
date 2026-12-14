@@ -81,11 +81,16 @@ def test_same_verdict_as_the_original_code_on_a_grid(scenario):
 
 @pytest.mark.parametrize("status", ["complete", "failed", "stopped"])
 def test_referee_record_is_identical_including_key_order(status):
+    """The original fields are unchanged and in order. The only addition is the strict verdict, as the last key, for
+    pick, walk and carry (tests/test_strict_referee.py)."""
     extra = {"hand_on_furniture_s": 1.5, "hand_hits": ["left_index_DP on bin_wall1"]}
     for t in (truth(), truth(fallen=True, hold=None), truth(extra=extra)):
         for scenario in ("pick", "walk", "carry", "stand"):
             got = ref.referee_record(scenario, t, status, 1234)
             want = original_run_py(scenario, t, status, 1234)
+            if scenario != "stand":
+                assert list(got)[-1] == "strict"
+                got = {k: v for k, v in got.items() if k != "strict"}
             assert got == want and list(got) == list(want)
 
 
@@ -183,6 +188,8 @@ def test_replaying_the_final_truth_gives_the_stored_verdict(run_dir):
     rebuilt = ref.referee_record(run["scenario"], t, run["status"], stored["traj_frames"])
     for key in ("hand_on_furniture_s", "hand_hits"):   # not in the per-step truth; only the two newest runs have them
         rebuilt.pop(key)
+    rebuilt.pop("strict")                              # added later; no published run has it (test_strict_referee.py)
+    assert "strict" not in stored
     assert rebuilt == {k: v for k, v in stored.items() if k not in ("hand_on_furniture_s", "hand_hits")}
 
 

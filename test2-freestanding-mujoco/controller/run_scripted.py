@@ -78,7 +78,7 @@ finally:
 data = json.loads((run / "run.json").read_text())
 if data["status"] == "running":
     data["status"] = "stopped"
-data["referee"] = referee(a.scenario, truth, dump, data["status"])
+data["referee"] = referee(a.scenario, truth, dump, data["status"], cond=a.cond)
 data["finished"] = time.time()
 data["llm_wall_s"] = round(sum(s.get("llm_wall_s", 0) for s in data["steps"]), 1)
 data["exec_wall_s"] = round(sum(s.get("exec_wall_s", 0) for s in data["steps"]), 1)

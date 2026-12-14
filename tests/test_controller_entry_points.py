@@ -97,6 +97,6 @@ def test_run_py_uses_the_local_aware_helpers():
     --pod local work; on a pod these do exactly what run.py used to do inline."""
     src = (CONTROLLER / "run.py").read_text()
     for call in ("start_robot(a.pod, name, a.scenario, seed=a.seed)", "traj_path(a.pod, run_id, run)", "stop_robot(a.pod, name)",
-                 'referee_record(a.scenario, truth, data["status"], dump.get("frames"))'):
+                 'referee_record(a.scenario, truth, data["status"], dump.get("frames"), cond=a.cond)'):
         assert call in src, call
     assert "pod/start_robot.sh" not in src and "/srv/out/" not in src and "TASKS = {" not in src

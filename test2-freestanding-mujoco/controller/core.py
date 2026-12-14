@@ -125,9 +125,9 @@ def traj_path(pod_id: str, run_id: str, run_dir: Path) -> str:
     return f"/srv/out/{run_id}/traj.npz"
 
 
-def referee(scenario: str, truth: dict, dump: dict, status: str) -> dict:
+def referee(scenario: str, truth: dict, dump: dict, status: str, cond: str | None = None) -> dict:
     """Pass or fail from the simulator's ground truth at the end of the episode (controller/referee.py)."""
-    return referee_record(scenario, truth, status, dump.get("frames"))
+    return referee_record(scenario, truth, status, dump.get("frames"), cond=cond)
 
 
 def _update(run_dir: Path, fn) -> dict:
