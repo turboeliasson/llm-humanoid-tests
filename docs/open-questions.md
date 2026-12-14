@@ -64,7 +64,7 @@ Codex, with the prompt inside its first message (`model` in each `run.json`). In
 different wrappers (Claude Code, Codex, `agy`, a plain Vertex call), and the prompt version changed between rounds.
 
 **Where.** [test 2 `controller/run.py`](../test2-freestanding-mujoco/controller/run.py#L36 'ap.add_argument("--model", default="opus"'),
-[test 2 `controller/adapters/codex.py`](../test2-freestanding-mujoco/controller/adapters/codex.py#L48 "def build_prompt(system_prompt: str"),
+[test 2 `controller/adapters/codex.py`](../test2-freestanding-mujoco/controller/adapters/codex.py#L49 "def build_prompt(system_prompt: str"),
 [test 1 `controller/bench.py:21-26`](../test1-arms-isaaclab/controller/bench.py#L21-L26 "LANES = ["),
 [test 1 `controller/run_episode.py:91-151`](../test1-arms-isaaclab/controller/run_episode.py#L91-L151 "def ask_llm(system: str, prompt: str, llm: str)").
 

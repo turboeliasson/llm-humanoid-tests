@@ -274,10 +274,10 @@ was still using, so the last 3 turns of `cover-off-3` and the first 4 of `cover-
   ([0.1.0: `controller/run.py:61-66`](https://github.com/turboeliasson/llm-humanoid-tests/blob/7cc977fd9be76baee1b19f0509f65f00bf07067d/test2-freestanding-mujoco/controller/run.py#L61-L66 "env = {k: v for k, v in os.environ.items()")).
 - Codex (the December Astra runs): `codex exec` has no system prompt option, so the model gets one message: a one-line
   preamble, the prompt file, a `---` line and the task
-  ([`controller/adapters/codex.py`](../test2-freestanding-mujoco/controller/adapters/codex.py#L43 'PREAMBLE = "Use only the supplied robot interface.'),
-  [`controller/adapters/codex.py`](../test2-freestanding-mujoco/controller/adapters/codex.py#L48-L50 "def build_prompt(system_prompt: str")).
+  ([`controller/adapters/codex.py`](../test2-freestanding-mujoco/controller/adapters/codex.py#L44 'PREAMBLE = "Use only the supplied robot interface.'),
+  [`controller/adapters/codex.py`](../test2-freestanding-mujoco/controller/adapters/codex.py#L49-L51 "def build_prompt(system_prompt: str")).
   The adapter also checks Codex's own session record for the model and effort that actually ran
-  ([`controller/adapters/codex.py`](../test2-freestanding-mujoco/controller/adapters/codex.py#L112 "def verify(transcript: Path, model: str, effort: str)")).
+  ([`controller/adapters/codex.py`](../test2-freestanding-mujoco/controller/adapters/codex.py#L113 "def verify(transcript: Path, model: str, effort: str)")).
 - The OpenAI-compatible adapter runs the tool loop itself over HTTP. No published run used it.
 - Defaults: model `opus`, effort `xhigh` ([`controller/run.py`](../test2-freestanding-mujoco/controller/run.py#L36 'ap.add_argument("--model", default="opus"')).
   The published runs record `opus:xhigh`, `claude-fable-5-2:high` and `gpt-6.3-astra:<level>` in `model`.

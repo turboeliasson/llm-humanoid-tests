@@ -53,7 +53,7 @@ What the pod setup does:
   its environment ([`controller/adapters/claude_code.py`](test2-freestanding-mujoco/controller/adapters/claude_code.py#L23-L38 "def run(s: Session) -> None:")).
   Codex runs with its shell, web search, sub-agents and the user's own config turned off, in a read-only sandbox, with
   only `HOME`, `PATH`, `USER`, `LANG`, `TMPDIR` and `CODEX_HOME` in its environment
-  ([`controller/adapters/codex.py`](test2-freestanding-mujoco/controller/adapters/codex.py#L44 'ENV_KEEP = ("HOME", "PATH", "USER", "LANG", "TMPDIR", "CODEX_HOME")')).
+  ([`controller/adapters/codex.py`](test2-freestanding-mujoco/controller/adapters/codex.py#L45 'ENV_KEEP = ("HOME", "PATH", "USER", "LANG", "TMPDIR", "CODEX_HOME")')).
   The OpenAI-compatible adapter has no agent of its own: it runs the tool loop itself and never writes its API key to
   the run folder ([adding-a-model.md](docs/adding-a-model.md#before-you-run-it-the-risks)).
 
