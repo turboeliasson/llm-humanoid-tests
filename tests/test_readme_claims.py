@@ -595,7 +595,10 @@ def test_test2_adapters():
     claim(r"In test 2 Claude Code and Codex are adapters in `test2-freestanding-mujoco/controller/adapters/` "
           r"\(Gemini ran only in test 1\)")
     adapters = sorted(p.stem for p in (TEST2 / "controller" / "adapters").glob("*.py") if p.stem != "__init__")
-    assert adapters == ["claude_code", "codex"]
+    # openai_compat (any OpenAI-compatible server) has no published run; every published test 2 run used one of the two
+    assert adapters == ["claude_code", "codex", "openai_compat"]
+    assert not [d.name for d in RUN_DIRS2 if load_run(d).get("adapter", "") not in ("", "claude_code", "codex")
+                or load_run(d)["model"].startswith("openai-compat")]
 
 
 def test_gemini_ran_only_in_test1():
