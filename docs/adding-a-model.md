@@ -3,7 +3,8 @@
 Test 2 reaches a model through an agent CLI: Claude Code for Opus and Fable, Codex for GPT-6.3 Astra. The
 code that starts that CLI is an adapter in `test2-freestanding-mujoco/controller/adapters/`. Everything else
 is shared by all models: the prompt, the single `run_robot_code` tool, the 60-call budget, the run folder and
-the referee. A new model needs a new adapter and nothing else.
+the referee. A new model needs a new adapter and nothing else. For a model you host yourself there is a third
+adapter that needs no CLI; see [the last section](#a-model-you-host-yourself-the-openai-compatible-adapter).
 
 ## What happens in a run
 
@@ -112,3 +113,103 @@ With a robot: start a run with a label that names the model and effort, for exam
 that `run.json` has one step per call. For Harness 2 carry runs, `tools/effort_sweep.py --glob
 '*-example-carry-*'` makes the same results table as the Astra sweep, if each folder name ends with the
 effort level.
+
+## A model you host yourself: the OpenAI-compatible adapter
+
+`controller/adapters/openai_compat.py` talks to any server that speaks the OpenAI chat completions protocol with
+tool calls. Ollama, the llama.cpp server, vLLM and LM Studio all offer that protocol. There is no agent CLI in
+between: the adapter sends the conversation over HTTP, runs every `run_robot_code` call itself through
+`core.call_tool`, the same function `robot_mcp.py` uses, and sends the result back. The step folders, notes,
+timings, images and `run.json` come out the same as with the other two adapters.
+
+Nothing in this repository has been run against a real model through this adapter. It has only been tested
+against a scripted fake server (`tests/test_openai_compat.py`), including one full stand episode on the local
+simulator in which the fake server sends `tests/stand.py` as its tool call. So there is no claim here that any
+model can do the task, or even that a given model and server will work with the adapter.
+
+### Pointing it at a local server
+
+Start your server with the model loaded, then pick the adapter with a model name that starts with
+`openai-compat:`. The part after the prefix is the name the server knows the model by, and it is sent as is:
+
+```
+export OPENAI_COMPAT_BASE_URL=http://127.0.0.1:11434/v1
+.venv/bin/python test2-freestanding-mujoco/controller/run.py --pod local --cond harness --scenario stand \
+    --label harness-stand-mymodel-1 --model openai-compat:<model name> --effort none --max-calls 20
+```
+
+| Variable | What it does |
+|---|---|
+| `OPENAI_COMPAT_BASE_URL` | The server's address up to and including `/v1`. Default `http://127.0.0.1:11434/v1`. The adapter posts to `<base URL>/chat/completions`. Each server has its own default port (Ollama 11434, llama.cpp 8080, vLLM 8000, LM Studio 1234); use the address your server prints when it starts. |
+| `OPENAI_COMPAT_MODEL` | The model name, used only when `--model` is plain `openai-compat`. A name in `--model` is better, because `run.json` records it. |
+| `OPENAI_COMPAT_API_KEY` | Optional. Leave it unset if the server needs no key. Sent as a bearer token. |
+| `OPENAI_COMPAT_EXTRA` | Optional JSON object added to every request, for example `{"temperature": 0.2, "stream": true}`. It is written to the transcript, so keep secrets out of it. |
+| `OPENAI_COMPAT_IMAGES` | `1` (default) sends camera frames as image parts. `0` is for text-only models: the frames are still saved in the run folder, and the model is told it was not shown them. |
+
+`--effort` is not sent to the server. run.py records it in `run.json` as part of the model field, so for this
+adapter it is only a label. Use `--effort none`, or put `"reasoning_effort"` in `OPENAI_COMPAT_EXTRA`, in which
+case it must equal `--effort` or the session refuses to start.
+
+### What the model and server need
+
+- Tool calls in the OpenAI format: the request carries `tools`, the reply carries `tool_calls`. A reply without
+  tool calls counts as the model's final answer and ends the session, so a server or model that cannot call tools
+  ends every session after one reply. Some servers return tool calls only when started with a chat template or
+  option that supports them; check your server's documentation.
+- Images are optional (`OPENAI_COMPAT_IMAGES=0`). When they are on, the frames go in a user message after the tool
+  results, because many servers accept only text in tool messages.
+- A long enough context. The whole conversation, frames included, is sent with every request. If the server
+  rejects a request as too long, the session ends with that error.
+
+The loop ends on a reply without tool calls; one reply after core.py turns down a call because the call budget is
+used up or the task is already marked finished; after `max_calls + 8` replies; when the time limit
+(`--timeout-h`) has passed; or on an error. Server errors 408, 409, 425, 429 and 5xx, dropped connections and
+replies that cannot be read are retried up to five times, after 1, 2, 4, 8 and 16 s (or the server's
+`Retry-After`). Any other HTTP error, 401 and 403 included, ends the session at once, and run.py records it as
+`session_error`.
+
+The model name the server reports in each reply is recorded in the transcript, but not checked against the one
+that was asked for, because servers fill that field in different ways.
+
+### The transcript
+
+`agent_transcript.jsonl` is the adapter's own record, not a vendor's event stream. Each line is one JSON object
+with a `type`: `session` (the endpoint, model, extra fields, image setting, limits and the tool definition), then
+every `message` of the conversation once and in order, a `request` and a `response` line for every HTTP call
+(retries included), and an `end` line with the reason the session stopped. Image data is not repeated: an image
+part names the PNG in the step folder and its SHA-256. The adapter's docstring describes every field, and
+`schemas/run-test2.schema.json` has a schema for one line (`$defs/openai_compat_transcript_line`).
+`tests/test_run_structure.py` checks such a transcript against the step folders the same way it checks the Claude
+Code and Codex formats, and `tools/build_site.py` renders such runs.
+
+### Before you run it: the risks
+
+In local mode (`--pod local`) every program the model writes runs on your computer as your own user. It can read
+your files, SSH keys and saved credentials, use your network and delete things; nothing in local mode stops it,
+and a buggy program can do damage by accident. A model you host yourself is no safer here than a hosted one. Run
+the whole thing, model server included, inside a throwaway virtual machine or container that has none of your
+files or credentials. [quickstart-local.md](quickstart-local.md#the-risk-local-mode-is-not-a-sandbox) has the full
+explanation.
+
+The adapter refuses to send `OPENAI_COMPAT_API_KEY` over plain http to an address that is not this machine, does
+not follow redirects and does not use a proxy for local addresses. The key is never written to the transcript,
+the run folder or stderr. Text that contains it is redacted, and a tool call whose arguments contain it is not run.
+
+### Comparing results
+
+Results from this adapter are not comparable with the published runs unless they are made with the same
+sandboxed pod setup (`pod/setup.sh`, `pod/install.sh`, `plant/exec_code.py`). In local mode a program can read the
+scene model, talk to the operator socket and, in the bare setup, import MuJoCo, which the pod rules out. Even on a
+pod the tool loop is this adapter's own rather than a vendor CLI, so say which adapter, server and server version
+you used when you report a result.
+
+### Testing it without a model
+
+```
+python -m pytest tests/test_openai_compat.py
+TEST2_SIM_PYTHON=.venv/bin/python python -m pytest tests/test_openai_compat.py -k end_to_end
+```
+
+The first line needs only the check dependencies. The second runs the full stand episode on the local simulator
+with the fake server in place of the model; it needs a Python with MuJoCo (from the quickstart) and the built model
+files, and it skips without them.
