@@ -5,7 +5,7 @@ run.py without changes. Claude Code gets the prompt as its system prompt, the ru
 only tool, no settings files and no session persistence. ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN are
 removed from its environment so it can only use the claude.ai plan login.
 
-Writes agent_transcript.jsonl (Claude Code's stream-json output, stderr included).
+Writes agent_transcript.jsonl (Claude Code's stream-json output, stderr included). run.py saves prompt.txt.
 """
 from __future__ import annotations
 
@@ -36,3 +36,16 @@ def run(s: Session) -> None:
             subprocess.run(cmd, input=first, text=True, stdout=out, stderr=subprocess.STDOUT, env=env, cwd=str(empty), timeout=s.timeout_s)
         except subprocess.TimeoutExpired:
             pass
+
+
+def sent_prompt(s: Session) -> tuple[str | None, str]:
+    """(system prompt, first user message) as run() sends them: the prompt file unchanged through --system-prompt,
+    and the first message as the one stream-json user turn."""
+    return s.system_prompt, s.first_message
+
+
+def cli_version() -> str:
+    """`claude --version`, which prints the version and makes no model call."""
+    env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+    return subprocess.run(["claude", "--version"], capture_output=True, text=True, timeout=30, check=True,
+                          env=env, stdin=subprocess.DEVNULL).stdout.strip()

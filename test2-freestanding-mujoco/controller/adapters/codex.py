@@ -7,7 +7,7 @@ This produced the GPT-6.3 Astra runs in runs/*-astra63-carry-*. What it does:
   its calls are pre-approved.
 - `codex exec` has no system prompt option, so the model gets one message:
   PREAMBLE + blank line + the system prompt + "---" + the first user message (see build_prompt). It is saved
-  as prompt.txt.
+  as prompt.txt, the file that is fed to `codex exec` (run.py has already written the same text there).
 - forced_login_method=chatgpt plus a minimal environment (HOME, PATH, USER, LANG, TMPDIR, CODEX_HOME; no
   OPENAI_API_KEY) keep it on the ChatGPT plan login.
 - While and after the session it reads Codex's own session record ($CODEX_HOME/sessions, default
@@ -48,6 +48,18 @@ GUARD_ENV = "CODEX_USAGE_GUARD_PCT"
 def build_prompt(system_prompt: str, first_message: str) -> str:
     """The exact text sent to `codex exec` on stdin."""
     return PREAMBLE + "\n\n" + system_prompt + "\n\n---\n\n" + first_message
+
+
+def sent_prompt(s: Session) -> tuple[str | None, str]:
+    """(system prompt, first user message) as run() sends them: no system prompt, everything in the first message."""
+    return None, build_prompt(s.system_prompt, s.first_message)
+
+
+def cli_version() -> str:
+    """`codex --version`, run with the same minimal environment as a session. It makes no model call."""
+    env = {k: os.environ[k] for k in ENV_KEEP if k in os.environ}
+    return subprocess.run(["codex", "--version"], capture_output=True, text=True, timeout=30, check=True,
+                          env=env, stdin=subprocess.DEVNULL).stdout.strip()
 
 
 def sessions_dir() -> Path:
