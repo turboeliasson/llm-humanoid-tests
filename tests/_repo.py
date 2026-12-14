@@ -108,5 +108,6 @@ def module(key: str):
         "bed": TEST1 / "sim" / "bed.py",
         "referee": TEST2 / "controller" / "referee.py",
         "setups": TEST2 / "plant" / "setups.py",
+        "core": TEST2 / "controller" / "core.py",
     }
     return load_module(paths[key], f"_bench_{key}")
