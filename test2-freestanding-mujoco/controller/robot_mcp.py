@@ -7,21 +7,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from core import TOOL_DESCRIPTION, run_robot_code  # noqa: E402
+from core import TOOL_DESCRIPTION, TOOL_INPUT_SCHEMA, TOOL_NAME, call_tool  # noqa: E402
 
 RUN_DIR = Path(os.environ["RUN_DIR"])
-TOOL = {
-    "name": "run_robot_code",
-    "description": TOOL_DESCRIPTION,
-    "inputSchema": {
-        "type": "object",
-        "properties": {
-            "code": {"type": "string", "description": "The Python program to run."},
-            "note": {"type": "string", "description": "One sentence: what this code does and why."},
-        },
-        "required": ["code"],
-    },
-}
+TOOL = {"name": TOOL_NAME, "description": TOOL_DESCRIPTION, "inputSchema": TOOL_INPUT_SCHEMA}
 
 
 def reply(msg_id, result=None, error=None):
@@ -46,14 +35,11 @@ for line in sys.stdin:
         reply(mid, {"tools": [TOOL]})
     elif method == "tools/call":
         args = msg.get("params", {}).get("arguments", {})
-        try:
-            text, images = run_robot_code(RUN_DIR, args.get("code", ""), args.get("note", ""))
-            content = [{"type": "text", "text": text}]
-            for im in images:
-                content.append({"type": "image", "data": im["png_b64"], "mimeType": "image/png"})
-            reply(mid, {"content": content, "isError": False})
-        except Exception as exc:
-            reply(mid, {"content": [{"type": "text", "text": f"harness error: {exc}"}], "isError": True})
+        text, images, is_error = call_tool(RUN_DIR, args)
+        content = [{"type": "text", "text": text}]
+        for im in images:
+            content.append({"type": "image", "data": im["png_b64"], "mimeType": "image/png"})
+        reply(mid, {"content": content, "isError": is_error})
     elif method == "ping":
         reply(mid, {})
     else:
