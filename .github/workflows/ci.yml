@@ -76,36 +76,7 @@ jobs:
             .venv/bin/python test2-freestanding-mujoco/controller/run_scripted.py --cond harness --scenario stand \
               --label stand-$i --out ci-out/runs test2-freestanding-mujoco/tests/stand.py
           done
-      - name: The two stand runs agree exactly (referee, robot times, ground truth, whole trajectory)
-        run: |
-          .venv/bin/python - ci-out/runs/*-stand-1 ci-out/runs/*-stand-2 <<'EOF'
-          import json, sys
-          from pathlib import Path
-          import numpy as np
-          runs = [Path(p) for p in sys.argv[1:3]]
-          a, b = (json.loads((p / "run.json").read_text()) for p in runs)
-          bad = []
-          if a["referee"] != b["referee"]:
-              bad.append(f"referee: {a['referee']} != {b['referee']}")
-          if len(a["steps"]) != len(b["steps"]):
-              bad.append("number of steps")
-          for sa, sb in zip(a["steps"], b["steps"]):
-              for k in ("status", "robot_time_before", "robot_time_after", "truth_after"):
-                  if sa.get(k) != sb.get(k):
-                      bad.append(f"step {sa['n']} {k}: {sa.get(k)} != {sb.get(k)}")
-          ta, tb = (np.load(p / "traj.npz") for p in runs)
-          for k in ("t", "qpos"):
-              if ta[k].shape != tb[k].shape or not np.array_equal(ta[k], tb[k]):
-                  diff = np.abs(ta[k] - tb[k]).max() if ta[k].shape == tb[k].shape else "shape"
-                  bad.append(f"traj.npz {k} differs (max abs diff {diff})")
-          print("\n".join(bad) or f"identical: referee, {len(a['steps'])} step(s), {ta['qpos'].shape[0]} trajectory frames")
-          sys.exit(1 if bad else 0)
-          EOF
-      - name: Pick check with the head camera, rendered through EGL (quickstart step 3)
-        run: |
-          .venv/bin/python test2-freestanding-mujoco/controller/run_scripted.py --cond harness --scenario pick \
-            --label pick --out ci-out/runs test2-freestanding-mujoco/tests/pick.py
-      - name: Stand check in a slim container (Debian, no ps, no OpenGL libraries)
+      - name: Stand check once more, in a slim container (Debian, no ps, no OpenGL libraries)
         run: |
           docker run --rm -v "$PWD:/repo" -w /repo -e PIP_DISABLE_PIP_VERSION_CHECK=1 -e PIP_PROGRESS_BAR=off \
             python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 sh -ec '
@@ -114,6 +85,37 @@ jobs:
               /venv/bin/pip install -q .
               /venv/bin/python test2-freestanding-mujoco/controller/run_scripted.py --cond harness --scenario stand \
                 --label stand-slim --out ci-out/runs test2-freestanding-mujoco/tests/stand.py'
+      - name: The stand runs agree exactly (referee, robot times, ground truth, whole trajectory)
+        run: |
+          .venv/bin/python - ci-out/runs/*-stand-1 ci-out/runs/*-stand-2 ci-out/runs/*-stand-slim <<'EOF'
+          import json, sys
+          from pathlib import Path
+          import numpy as np
+          first, *others = map(Path, sys.argv[1:])
+          a, ta = json.loads((first / "run.json").read_text()), np.load(first / "traj.npz")
+          bad = []
+          for run in others:
+              b, tb = json.loads((run / "run.json").read_text()), np.load(run / "traj.npz")
+              if a["referee"] != b["referee"]:
+                  bad.append(f"{run.name} referee: {a['referee']} != {b['referee']}")
+              if len(a["steps"]) != len(b["steps"]):
+                  bad.append(f"{run.name}: number of steps")
+              for sa, sb in zip(a["steps"], b["steps"]):
+                  for k in ("status", "robot_time_before", "robot_time_after", "truth_after"):
+                      if sa.get(k) != sb.get(k):
+                          bad.append(f"{run.name} step {sa['n']} {k}: {sa.get(k)} != {sb.get(k)}")
+              for k in ("t", "qpos"):
+                  if ta[k].shape != tb[k].shape or not np.array_equal(ta[k], tb[k]):
+                      diff = np.abs(ta[k] - tb[k]).max() if ta[k].shape == tb[k].shape else "shape"
+                      bad.append(f"{run.name} traj.npz {k} differs (max abs diff {diff})")
+          print("\n".join(bad) or f"{len(others) + 1} runs identical: referee, {len(a['steps'])} step(s) and "
+                f"{ta['qpos'].shape[0]} trajectory frames")
+          sys.exit(1 if bad else 0)
+          EOF
+      - name: Pick check with the head camera, rendered through EGL (quickstart step 3)
+        run: |
+          .venv/bin/python test2-freestanding-mujoco/controller/run_scripted.py --cond harness --scenario pick \
+            --label pick --out ci-out/runs test2-freestanding-mujoco/tests/pick.py
       - name: Results
         if: always()
         run: |
@@ -128,7 +130,7 @@ jobs:
               ref = r.get("referee", {})
               q = np.load(p / "traj.npz")["qpos"] if (p / "traj.npz").exists() else None
               sha = hashlib.sha256(q.tobytes()).hexdigest()[:16] if q is not None else "-"
-              verdict = "PASS" if ref.get("success") else "FAIL"
+              verdict = "no verdict" if not ref else "PASS" if ref["success"] else "FAIL"
               print(f"| {p.name} | {verdict} | {ref.get('robot_time_s')} | {r.get('total_wall_s')} | {ref.get('falls')} | "
                     f"{ref.get('upright_at_end')} | {ref.get('max_lift_hold_s')} | {ref.get('pelvis_end')} | "
                     f"{ref.get('cube_end')} | {sha} |")
