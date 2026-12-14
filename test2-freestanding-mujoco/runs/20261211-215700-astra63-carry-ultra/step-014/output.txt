@@ -1,0 +1,6 @@
+{'waist_yaw_joint': 0.0, 'waist_roll_joint': 0.0, 'waist_pitch_joint': 0.0, 'head_pitch_joint': 0.35, 'head_yaw_joint': 0.0, 'left_shoulder_pitch_joint': 0.25, 'left_shoulder_roll_joint': 0.16, 'left_shoulder_yaw_joint': 0.0, 'left_elbow_joint': 0.55, 'left_wrist_roll_joint': 0.0, 'left_wrist_pitch_joint': 0.0, 'left_wrist_yaw_joint': 0.0, 'right_shoulder_pitch_joint': 0.25, 'right_shoulder_roll_joint': -0.15999999999999998, 'right_shoulder_yaw_joint': 0.0, 'right_elbow_joint': 0.55, 'right_wrist_roll_joint': 0.0, 'right_wrist_pitch_joint': 0.0, 'right_wrist_yaw_joint': 0.0}
+thumb [0.09590831 1.04972089 0.99152991]
+index [0.11627473 1.10268054 0.92735785]
+middle [0.10103281 1.09558626 0.91352271]
+ring [0.07942855 1.08634816 0.90534514]
+pinky [0.05468761 1.07306692 0.90227377]

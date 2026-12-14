@@ -1,0 +1,284 @@
+{
+ "id": "20261211-215243-astra63-carry-medium",
+ "name": "astra63-carry-medium",
+ "pod": "3meorwnfimuus3",
+ "cond": "harness2",
+ "scenario": "carry",
+ "task": "Pick up the orange cube from the table, carry it to the blue bin that stands 1.3 m to the robot's left, and drop the cube into the bin. The robot must still be standing at the end.",
+ "model": "gpt-6.3-astra:medium",
+ "status": "complete",
+ "steps": [
+  {
+   "n": 1,
+   "status": "done",
+   "note": "Check balance, starting position and cube location with the head camera.",
+   "llm_wall_s": 8.1,
+   "t_start": 1797022373.673423,
+   "exec_wall_s": 3.9,
+   "robot_time_before": 0.0,
+   "robot_time_after": 4.0,
+   "images": [
+    "1_table.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.0805,
+     0.0569,
+     1.0056
+    ],
+    "pelvis_up": 0.9999,
+    "cube": [
+     0.4,
+     -0.17,
+     1.025
+    ],
+    "cube_bottom_above_table_m": -0.0,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 200,
+     "camera": 1,
+     "first_fall_t": null,
+     "max_cube_lift": -0.0,
+     "max_lift_hold_s": 0.0
+    }
+   },
+   "output_chars": 571
+  },
+  {
+   "n": 2,
+   "status": "done",
+   "note": "Use the right hand to pick up the measured cube and bring it close if the lift succeeds.",
+   "llm_wall_s": 3.9,
+   "t_start": 1797022382.188936,
+   "exec_wall_s": 27.0,
+   "robot_time_before": 4.0,
+   "robot_time_after": 25.66,
+   "images": [
+    "1_grasp.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.2884,
+     -0.0829,
+     1.0027
+    ],
+    "pelvis_up": 0.9976,
+    "cube": [
+     0.0669,
+     -0.1443,
+     1.1936
+    ],
+    "cube_bottom_above_table_m": 0.1686,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 1283,
+     "camera": 3,
+     "first_fall_t": null,
+     "max_cube_lift": 0.1844,
+     "max_lift_hold_s": 7.24
+    }
+   },
+   "output_chars": 869
+  },
+  {
+   "n": 3,
+   "status": "done",
+   "note": "Walk toward the bin with the cube held close, then check the grip and distance to the rim.",
+   "llm_wall_s": 3.1,
+   "t_start": 1797022413.014486,
+   "exec_wall_s": 15.0,
+   "robot_time_before": 25.66,
+   "robot_time_after": 38.46,
+   "images": [
+    "1_bin approach.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.5053,
+     0.4826,
+     1.0058
+    ],
+    "pelvis_up": 0.999,
+    "cube": [
+     -0.3898,
+     0.8316,
+     1.1876
+    ],
+    "cube_bottom_above_table_m": 0.1626,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 1923,
+     "camera": 4,
+     "first_fall_t": null,
+     "max_cube_lift": 0.1943,
+     "max_lift_hold_s": 20.04,
+     "hand_furniture_ticks": 24
+    }
+   },
+   "output_chars": 768
+  },
+  {
+   "n": 4,
+   "status": "done",
+   "note": "Adjust the approach to the bin and measure the new stance and grip.",
+   "llm_wall_s": 4.4,
+   "t_start": 1797022433.109697,
+   "exec_wall_s": 7.4,
+   "robot_time_before": 38.46,
+   "robot_time_after": 44.8,
+   "images": [
+    "1_bin.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.6256,
+     0.9295,
+     1.0045
+    ],
+    "pelvis_up": 0.9973,
+    "cube": [
+     -0.3213,
+     1.1257,
+     1.2006
+    ],
+    "cube_bottom_above_table_m": 0.1756,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 2240,
+     "camera": 5,
+     "first_fall_t": null,
+     "max_cube_lift": 0.1943,
+     "max_lift_hold_s": 26.38,
+     "hand_furniture_ticks": 24
+    }
+   },
+   "output_chars": 437
+  },
+  {
+   "n": 5,
+   "status": "done",
+   "note": "Check whether the right hand can reach safely over the opening and release there if reachable.",
+   "llm_wall_s": 4.8,
+   "t_start": 1797022446.059444,
+   "exec_wall_s": 18.4,
+   "robot_time_before": 44.8,
+   "robot_time_after": 49.8,
+   "images": [
+    "1_placement.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.6014,
+     0.9159,
+     1.0021
+    ],
+    "pelvis_up": 0.9969,
+    "cube": [
+     -0.151,
+     1.1697,
+     0.825
+    ],
+    "cube_bottom_above_table_m": -0.2,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 2490,
+     "camera": 6,
+     "first_fall_t": null,
+     "max_cube_lift": 0.1943,
+     "max_lift_hold_s": 27.28,
+     "hand_furniture_ticks": 24
+    }
+   },
+   "output_chars": 623
+  },
+  {
+   "n": 6,
+   "status": "done",
+   "note": "Rest both arms and verify the cube\u2019s measured position, empty hands and upright stance with Jev.",
+   "llm_wall_s": 6.9,
+   "t_start": 1797022472.103915,
+   "exec_wall_s": 3.5,
+   "robot_time_before": 49.8,
+   "robot_time_after": 54.4,
+   "images": [
+    "1_bin after release.png"
+   ],
+   "truth_after": {
+    "pelvis": [
+     -0.5981,
+     0.9313,
+     1.003
+    ],
+    "pelvis_up": 0.9977,
+    "cube": [
+     -0.151,
+     1.1697,
+     0.825
+    ],
+    "cube_bottom_above_table_m": -0.2,
+    "fallen_now": false,
+    "leaning": [],
+    "stats": {
+     "resets": 0,
+     "falls": 0,
+     "ticks": 2720,
+     "camera": 7,
+     "first_fall_t": null,
+     "max_cube_lift": 0.1943,
+     "max_lift_hold_s": 27.28,
+     "hand_furniture_ticks": 24
+    }
+   },
+   "output_chars": 450
+  }
+ ],
+ "started": 1797022365.600019,
+ "max_calls": 60,
+ "last_tool_return": 1797022476.372148,
+ "referee": {
+  "success": true,
+  "upright_at_end": true,
+  "falls": 0,
+  "resets": 0,
+  "first_fall_t": null,
+  "max_cube_lift_m": 0.1943,
+  "max_lift_hold_s": 27.28,
+  "leaning_at_end": [],
+  "pelvis_end": [
+   -0.5981,
+   0.9313,
+   1.003
+  ],
+  "cube_end": [
+   -0.151,
+   1.1697,
+   0.825
+  ],
+  "cube_in_bin": true,
+  "robot_time_s": 54.4,
+  "hand_on_furniture_s": 0.48,
+  "hand_hits": [
+   "left_index_DP on bin_wall1"
+  ],
+  "ai_claimed_complete": true,
+  "traj_frames": 2721
+ },
+ "finished": 1797022481.750518,
+ "llm_wall_s": 31.2,
+ "exec_wall_s": 75.2
+}

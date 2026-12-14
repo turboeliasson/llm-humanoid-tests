@@ -1,0 +1,5 @@
+walk {'ok': False, 'odometry': {'x': -0.1793, 'y': 0.257, 'yaw': 0.196}, 'error_m': 0.308, 'yaw_error_rad': 0.009}
+pose {'x': -0.1537, 'y': 0.2278, 'yaw': 0.193} cube [ 0.40080627 -0.16882521  1.02635939] relative 0.46813656647427593 -0.4956177115072123
+walk {'ok': False, 'odometry': {'x': -0.1601, 'y': 0.3692, 'yaw': -0.0942}, 'error_m': 0.36, 'yaw_error_rad': 0.214}
+pose {'x': -0.1559, 'y': 0.3549, 'yaw': -0.1511} cube [ 0.40150608 -0.16595399  1.02632188] relative 0.6294569608902875 -0.43101549641236137
+{'upright': True, 'tilt_deg': [-0.1, -4.6], 'odometry': {'x': -0.1559, 'y': 0.3549, 'yaw': -0.1511}, 'speed_m_per_s': 0.08, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}

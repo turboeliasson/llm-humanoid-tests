@@ -1,0 +1,6 @@
+{'upright': True, 'tilt_deg': [-0.7, -3.8], 'odometry': {'x': -0.5953, 'y': 0.9353, 'yaw': 1.1677}, 'speed_m_per_s': 0.06, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}} 450
+[[-0.15874509  1.14281982  0.85037352]
+ [-0.14487745  1.16855072  0.85037369]
+ [-0.12436333  1.19519726  0.8503738 ]]
+True
+TASK_COMPLETE

@@ -1,0 +1,6 @@
+{'upright': True, 'tilt_deg': [-0.9, -3.0], 'odometry': {'x': -0.4521, 'y': 1.5833, 'yaw': -0.4499}, 'speed_m_per_s': 0.0, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}} 0.2655057438173419
+turn True
+stance {'upright': True, 'tilt_deg': [0.5, -4.1], 'odometry': {'x': -0.6705, 'y': 1.6184, 'yaw': -0.7754}, 'speed_m_per_s': 0.09, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}} 0.48516884689765477
+settled {'upright': True, 'tilt_deg': [1.7, -2.2], 'odometry': {'x': -0.8101, 'y': 1.5337, 'yaw': -0.3258}, 'speed_m_per_s': 0.18, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}} 0.6110300319951549
+hands [-0.53976806  1.73847147  0.97585777] [-0.72522408  1.2239216   0.95544869]
+{'center': array([-0.08134055,  1.29937663,  0.82938082]), 'top_z': 0.8543808175145106, 'surface_z': 0.8043808175145105, 'pixels': 525, 'extent_min': array([-0.11393196,  1.26691868,  0.84905408]), 'extent_max': array([-0.04874914,  1.33183457,  0.8544232 ])}
