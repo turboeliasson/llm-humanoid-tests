@@ -502,7 +502,8 @@ def test_test1_every_answered_turn_has_code_and_output():
 def test_test1_events_for_turns_that_moved_the_robot():
     """Every turn whose program moved the robot through the SDK has events.jsonl. One turn's clock moved without a
     move of its own: cover-off-4 turn 1 ran while cover-off-3 was driving the same simulator."""
-    claim(r"plus `events\.jsonl` \(every move and judgment the program made\) for turns that moved the robot\.")
+    claim(r"plus `events\.jsonl` \(every move and judgment the program made\) for turns that moved the robot, asked Jev "
+          r"or logged anything\.")
     missing = []
     for d in RUN_DIRS1:
         for s in done_steps(load_run(d)):
@@ -540,8 +541,9 @@ def test_test1_one_debrief():
 def test_test2_run_log_files():
     """run.json and a JSON-lines transcript in every run (Claude Code stream-json or Codex --json), and code.py,
     output.txt and the listed frames for every program that returned."""
-    claim(r"Test 2: `run\.json`, `agent_transcript\.jsonl` \(the full Claude Code or Codex session as JSON lines\), and per "
-          r"program `step-NNN/code\.py`, `output\.txt` and any camera frames the model asked for\.")
+    claim(r"Test 2: `run\.json`, `agent_transcript\.jsonl` \(the Claude Code or Codex session as JSON lines, without the "
+          r"model's private reasoning\), and per program `step-NNN/code\.py`, `output\.txt` and any camera frames the model "
+          r"asked for\.")
     for d in RUN_DIRS2:
         run = load_run(d)
         lines = (d / "agent_transcript.jsonl").read_text().splitlines()
@@ -554,13 +556,15 @@ def test_test2_run_log_files():
             assert all((sd / im).is_file() for im in s["images"]), (d.name, s["n"])
 
 
-@pytest.mark.xfail(strict=True, reason="README 'Run logs' says each test 2 program has step-NNN/output.txt. The call "
-                   "that was cut off in each interrupted Astra run (20261211-215700-astra63-carry-ultra step-032, "
-                   "20261211-220049-astra63-carry-persistent step-012) has only code.py; NOTE.md in those folders explains it")
-def test_test2_every_program_has_output():
+def test_test2_only_the_two_cut_off_calls_lack_output():
+    claim(r"The two interrupted Astra runs end with a call that never returned\. That last step has only `code\.py`, and "
+          r"the `NOTE\.md` in each folder explains it\.")
     missing = [f"{d.name}/{step_dir(d, s['n']).name}" for d in RUN_DIRS2 for s in load_run(d)["steps"]
                if not (step_dir(d, s["n"]) / "output.txt").is_file()]
-    assert missing == []
+    assert missing == ["20261211-215700-astra63-carry-ultra/step-032", "20261211-220049-astra63-carry-persistent/step-012"]
+    for m in missing:
+        folder = RUNS2 / m.split("/")[0]
+        assert (folder / m.split("/")[1] / "code.py").is_file() and (folder / "NOTE.md").is_file()
 
 
 def test_run_id_example_exists():
@@ -588,17 +592,15 @@ def test_setup_files_named_in_the_readme_exist():
 
 
 def test_test2_adapters():
-    claim(r"In test 2 each one is an adapter in `test2-freestanding-mujoco/controller/adapters/`")
+    claim(r"In test 2 Claude Code and Codex are adapters in `test2-freestanding-mujoco/controller/adapters/` "
+          r"\(Gemini ran only in test 1\)")
     adapters = sorted(p.stem for p in (TEST2 / "controller" / "adapters").glob("*.py") if p.stem != "__init__")
     assert adapters == ["claude_code", "codex"]
 
 
-@pytest.mark.xfail(strict=True, reason="README: 'Claude runs through claude -p (Claude Code), Astra through Codex, Gemini "
-                   "through Vertex AI ... In test 2 each one is an adapter in test2-freestanding-mujoco/controller/adapters/'. "
-                   "There are two adapters, claude_code.py and codex.py; Gemini ran only in test 1 and has no test 2 adapter")
-def test_every_model_named_has_a_test2_adapter():
-    adapters = {p.stem for p in (TEST2 / "controller" / "adapters").glob("*.py")}
-    assert {"claude_code", "codex", "vertex"} <= adapters
+def test_gemini_ran_only_in_test1():
+    assert not [d.name for d in RUN_DIRS2 if "gemini" in load_run(d)["model"].lower()]
+    assert [d.name for d in RUN_DIRS1 if "gemini" in load_run(d)["model"].lower()]
 
 
 def test_quickstart_platform_note_matches_the_quickstart():

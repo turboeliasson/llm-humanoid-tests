@@ -91,7 +91,8 @@ level. Same prompt file for every run.
 | persistent | did not complete | | | | |
 
 Ultra and persistent were interrupted while the model was still working, so they have no result. They are not
-passes and not fails. One run per level, so the differences between levels may be noise. The Fable 5.2 run on the
+passes and not fails. One run per level, so the differences between levels may be noise. Thinking is the time
+between programs, so it includes the CLI's overhead and network time. The Fable 5.2 run on the
 same task in the table above took 11.2 minutes, but it ran four weeks earlier through a different CLI and got the
 system prompt in a different way. The full table, the prompt check and the caveats are in
 [docs/astra-6.3-effort-sweep.md](docs/astra-6.3-effort-sweep.md).
@@ -101,12 +102,16 @@ system prompt in a different way. The full table, the prompt check and the cavea
 Every run is in `runs/<run id>/`.
 
 - Test 1: `run.json` (task, model, outcome, timing) and per turn `step-NN/code.py` and `output.txt`, plus
-  `events.jsonl` (every move and judgment the program made) for turns that moved the robot. The 7 runs from the
+  `events.jsonl` (every move and judgment the program made) for turns that moved the robot, asked Jev or logged
+  anything. The 7 runs from the
   first two rounds also have `prompt.md` and `response.md` per turn. The 8 later runs (`-h1`, `fullhand-1`,
   `cover-off-1` to `4`) used one continuous session whose transcript is not in the repo, so for those you get
-  the programs and their output but not the model's messages. One run has a `debrief.md`.
-- Test 2: `run.json`, `agent_transcript.jsonl` (the full Claude Code or Codex session as JSON lines), and per
-  program `step-NNN/code.py`, `output.txt` and any camera frames the model asked for.
+  the programs and their output but not the model's messages. One run has a `debrief.md`. Two Gemini turns
+  where the CLI hung have only `prompt.md`.
+- Test 2: `run.json`, `agent_transcript.jsonl` (the Claude Code or Codex session as JSON lines, without the
+  model's private reasoning), and per program `step-NNN/code.py`, `output.txt` and any camera frames the model
+  asked for. The two interrupted Astra runs end with a call that never returned. That last step has only
+  `code.py`, and the `NOTE.md` in each folder explains it.
 
 The run ids say what they are, for example `20261115-201514-bare-carry-opus-1`.
 
@@ -130,7 +135,8 @@ box works for the MuJoCo plant in test 2) and something that can call the models
   included. The compiled `.mjb` scenes (about 100 MB each) are not; the build script makes them.
   `pod/setup.sh` and `pod/install.sh` set up the plant and the locked-down user the AI's code runs as.
 - Models: Claude runs through `claude -p` (Claude Code), Astra through Codex, Gemini through Vertex AI
-  (set `GCP_PROJECT`). In test 2 each one is an adapter in `test2-freestanding-mujoco/controller/adapters/`, and
+  (set `GCP_PROJECT`). In test 2 Claude Code and Codex are adapters in
+  `test2-freestanding-mujoco/controller/adapters/` (Gemini ran only in test 1), and
   [docs/adding-a-model.md](docs/adding-a-model.md) explains how to add another. `jev.ask()` calls Jev, a fast
   typed-judgment model, through the TypeSafe API (set `TYPESAFE_API_KEY`). A model can do without it, but in
   test 1 the SDK also calls it by default on every move of 0.3 s or longer.
