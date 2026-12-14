@@ -210,7 +210,8 @@ def overlapping_runs_on_one_robot():
                    "runs/20261103-183803-opus-5.5-xhigh-cover-off-3 was still running, on the same robot "
                    "(api 127.0.0.1:18769). Its start reset the bed scene between cover-off-3 turns 30 and 31 (the sim "
                    "clock jumps 107.6 -> 108.1 s), and for 8 minutes both sessions sent programs to one simulator, so "
-                   "cover-off-3 turns 31-33 and cover-off-4 turns 1-4 did not run on a clean scene")
+                   "cover-off-3 turns 31-33 and cover-off-4 turns 1-4 did not run on a clean scene. A fault in the logs "
+                   "themselves, which cannot be fixed; the README discloses it and test_readme_claims.py checks those numbers")
 def test_test1_no_two_runs_drove_one_robot_at_once():
     assert overlapping_runs_on_one_robot() == []
 
