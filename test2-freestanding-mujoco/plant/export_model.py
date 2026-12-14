@@ -13,7 +13,6 @@ The robot is the frozen copy of fable-robot's builder (plant/h2_build.py, commit
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 
