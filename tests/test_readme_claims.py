@@ -15,11 +15,18 @@ from __future__ import annotations
 import inspect
 import json
 import re
+import subprocess
+import sys
 from datetime import date
 
 import pytest
 from _repo import (README, ROOT, RUN_DIRS1, RUN_DIRS2, RUNS2, TEST1, TEST1_PICK_TASK, TEST2, is_continuous, load_run,
                    module, prompt_version, run_minutes, runs1, runs2, step_dir)
+
+from test_referee import final_truth
+from test_strict_referee import EXPECTED, LOG_EVIDENCE
+
+ref_mod = module("referee")
 
 TEXT = " ".join(README.read_text().split())        # whitespace-normalised, so line wraps do not matter
 TEST1_README = " ".join((TEST1 / "README.md").read_text().split())
@@ -65,10 +72,31 @@ def test_tests_from_november_and_a_december_rerun():
 
 def test_header_animation_is_the_medium_astra_run():
     claim(r"!\[[^\]]*\]\(docs/media/astra63-carry-medium\.gif\) \*GPT-6\.3 Astra at medium effort on the carry task in test 2\. "
-          r"MuJoCo replay at 4x speed\.\*")
+          r"MuJoCo replay at 4x speed\.")
     assert (ROOT / "docs" / "media" / "astra63-carry-medium.gif").stat().st_size > 10_000
     doc = " ".join((ROOT / "docs" / "astra-6.3-effort-sweep.md").read_text().split())
     assert "`media/astra63-carry-medium.gif`: the medium run, wide camera and hand camera, 4x speed." in doc
+
+
+def test_header_caption_strict_verdict():
+    """The medium run passes the original verdict and fails the stricter one on hand contact, 0.48 s."""
+    m = claim(r"This run passes the original referee\. It fails the stricter verdict described below, because the hand "
+              r"touched the table for ([\d.]+) s\.")
+    run = sweep_runs()["medium"]
+    assert run["referee"]["success"] is True
+    s = strict_rescore(run)
+    failing = {k: v for k, v in s["rules"].items() if v["ok"] is False}
+    assert s["success"] is False and list(failing) == ["no_hand_on_furniture"]
+    assert failing["no_hand_on_furniture"]["value"] == run["referee"]["hand_on_furniture_s"] == float(m.group(1))
+
+
+@pytest.mark.xfail(strict=True, reason="README caption: 'because the hand touched the table for 0.48 s'. In "
+                   "runs/20261211-215243-astra63-carry-medium/run.json referee.hand_hits is ['left_index_DP on bin_wall1']: "
+                   "the 0.48 s of hand contact were with a wall of the bin, never the table")
+def test_header_caption_names_what_the_hand_touched():
+    claim(r"because the hand touched the table for")
+    hits = sweep_runs()["medium"]["referee"]["hand_hits"]
+    assert any(h.endswith(" on table_top") for h in hits), hits
 
 
 def test_75_actuated_joints():
@@ -261,6 +289,149 @@ def test_bare_carry_threw_the_cube_from_where_it_stood():
     assert r["cube_end"][1] - r["pelvis_end"][1] > 1.2
 
 
+# ================================================================ a second, stricter verdict
+#
+# The README's strict numbers come from docs/strict-referee.md, which re-scores the published runs from their recorded
+# ground truth (pinned in tests/test_strict_referee.py, EXPECTED) plus, for the carries, the release position the
+# programs printed (LOG_EVIDENCE there, checked against the logs). strict_rescore() does the same with referee.py, so
+# the README, the doc and the code cannot drift apart.
+
+def log_release(run_id: str):
+    """The cube's release position for a published carry, from the program log line LOG_EVIDENCE pins, or None."""
+    for (name, _), lines in LOG_EVIDENCE.items():
+        if name != run_id:
+            continue
+        for line in lines:
+            if m := re.search(r"'object_was_at': \[([-0-9.]+), ([-0-9.]+), ([-0-9.]+)\]", line):
+                return [float(v) for v in m.groups()]         # Harness 2 place_in_box, just before the hand opened
+            if m := re.search(r"^RELEASED \([^\[]*\[([-0-9.]+), ([-0-9.]+), ([-0-9.]+)\]", line):
+                return [float(v) for v in m.groups()]         # the bare throw: the left hand's pinch point
+    return None
+
+
+def strict_rescore(run: dict) -> dict:
+    """The strict verdict of a published run: its recorded ground truth (test_strict_referee.rescore) plus the
+    release position from its program log where docs/strict-referee.md uses one."""
+    t = final_truth(run)
+    t["hand_on_furniture_s"] = run["referee"].get("hand_on_furniture_s")
+    release = log_release(run["id"])
+    if release is not None:
+        t["strict"] = {"bin_release": {"cube": release}}
+    return ref_mod.strict_record(run["scenario"], t, run["cond"])
+
+
+def strict_cell(s: dict) -> str:
+    """How the README's Astra table writes a strict verdict."""
+    if s["success"] is True:
+        return "pass"
+    failing = {k: v for k, v in s["rules"].items() if v["ok"] is False}
+    assert list(failing) == ["no_hand_on_furniture"], failing
+    return f"fail, hand on furniture {failing['no_hand_on_furniture']['value']} s"
+
+
+def published_passes() -> list[dict]:
+    return [load_run(d) for d in RUN_DIRS2 if load_run(d).get("referee", {}).get("success")]
+
+
+def doc_strict_column() -> dict[str, tuple[str, str]]:
+    """{run id: (Original, Strict)} from the re-score table in docs/strict-referee.md."""
+    text = (ROOT / "docs" / "strict-referee.md").read_text()
+    rows = re.findall(r"^\| `([0-9]{8}-[0-9]{6}-[^`]+)` \| ([^|]+) \| ([^|]+) \|", text, re.M)
+    return {run_id: (orig.strip(), strict.strip()) for run_id, orig, strict in rows}
+
+
+def test_strict_rules_are_the_ones_the_readme_lists():
+    claim(r"The referee now also gives a stricter verdict next to the original one\. It only asks for what the task text "
+          r"or the prompt asks for\.")
+    tasks = module("core").TASKS
+    claim(r"In pick the right hand must be holding the cube during the 2 seconds\.")
+    assert "with the right hand" in tasks["pick"] and "at least 2 seconds" in tasks["pick"]
+    assert ref_mod.PICK_MIN_HOLD_S == 2.0
+    assert ref_mod.counts_as_hand_hold(True, True, False, False) and not ref_mod.counts_as_hand_hold(True, False, True, False)
+    claim(r"In walk the robot must stand still for the 3 seconds\.")
+    assert "stand still on its own feet for at least 3 seconds" in tasks["walk"] and ref_mod.WALK_MIN_STILL_S == 3.0
+    claim(r"In carry the hand must let go of the cube over the bin\.")
+    assert "drop the cube into the bin" in tasks["carry"]
+    assert ref_mod.in_bin_footprint((0.0, 1.30)) and not ref_mod.in_bin_footprint((0.02, 0.849))
+    claim(r"In Harness 2 the hand must never touch the furniture, because its prompt says so\.")
+    assert "The hand must never touch the furniture" in (TEST2 / "prompts" / "harness2.md").read_text()
+    for p in ("bare.md", "harness.md"):
+        assert "never touch the furniture" not in (TEST2 / "prompts" / p).read_text(), p
+    assert ref_mod.HAND_FURNITURE_MAX_S == 0.0
+    for scenario in ref_mod.STRICT_SCENARIOS:
+        rules = {cond: set(ref_mod.strict_record(scenario, final_truth(published_passes()[0]), cond)["rules"])
+                 for cond in ("bare", "harness", "harness2")}
+        assert "no_hand_on_furniture" in rules["harness2"] and not ({"no_hand_on_furniture"} & (rules["bare"] | rules["harness"]))
+    expected = {"pick": {"original", "held_in_right_hand"}, "walk": {"original", "still_at_end", "in_target_while_still"},
+                "carry": {"original", "released_over_bin"}}
+    for scenario, names in expected.items():
+        assert set(ref_mod.strict_record(scenario, final_truth(published_passes()[0]), "bare")["rules"]) == names
+
+
+def test_the_original_verdict_is_unchanged():
+    claim(r"The original verdict is unchanged, and the tables on this page show the original verdict unless they say "
+          r"otherwise\.")
+    for run in published_passes():
+        assert "strict" not in run["referee"]                                   # published records are untouched
+        assert ref_mod.passed(run["scenario"], final_truth(run)) is True
+        s = strict_rescore(run)
+        assert list(s["rules"])[0] == "original" and s["rules"]["original"]["ok"] is True
+
+
+def test_published_passes_rescored_2_5_6():
+    m = claim(r"I re-scored the (\d+) published passes as far as their logs allow: (\d+) pass the stricter verdict, (\d+) "
+              r"fail it and (\d+) cannot be decided\.")
+    passes = published_passes()
+    assert len(passes) == int(m.group(1))
+    verdicts = {run["id"]: strict_rescore(run)["success"] for run in passes}
+    counts = [sum(v is True for v in verdicts.values()), sum(v is False for v in verdicts.values()),
+              sum(v is None for v in verdicts.values())]
+    assert counts == [int(m.group(2)), int(m.group(3)), int(m.group(4))]
+    # the same per run as the table in docs/strict-referee.md
+    words = {True: "PASS", False: "FAIL", None: "cannot be decided"}
+    doc = doc_strict_column()
+    assert {run_id: doc[run_id] for run_id in verdicts} == {run_id: ("PASS", words[v]) for run_id, v in verdicts.items()}
+    # and, where the recorded ground truth alone decides, the same as the pinned re-score
+    for run in passes:
+        if EXPECTED[run["id"]][0] is not None:
+            assert EXPECTED[run["id"]][0] == verdicts[run["id"]], run["id"]
+
+
+def test_named_strict_cases():
+    claim(r"The bare carry fails because the cube was thrown\.")
+    [bare] = [r for r in published_passes() if r["cond"] == "bare" and r["scenario"] == "carry"]
+    s = strict_rescore(bare)
+    assert [k for k, v in s["rules"].items() if v["ok"] is False] == ["released_over_bin"]
+    m = claim(r"The Harness 2 carry by Fable fails because the hand was on the furniture for ([\d.]+) s\.")
+    [fable] = [r for r in published_passes() if r["cond"] == "harness2" and r["scenario"] == "carry"
+               and r["model"].startswith("claude-fable-")]
+    s = strict_rescore(fable)
+    failing = {k: v for k, v in s["rules"].items() if v["ok"] is False}
+    assert list(failing) == ["no_hand_on_furniture"] and failing["no_hand_on_furniture"]["value"] == float(m.group(1))
+    claim(r"Three of the five Astra carries below fail for the same reason and two pass\.")
+    astra = [strict_rescore(r) for r in published_passes() if r["model"].startswith("gpt-6.3-astra:")]
+    assert len(astra) == 5 and sum(s["success"] is True for s in astra) == 2
+    assert sorted([k for k, v in s["rules"].items() if v["ok"] is False] for s in astra if s["success"] is False) == \
+        [["no_hand_on_furniture"]] * 3
+    claim(r"The four pick passes and the two walk passes cannot be decided, because those runs did not record what the "
+          r"rules need\. New runs record it\.")
+    for scenario, n, needed in (("pick", 4, "held_in_right_hand"), ("walk", 2, "still_at_end")):
+        runs = [r for r in published_passes() if r["scenario"] == scenario]
+        assert len(runs) == n, scenario
+        for r in runs:
+            s = strict_rescore(r)
+            assert s["success"] is None and "did not record" in s["rules"][needed]["missing"], r["id"]
+    server = (TEST2 / "plant" / "server.py").read_text()
+    for recorded in ('"max_hand_hold_s"', '"still_now_s"', '"bin_release"', "def strict_tick("):
+        assert recorded in server, recorded
+    claim(r"Rules, thresholds and the full table are in \[docs/strict-referee\.md\]\(docs/strict-referee\.md\)\.")
+    claim(r"\[docs/strict-referee\.md\]\(docs/strict-referee\.md\): the stricter verdict, its rules and the published "
+          r"runs re-scored with it\.")
+    doc = (ROOT / "docs" / "strict-referee.md").read_text()
+    assert "\n## The rules\n" in doc and "\n## The published runs, re-scored\n" in doc
+    assert set(doc_strict_column()) == {d.name for d in RUN_DIRS2}            # the full table: every published run
+
+
 # ================================================================ GPT-6.3 Astra at seven effort levels
 
 LEVELS = ["low", "medium", "high", "xhigh", "max", "ultra", "persistent"]
@@ -286,16 +457,17 @@ def test_astra_sweep_setup():
 @pytest.mark.parametrize("row", table("| Effort | Outcome |")[1], ids=lambda r: r[0])
 def test_astra_table_row_matches_run_logs(row):
     header = table("| Effort | Outcome |")[0]
-    assert header == ["Effort", "Outcome", "Wall time", "Thinking", "Robot time", "Programs"]
-    effort, outcome, wall, thinking, robot, programs = row
+    assert header == ["Effort", "Outcome", "Stricter verdict", "Wall time", "Thinking", "Robot time", "Programs"]
+    effort, outcome, stricter, wall, thinking, robot, programs = row
     run = sweep_runs()[effort]
     ref = run.get("referee")
     if ref is None:
         assert run["status"] == "cancelled" and outcome == "did not complete"
-        assert (wall, thinking, robot, programs) == ("", "", "", "")
+        assert (stricter, wall, thinking, robot, programs) == ("", "", "", "", "")
         return
     done = done_steps(run)
     assert outcome == ("pass" if ref["success"] else "fail")
+    assert stricter == strict_cell(strict_rescore(run)), (effort, stricter)
     assert wall.endswith(" min") and rounds_to(run_minutes(run), wall[:-4])
     assert thinking.endswith(" min") and rounds_to(sum(s["llm_wall_s"] for s in done) / 60, thinking[:-4])
     assert robot.endswith(" s") and rounds_to(ref["robot_time_s"], robot[:-2])
@@ -602,6 +774,98 @@ def test_test2_adapters():
     assert adapters == ["claude_code", "codex", "openai_compat"]
     assert not [d.name for d in RUN_DIRS2 if load_run(d).get("adapter", "") not in ("", "claude_code", "codex")
                 or load_run(d)["model"].startswith("openai-compat")]
+
+
+def test_third_adapter_for_self_hosted_models():
+    claim(r"A third adapter is for models you host yourself: anything that serves the OpenAI chat completions protocol "
+          r"with tool calls \(`--model openai-compat:<name>`\)\. I have only tested it against a scripted fake server, "
+          r"not a real model\.")
+    src = (TEST2 / "controller" / "adapters" / "openai_compat.py").read_text()
+    assert 'MODEL_PREFIXES = ("openai-compat",)' in src and '"/chat/completions"' in src and '"tools": [self.tool]' in src
+    assert "Select it with --model openai-compat:<model name>" in src
+    sys.path.insert(0, str(TEST2 / "controller"))
+    try:
+        from adapters import for_model
+        assert for_model("openai-compat:some-model").__name__ == "adapters.openai_compat"
+    finally:
+        sys.path.remove(str(TEST2 / "controller"))
+    tests = (ROOT / "tests" / "test_openai_compat.py").read_text()
+    assert "A fake chat completions server runs on 127.0.0.1" in tests
+    # no published run used it, so nothing on this page comes from a real model through it
+    assert not [d.name for d in RUN_DIRS2 if load_run(d)["model"].startswith("openai-compat")
+                or load_run(d).get("adapter") == "openai_compat"]
+
+
+def test_provenance_paragraph():
+    """What every new run records (controller/provenance.py), the seed default, and verify_run.py on published runs."""
+    claim(r"Every new test 2 run records what it was made with: the commit, SHA-256 of the prompt, harness, plant and "
+          r"model files, the library versions and the noise seed \(`--seed`, default 0 as in all published runs\)\.")
+    sys.path.insert(0, str(TEST2 / "controller"))
+    try:
+        import provenance
+    finally:
+        sys.path.remove(str(TEST2 / "controller"))
+    block = provenance.collect("run_scripted.py", "harness", "local", 0, 1, "robot x ready, scenario stand, seed 0")
+    for key in ("git_commit", "seed", "controller_python", "plant_python", "plant_mujoco", "plant_numpy", "plant_onnxruntime"):
+        assert key in block, key
+    assert block["seed"] == 0 and block["seed_plant_reported"] == 0
+    for path in ("harness/h2.py", "plant/server.py", "plant/setups.py", "model/scene.mjb", "model/robot_only.mjb",
+                 "model/kinematics.json", "controller/referee.py"):
+        assert path in block["sha256"], path                    # hashed, or null with a reason when not built here
+    assert 'block["prompt_file"] = f"prompts/{cond}.md"' in inspect.getsource(provenance.collect)
+    assert 'files.append(block["prompt_file"])' in inspect.getsource(provenance.collect)
+    for script in ("run.py", "run_scripted.py"):
+        assert 'ap.add_argument("--seed", type=seed_arg, default=0,' in (TEST2 / "controller" / script).read_text(), script
+    assert "def __init__(self, name, scenario, seed=0):" in (TEST2 / "plant" / "server.py").read_text()
+    claim(r"`python3 tools/verify_run\.py <run folder>` checks a run against your checkout\. The published runs predate "
+          r"this and have no such record\.")
+    assert not [d.name for d in RUN_DIRS1 + RUN_DIRS2 if "provenance" in load_run(d)]
+    p = subprocess.run([sys.executable, str(ROOT / "tools" / "verify_run.py"), *map(str, RUN_DIRS2)],
+                       capture_output=True, text=True, timeout=60)
+    assert p.returncode == 0, p.stdout + p.stderr
+    assert p.stdout.splitlines() == [f"{d.name}: no provenance recorded (this run was written before runs recorded their "
+                                     "code)" for d in RUN_DIRS2]
+
+
+def test_seed_0_in_the_published_plant_code():
+    """'default 0 as in all published runs': every published run is older than release 0.2.0, and the plant up to
+    that release seeded its sensor noise with a fixed 0. Needs the tag (a full clone); CI's shallow checkout skips."""
+    old = subprocess.run(["git", "show", "v0.2.0:test2-freestanding-mujoco/plant/server.py"], cwd=ROOT,
+                         capture_output=True, text=True)
+    if old.returncode != 0:
+        pytest.skip("no v0.2.0 tag in this clone")
+    assert "self.rng = np.random.default_rng(0)" in old.stdout
+
+
+QUICK = " ".join((ROOT / "docs" / "quickstart-local.md").read_text().split())
+
+
+def test_runs_repeat_exactly_on_one_machine_and_not_bit_for_bit_across_cpus():
+    claim(r"A run repeats exactly on the same machine\.")
+    assert "On any one machine the runs repeat exactly, and CI checks that for the stand check." in QUICK
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
+    assert "The stand runs agree exactly (referee, robot times, ground truth, whole trajectory)" in ci
+    claim(r"but the trajectories differ in the last bits, so do not expect bit-identical logs from another CPU\.")
+    assert "So the results are not bit for bit the same." in QUICK
+    assert "The trajectories in `traj.npz` differ from the first 20 ms tick on." in QUICK
+    claim(r"Between my Mac and the Linux CI machines the verdicts")
+    found = re.findall(r"^\| (stand: verdict, robot time, falls|pick: verdict, robot time, longest lift hold) \| ([^|]+) \| "
+                       r"([^|]+) \|$", (ROOT / "docs" / "quickstart-local.md").read_text(), re.M)
+    rows = {name: (mac.strip(), linux.strip()) for name, mac, linux in found}
+    assert len(rows) == 2 and all(mac == linux for mac, linux in rows.values()), rows      # verdicts and their numbers
+
+
+@pytest.mark.xfail(strict=True, reason="README: 'Between my Mac and the Linux CI machines the verdicts and the referee's "
+                   "numbers matched'. docs/quickstart-local.md (Same verdicts, different last digits) shows the pick's "
+                   "pelvis end position, which the referee records as pelvis_end, as -0.0184, -0.0023 on the Mac and "
+                   "-0.0183, -0.0023 on CI machines with AVX-512")
+def test_every_referee_number_matched_across_machines():
+    claim(r"Between my Mac and the Linux CI machines the verdicts and the referee's numbers matched")
+    table_rows = re.findall(r"^\| ((?:stand|pick): [^|]+) \| ([^|]+) \| ([^|]+) \|$",
+                            (ROOT / "docs" / "quickstart-local.md").read_text(), re.M)
+    assert table_rows
+    differ = [name.strip() for name, mac, linux in table_rows if linux.strip() not in ("the same", mac.strip())]
+    assert differ == []
 
 
 def test_gemini_ran_only_in_test1():
