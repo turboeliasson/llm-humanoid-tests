@@ -1,0 +1,3 @@
+{'ok': True, 'odometry': {'x': -0.2142, 'y': 0.1092, 'yaw': -0.2149}, 'error_m': 0.146, 'yaw_error_rad': 0.265}
+{'upright': True, 'tilt_deg': [-1.4, -4.5], 'odometry': {'x': -0.1967, 'y': 0.1674, 'yaw': -0.2362}, 'speed_m_per_s': 0.08, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+{'center': array([ 0.40176816, -0.16885381,  1.02531126]), 'top_z': 1.0503112618624182, 'surface_z': 1.0003112618624181, 'pixels': 732, 'extent_min': array([ 0.37705521, -0.19380706,  1.04449969]), 'extent_max': array([ 0.42648112, -0.14390057,  1.05031183])}

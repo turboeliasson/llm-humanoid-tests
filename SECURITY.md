@@ -31,8 +31,8 @@ What the setup does:
   the simulator source nor import MuJoCo.
 - **Two sockets.** Ground truth, scenario changes, the time budget, trajectory dumps and shutdown are only on the
   operator socket, mode 0600 and owned by root
-  ([`plant/server.py:354-372`](test2-freestanding-mujoco/plant/server.py#L354-L372),
-  [`plant/server.py:413`](test2-freestanding-mujoco/plant/server.py#L413)).
+  ([`plant/server.py:353-371`](test2-freestanding-mujoco/plant/server.py#L353-L371),
+  [`plant/server.py:412`](test2-freestanding-mujoco/plant/server.py#L412)).
 - **Limits.** 900 s of wall time and 300 s of robot time per program
   ([`plant/exec_code.py:22`](test2-freestanding-mujoco/plant/exec_code.py#L22),
   [`plant/exec_code.py:49`](test2-freestanding-mujoco/plant/exec_code.py#L49),
@@ -42,7 +42,7 @@ What the setup does:
   proxy through an SSH reverse tunnel ([`controller/jev_proxy.py:1-4`](test2-freestanding-mujoco/controller/jev_proxy.py#L1-L4)).
 - **The model's own agent is narrow.** Claude Code runs with no built-in tools, only the robot tool allowed, no
   settings files, in an empty temporary folder, and with `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` removed from
-  its environment ([`controller/run.py:59-66`](test2-freestanding-mujoco/controller/run.py#L59-L66)).
+  its environment ([`controller/adapters/claude_code.py:26-33`](test2-freestanding-mujoco/controller/adapters/claude_code.py#L26-L33)).
 
 What it does not do:
 
@@ -57,15 +57,15 @@ What it does not do:
 - **Runs on the same machine can see each other.** Every run uses the same `ai` user. Each run's working folder
   `/srv/ai/<run id>` is owned by `ai` ([`plant/exec_code.py:47`](test2-freestanding-mujoco/plant/exec_code.py#L47)),
   so a program can read and change other runs' folders, and every robot socket is mode 0666
-  ([`plant/server.py:415`](test2-freestanding-mujoco/plant/server.py#L415)), so it could command another run's robot.
+  ([`plant/server.py:414`](test2-freestanding-mujoco/plant/server.py#L414)), so it could command another run's robot.
   The published runs shared one machine and several ran at the same time.
 - **Results folder permissions.** `exec_code.py` writes each step's result, including ground truth, under
   `/srv/results/<run id>/` without setting restrictive permissions
   ([`plant/exec_code.py:26-28`](test2-freestanding-mujoco/plant/exec_code.py#L26-L28),
   [`plant/exec_code.py:71`](test2-freestanding-mujoco/plant/exec_code.py#L71)). With the usual umask of 022 those
   files are readable by `ai`. Camera images under `/run/robot/<name>/` are world-readable on purpose
-  ([`plant/server.py:104`](test2-freestanding-mujoco/plant/server.py#L104),
-  [`plant/server.py:268-269`](test2-freestanding-mujoco/plant/server.py#L268-L269)).
+  ([`plant/server.py:103`](test2-freestanding-mujoco/plant/server.py#L103),
+  [`plant/server.py:267-268`](test2-freestanding-mujoco/plant/server.py#L267-L268)).
 - **A private simulator is possible in the harness setups.** `robot_only.mjb` (the robot on a floor, with full
   dynamics) is readable, and MuJoCo is installed for harness programs, so a program could simulate the robot itself.
   That is a benchmark integrity issue more than a security one; see [docs/methodology.md](docs/methodology.md).

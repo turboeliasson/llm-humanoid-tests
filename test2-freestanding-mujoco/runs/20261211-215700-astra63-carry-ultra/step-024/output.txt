@@ -1,0 +1,4 @@
+{'upright': True, 'tilt_deg': [0.0, -3.3], 'odometry': {'x': -0.1375, 'y': 0.3564, 'yaw': 0.0477}, 'speed_m_per_s': 0.07, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+[0.04037235 0.06545747 1.0061465 ]
+{'waist_yaw_joint': 0.0, 'waist_roll_joint': -0.16, 'waist_pitch_joint': 0.125, 'head_pitch_joint': 0.56, 'head_yaw_joint': -0.62}
+{'center': array([ 0.40113396, -0.17134952,  1.02535059]), 'top_z': 1.0503505894427334, 'surface_z': 1.0003505894427334, 'pixels': 687, 'extent_min': array([ 0.37644328, -0.19591008,  1.04444614]), 'extent_max': array([ 0.42582463, -0.14678897,  1.05035114])}

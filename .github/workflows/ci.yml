@@ -28,3 +28,7 @@ jobs:
         run: ruff check .
       - name: Tests (run records, README numbers, referee, kinematics, hygiene)
         run: python -m pytest
+      - name: Effort sweep table matches the run folders (docs/astra-6.3-effort-sweep.md)
+        run: python tools/effort_sweep.py --check
+      - name: Log browser builds with no broken pages or links
+        run: python tools/build_site.py --check

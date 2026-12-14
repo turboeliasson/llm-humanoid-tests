@@ -1,0 +1,4 @@
+{'ok': False, 'odometry': {'x': -0.5471, 'y': 0.6556, 'yaw': 1.6094}, 'error_m': 0.367, 'yaw_error_rad': -0.059}
+distance to edge 0.5783751896476889
+distance to table 0.861665747259342
+{'upright': True, 'tilt_deg': [-1.2, -3.9], 'odometry': {'x': -0.5419, 'y': 0.6335, 'yaw': 1.6104}, 'speed_m_per_s': 0.08, 'holding': {'right': True}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 12.44, 'index': 0.0, 'middle': 5.09, 'ring': 4.03, 'pinky': 2.23}}}

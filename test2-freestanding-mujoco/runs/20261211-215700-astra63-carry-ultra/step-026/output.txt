@@ -1,0 +1,10 @@
+hand [0.01439465 0.16097001 0.8895344 ] pose {'x': -0.1427, 'y': 0.3773, 'yaw': 0.0387}
+start {'upright': True, 'tilt_deg': [-0.2, -2.2], 'odometry': {'x': -0.1427, 'y': 0.3773, 'yaw': 0.0387}, 'speed_m_per_s': 0.09, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}} {'center': array([ 0.40147552, -0.16575077,  1.02521182]), 'top_z': 1.0502118224407628, 'surface_z': 1.0002118224407628, 'pixels': 703, 'extent_min': array([ 0.37668835, -0.19046126,  1.04946154]), 'extent_max': array([ 0.42626269, -0.14104029,  1.05021269])}
+pick {'ok': False, 'stage': 'hover', 'error_mm': 40.9, 'why': 'out of reach for this hand at this angle from here'}
+after pick {'upright': True, 'tilt_deg': [-0.2, -2.2], 'odometry': {'x': -0.1427, 'y': 0.3773, 'yaw': 0.0387}, 'speed_m_per_s': 0.09, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}} centre [0.01388803 0.15936902 0.8895344 ]
+{'waist_yaw_joint': 0.0, 'waist_roll_joint': 0.17999999999999997, 'waist_pitch_joint': 0.28, 'head_pitch_joint': 0.48, 'head_yaw_joint': -0.64}
+thumb [0.08938514 0.24633363 0.8884233 ]
+index [0.0925175  0.20958388 0.81267754]
+middle [0.07388164 0.21386882 0.80391758]
+ring [0.0502921  0.21966844 0.80337743]
+pinky [0.02691419 0.22472905 0.80249721]

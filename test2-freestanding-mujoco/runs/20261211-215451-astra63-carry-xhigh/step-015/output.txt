@@ -1,0 +1,8 @@
+hands [-0.20604866  1.67593709  0.98280487] [-0.34827112  1.15089042  0.98550183]
+initial {'upright': True, 'tilt_deg': [-0.1, -3.1], 'odometry': {'x': -0.4585, 'y': 1.4611, 'yaw': -0.2583}, 'speed_m_per_s': 0.0, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+turn True
+turned {'upright': True, 'tilt_deg': [-0.9, -3.0], 'odometry': {'x': -0.4502, 'y': 1.5877, 'yaw': -0.4611}, 'speed_m_per_s': 0.11, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+current {'upright': True, 'tilt_deg': [-0.9, -3.0], 'odometry': {'x': -0.4502, 'y': 1.5877, 'yaw': -0.4611}, 'speed_m_per_s': 0.11, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+hands [-0.1580453   1.75114974  0.98077596] [-0.39750164  1.26230887  0.98943493]
+rim clearance 0.26512512140496974
+{'center': array([-0.08423908,  1.2962605 ,  0.82519115]), 'top_z': 0.8501911548245902, 'surface_z': 0.8001911548245901, 'pixels': 708, 'extent_min': array([-0.11737678,  1.26290513,  0.84426772]), 'extent_max': array([-0.05110138,  1.32961587,  0.85019859])}

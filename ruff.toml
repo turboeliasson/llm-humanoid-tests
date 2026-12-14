@@ -16,7 +16,3 @@ select = [
 [lint.per-file-ignores]
 # Robot programs from the test 2 development runs: they import the whole harness by habit.
 "test2-freestanding-mujoco/tests/*.py" = ["F401"]
-# One unused import each (os, time, math). Delete the import, then delete its line here.
-"test2-freestanding-mujoco/controller/core.py" = ["F401"]
-"test2-freestanding-mujoco/plant/server.py" = ["F401"]
-"test2-freestanding-mujoco/plant/export_model.py" = ["F401"]

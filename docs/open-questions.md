@@ -59,9 +59,9 @@ threw the cube from where the robot started: `max_cube_lift_m` is 0.7542 and the
 hand contact with furniture, and the Harness 2 carry pass had a hand on the furniture for 11.1 s, but contact does
 not affect the verdict.
 
-**Where.** [`controller/run.py:86-87`](../test2-freestanding-mujoco/controller/run.py#L86-L87),
-[`plant/server.py:170-188`](../test2-freestanding-mujoco/plant/server.py#L170-L188),
-[`plant/server.py:298`](../test2-freestanding-mujoco/plant/server.py#L298),
+**Where.** [`controller/referee.py:41-42`](../test2-freestanding-mujoco/controller/referee.py#L41-L42),
+[`plant/server.py:169-187`](../test2-freestanding-mujoco/plant/server.py#L169-L187),
+[`plant/server.py:297`](../test2-freestanding-mujoco/plant/server.py#L297),
 [`prompts/harness2.md:46`](../test2-freestanding-mujoco/prompts/harness2.md#L46).
 
 **Done when.**
@@ -98,9 +98,9 @@ a forearm or wedged against the body would pass. Test 2 checks leaning only at t
 **Why it matters.** The walk task says "then stand still on its own feet for at least 3 seconds". The referee only
 checks the final pelvis position, uprightness and leaning. A robot that is still drifting at the end can pass.
 
-**Where.** [`controller/run.py:25-26`](../test2-freestanding-mujoco/controller/run.py#L25-L26),
-[`controller/run.py:84-85`](../test2-freestanding-mujoco/controller/run.py#L84-L85),
-[`plant/server.py:150-188`](../test2-freestanding-mujoco/plant/server.py#L150-L188).
+**Where.** [`controller/core.py:28-29`](../test2-freestanding-mujoco/controller/core.py#L28-L29),
+[`controller/referee.py:38-40`](../test2-freestanding-mujoco/controller/referee.py#L38-L40),
+[`plant/server.py:149-187`](../test2-freestanding-mujoco/plant/server.py#L149-L187).
 
 **Done when.**
 
@@ -200,7 +200,7 @@ setup. Every setup gets 300 s. The published bare runs never call `locomotion`, 
 doing it and being reported as "nothing trained".
 
 **Where.** [`sdk/robot_sdk.py:137-147`](../test2-freestanding-mujoco/sdk/robot_sdk.py#L137-L147),
-[`plant/server.py:320-329`](../test2-freestanding-mujoco/plant/server.py#L320-L329),
+[`plant/server.py:319-328`](../test2-freestanding-mujoco/plant/server.py#L319-L328),
 [`plant/exec_code.py:22`](../test2-freestanding-mujoco/plant/exec_code.py#L22),
 [`prompts/bare.md:3-9`](../test2-freestanding-mujoco/prompts/bare.md#L3-L9).
 
@@ -241,7 +241,7 @@ the robot itself. The published programs show none of this, but the setup allows
 
 **Where.** [`plant/exec_code.py:26-28`](../test2-freestanding-mujoco/plant/exec_code.py#L26-L28),
 [`plant/exec_code.py:47-58`](../test2-freestanding-mujoco/plant/exec_code.py#L47-L58),
-[`plant/server.py:415`](../test2-freestanding-mujoco/plant/server.py#L415),
+[`plant/server.py:414`](../test2-freestanding-mujoco/plant/server.py#L414),
 [`pod/install.sh:12`](../test2-freestanding-mujoco/pod/install.sh#L12),
 [`pod/setup.sh:13-15`](../test2-freestanding-mujoco/pod/setup.sh#L13-L15).
 

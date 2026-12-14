@@ -1,0 +1,4 @@
+Placement {'ok': True, 'released': True, 'error_mm': 19.6, 'object_was_at': [-0.121, 1.189, 1.015], 'touch_before_release_N': {'thumb': 12.77, 'index': 5.73, 'middle': 4.08, 'ring': 4.49, 'pinky': 0.0}, 'touch_after_N': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'drop_point': [-0.12, 1.18, 1.02]}
+Current {'upright': True, 'tilt_deg': [0.7, -4.2], 'odometry': {'x': -0.5012, 'y': 0.873, 'yaw': 1.0851}, 'speed_m_per_s': 0.07, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+Hand [-0.11911837  1.14957642  1.10845623] Tips [-0.16464618  1.15453265  1.01772941] [-0.0867535   1.2059043   1.01627472]
+Orange None

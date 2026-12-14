@@ -1,0 +1,4 @@
+{'upright': True, 'tilt_deg': [-0.1, -3.1], 'odometry': {'x': -0.4667, 'y': 1.4617, 'yaw': -0.2546}, 'speed_m_per_s': 0.06, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+clearance 0.2667
+feet {'tilt_roll_deg': -0.1, 'tilt_pitch_deg': -3.1, 'body_speed_m_per_s': 0.06, 'walk_command': [0.0, 0.0, 0.0], 'feet_force_N': [346.2, 385.6], 'note_on_feet': 'the built-in walker sometimes takes a small balancing step while an arm reaches out; one foot briefly unloaded is normal'}
+cube {'center': array([-0.08613189,  1.29415038,  0.82534461]), 'top_z': 0.8503446059629554, 'surface_z': 0.8003446059629553, 'pixels': 749, 'extent_min': array([-0.11960952,  1.26126242,  0.84452981]), 'extent_max': array([-0.05265426,  1.32703835,  0.85034517])}

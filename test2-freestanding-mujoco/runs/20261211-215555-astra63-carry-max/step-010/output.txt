@@ -1,0 +1,5 @@
+Bin-relative readings (mm), rim height (mm), cube pixels [(array([-102.9887945 , -129.31179154,   24.9532258 ]), np.float64(100.00312404199008), 645), (array([-102.90247207, -129.56368655,   24.95985557]), np.float64(100.00463417163164), 621), (array([-102.75462083, -128.86550864,   24.96135742]), np.float64(100.00125611859912), 747)]
+Status {'upright': True, 'tilt_deg': [-1.8, -3.4], 'odometry': {'x': -0.5265, 'y': 0.9042, 'yaw': 1.0862}, 'speed_m_per_s': 0.06, 'holding': {}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}}}
+{'units': 'mm from center of bin floor', 'blue_bin_x_bounds': [-200, 200], 'blue_bin_y_bounds': [-200, 200], 'floor_z': 0, 'rim_z': 100, 'orange_cube_center': [-103, -129, 25], 'cube_bottom_z': np.float64(-0.0), 'cube_top_z': np.float64(50.0), 'min_clearance_to_side_edges_mm': 35, 'max_center_change_relative_to_bin_over_1s_mm': 0.71} {'upright': True, 'tilt_deg': [-1.8, -3.4], 'holding': {}, 'max_fingertip_force_N': 0.0}
+Jev: cube in bin True standing True
+TASK_COMPLETE

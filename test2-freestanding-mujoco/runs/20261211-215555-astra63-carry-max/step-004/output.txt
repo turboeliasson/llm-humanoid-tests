@@ -1,0 +1,4 @@
+Walk {'ok': False, 'odometry': {'x': -0.3812, 'y': 0.5241, 'yaw': 1.7312}, 'error_m': 0.246, 'yaw_error_rad': -0.171}
+Status {'upright': True, 'tilt_deg': [-1.8, -3.8], 'odometry': {'x': -0.3812, 'y': 0.5241, 'yaw': 1.7312}, 'speed_m_per_s': 0.13, 'holding': {'right': True}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 11.39, 'index': 5.39, 'middle': 4.33, 'ring': 5.14, 'pinky': 0.0}}}
+Right hand [-0.16034389  0.92224867  1.27853205] [-0.22690543  0.92198401  1.20037999] [-0.2098433   0.97541434  1.20144169]
+Orange {'center': array([-0.22572947,  0.9472336 ,  1.19121323]), 'top_z': 1.2162132252202136, 'surface_z': 1.1662132252202135, 'pixels': 1319, 'extent_min': array([-0.23323761,  0.92114245,  1.21025073]), 'extent_max': array([-0.21822133,  0.97332475,  1.22331536])}

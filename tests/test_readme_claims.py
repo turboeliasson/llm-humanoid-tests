@@ -11,6 +11,7 @@ How the numbers are computed:
 """
 from __future__ import annotations
 
+import json
 import re
 
 import pytest
@@ -118,9 +119,10 @@ def test_table_cell_matches_run_logs(setup, model, column, text):
 
 
 @pytest.mark.xfail(strict=True, reason="README says 'One run per cell', but Harness 2 pick has two refereed runs "
-                   "(h2-pick-fable-1 and -2, both shown in the table) and Harness 2 carry has two runs: "
+                   "(h2-pick-fable-1 and -2, both shown in the table) and Harness 2 carry has two Fable runs: "
                    "runs/20261115-211818-h2-carry-fable-1/run.json has status stopped_by_operator, no referee, and is "
-                   "not mentioned in the README")
+                   "not mentioned in the README. (Harness 2 carry also has the seven December GPT-6.3 Astra sweep runs, "
+                   "which docs/astra-6.3-effort-sweep.md reports.)")
 def test_one_run_per_cell():
     claim(r"One run per cell\.")
     for setup, model, column, _ in results_table():
@@ -128,11 +130,24 @@ def test_one_run_per_cell():
         assert len(runs) == 1, (setup, column, [r["id"] for r in runs])
 
 
+def sweep_doc_runs() -> set[str]:
+    """Run folders named in the results table of docs/astra-6.3-effort-sweep.md."""
+    text = (README.parent / "docs" / "astra-6.3-effort-sweep.md").read_text()
+    block = text.split("<!-- effort-sweep-table:start -->", 1)[1].split("<!-- effort-sweep-table:end -->", 1)[0]
+    return set(re.findall(r"^\|.*\| `([0-9]{8}-[0-9]{6}-[^`]+)` \|$", block, re.M))
+
+
 def test_every_test2_run_is_either_in_the_table_or_has_no_verdict():
-    """No refereed run is left out of the table."""
+    """No refereed run is left out: the November runs are in the README table, the December GPT-6.3 Astra sweep is
+    in the table of docs/astra-6.3-effort-sweep.md (all seven sweep runs, with or without a verdict)."""
     shown = {r["id"] for s, m, c, _ in results_table() for r in cell_runs(s, m, c)}
+    sweep = sweep_doc_runs()
     for run in runs2():
-        assert run["id"] in shown or "referee" not in run, run["id"]
+        if run["model"].startswith("gpt-6.3-astra:"):
+            assert run["id"] in sweep, run["id"]
+        else:
+            assert run["id"] in shown or "referee" not in run, run["id"]
+    assert len(sweep) == 8                      # seven sweep runs and the Fable baseline
 
 
 def test_opus_and_fable_never_shared_a_setup():
@@ -157,8 +172,11 @@ def test_test2_run_log_files_are_as_described():
     claim(r"Test 2: `run.json`, `agent_transcript.jsonl` \(the full Claude Code session, stream-json\), and per program "
           r"`step-NNN/code.py`, `output.txt` and any camera frames the model asked for\.")
     for run in runs2():
+        if run["model"].startswith("gpt-"):
+            continue        # Codex runs: described in docs/astra-6.3-effort-sweep.md, tests/test_effort_sweep_doc.py
         d = README.parent / "test2-freestanding-mujoco" / "runs" / run["id"]
         assert (d / "run.json").is_file() and (d / "agent_transcript.jsonl").is_file()
+        assert json.loads((d / "agent_transcript.jsonl").read_text().splitlines()[0])["type"] == "system"
         for s in run["steps"]:
             sd = step_dir(d, s["n"])
             assert (sd / "code.py").is_file() and (sd / "output.txt").is_file()
@@ -189,7 +207,6 @@ def pick_runs(fam: str, version: str | None = None) -> list[dict]:
 
 
 def test_75_actuated_joints():
-    import json
     n = int(claim(r"(\d+) actuated joints").group(1))
     k1 = json.loads((TEST1 / "controller" / "model" / "h2plus_kinematics.json").read_text())
     k2 = json.loads((README.parent / "test2-freestanding-mujoco" / "model" / "kinematics.json").read_text())

@@ -1,0 +1,6 @@
+Settled {'upright': True, 'tilt_deg': [-0.5, -4.4], 'odometry': {'x': -0.3488, 'y': 0.5058, 'yaw': 1.7887}, 'speed_m_per_s': 0.09, 'holding': {'right': True}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 11.38, 'index': 4.63, 'middle': 4.14, 'ring': 4.92, 'pinky': 0.0}}}
+Adjustment {'ok': False, 'odometry': {'x': -0.4883, 'y': 0.8679, 'yaw': 1.1092}, 'error_m': 0.332, 'yaw_error_rad': 0.211}
+{'upright': True, 'tilt_deg': [-1.1, -4.3], 'odometry': {'x': -0.5284, 'y': 0.8764, 'yaw': 1.0858}, 'speed_m_per_s': 0.07, 'holding': {'right': True}, 'touch': {'left': {'thumb': 0.0, 'index': 0.0, 'middle': 0.0, 'ring': 0.0, 'pinky': 0.0}, 'right': {'thumb': 11.97, 'index': 3.88, 'middle': 3.57, 'ring': 5.03, 'pinky': 0.0}}}
+Bin vector in forward,left [ 0.62109181 -0.26997866]
+Right fingertips [-0.16398442  1.09853282  1.19439805] [-0.11817671  1.13076299  1.19458135]
+Cube {'center': array([-0.15700792,  1.10639634,  1.18563002]), 'top_z': 1.2106300219016435, 'surface_z': 1.1606300219016434, 'pixels': 997, 'extent_min': array([-0.16630002,  1.09275838,  1.2047517 ]), 'extent_max': array([-0.14771581,  1.1200343 ,  1.21996941])}

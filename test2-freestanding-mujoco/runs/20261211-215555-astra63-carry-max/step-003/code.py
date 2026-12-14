@@ -1,0 +1,10 @@
+from h2 import body, hand, eyes, kin, robot, jev
+body.start()
+body.settle()
+print(body.status())
+print("Right fingers", {f:kin.point("right_"+f+"_tip") for f in ["thumb","index","middle","ring","pinky"]})
+eyes.look_at(kin.point("right_hand_c"))
+s=eyes.snap()
+print("Visible orange", eyes.find_cube(s))
+robot.show(s["rgb"],"Grip check from above")
+print("Current",body.status())
