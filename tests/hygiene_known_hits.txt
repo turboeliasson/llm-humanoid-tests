@@ -1,9 +1,6 @@
 # Known hits of tests/test_hygiene.py: "<kind> <path>", one per line. Everything else in the repo must stay clean.
 # Remove a line once its file is fixed; the test fails on lines that no longer match.
 
-# Code (can be fixed): the docstring names the author's local virtualenv path under the home directory.
-home_path test2-freestanding-mujoco/plant/export_model.py
-
 # Test 1 run logs (must stay byte-identical): home-relative paths in tracebacks and model-written code,
 # pointing at the author's private source checkout and the local uv Python install.
 home_path test1-arms-isaaclab/runs/20261103-125650-gemini-4-argon-high-1v/run.json
