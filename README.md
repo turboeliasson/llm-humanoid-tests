@@ -3,7 +3,7 @@
 ![A simulated humanoid picks an orange cube off a table, walks to a bin and drops it in](docs/media/astra63-carry-medium.gif)
 
 *GPT-6.3 Astra at medium effort on the carry task in test 2. MuJoCo replay at 4x speed. This run passes the
-original referee. It fails the stricter verdict described below, because the hand touched the table for 0.48 s.*
+original referee. It fails the stricter verdict described below, because a finger touched a wall of the bin for 0.48 s.*
 
 Two small simulation tests from November 2026 and a December rerun with GPT-6.3 Astra, with the prompts, the
 harness code and the full run logs.
@@ -89,7 +89,8 @@ I re-scored the 13 published passes as far as their logs allow: 2 pass the stric
 be decided. The bare carry fails because the cube was thrown. The Harness 2 carry by Fable fails because the hand
 was on the furniture for 11.1 s. Three of the five Astra carries below fail for the same reason and two pass. The
 four pick passes and the two walk passes cannot be decided, because those runs did not record what the rules need.
-New runs record it. Rules, thresholds and the full table are in [docs/strict-referee.md](docs/strict-referee.md).
+New runs record it. The two passes and the thrown cube rest on positions the programs printed, not on the
+simulator's ground truth. Rules, thresholds and the full table are in [docs/strict-referee.md](docs/strict-referee.md).
 
 ### GPT-6.3 Astra at seven effort levels (December)
 
@@ -143,8 +144,9 @@ Every new test 2 run records what it was made with: the commit, SHA-256 of the p
 files, the library versions and the noise seed (`--seed`, default 0 as in all published runs).
 `python3 tools/verify_run.py <run folder>` checks a run against your checkout. The published runs predate this and
 have no such record. A run repeats exactly on the same machine. Between my Mac and the Linux CI machines the
-verdicts and the referee's numbers matched, but the trajectories differ in the last bits, so do not expect
-bit-identical logs from another CPU.
+verdicts, robot times, falls and lift holds matched, but the trajectories differ from the first tick, enough in
+the pick to change the fourth decimal of the pelvis end position, so do not expect bit-identical logs from
+another CPU.
 
 For the full setup you need a Linux GPU machine for the simulator (I used RunPod: an RTX 4090 for test 1, any CPU
 box works for the MuJoCo plant in test 2) and something that can call the models.

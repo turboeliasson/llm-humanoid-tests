@@ -80,8 +80,8 @@ def test_header_animation_is_the_medium_astra_run():
 
 def test_header_caption_strict_verdict():
     """The medium run passes the original verdict and fails the stricter one on hand contact, 0.48 s."""
-    m = claim(r"This run passes the original referee\. It fails the stricter verdict described below, because the hand "
-              r"touched the table for ([\d.]+) s\.")
+    m = claim(r"This run passes the original referee\. It fails the stricter verdict described below, because a finger "
+              r"touched a wall of the bin for ([\d.]+) s\.")
     run = sweep_runs()["medium"]
     assert run["referee"]["success"] is True
     s = strict_rescore(run)
@@ -90,13 +90,10 @@ def test_header_caption_strict_verdict():
     assert failing["no_hand_on_furniture"]["value"] == run["referee"]["hand_on_furniture_s"] == float(m.group(1))
 
 
-@pytest.mark.xfail(strict=True, reason="README caption: 'because the hand touched the table for 0.48 s'. In "
-                   "runs/20261211-215243-astra63-carry-medium/run.json referee.hand_hits is ['left_index_DP on bin_wall1']: "
-                   "the 0.48 s of hand contact were with a wall of the bin, never the table")
 def test_header_caption_names_what_the_hand_touched():
-    claim(r"because the hand touched the table for")
+    claim(r"because a finger touched a wall of the bin for")
     hits = sweep_runs()["medium"]["referee"]["hand_hits"]
-    assert any(h.endswith(" on table_top") for h in hits), hits
+    assert hits == ["left_index_DP on bin_wall1"], hits
 
 
 def test_75_actuated_joints():
@@ -845,7 +842,8 @@ def test_runs_repeat_exactly_on_one_machine_and_not_bit_for_bit_across_cpus():
     assert "On any one machine the runs repeat exactly, and CI checks that for the stand check." in QUICK
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
     assert "The stand runs agree exactly (referee, robot times, ground truth, whole trajectory)" in ci
-    claim(r"but the trajectories differ in the last bits, so do not expect bit-identical logs from another CPU\.")
+    claim(r"but the trajectories differ from the first tick, enough in the pick to change the fourth decimal of the "
+          r"pelvis end position, so do not expect bit-identical logs from another CPU\.")
     assert "So the results are not bit for bit the same." in QUICK
     assert "The trajectories in `traj.npz` differ from the first 20 ms tick on." in QUICK
     claim(r"Between my Mac and the Linux CI machines the verdicts")
@@ -855,17 +853,13 @@ def test_runs_repeat_exactly_on_one_machine_and_not_bit_for_bit_across_cpus():
     assert len(rows) == 2 and all(mac == linux for mac, linux in rows.values()), rows      # verdicts and their numbers
 
 
-@pytest.mark.xfail(strict=True, reason="README: 'Between my Mac and the Linux CI machines the verdicts and the referee's "
-                   "numbers matched'. docs/quickstart-local.md (Same verdicts, different last digits) shows the pick's "
-                   "pelvis end position, which the referee records as pelvis_end, as -0.0184, -0.0023 on the Mac and "
-                   "-0.0183, -0.0023 on CI machines with AVX-512")
-def test_every_referee_number_matched_across_machines():
-    claim(r"Between my Mac and the Linux CI machines the verdicts and the referee's numbers matched")
+def test_only_the_pick_pelvis_end_differed_across_machines():
+    claim(r"Between my Mac and the Linux CI machines the verdicts, robot times, falls and lift holds matched")
     table_rows = re.findall(r"^\| ((?:stand|pick): [^|]+) \| ([^|]+) \| ([^|]+) \|$",
                             (ROOT / "docs" / "quickstart-local.md").read_text(), re.M)
     assert table_rows
     differ = [name.strip() for name, mac, linux in table_rows if linux.strip() not in ("the same", mac.strip())]
-    assert differ == []
+    assert differ == ["pick: pelvis at the end (m)"]
 
 
 def test_gemini_ran_only_in_test1():
