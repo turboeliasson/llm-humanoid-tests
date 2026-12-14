@@ -52,8 +52,8 @@ Three setups:
 
 - **Bare** (`prompts/bare.md`, `sdk/`): raw motor commands (position, gains, torque), IMU, foot force sensors,
   fingertip touch and a head RGB-D camera. No balance controller, no IK, no vision code, nothing trained.
-  One flaw: the SDK still has a `robot.locomotion()` call that switches on the trained walking policy. The bare
-  prompt does not mention it and no bare run called it, but it should not have been reachable in this setup.
+  The bare SDK also has `robot.locomotion()`, which switches on the trained walking policy that Harness 2 uses. No
+  bare run called it, and the robot now refuses it in the bare and Harness 1 setups.
 - **Harness 1** (`prompts/harness.md`, `harness/`): hand-written balance, slow stepping, IK and a cube finder.
   Nothing trained.
 - **Harness 2** (`prompts/harness2.md`, `harness2/`): a PPO walking policy for the legs (trained in mjlab,

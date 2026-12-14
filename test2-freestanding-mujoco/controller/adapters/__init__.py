@@ -27,7 +27,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 # Checked in this order. claude_code is also the fallback, which keeps the old default for any model name.
-ADAPTERS = ("codex", "claude_code")
+ADAPTERS = ("codex", "openai_compat", "claude_code")
 FALLBACK = "claude_code"
 
 
