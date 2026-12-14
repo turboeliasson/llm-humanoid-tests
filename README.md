@@ -119,7 +119,8 @@ The run ids say what they are, for example `20261115-201514-bare-carry-opus-1`.
 
 The quickest way in is test 2 with a hand-written program instead of a model. It runs on one laptop, CPU only,
 and gives you a referee verdict in a few minutes: [docs/quickstart-local.md](docs/quickstart-local.md). I have
-tested it on macOS on Apple silicon; Linux is untested. In local mode the robot programs run as your own user,
+tested it on macOS on Apple silicon, and CI runs its stand and pick checks on Linux (Ubuntu 24.04) on every change.
+In local mode the robot programs run as your own user,
 so read the warning there before letting a model drive it.
 
 For the full setup you need a Linux GPU machine for the simulator (I used RunPod: an RTX 4090 for test 1, any CPU
