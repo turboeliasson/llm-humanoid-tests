@@ -24,7 +24,7 @@ under `measured` and decides nothing.
 | `still_at_end` | walk | `strict.still_now_s`: the stretch of ticks up to the end on which the pelvis moved slower than 0.05 m/s horizontally, each sole carried at least 73 N, and no robot part other than the soles and hands touched anything | at least 3.0 s | Task text: "then stand still on its own feet for at least 3 seconds". 0.05 m/s and 73 N: see below. |
 | `in_target_while_still` | walk | `strict.pelvis_last_3s`: the pelvis x and y range over the last 3 s | \|x\| < 0.15 m and \|y\| < 0.20 m on every tick | The original target area ("directly in front of the table"), now for the 3 s instead of only the last tick. |
 | `released_over_bin` | carry | `strict.bin_release.cube`: the cube centre on the last tick a hand touched it, for the release that put the cube into the bin. If the cube went into the bin still in a hand, the release that followed counts. | \|x\| <= 0.20 m and \|y - 1.30\| <= 0.20 m | Task text: "carry it to the blue bin ... and drop the cube into the bin". The prompts give the bin as "0.40 m square ... centred at x = 0, y = 1.30"; in the scene model `bin_floor` is 0.20 m half size and the walls' outer faces are 0.20 m from the centre. |
-| `no_hand_on_furniture` | all three, Harness 2 only | `hand_on_furniture_s` (ticks with any hand part touching the table or the bin, times 0.02 s) | 0 s | [`prompts/harness2.md`](../test2-freestanding-mujoco/prompts/harness2.md#L46): "The hand must never touch the furniture; the referee measures it." The bare and Harness 1 prompts do not ask for this, so there the time is only measured. |
+| `no_hand_on_furniture` | all three, Harness 2 only | `hand_on_furniture_s` (ticks with any hand part touching the table or the bin, times 0.02 s) | 0 s | [`prompts/harness2.md`](../test2-freestanding-mujoco/prompts/harness2.md "The hand must never touch the furniture; the referee measures it."): "The hand must never touch the furniture; the referee measures it." The bare and Harness 1 prompts do not ask for this, so there the time is only measured. |
 
 A rule is `{"ok", "value", "threshold"}`. `ok` is `null` when the measurement is missing, for example in a run made
 before the plant recorded it, and `missing` then says what is missing. `strict.success` is `false` if any rule fails,
@@ -75,21 +75,23 @@ out of about 11 ms per tick in all. It does not change the physics: the local `t
 same robot time (31.16 s) and lift hold (4.64 s) as in [quickstart-local.md](quickstart-local.md).
 
 One rule depends on the setup, which the referee gets as `cond`. `controller/run.py` and `controller/run_scripted.py`
-do not pass it yet, so for now `strict.cond` is `null`, and a run with hand contact gets `null` on
-`no_hand_on_furniture` (a run without hand contact passes it in every setup).
+pass it ([`controller/run.py`](../test2-freestanding-mujoco/controller/run.py#L82 'data["referee"] = referee_record(')), so
+`strict.cond` names the setup and `no_hand_on_furniture` applies in Harness 2 only. Without the setup (`cond` `null`),
+a run with hand contact gets `null` on that rule and a run without hand contact passes it.
 
 ## Checked with real episodes
 
-Local episodes through `controller/run_scripted.py`, one at a time. `tests/test_strict_episodes.py` runs the three
+Local episodes through `controller/run_scripted.py`, one at a time, with the setup passed to the referee (`pick.py` and
+`carry2.py` rerun on 14 December after it was). `tests/test_strict_episodes.py` runs the three
 marked with a star when `LLMH_SIM_PYTHON` points at a Python with MuJoCo (38 s here).
 
 | Program (`test2-freestanding-mujoco/tests/`) | Setup, task | Original | Strict |
 |---|---|---|---|
-| `pick.py` | Harness 1, pick | PASS | held in the right hand 4.64 s, pinch 4.64 s; a hand touched the table for 0.74 s, which decides nothing in Harness 1 but shows as `null` until the setup is passed in |
+| `pick.py` | Harness 1, pick | PASS | PASS: held in the right hand 4.64 s, pinch 4.64 s; a hand touched the table for 0.74 s, which is measured and decides nothing in Harness 1 |
 | `pick2.py` (*) | Harness 2, pick | PASS | PASS: held 5.2 s, no hand on furniture |
 | `strict_walk_no_stop.py` (*) | Harness 2, walk | PASS | FAIL: the program ends while the robot walks, still 0.0 s |
 | `strict_walk_stop.py` (*) | Harness 2, walk | PASS | PASS: still 5.34 s at the end, pelvis x -0.014 to -0.006, y 0.075 to 0.087 |
-| `carry2.py` | Harness 2, carry | PASS | released over the bin at (-0.024, 1.245), 0.21 m above its floor, at 0.13 m/s; the cube fell 0.18 s, moved 2 mm sideways and landed on `bin_floor`. The free left hand touched a bin wall for 0.98 s, so `no_hand_on_furniture` fails once the setup is passed in |
+| `carry2.py` | Harness 2, carry | PASS | FAIL: `no_hand_on_furniture`, 0.98 s (the free left hand touched a bin wall). Released over the bin at (-0.024, 1.245), 0.21 m above its floor, at 0.13 m/s; the cube fell 0.18 s, moved 2 mm sideways and landed on `bin_floor` |
 
 `strict_walk_no_stop.py` is a short program the original walk referee passes although it breaks the task: the robot is
 inside the target area when the program ends, but it is still walking. A pick that the original referee passes with the

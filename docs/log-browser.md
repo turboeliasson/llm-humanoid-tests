@@ -2,7 +2,8 @@
 
 `tools/build_site.py` turns the run folders of both tests into a static site: one results table per
 test and setup, and one page per run with every program the model wrote, what it printed, any camera
-frames, and the referee's numbers. It needs only Python 3.9 or newer, no packages.
+frames, and the referee's numbers, including the strict verdict for the runs that have one
+([strict-referee.md](strict-referee.md)). It needs only Python 3.9 or newer, no packages.
 
 Build it and open it from disk (no server needed):
 

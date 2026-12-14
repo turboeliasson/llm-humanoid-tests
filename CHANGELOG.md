@@ -63,6 +63,10 @@ Prompts, harnesses and test 1 did not change.
   Harness 1 program called `locomotion()`, and the longest published bare program used 49.84 s of robot time
   (`20261115-201514-bare-carry-opus-1`, step 47). No prompt changed. The SDK's docstring for `robot.locomotion()` now
   says that a robot without a walking controller refuses it.
+- The docs were brought in line with the changes above. Every code link in `docs/`, `CONTRIBUTING.md` and
+  `SECURITY.md` now carries the text it points at, and `tools/doc_links.py` checks on every change that the text is
+  still there. Statements about how the published runs were made link to the 0.1.0 commit, and statements about the
+  current code link to main. This affects no published run.
 - `plant/localplant.py` reads `/proc` on Linux to see whether the plant is running, because slim containers have no
   `ps` (#22). Before, the runner crashed after the episode there and left the plant running. macOS still uses `ps`.
 

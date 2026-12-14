@@ -86,18 +86,27 @@ Exit code 0 means the referee passed the episode, 1 that it failed it, 2 that a 
 
 What a pass means here: the plant, the harness and the referee work together on your machine. It is not a solved
 task. The stand referee only checks that the robot never fell and is upright at the end; it does not check the
-hand-above-head part of the stand task, and `tests/stand.py` does not try it. The pick referee checks that the cube
-was held at least 10 cm above the table for 2 seconds while the robot stood without leaning on the table. In the
-pick run above the right hand's fingers also touched the table top for 0.74 s; `run.json` records that as
+hand-above-head part of the stand task, and `tests/stand.py` does not try it
+([open question 16](open-questions.md#16-stand-referee-check-the-hand-above-the-head)). The pick referee checks that
+the cube was held at least 10 cm above the table for 2 seconds while the robot stood without leaning on the table. In
+the pick run above the right hand's fingers also touched the table top for 0.74 s; `run.json` records that as
 `hand_on_furniture_s`, but the referee does not count it.
+
+The summary line and the exit code give the original verdict. `run.json` also has the strict verdict for pick, walk
+and carry under `referee.strict` ([strict-referee.md](strict-referee.md)). For the pick run above it passes too: the
+cube was held in the right hand, touching nothing else, for 4.64 s, and the table contact is only measured, because
+the Harness 1 prompt does not ask for it.
 
 Each program in `tests/` was written for one setup. Pass the matching `--cond`:
 
 | Programs | `--cond` | Run locally so far |
 |---|---|---|
 | `stand.py`, `pick.py`, `step.py`, `turn.py`, `walk*.py`, `*_dbg.py` | `harness` | `stand.py` (stand), `pick.py` (pick): pass, on the Mac and in Linux CI |
-| `pick2.py`, `carry2.py`, `carry3.py`, `carry4.py` | `harness2` | `pick2.py` (pick): pass |
-| `loco.py` to `loco4.py` | `bare` | not yet |
+| `pick2.py`, `carry2.py`, `carry3.py`, `carry4.py`, `strict_walk_stop.py`, `strict_walk_no_stop.py` | `harness2` | `pick2.py` (pick): pass; `carry2.py` (carry): pass, strict verdict fail; the two walks: see [strict-referee.md](strict-referee.md#checked-with-real-episodes) |
+| `loco.py` to `loco4.py` | `harness2` | not yet |
+
+The `loco*.py` programs import only the bare SDK, but they switch on the trained walking policy, and since #20 the
+plant allows that only in the Harness 2 setup. Run with `--cond bare`, their first step is refused.
 
 Leave out `jev.py`: it only asks Jev a question, and Jev is a hosted model (see below). You can pass several
 programs in one go; each one becomes one step, like one tool call of a model.
@@ -113,6 +122,9 @@ programs in one go; each one becomes one step, like one tool call of a model.
   programs run and keep files between steps) in `ai/<run id>/`.
 - The plant is shut down at the end, also on Ctrl-C. To check: `.venv/bin/python
   test2-freestanding-mujoco/plant/localplant.py status`, and `... localplant.py stop scripted` to stop one.
+- Every scripted run names its plant `scripted`, and starting a plant stops a running one with the same name. Run one
+  scripted episode at a time, or give each its own `ROBOT_LOCAL_DIR`
+  ([open question 14](open-questions.md#14-give-each-local-plant-its-own-name)).
 
 Jev, the judgment model harness 2 can call, is a hosted model. The scripted runner points the harness at an address
 where nothing listens, so Jev is never called and harness 2 carries on without it, as it does on the pod when Jev is
@@ -187,7 +199,8 @@ On the cloud machine the setup is different (`pod/setup.sh`, `pod/install.sh`, `
   the operator tools and the run records is readable by root only (`chmod 700`)
 - it gets the robot's own socket only. The operator socket (ground truth, scenario reset, shutdown) is root only
 - each setup has its own Python environment, and the bare one has no MuJoCo
-- each program gets at most 300 s of robot time and 900 s of wall time, with a minimal environment
+- each program gets at most 180 s of robot time in bare and 300 s in the harness setups, and 900 s of wall time, with
+  a minimal environment (the published runs had 300 s of robot time in every setup)
 - the machine is rented and thrown away afterwards, and the Jev API key never goes to it (`controller/jev_proxy.py`)
 
 Nothing in those scripts blocks the network, so even the cloud setup is a fence that keeps the model away from the
