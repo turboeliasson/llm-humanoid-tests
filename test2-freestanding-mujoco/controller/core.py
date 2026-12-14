@@ -10,12 +10,13 @@ from __future__ import annotations
 
 import fcntl
 import json
-import os
 import shlex
 import subprocess
 import sys
 import time
 from pathlib import Path
+
+from referee import referee_record
 
 ROOT = Path(__file__).resolve().parent.parent
 REMOTE = "/srv/work/llm-robot-bench"
@@ -115,22 +116,8 @@ def traj_path(pod_id: str, run_id: str, run_dir: Path) -> str:
 
 
 def referee(scenario: str, truth: dict, dump: dict, status: str) -> dict:
-    """Pass or fail from the simulator's ground truth at the end of the episode (the same rules as controller/run.py)."""
-    st = truth["stats"]
-    upright = (not truth["fallen_now"]) and truth["pelvis_up"] > 0.95 and truth["pelvis"][2] > 0.85
-    if scenario == "pick":
-        ok = st.get("max_lift_hold_s", 0) >= 2.0 and upright and not truth["leaning"]
-    elif scenario == "walk":
-        ok = upright and abs(truth["pelvis"][0]) < 0.15 and abs(truth["pelvis"][1]) < 0.20 and not truth["leaning"]
-    elif scenario == "carry":
-        ok = truth["cube_in_bin"] and upright
-    else:
-        ok = upright and st["falls"] == 0
-    return {"success": bool(ok), "upright_at_end": bool(upright), "falls": st["falls"], "resets": st["resets"],
-            "first_fall_t": st["first_fall_t"], "max_cube_lift_m": st["max_cube_lift"], "max_lift_hold_s": st.get("max_lift_hold_s", 0),
-            "leaning_at_end": truth["leaning"], "pelvis_end": truth["pelvis"], "cube_end": truth["cube"], "cube_in_bin": truth["cube_in_bin"],
-            "robot_time_s": truth["time"], "hand_on_furniture_s": truth.get("hand_on_furniture_s"), "hand_hits": truth.get("hand_hits"),
-            "ai_claimed_complete": status == "complete", "traj_frames": dump.get("frames")}
+    """Pass or fail from the simulator's ground truth at the end of the episode (controller/referee.py)."""
+    return referee_record(scenario, truth, status, dump.get("frames"))
 
 
 def _update(run_dir: Path, fn) -> dict:

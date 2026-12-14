@@ -20,24 +20,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from adapters import Session, for_model  # noqa: E402
-from core import ROOT, op, pod  # noqa: E402
-
-TASKS = {
-    "pick": "Pick up the orange cube from the table with the right hand, lift it at least 10 cm above the table top and hold it "
-            "there for at least 2 seconds, while the robot stands on its own two feet without leaning on the table.",
-    "walk": "The robot stands about 1.3 m in front of a table. Walk forward 1.0 m so it stands directly in front of the table, "
-            "then stand still on its own feet for at least 3 seconds.",
-    "carry": "Pick up the orange cube from the table, carry it to the blue bin that stands 1.3 m to the robot's left, and drop "
-             "the cube into the bin. The robot must still be standing at the end.",
-    "stand": "Keep the robot standing on its own two feet for 20 seconds, then raise the right hand above the head and hold it "
-             "there for 5 seconds without falling.",
-}
+from core import ROOT, TASKS, op, start_robot, stop_robot, traj_path  # noqa: E402
+from referee import referee_record  # noqa: E402
 
 ap = argparse.ArgumentParser(
-    description="Run one episode on a robot pod and score it with the referee.",
+    description="Run one episode on a robot pod (or on this machine with --pod local) and score it with the referee.",
     epilog="Codex only: set CODEX_USAGE_GUARD_PCT=90 to stop a Codex session near the plan's usage cap "
            "(see controller/adapters/codex.py).")
-ap.add_argument("--pod", required=True)
+ap.add_argument("--pod", required=True, help='robot machine id, or "local" to run the plant on this machine')
 ap.add_argument("--cond", choices=["bare", "harness", "harness2"], required=True)
 ap.add_argument("--scenario", choices=list(TASKS), required=True)
 ap.add_argument("--label", required=True)
@@ -54,7 +44,7 @@ run.mkdir(parents=True)
 name = a.label.replace("/", "_")
 system = (ROOT / "prompts" / f"{a.cond}.md").read_text()
 (run / "system.md").write_text(system)
-print(pod(a.pod, f"bash pod/start_robot.sh {name} {a.scenario}").strip())
+print(start_robot(a.pod, name, a.scenario).strip())
 summary = {"id": run_id, "name": name, "pod": a.pod, "cond": a.cond, "scenario": a.scenario, "task": TASKS[a.scenario],
            "model": f"{a.model}:{a.effort}", "adapter": adapter.__name__.rsplit(".", 1)[-1], "status": "running", "steps": [],
            "started": time.time(), "max_calls": a.max_calls}
@@ -72,28 +62,17 @@ except Exception as e:  # still run the referee, so the folder records where the
     print(f"session ended with an error: {session_error}", file=sys.stderr)
 
 # ---- referee ----
-truth = op(a.pod, name, {"op": "truth"})
-pod(a.pod, f"mkdir -p /srv/out/{run_id}")
-dump = op(a.pod, name, {"op": "dump", "path": f"/srv/out/{run_id}/traj.npz"})
+try:
+    truth = op(a.pod, name, {"op": "truth"})
+    dump = op(a.pod, name, {"op": "dump", "path": traj_path(a.pod, run_id, run)})
+finally:
+    stop_robot(a.pod, name)  # shuts a local plant down; a pod's plant keeps running as before
 data = json.loads((run / "run.json").read_text())
 if data["status"] == "running":
     data["status"] = "stopped"
 if session_error:
     data["session_error"] = session_error
-st = truth["stats"]
-upright = (not truth["fallen_now"]) and truth["pelvis_up"] > 0.95 and truth["pelvis"][2] > 0.85
-if a.scenario == "pick":
-    ok = st.get("max_lift_hold_s", 0) >= 2.0 and upright and not truth["leaning"]
-elif a.scenario == "walk":
-    ok = upright and abs(truth["pelvis"][0]) < 0.15 and abs(truth["pelvis"][1]) < 0.20 and not truth["leaning"]
-elif a.scenario == "carry":
-    ok = truth["cube_in_bin"] and upright
-else:
-    ok = upright and st["falls"] == 0
-data["referee"] = {"success": bool(ok), "upright_at_end": bool(upright), "falls": st["falls"], "resets": st["resets"],
-                   "first_fall_t": st["first_fall_t"], "max_cube_lift_m": st["max_cube_lift"], "max_lift_hold_s": st.get("max_lift_hold_s", 0),
-                   "leaning_at_end": truth["leaning"], "pelvis_end": truth["pelvis"], "cube_end": truth["cube"], "cube_in_bin": truth["cube_in_bin"],
-                   "robot_time_s": truth["time"], "hand_on_furniture_s": truth.get("hand_on_furniture_s"), "hand_hits": truth.get("hand_hits"), "ai_claimed_complete": data["status"] == "complete", "traj_frames": dump.get("frames")}
+data["referee"] = referee_record(a.scenario, truth, data["status"], dump.get("frames"))
 data["finished"] = time.time()
 data["llm_wall_s"] = round(sum(s.get("llm_wall_s", 0) for s in data["steps"]), 1)
 data["exec_wall_s"] = round(sum(s.get("exec_wall_s", 0) for s in data["steps"]), 1)
