@@ -115,7 +115,7 @@ def start(name: str, scenario: str = "pick", timeout: float = 180.0) -> str:
     with log.open("w") as out:
         p = subprocess.Popen([sys.executable, str(HERE / "server.py"), "--name", name, "--scenario", scenario],
                              stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT, env=_env(),
-                             cwd=str(ROOT), start_new_session=True)
+                             cwd=str(log.parent), start_new_session=True)   # MuJoCo writes MUJOCO_LOG.TXT here
     (run_dir() / f"{name}.pid").write_text(str(p.pid))
     end = time.time() + timeout
     while time.time() < end:
@@ -134,7 +134,7 @@ def exec_program(name: str, run_id: str, step: int, cond: str, code: str, timeou
     """Run one program through plant/exec_code.py, exactly as the pod does, minus the locked-down user.
     Returns exec_code.py's JSON output."""
     p = subprocess.run([sys.executable, str(HERE / "exec_code.py"), name, run_id, str(step), cond], input=code,
-                       capture_output=True, text=True, timeout=timeout, env=_env(), cwd=str(ROOT))
+                       capture_output=True, text=True, timeout=timeout, env=_env(), cwd=str(state_dir()))
     if p.returncode:
         raise RuntimeError(f"exec_code failed ({p.returncode}): {p.stderr[-800:]} {p.stdout[-400:]}")
     return p.stdout
