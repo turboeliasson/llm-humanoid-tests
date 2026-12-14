@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "run-test1.schema.json",
+  "title": "Test 1 run record (test1-arms-isaaclab/runs/<run id>/run.json)",
+  "description": "Written by controller/run_episode.py (one model call per turn) and controller/run_harness.py with controller/harness_core.py (one long agent session, \"harness\": \"continuous\"). Derived from the 15 published runs. Fields marked 'not in published runs' are ones the code can write but no published run has. A new field or value needs a schema update.",
+  "type": "object",
+  "required": ["id", "task", "model", "label", "api", "viewer", "status", "steps", "started"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[0-9]{8}-[0-9]{6}(-.+)?$", "description": "Folder name: local start time plus the label."},
+    "task": {"type": "string", "minLength": 1},
+    "model": {"type": "string", "pattern": "^(claude|codex|agy|vertex):[^:]+(:[^:]+)?$", "description": "backend:model[:effort]"},
+    "label": {"type": "string", "description": "Benchmark label. Aborted or stopped runs had -aborted or -stopped appended by hand."},
+    "api": {"type": "string", "pattern": "^http://127\\.0\\.0\\.1:[0-9]+$", "description": "Local tunnel to the robot API."},
+    "viewer": {"type": "string", "pattern": "^http://localhost:[0-9]+$"},
+    "harness": {"const": "continuous", "description": "Only in run_harness.py runs."},
+    "system_prompt": {"type": "string", "pattern": "^system[A-Za-z0-9_]*\\.md$", "description": "Prompt file under prompts/. Only in run_harness.py runs; the others used prompts/system.md."},
+    "status": {
+      "description": "How the session ended. 'aborted: <reason>' was set by hand for runs stopped by an infrastructure problem.",
+      "anyOf": [
+        {"enum": ["complete", "failed", "out_of_steps", "stopped", "running"]},
+        {"type": "string", "pattern": "^aborted: .+"}
+      ]
+    },
+    "started": {"type": "number", "description": "Unix time."},
+    "finished": {"type": "number", "description": "Unix time, written with the referee verdict."},
+    "last_tool_return": {"type": "number", "description": "Unix time the last program's result went back to the model (continuous harness)."},
+    "max_calls": {"type": "integer", "minimum": 1, "description": "Tool-call budget of a continuous-harness run; 1000000000 means no limit."},
+    "video_on_pod": {"type": ["string", "null"], "description": "Path of the recorded video on the GPU pod (not published)."},
+    "max_lift_m": {"type": "number", "description": "Highest truth_after.cube_bottom_above_table_m over the steps (cube task)."},
+    "min_cover_on_duvet": {"type": "number", "minimum": 0, "maximum": 1, "description": "Lowest truth_after.cover_on_duvet over the steps (duvet task)."},
+    "referee": {"oneOf": [{"$ref": "#/$defs/cubeReferee"}, {"$ref": "#/$defs/coverReferee"}]},
+    "steps": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/step"}}
+  },
+  "$defs": {
+    "vec3": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "cubeReferee": {
+      "type": "object",
+      "description": "Cube task: success when the cube bottom is at least 10 cm above the table now and again after a further 2 s hold.",
+      "required": ["lift_end_m", "lift_after_hold_m", "success", "ai_claimed_complete"],
+      "additionalProperties": false,
+      "properties": {
+        "lift_end_m": {"type": "number"},
+        "lift_after_hold_m": {"type": "number"},
+        "success": {"type": "boolean"},
+        "ai_claimed_complete": {"type": "boolean"},
+        "touch_at_end_N": {"type": "object", "additionalProperties": {"type": "number"}, "description": "Continuous harness only."},
+        "parts_in_contact": {"type": "array", "items": {"type": "string"}, "description": "Continuous harness only."}
+      }
+    },
+    "coverReferee": {
+      "type": "object",
+      "description": "Duvet task (run_harness.py --referee cover_off). Not in published runs: none of them reached the referee.",
+      "required": ["cover_on_duvet", "duvet_center_z", "success", "ai_claimed_complete"],
+      "additionalProperties": false,
+      "properties": {
+        "cover_on_duvet": {"type": "number", "minimum": 0, "maximum": 1},
+        "duvet_center_z": {"type": "number"},
+        "success": {"type": "boolean"},
+        "ai_claimed_complete": {"type": "boolean"}
+      }
+    },
+    "cubeTruth": {
+      "type": "object",
+      "required": ["sim_time", "cube_true", "cube_bottom_above_table_m"],
+      "additionalProperties": false,
+      "properties": {
+        "sim_time": {"type": "number", "minimum": 0},
+        "cube_true": {"$ref": "#/$defs/vec3"},
+        "cube_bottom_above_table_m": {"type": "number"}
+      }
+    },
+    "extentEntry": {
+      "type": "object",
+      "required": ["center", "bbox_min", "bbox_max"],
+      "additionalProperties": false,
+      "properties": {"center": {"$ref": "#/$defs/vec3"}, "bbox_min": {"$ref": "#/$defs/vec3"}, "bbox_max": {"$ref": "#/$defs/vec3"}}
+    },
+    "bedTruth": {
+      "type": "object",
+      "required": ["sim_time", "cover_on_duvet", "extent"],
+      "additionalProperties": false,
+      "properties": {
+        "sim_time": {"type": "number", "minimum": 0},
+        "cover_on_duvet": {"type": "number", "minimum": 0, "maximum": 1},
+        "extent": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/extentEntry"}}
+      }
+    },
+    "event": {
+      "type": "object",
+      "description": "One line of step-NN/events.jsonl. The SDK writes the kinds below; the model's own code may log any other kind with any fields.",
+      "required": ["t", "kind"],
+      "properties": {"t": {"type": "number"}, "kind": {"type": "string", "minLength": 1}},
+      "allOf": [
+        {"if": {"properties": {"kind": {"const": "move_joints"}}},
+         "then": {"required": ["n_joints", "duration", "wall_s", "sim_time", "cube"],
+                  "properties": {"n_joints": {"type": "integer", "minimum": 0}, "duration": {"type": "number", "minimum": 0},
+                                 "wall_s": {"type": "number", "minimum": 0}, "sim_time": {"type": ["number", "null"]},
+                                 "cube": {"oneOf": [{"$ref": "#/$defs/vec3"}, {"type": "null"}]},
+                                 "error": {"type": ["string", "null"]}, "intent": {"type": "string"},
+                                 "watchdog": {"type": "object", "required": ["stopped"]}}}},
+        {"if": {"properties": {"kind": {"const": "watchdog"}}},
+         "then": {"required": ["state", "p_stop", "wall_s"],
+                  "properties": {"state": {"type": "object"}, "p_stop": {"type": "number", "minimum": 0, "maximum": 1},
+                                 "wall_s": {"type": "number", "minimum": 0}}}},
+        {"if": {"properties": {"kind": {"const": "jev"}}},
+         "then": {"required": ["state", "questions", "answers", "wall_s"],
+                  "properties": {"state": {"type": "object"}, "questions": {"type": "object"}, "answers": {"type": "object"},
+                                 "wall_s": {"type": "number", "minimum": 0}}}},
+        {"if": {"properties": {"kind": {"const": "walk_to"}}},
+         "then": {"required": ["x", "y", "yaw", "duration", "wall_s"],
+                  "properties": {"x": {"type": "number"}, "y": {"type": "number"}, "yaw": {"type": ["number", "null"]},
+                                 "duration": {"type": "number", "minimum": 0}, "wall_s": {"type": "number", "minimum": 0},
+                                 "error": {"type": ["string", "null"]}}}}
+      ]
+    },
+    "step": {
+      "type": "object",
+      "description": "One turn: one program the model wrote and its result. Episode runs also record the model call (llm, model, tokens).",
+      "required": ["n", "status", "sim_time_before", "t_start"],
+      "additionalProperties": false,
+      "properties": {
+        "n": {"type": "integer", "minimum": 1},
+        "status": {"enum": ["thinking", "running", "done", "no_code"], "description": "thinking: the model never answered (aborted runs). running: the result was never recorded."},
+        "sim_time_before": {"type": "number", "minimum": 0},
+        "t_start": {"type": "number", "description": "Unix time. Episode runs: before the model call. Continuous harness: when the program arrived."},
+        "llm": {"type": "string"},
+        "model": {"type": "string"},
+        "input_tokens": {"type": ["integer", "null"], "minimum": 0},
+        "output_tokens": {"type": ["integer", "null"], "minimum": 0},
+        "thinking_tokens": {"type": ["integer", "null"], "minimum": 0},
+        "total_tokens": {"type": ["integer", "null"], "minimum": 0},
+        "is_error": {"type": ["boolean", "null"]},
+        "error": {"type": "string", "description": "Not in published runs."},
+        "llm_retries": {"type": "array", "items": {"type": "string"}},
+        "llm_wall_s": {"type": "number", "minimum": 0},
+        "code": {"type": "string"},
+        "explanation": {"type": "string"},
+        "output": {"type": "string"},
+        "exec_wall_s": {"type": "number", "minimum": 0},
+        "sim_time_after": {"type": "number", "minimum": 0},
+        "events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+        "cube_after": {"oneOf": [{"$ref": "#/$defs/vec3"}, {"type": "null"}], "description": "Perceived (noisy) cube position after the program; null in the bed scene."},
+        "truth_after": {"oneOf": [{"$ref": "#/$defs/cubeTruth"}, {"$ref": "#/$defs/bedTruth"}]}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "done"}}},
+         "then": {"required": ["code", "explanation", "output", "llm_wall_s", "exec_wall_s", "sim_time_after", "events", "cube_after", "truth_after"]}},
+        {"if": {"properties": {"status": {"const": "running"}}},
+         "then": {"required": ["code", "explanation", "llm_wall_s"]}},
+        {"if": {"properties": {"status": {"const": "no_code"}}},
+         "then": {"required": ["code", "output"]}}
+      ]
+    }
+  }
+}
