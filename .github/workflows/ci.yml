@@ -55,43 +55,14 @@ jobs:
           cache-dependency-path: pyproject.toml
       - name: Install (quickstart step 1)
         run: |
-          nproc; lscpu | grep -E "Model name|^CPU\(s\)" || true
+          lscpu | grep -E "Model name|^CPU\(s\)" || true
           python -m venv .venv
           .venv/bin/pip install ".[ai]"
           .venv/bin/pip freeze
-      - name: Offscreen OpenGL before any apt install (diagnostic)
-        run: |
-          cat > "$RUNNER_TEMP/probe.py" <<'EOF'
-          import os, sys
-          gl = os.environ["MUJOCO_GL"]
-          try:
-              import mujoco
-          except Exception as e:
-              print(f"{gl}: import mujoco failed: {type(e).__name__}: {e}")
-              sys.exit(0)
-          print(f"{gl}: import mujoco ok, GLContext {mujoco.GLContext}")
-          try:
-              m = mujoco.MjModel.from_xml_string(
-                  "<mujoco><worldbody><light pos='0 0 3'/><geom type='box' size='.1 .1 .1' rgba='1 .5 0 1'/>"
-                  "<camera name='c' pos='0 -1 0' xyaxes='1 0 0 0 0 1'/></worldbody></mujoco>")
-              d = mujoco.MjData(m)
-              mujoco.mj_forward(m, d)
-              r = mujoco.Renderer(m, 240, 320)
-              r.update_scene(d, camera="c")
-              img = r.render()
-              from OpenGL import GL
-              print(f"{gl}: render ok, mean {img.mean():.2f}, renderer {GL.glGetString(GL.GL_RENDERER)}, "
-                    f"version {GL.glGetString(GL.GL_VERSION)}")
-          except Exception as e:
-              print(f"{gl}: render failed: {type(e).__name__}: {e}")
-          EOF
-          ldconfig -p | grep -E "libEGL|libOSMesa|libGL\.so|libGLX_mesa|libgbm" || echo "no GL libraries found"
-          for gl in egl osmesa; do MUJOCO_GL=$gl .venv/bin/python "$RUNNER_TEMP/probe.py"; done
-      - name: OpenGL libraries for the head camera
+      - name: EGL for the head camera (Mesa's software renderer, no GPU)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends libegl1 libgl1-mesa-dri libosmesa6
-          for gl in egl osmesa; do MUJOCO_GL=$gl .venv/bin/python "$RUNNER_TEMP/probe.py"; done | tee "$RUNNER_TEMP/probe.txt"
+          sudo apt-get install -y -qq --no-install-recommends libegl1 libgl1-mesa-dri
       - name: Build the robot model and check it against the committed files (quickstart step 2)
         run: |
           .venv/bin/python test2-freestanding-mujoco/plant/export_model.py --mjb-only | tee "$RUNNER_TEMP/build.txt"
@@ -130,12 +101,19 @@ jobs:
           print("\n".join(bad) or f"identical: referee, {len(a['steps'])} step(s), {ta['qpos'].shape[0]} trajectory frames")
           sys.exit(1 if bad else 0)
           EOF
-      - name: Pick check with the head camera (quickstart step 3)
+      - name: Pick check with the head camera, rendered through EGL (quickstart step 3)
         run: |
-          if ! grep -q "^egl: render ok" "$RUNNER_TEMP/probe.txt"; then export MUJOCO_GL=osmesa; fi
-          echo "MUJOCO_GL=${MUJOCO_GL:-unset (the local plant uses egl)}"
           .venv/bin/python test2-freestanding-mujoco/controller/run_scripted.py --cond harness --scenario pick \
             --label pick --out ci-out/runs test2-freestanding-mujoco/tests/pick.py
+      - name: Stand check in a slim container (Debian, no ps, no OpenGL libraries)
+        run: |
+          docker run --rm -v "$PWD:/repo" -w /repo -e PIP_DISABLE_PIP_VERSION_CHECK=1 -e PIP_PROGRESS_BAR=off \
+            python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 sh -ec '
+              command -v ps || echo "this image has no ps"
+              python -m venv /venv
+              /venv/bin/pip install -q .
+              /venv/bin/python test2-freestanding-mujoco/controller/run_scripted.py --cond harness --scenario stand \
+                --label stand-slim --out ci-out/runs test2-freestanding-mujoco/tests/stand.py'
       - name: Results
         if: always()
         run: |
