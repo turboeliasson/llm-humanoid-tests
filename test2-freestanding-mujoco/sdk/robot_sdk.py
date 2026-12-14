@@ -135,10 +135,10 @@ class Robot:
         return o
 
     def locomotion(self, vx: float = 0.0, vy: float = 0.0, wz: float = 0.0):
-        """Built-in walking, the same thing the remote control drives: a trained leg controller that keeps the robot
-        balanced and follows a velocity command in the robot's own heading frame (vx forward m/s, vy left m/s,
-        wz turn rate rad/s, counter-clockwise). All zeros = stand still and keep balance. While it is on, it owns the
-        12 leg motors; your commands to waist, head, arms and fingers still apply. Takes effect on the next step."""
+        """Built-in walking: a trained leg controller that keeps the robot balanced and follows a velocity command in
+        the robot's own heading frame (vx forward m/s, vy left m/s, wz turn rate rad/s, counter-clockwise). All zeros =
+        stand still and keep balance. While on, it owns the 12 leg motors; your commands to waist, head, arms and fingers
+        still apply. Takes effect on the next step. A robot without a walking controller refuses that step: RobotError."""
         self._pending["loco"] = True
         self._pending["vel"] = [float(vx), float(vy), float(wz)]
 

@@ -3,7 +3,8 @@
     python plant/exec_code.py NAME RUN_ID STEP COND < code.py      -> prints one JSON object
 
 The program runs in /srv/ai/RUN_ID (files there survive between programs), sees only the robot socket and the
-SDK for its condition, and gets at most BUDGET seconds of robot time and WALL seconds of wall time.
+SDK for its condition, and gets at most WALL seconds of wall time. Before it starts, the plant is told the rules of
+its setup (plant/setups.py): the robot-time budget, and whether robot.locomotion() may switch on the walking policy.
 
 Local mode (ROBOT_LOCAL_DIR set, see plant/localplant.py): the same steps on your own machine, with working and
 result folders under ROBOT_LOCAL_DIR and the SDK read straight from the repo. The program runs as YOU, not as a
@@ -22,12 +23,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from opclient import op  # noqa: E402
+from setups import WALL_S as WALL, rules  # noqa: E402
 
-BUDGET, WALL = 300.0, 900
 ROOT = Path(__file__).resolve().parent.parent
 LOCAL = os.environ.get("ROBOT_LOCAL_DIR")
 RUN_DIR = os.environ.get("ROBOT_RUN_DIR", "/run/robot")
 name, run_id, step, cond = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
+rule = rules(cond)          # an unknown setup stops here, before anything runs
 code = sys.stdin.read()
 work = (Path(LOCAL) / "ai" if LOCAL else Path("/srv/ai")) / run_id
 res_dir = (Path(LOCAL) / "results" if LOCAL else Path("/srv/results")) / run_id
@@ -54,7 +56,7 @@ src.write_text(code)
 if not LOCAL:
     subprocess.run(["chown", "-R", "ai:ai", str(work)], check=False)
 before = op(name, {"op": "truth"})
-op(name, {"op": "budget", "seconds": BUDGET})
+op(name, {"op": "budget", "seconds": rule["robot_time_s"], "walking_policy": rule["walking_policy"]})
 env = {"ROBOT_SOCK": os.path.join(RUN_DIR, f"{name}.sock"), "ROBOT_ATTACH": str(attach), "HOME": str(work),
        "PYTHONUNBUFFERED": "1", "OMP_NUM_THREADS": "2",
        "JEV_PROXY": os.environ.get("JEV_PROXY", "http://127.0.0.1:18770"), "ROBOT_COND": cond}

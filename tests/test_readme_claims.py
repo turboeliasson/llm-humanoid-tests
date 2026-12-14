@@ -215,13 +215,16 @@ def test_task_geometry():
 
 
 def test_setups_as_described():
-    claim(r"One flaw: the SDK still has a `robot\.locomotion\(\)` call that switches on the trained walking policy\. The "
-          r"bare prompt does not mention it and no bare run called it")
+    claim(r"The bare SDK also has `robot\.locomotion\(\)`, which switches on the trained walking policy that Harness 2 "
+          r"uses\. No bare run called it, and the robot now refuses it in the bare and Harness 1 setups\.")
     assert "def locomotion(self" in (TEST2 / "sdk" / "robot_sdk.py").read_text()
     assert "locomotion" not in (TEST2 / "prompts" / "bare.md").read_text()
     bare_calls = [str(p) for d in RUN_DIRS2 if load_run(d)["cond"] == "bare" for p in d.glob("step-*/code.py")
                   if "locomotion" in p.read_text()]
     assert bare_calls == []
+    setups = module("setups")        # the plant refuses it where this says so (tests/test_setups.py checks the plant)
+    assert not setups.rules("bare")["walking_policy"] and not setups.rules("harness")["walking_policy"]
+    assert setups.rules("harness2")["walking_policy"]
     claim(r"\*\*Harness 1\*\* \(`prompts/harness\.md`, `harness/`\): hand-written balance, slow stepping, IK and a cube "
           r"finder\. Nothing trained\.")
     h1 = (TEST2 / "harness" / "h2.py").read_text()
