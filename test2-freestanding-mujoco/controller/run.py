@@ -1,22 +1,25 @@
-"""Run one episode: one long Claude Code session (subscription login) that acts only through run_robot_code.
+"""Run one episode: one long agent session (subscription login) that acts only through run_robot_code.
 
-    python3 controller/run.py --pod POD --cond bare|harness --scenario pick|walk|carry --label NAME [--model opus --effort xhigh]
+    python3 controller/run.py --pod POD --cond bare|harness|harness2 --scenario pick|walk|carry --label NAME [--model opus --effort xhigh]
 
-cond bare    = the model gets the task and the robot's own interface, nothing else   (prompts/bare.md)
-cond harness = the model also gets the hand-written harness: balance, kinematics, grasps, perception, Jev  (prompts/harness.md)
-Nothing in either condition is trained. A referee reads the simulator's ground truth at the end.
+cond bare     = the model gets the task and the robot's own interface, nothing else   (prompts/bare.md)
+cond harness  = the model also gets the hand-written harness: balance, kinematics, grasps, perception, Jev  (prompts/harness.md)
+cond harness2 = trained walking and balance with hand-written manipulation and Jev  (prompts/harness2.md)
+A referee reads the simulator's ground truth at the end.
+
+The model name picks the session adapter in controller/adapters/: gpt-* runs through Codex (adapters/codex.py),
+everything else through Claude Code (adapters/claude_code.py). See docs/adding-a-model.md.
 """
 from __future__ import annotations
 
 import argparse
 import json
-import os
-import subprocess
 import sys
 import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+from adapters import Session, for_model  # noqa: E402
 from core import ROOT, op, pod  # noqa: E402
 
 TASKS = {
@@ -30,17 +33,21 @@ TASKS = {
              "there for 5 seconds without falling.",
 }
 
-ap = argparse.ArgumentParser()
+ap = argparse.ArgumentParser(
+    description="Run one episode on a robot pod and score it with the referee.",
+    epilog="Codex only: set CODEX_USAGE_GUARD_PCT=90 to stop a Codex session near the plan's usage cap "
+           "(see controller/adapters/codex.py).")
 ap.add_argument("--pod", required=True)
 ap.add_argument("--cond", choices=["bare", "harness", "harness2"], required=True)
 ap.add_argument("--scenario", choices=list(TASKS), required=True)
 ap.add_argument("--label", required=True)
-ap.add_argument("--model", default="opus")
-ap.add_argument("--effort", default="xhigh")
+ap.add_argument("--model", default="opus", help="model name; it also picks the adapter: gpt-* uses Codex, anything else Claude Code")
+ap.add_argument("--effort", default="xhigh", help="reasoning effort, passed to the agent CLI as is")
 ap.add_argument("--max-calls", type=int, default=60)
 ap.add_argument("--timeout-h", type=float, default=3.0)
 a = ap.parse_args()
 
+adapter = for_model(a.model)
 run_id = time.strftime("%Y%m%d-%H%M%S") + f"-{a.label}"
 run = ROOT / "runs" / run_id
 run.mkdir(parents=True)
@@ -49,26 +56,20 @@ system = (ROOT / "prompts" / f"{a.cond}.md").read_text()
 (run / "system.md").write_text(system)
 print(pod(a.pod, f"bash pod/start_robot.sh {name} {a.scenario}").strip())
 summary = {"id": run_id, "name": name, "pod": a.pod, "cond": a.cond, "scenario": a.scenario, "task": TASKS[a.scenario],
-           "model": f"{a.model}:{a.effort}", "status": "running", "steps": [], "started": time.time(), "max_calls": a.max_calls}
+           "model": f"{a.model}:{a.effort}", "adapter": adapter.__name__.rsplit(".", 1)[-1], "status": "running", "steps": [],
+           "started": time.time(), "max_calls": a.max_calls}
 (run / "run.json").write_text(json.dumps(summary, indent=1))
 (ROOT / "runs" / "LATEST").write_text(run_id)
 
-mcp = {"mcpServers": {"robot": {"command": sys.executable, "args": [str(ROOT / "controller" / "robot_mcp.py")], "env": {"RUN_DIR": str(run)}}}}
 user_msg = f"Task: {TASKS[a.scenario]}\n\nStart by observing the robot with run_robot_code."
-first = json.dumps({"type": "user", "message": {"role": "user", "content": [{"type": "text", "text": user_msg}]}}) + "\n"
-empty = Path(os.environ.get("TMPDIR", "/tmp")) / f"bench-{run_id}"
-empty.mkdir(exist_ok=True)
-env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}  # subscription login only
-env.update(RUN_DIR=str(run), MCP_TOOL_TIMEOUT="3600000", MCP_TIMEOUT="60000")
-cmd = ["claude", "-p", "--input-format", "stream-json", "--model", a.model, "--effort", a.effort, "--system-prompt", system,
-       "--mcp-config", json.dumps(mcp), "--strict-mcp-config", "--tools", "", "--allowedTools", "mcp__robot__run_robot_code",
-       "--output-format", "stream-json", "--verbose", "--setting-sources", "", "--no-session-persistence",
-       "--max-turns", str(a.max_calls + 8)]
-with (run / "agent_transcript.jsonl").open("w") as out:
-    try:
-        subprocess.run(cmd, input=first, text=True, stdout=out, stderr=subprocess.STDOUT, env=env, cwd=str(empty), timeout=a.timeout_h * 3600)
-    except subprocess.TimeoutExpired:
-        pass
+session = Session(system_prompt=system, first_message=user_msg, run_dir=run, mcp_server=ROOT / "controller" / "robot_mcp.py",
+                  model=a.model, effort=a.effort, timeout_s=a.timeout_h * 3600, max_calls=a.max_calls)
+session_error = None
+try:
+    adapter.run(session)
+except Exception as e:  # still run the referee, so the folder records where the robot ended up
+    session_error = f"{type(e).__name__}: {e}"
+    print(f"session ended with an error: {session_error}", file=sys.stderr)
 
 # ---- referee ----
 truth = op(a.pod, name, {"op": "truth"})
@@ -77,6 +78,8 @@ dump = op(a.pod, name, {"op": "dump", "path": f"/srv/out/{run_id}/traj.npz"})
 data = json.loads((run / "run.json").read_text())
 if data["status"] == "running":
     data["status"] = "stopped"
+if session_error:
+    data["session_error"] = session_error
 st = truth["stats"]
 upright = (not truth["fallen_now"]) and truth["pelvis_up"] > 0.95 and truth["pelvis"][2] > 0.85
 if a.scenario == "pick":
@@ -96,3 +99,4 @@ data["llm_wall_s"] = round(sum(s.get("llm_wall_s", 0) for s in data["steps"]), 1
 data["exec_wall_s"] = round(sum(s.get("exec_wall_s", 0) for s in data["steps"]), 1)
 (run / "run.json").write_text(json.dumps(data, indent=1, default=str))
 print(json.dumps({"run": run_id, "status": data["status"], "calls": len(data["steps"]), "referee": data["referee"]}, indent=1))
+sys.exit(1 if session_error else 0)
