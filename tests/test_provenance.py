@@ -72,23 +72,34 @@ def test_folder_listing_skips_bytecode(tmp_path):
     assert prov.folder_files(tmp_path) == ["h2.py", "sub/a.json"]
 
 
-@pytest.mark.parametrize("source, cond, want", [
-    ("BUDGET, WALL = 300.0, 900\n", "bare", {"program_robot_s": 300.0, "program_wall_s": 900}),
-    ("BUDGET = {'bare': 180.0, 'harness': 300.0}\nWALL = 900\n", "bare", {"program_robot_s": 180.0, "program_wall_s": 900}),
-    ("BUDGET = {'bare': 180.0}\nWALL = 900\n", "harness2", {"program_robot_s": None, "program_wall_s": 900}),
-    ("BUDGET = 60 * 5\nWALL = 900\n", "bare", {"program_robot_s": None, "program_wall_s": 900}),
-    ("WALL = 900\n", "bare", {"program_robot_s": None, "program_wall_s": 900}),
-    ("this is not python(\n", "bare", {"program_robot_s": None, "program_wall_s": None}),
-])
-def test_program_limits_are_read_without_running_exec_code(source, cond, want):
-    values, reasons = prov.program_limits(source, cond)
-    assert values == want
-    assert sorted(reasons) == sorted(k for k, v in want.items() if v is None)
+SETUPS = load_module(TEST2 / "plant" / "setups.py", "_bench_setups_for_provenance")
 
 
-def test_program_limits_of_this_checkout_are_numbers():
-    values, reasons = prov.program_limits((TEST2 / "plant" / "exec_code.py").read_text(), "harness2")
-    assert reasons == {} and all(isinstance(v, (int, float)) and v > 0 for v in values.values())
+@pytest.mark.parametrize("cond", ["bare", "harness", "harness2"])
+def test_setup_rules_are_what_setups_py_gives_exec_code(cond):
+    values, reasons = prov.setup_rules(TEST2 / "plant" / "setups.py", cond)
+    rule = SETUPS.rules(cond)
+    assert values == {"program_robot_s": rule["robot_time_s"], "program_wall_s": SETUPS.WALL_S,
+                      "walking_policy_allowed": rule["walking_policy"]}
+    assert reasons == {}
+    assert values["walking_policy_allowed"] is (cond in SETUPS.WALKING_POLICY)
+
+
+def test_setup_rules_degrade_with_a_reason(tmp_path):
+    keys = {"program_robot_s", "program_wall_s", "walking_policy_allowed"}
+    values, reasons = prov.setup_rules(tmp_path / "setups.py", "bare", "on the pod")        # a pod from before setups.py
+    assert values == dict.fromkeys(keys) and set(reasons) == keys
+    assert reasons["program_robot_s"] == "plant/setups.py not found on the pod (plant code from before the per-setup rules)"
+    (tmp_path / "broken.py").write_text("ROBOT_TIME_S = {\n")
+    values, reasons = prov.setup_rules(tmp_path / "broken.py", "bare")
+    assert values == dict.fromkeys(keys) and "could not be loaded" in reasons["program_wall_s"]
+    values, reasons = prov.setup_rules(TEST2 / "plant" / "setups.py", "no-such-setup")
+    assert values["program_robot_s"] is values["walking_policy_allowed"] is None and values["program_wall_s"]
+    assert "gave no answer (ValueError)" in reasons["walking_policy_allowed"]
+    (tmp_path / "nowall.py").write_text("def rules(cond):\n    return {'robot_time_s': 1.0, 'walking_policy': False}\n")
+    values, reasons = prov.setup_rules(tmp_path / "nowall.py", "bare")
+    assert values == {"program_robot_s": 1.0, "program_wall_s": None, "walking_policy_allowed": False}
+    assert list(reasons) == ["program_wall_s"]
 
 
 def test_seed_is_read_from_the_plant_start_line():
@@ -152,7 +163,7 @@ def test_scripted_block_has_every_key_and_a_reason_for_every_null():
     assert set(block["null_reasons"]) >= {"adapter", "agent_cli_version", "prompt_file", "prompt_via", "first_message_sha256"}
     assert block["seed"] == block["seed_plant_reported"] == 0 and block["plant_side"] == "local"
     for rel in ("controller/run_scripted.py", "controller/core.py", "controller/referee.py", "plant/server.py",
-                "plant/exec_code.py", "plant/walk/policy.onnx", "plant/walk/policy_spec.json", "model/kinematics.json",
+                "plant/exec_code.py", "plant/setups.py", "plant/walk/policy.onnx", "plant/walk/policy_spec.json", "model/kinematics.json",
                 "model/standing_qpos.npy", "sdk/robot_sdk.py", "harness/h2.py", "harness/pinch_table.json",
                 "model/scene.mjb", "model/robot_only.mjb"):
         assert rel in block["sha256"], rel
@@ -160,14 +171,14 @@ def test_scripted_block_has_every_key_and_a_reason_for_every_null():
         path = TEST2 / rel
         assert digest == (prov.sha256_file(path) if path.is_file() else None), rel
     assert not any(k.startswith("harness2/") for k in block["sha256"])       # only the setup's own harness
-    assert block["program_robot_s"] and block["program_wall_s"]
+    assert block["program_robot_s"] and block["program_wall_s"] and block["walking_policy_allowed"] is False
     run = dict(json.loads(json.dumps(load_run(RUN_DIRS2[0]))), provenance=block)
     assert errors(run) == []
 
 
 def test_bare_runs_hash_no_harness_and_a_missing_model_file_is_explained(tmp_path):
     root = tmp_path / "t2"
-    for rel in ("controller/core.py", "controller/referee.py", "controller/run_scripted.py", "plant/exec_code.py", "sdk/robot_sdk.py"):
+    for rel in ("controller/core.py", "controller/referee.py", "controller/run_scripted.py", "plant/setups.py", "sdk/robot_sdk.py"):
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(TEST2 / rel, root / rel)
     block = prov.collect("run_scripted.py", "bare", "local", 3, 1, "", root=root)
@@ -188,7 +199,8 @@ def test_model_run_records_adapter_cli_version_and_prompt(tmp_path, monkeypatch)
     assert block["prompt_file"] == "prompts/harness2.md" and block["prompt_via"] == "system_prompt"
     assert block["first_message_sha256"] == prov.sha256_text(s.first_message)
     assert block["sha256"]["prompts/harness2.md"] == prov.sha256_text(s.system_prompt)
-    assert block["session_timeout_s"] == 3600.0
+    assert block["session_timeout_s"] == 3600.0 and block["walking_policy_allowed"] is True
+    assert block["adapter_settings"] is None and "defines no settings()" in block["null_reasons"]["adapter_settings"]
     for rel in ("controller/run.py", "controller/robot_mcp.py", "controller/adapters/__init__.py",
                 "controller/adapters/claude_code.py", "harness2/h2.py"):
         assert block["sha256"][rel], rel
@@ -211,7 +223,7 @@ def test_codex_runs_record_that_the_prompt_is_in_the_first_message(tmp_path, mon
 def test_pod_side_runs_from_standard_input_and_degrades_when_the_pod_does_not_answer(tmp_path):
     pod_root = tmp_path / "pod"
     (pod_root / "plant").mkdir(parents=True)
-    shutil.copy(TEST2 / "plant" / "exec_code.py", pod_root / "plant" / "exec_code.py")
+    shutil.copy(TEST2 / "plant" / "setups.py", pod_root / "plant" / "setups.py")
     (pod_root / "plant" / "server.py").write_text("old plant\n")
     sent = []
 
@@ -228,13 +240,21 @@ def test_pod_side_runs_from_standard_input_and_degrades_when_the_pod_does_not_an
     assert block["sha256"]["plant/server.py"] == prov.sha256_text("old plant\n")     # the pod's copy, not this checkout's
     assert block["null_reasons"]["sdk/robot_sdk.py"] == "not found on the pod"
     assert block["null_reasons"]["harness/"] == "folder not found on the pod"
-    assert block["program_robot_s"] and nulls_without_reason(block) == []
+    assert (block["program_robot_s"], block["walking_policy_allowed"]) == (SETUPS.rules("harness")["robot_time_s"], False)
+    assert block["sha256"]["plant/setups.py"] == prov.sha256_file(TEST2 / "plant" / "setups.py")
+    assert nulls_without_reason(block) == []
+
+    (pod_root / "plant" / "setups.py").unlink()                                       # a pod synced before setups.py
+    block = prov.collect("run.py", "harness", "pod1", 0, 60, "", ask_pod=ask_pod)
+    for key in ("program_robot_s", "program_wall_s", "walking_policy_allowed"):
+        assert block[key] is None and "not found on the pod" in block["null_reasons"][key], key
+    assert block["plant_python"] and nulls_without_reason(block) == []
 
     def unreachable(spec_json, program):
         raise RuntimeError("pod unreachable: connection refused")
 
     block = prov.collect("run.py", "harness", "pod1", 0, 60, "", ask_pod=unreachable)
-    for key in ("plant_python", "plant_mujoco", "program_robot_s", "plant/server.py", "harness/"):
+    for key in ("plant_python", "plant_mujoco", "program_robot_s", "walking_policy_allowed", "plant/server.py", "harness/"):
         assert block.get(key, block["sha256"].get(key)) is None, key
         assert block["null_reasons"][key].startswith("could not ask the pod (RuntimeError)"), key
     assert block["sha256"]["controller/core.py"]                                     # the controller side still counts

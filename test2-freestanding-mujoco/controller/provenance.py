@@ -3,8 +3,8 @@
 collect() builds it at the start of a run. It records the git commit of this checkout and whether the tree had
 uncommitted changes, the SHA-256 of every file that decides what the run measures (prompt, controller, referee,
 plant, the SDK and harness the programs import, the model files the plant and the programs load), the Python,
-MuJoCo, NumPy and onnxruntime versions on the plant side, the agent CLI version, the limits in force and the
-noise seed. docs/run-format.md describes each field. tools/verify_run.py compares a run with a checkout.
+MuJoCo, NumPy and onnxruntime versions on the plant side, the agent CLI version and the adapter's non-secret
+settings, the setup's limits and walking-policy rule (plant/setups.py) and the noise seed. docs/run-format.md describes each field. tools/verify_run.py compares a run with a checkout.
 
 Every key is always there. A value that could not be found out is null, and null_reasons says why, keyed by the
 field name or, for a file, by its path. File paths are relative to the test 2 folder.
@@ -15,9 +15,9 @@ by the plant's own Python there, so the hashes and versions are those of the cop
 from __future__ import annotations
 
 import argparse
-import ast
 import hashlib
 import importlib.metadata
+import importlib.util
 import json
 import platform
 import re
@@ -29,7 +29,7 @@ from pathlib import Path
 FORMAT = 1
 ROOT = Path(__file__).resolve().parent.parent          # test2-freestanding-mujoco/
 # What the plant loads or runs. On a pod: the synced project folder (core.REMOTE, the working folder of core.pod).
-PLANT_FILES = ("plant/server.py", "plant/exec_code.py", "plant/opclient.py", "plant/walk/walker.py",
+PLANT_FILES = ("plant/server.py", "plant/exec_code.py", "plant/setups.py", "plant/opclient.py", "plant/walk/walker.py",
                "plant/walk/policy.onnx", "plant/walk/policy_spec.json", "model/scene.mjb", "model/standing_qpos.npy")
 LOCAL_ONLY = ("plant/localplant.py",)
 # What the programs read: the bare SDK, the harness folder of their setup, kinematics.json (robot_sdk.py) and
@@ -41,7 +41,9 @@ POD_COPIES = {SDK: "/srv/sdk/bare/robot_sdk.py", "model/kinematics.json": "/srv/
 # Controller side, always hashed in this checkout. run.py adds the prompt, the MCP server and the adapter.
 CONTROLLER = ("controller/core.py", "controller/referee.py")
 MODEL_RUN = ("controller/robot_mcp.py", "controller/adapters/__init__.py")
-EXEC_LIMITS = {"BUDGET": "program_robot_s", "WALL": "program_wall_s"}
+# From plant/setups.py on the plant side: robot seconds and wall seconds one program may use, and whether its
+# programs may switch on the trained walking policy.
+SETUP_KEYS = ("program_robot_s", "program_wall_s", "walking_policy_allowed")
 PLANT_VERSIONS = ("mujoco", "numpy", "onnxruntime")
 SKIP = {"__pycache__"}
 CHANGED_MAX = 200
@@ -86,50 +88,42 @@ def sdk_folders(cond: str) -> list[str]:
     return [] if cond == "bare" else [cond]
 
 
-def program_limits(exec_code_source: str, cond: str) -> tuple[dict, dict]:
-    """BUDGET (robot seconds a program may use) and WALL (wall seconds) from plant/exec_code.py, read without running
-    it. A value given per setup as a dict literal is looked up for COND. Returns (values, reasons for the nulls)."""
-    out, why = {v: None for v in EXEC_LIMITS.values()}, {}
-    found = {}
+def setup_rules(path, cond: str, where: str = "here") -> tuple[dict, dict]:
+    """The per-program limits and the walking-policy switch of setup COND, from plant/setups.py at PATH: what
+    rules(cond) and WALL_S give, the values plant/exec_code.py sends to the plant before every program. setups.py is
+    plain data plus two small functions and needs no simulator, so it is loaded and asked rather than re-implemented
+    here. Returns (values, reasons for the nulls)."""
+    out, why = {k: None for k in SETUP_KEYS}, {}
     try:
-        tree = ast.parse(exec_code_source)
-    except SyntaxError:
-        tree = ast.Module(body=[], type_ignores=[])
-    for node in tree.body:
-        if not isinstance(node, ast.Assign):
-            continue
-        for target in node.targets:
-            if isinstance(target, ast.Name):
-                pairs = [(target, node.value)]
-            elif isinstance(target, ast.Tuple) and isinstance(node.value, ast.Tuple) and len(target.elts) == len(node.value.elts):
-                pairs = list(zip(target.elts, node.value.elts))
-            else:
-                pairs = []
-            for name, value in pairs:
-                if isinstance(name, ast.Name) and name.id in EXEC_LIMITS:
-                    found[name.id] = value
-    for const, key in EXEC_LIMITS.items():
-        if const not in found:
-            why[key] = f"no {const} = ... assignment at the top level of plant/exec_code.py"
-            continue
-        try:
-            value = ast.literal_eval(found[const])
-        except ValueError:
-            why[key] = f"{const} in plant/exec_code.py is not a plain value"
-            continue
-        if isinstance(value, dict):
-            value = value.get(cond)
-        if isinstance(value, bool) or not isinstance(value, (int, float)):
-            why[key] = f"{const} in plant/exec_code.py gives no number for setup {cond!r}"
-            continue
-        out[key] = value
+        spec = importlib.util.spec_from_file_location("_provenance_setups", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+    except FileNotFoundError:
+        return out, {k: f"plant/setups.py not found {where} (plant code from before the per-setup rules)" for k in SETUP_KEYS}
+    except Exception as e:  # a broken file: say so and go on
+        return out, {k: f"plant/setups.py could not be loaded {where} ({type(e).__name__})" for k in SETUP_KEYS}
+    try:
+        rule = mod.rules(cond)
+        robot_s, walking = rule["robot_time_s"], rule["walking_policy"]
+        if isinstance(robot_s, bool) or not isinstance(robot_s, (int, float)) or not isinstance(walking, bool):
+            raise TypeError("unexpected values")
+        out["program_robot_s"], out["walking_policy_allowed"] = robot_s, walking
+    except Exception as e:  # no rules(), an unknown setup, another shape
+        why.update({k: f"rules({cond!r}) in plant/setups.py {where} gave no answer ({type(e).__name__})"
+                    for k in ("program_robot_s", "walking_policy_allowed")})
+    wall = getattr(mod, "WALL_S", None)
+    if isinstance(wall, (int, float)) and not isinstance(wall, bool):
+        out["program_wall_s"] = wall
+    else:
+        why["program_wall_s"] = f"plant/setups.py {where} has no number WALL_S"
     return out, why
 
 
 def probe(spec: dict) -> dict:
     """Plant side: hash spec["files"] ({key: path}) and every file under spec["dirs"] ({key: folder}, one entry per
     file as "<key>/<path in the folder>"), report this interpreter's Python, MuJoCo, NumPy and onnxruntime versions,
-    and read the program limits from spec["exec_code"]. spec["where"] names the place in the reasons for nulls."""
+    and read the setup's rules from spec["setups"] (plant/setups.py). spec["where"] names the place in the reasons
+    for nulls."""
     where = spec.get("where", "here")
     sha, why = {}, {}
     for key, path in spec.get("files", {}).items():
@@ -155,17 +149,9 @@ def probe(spec: dict) -> dict:
             out[f"plant_{dist}"] = importlib.metadata.version(dist)
         except importlib.metadata.PackageNotFoundError:
             out[f"plant_{dist}"], why[f"plant_{dist}"] = None, f"{dist} is not installed for the plant's Python {where}"
-    try:
-        source = Path(spec["exec_code"]).read_text()
-    except (KeyError, OSError):
-        source = None
-    if source is None:
-        out.update({v: None for v in EXEC_LIMITS.values()})
-        why.update({v: f"plant/exec_code.py not found {where}" for v in EXEC_LIMITS.values()})
-    else:
-        limits, reasons = program_limits(source, spec.get("cond", ""))
-        out.update(limits)
-        why.update(reasons)
+    rules, reasons = setup_rules(spec.get("setups", "plant/setups.py"), spec.get("cond", ""), where)
+    out.update(rules)
+    why.update(reasons)
     out["sha256"], out["null_reasons"] = sha, why
     return out
 
@@ -175,9 +161,9 @@ def plant_spec(cond: str, local: bool, root: Path = ROOT) -> dict:
     rels = PLANT_FILES + (LOCAL_ONLY if local else ()) + (SDK,) + SHARE
     if local:
         return {"files": {r: str(root / r) for r in rels}, "dirs": {d: str(root / d) for d in sdk_folders(cond)},
-                "exec_code": str(root / "plant" / "exec_code.py"), "cond": cond, "where": "in this checkout"}
+                "setups": str(root / "plant" / "setups.py"), "cond": cond, "where": "in this checkout"}
     return {"files": {r: POD_COPIES.get(r, r) for r in rels}, "dirs": {d: f"/srv/sdk/{d}" for d in sdk_folders(cond)},
-            "exec_code": "plant/exec_code.py", "cond": cond, "where": "on the pod"}
+            "setups": "plant/setups.py", "cond": cond, "where": "on the pod"}
 
 
 def git_state(root: Path = ROOT) -> tuple[dict, dict]:
@@ -235,6 +221,41 @@ def _pod_probe(pod_id: str, spec: dict, ask_pod=None) -> dict:
     return json.loads(pod(pod_id, f"{PY} - {shlex.quote(arg)}", stdin=source, tries=3))
 
 
+def cli_version_of(adapter, name: str) -> tuple[str | None, str | None]:
+    """(version, None) from the adapter's cli_version(), or (None, why not). Only fixed texts go into the reason,
+    except for NotImplementedError, which an adapter without a CLI raises with its own explanation."""
+    if not hasattr(adapter, "cli_version"):
+        return None, f"adapter {name} has no cli_version()"
+    try:
+        version = adapter.cli_version()
+        return (version, None) if isinstance(version, str) and version else (None, f"cli_version() of adapter {name} gave no text")
+    except NotImplementedError as e:
+        return None, str(e) or f"adapter {name} has no agent CLI"
+    except FileNotFoundError:
+        return None, "the agent CLI was not found on PATH"
+    except subprocess.TimeoutExpired:
+        return None, "the agent CLI did not print its version within the time limit"
+    except subprocess.CalledProcessError as e:
+        return None, f"the agent CLI's version command exited {e.returncode}"
+    except Exception as e:  # anything else: the type only, never the message
+        return None, f"cli_version() of adapter {name} failed ({type(e).__name__})"
+
+
+def settings_of(adapter, name: str, session) -> tuple[dict | None, str | None]:
+    """(settings, None) from the adapter's settings(session): the non-secret settings it reads besides --model and
+    --effort, for example from environment variables. (None, why not) otherwise. The message of a failure is not
+    recorded, only its type: the session itself reports the problem."""
+    if not hasattr(adapter, "settings"):
+        return None, f"adapter {name} reads no settings beyond --model and --effort (it defines no settings())"
+    try:
+        value = json.loads(json.dumps(adapter.settings(session)))
+    except Exception as e:
+        return None, f"settings() of adapter {name} failed ({type(e).__name__}); the session will report the problem"
+    if not isinstance(value, dict):
+        return None, f"settings() of adapter {name} did not return an object"
+    return value, None
+
+
 def collect(entry: str, cond: str, pod_id: str, seed: int, max_calls: int, plant_start: str = "",
             adapter=None, session=None, root: Path = ROOT, ask_pod=None) -> dict:
     """The provenance block for one run.
@@ -270,15 +291,16 @@ def collect(entry: str, cond: str, pod_id: str, seed: int, max_calls: int, plant
         print(f"provenance: asked for seed {seed}, the plant reports seed {block['seed_plant_reported']}", file=sys.stderr)
     block["max_calls"] = int(max_calls)
     block["session_timeout_s"] = None
-    block["program_robot_s"] = block["program_wall_s"] = None      # filled from the plant side below
+    for k in SETUP_KEYS:
+        block[k] = None                                             # filled from the plant side below
 
     files = list(CONTROLLER) + [f"controller/{entry}"]
-    no_model = "scripted run: no model, no agent CLI and no prompt"
-    for k in ("adapter", "agent_cli_version", "prompt_file", "prompt_via", "first_message_sha256"):
+    model_keys = ("adapter", "agent_cli_version", "adapter_settings", "prompt_file", "prompt_via", "first_message_sha256",
+                  "session_timeout_s")
+    for k in model_keys:
         block[k] = None
     if adapter is None:
-        why.update({k: no_model for k in ("adapter", "agent_cli_version", "prompt_file", "prompt_via", "first_message_sha256",
-                                          "session_timeout_s")})
+        why.update({k: "scripted run: no model, no agent CLI and no prompt" for k in model_keys})
     else:
         def model_part():
             name = adapter.__name__.rsplit(".", 1)[-1]
@@ -287,17 +309,8 @@ def collect(entry: str, cond: str, pod_id: str, seed: int, max_calls: int, plant
             block["session_timeout_s"] = float(session.timeout_s)
             block["prompt_file"] = f"prompts/{cond}.md"
             files.append(block["prompt_file"])
-            if hasattr(adapter, "cli_version"):
-                try:
-                    block["agent_cli_version"] = adapter.cli_version()
-                except FileNotFoundError:
-                    why["agent_cli_version"] = "the agent CLI was not found on PATH"
-                except subprocess.TimeoutExpired:
-                    why["agent_cli_version"] = "the agent CLI did not print its version within the time limit"
-                except subprocess.CalledProcessError as e:
-                    why["agent_cli_version"] = f"the agent CLI's version command exited {e.returncode}"
-            else:
-                why["agent_cli_version"] = f"adapter {name} has no cli_version()"
+            block["agent_cli_version"], why["agent_cli_version"] = cli_version_of(adapter, name)
+            block["adapter_settings"], why["adapter_settings"] = settings_of(adapter, name, session)
             if hasattr(adapter, "sent_prompt"):
                 system, first = adapter.sent_prompt(session)
                 block["prompt_via"] = "first_message" if system is None else "system_prompt"
@@ -305,15 +318,14 @@ def collect(entry: str, cond: str, pod_id: str, seed: int, max_calls: int, plant
             else:
                 for k in ("prompt_via", "first_message_sha256"):
                     why[k] = f"adapter {name} has no sent_prompt()"
-        guarded(["adapter", "agent_cli_version", "prompt_file", "prompt_via", "first_message_sha256", "session_timeout_s"],
-                model_part)
+        guarded(list(model_keys), model_part)
 
     block["controller_python"] = platform.python_version()
     block["plant_side"] = "local" if local else "pod"
     for v in PLANT_VERSIONS:
         block[f"plant_{v}"] = None
     block["plant_python"] = None
-    plant_keys = ["plant_python"] + [f"plant_{v}" for v in PLANT_VERSIONS] + list(EXEC_LIMITS.values())
+    plant_keys = ["plant_python"] + [f"plant_{v}" for v in PLANT_VERSIONS] + list(SETUP_KEYS)
 
     def plant_part():
         spec = plant_spec(cond, local, root)
@@ -344,7 +356,7 @@ def collect(entry: str, cond: str, pod_id: str, seed: int, max_calls: int, plant
             sha[rel], why[rel] = None, f"not readable in this checkout ({type(e).__name__})"
     # keep the JSON key order stable and readable
     order = ["format", "entry_point", "git_commit", "git_dirty", "git_changed", "seed", "seed_plant_reported", "max_calls",
-             "session_timeout_s", "program_robot_s", "program_wall_s", "adapter", "agent_cli_version", "prompt_file",
+             "session_timeout_s", *SETUP_KEYS, "adapter", "agent_cli_version", "adapter_settings", "prompt_file",
              "prompt_via", "first_message_sha256", "controller_python", "plant_side", "plant_python"] + \
             [f"plant_{v}" for v in PLANT_VERSIONS]
     out = {k: block.get(k) for k in order}

@@ -83,7 +83,8 @@ def test_run_folder_matches_the_schema_with_provenance(runs):
         assert p["entry_point"] == "run_scripted.py" and p["plant_side"] == "local"
         assert p["seed"] == p["seed_plant_reported"] == (5 if label == "seed5" else 0)
         assert p["plant_mujoco"] and p["plant_numpy"] and p["plant_python"]
-        assert p["sha256"]["model/scene.mjb"] and p["sha256"]["plant/server.py"]
+        assert p["sha256"]["model/scene.mjb"] and p["sha256"]["plant/server.py"] and p["sha256"]["plant/setups.py"]
+        assert p["walking_policy_allowed"] is False and p["program_robot_s"] and p["program_wall_s"]   # bare
         nulls = [k for k, v in p.items() if v is None] + [k for k, v in p["sha256"].items() if v is None]
         assert all(p["null_reasons"].get(k) for k in nulls)
 
