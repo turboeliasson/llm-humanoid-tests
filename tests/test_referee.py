@@ -186,6 +186,16 @@ def test_replaying_the_final_truth_gives_the_stored_verdict(run_dir):
     assert rebuilt == {k: v for k, v in stored.items() if k not in ("hand_on_furniture_s", "hand_hits")}
 
 
+def test_the_replay_covers_every_run_with_a_verdict():
+    """15 runs: the 10 November runs and the five GPT-6.3 Astra sweep runs that finished (Codex). The two
+    interrupted sweep runs have no verdict to replay."""
+    names = [d.name for d in REFEREED]
+    assert len(names) == 15
+    assert sorted(n.rsplit("-", 1)[-1] for n in names if "-astra63-" in n) == ["high", "low", "max", "medium", "xhigh"]
+    assert [d.name for d in RUN_DIRS2 if d not in REFEREED] == [
+        "20261115-211818-h2-carry-fable-1", "20261211-215700-astra63-carry-ultra", "20261211-220049-astra63-carry-persistent"]
+
+
 def test_every_scenario_has_a_pass_and_the_replay_covers_fails():
     verdicts = {(load_run(d)["scenario"], load_run(d)["referee"]["success"]) for d in REFEREED}
     assert {("pick", True), ("walk", True), ("carry", True), ("walk", False), ("carry", False)} <= verdicts

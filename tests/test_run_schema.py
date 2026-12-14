@@ -34,7 +34,7 @@ def test_test2_run_matches_schema(run_dir):
 
 
 def test_there_are_runs():
-    assert len(RUN_DIRS1) == 15 and len(RUN_DIRS2) == 11
+    assert len(RUN_DIRS1) == 15 and len(RUN_DIRS2) == 18
 
 
 def test_schemas_reject_obvious_damage():
@@ -53,3 +53,18 @@ def test_schemas_reject_obvious_damage():
     assert errors(V1, bad)
     done = {k: v for k, v in run1["steps"][0].items() if k != "output"}
     assert errors(V1, dict(run1, steps=[done]))
+
+
+def test_schema_keeps_finished_and_cancelled_runs_apart():
+    """A finished run must have its verdict and end time; a cancelled run (interrupted Codex session, NOTE.md) has
+    neither, and only its cut-off call may be cancelled."""
+    finished = json.loads(json.dumps(next(load_run(d) for d in RUN_DIRS2 if load_run(d)["model"].startswith("gpt-"))))
+    cancelled = json.loads(json.dumps(next(load_run(d) for d in RUN_DIRS2 if load_run(d)["status"] == "cancelled")))
+    assert errors(V2, finished) == [] and errors(V2, cancelled) == []
+    assert errors(V2, {k: v for k, v in finished.items() if k != "finished"})
+    assert errors(V2, dict(finished, status="cancelled"))                           # cancelled with a referee
+    assert errors(V2, dict(cancelled, status="complete"))                           # complete without a referee
+    cut = cancelled["steps"][-1]
+    done = cancelled["steps"][0]
+    assert errors(V2, dict(cancelled, steps=[*cancelled["steps"][:-1], dict(cut, truth_after=done["truth_after"])]))
+    assert errors(V2, dict(cancelled, steps=[*cancelled["steps"][:-1], dict(cut, status="done")]))

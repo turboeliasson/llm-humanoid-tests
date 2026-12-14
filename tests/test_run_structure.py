@@ -49,7 +49,10 @@ def test_step_start_times_increase(run_dir):
     assert run["started"] <= t[0]
     assert all(b > a for a, b in zip(t, t[1:]))
     if "last_tool_return" in run:
-        assert run["last_tool_return"] >= t[-1]
+        # a call that was cut off (status cancelled, last step only) started after the last result came back
+        returned = [s["t_start"] for s in run["steps"] if s["status"] != "cancelled"]
+        assert run["last_tool_return"] >= returned[-1]
+        assert all(s["t_start"] >= run["last_tool_return"] for s in run["steps"] if s["status"] == "cancelled")
     if "finished" in run:
         assert run["finished"] >= t[-1]
         assert run["finished"] >= run.get("last_tool_return", run["started"])
@@ -234,31 +237,63 @@ def test_test1_referee_verdict_follows_from_its_numbers(run_dir):
 # ---------------------------------------------------------------- test 2
 
 COND_PREFIX = {"bare": "bare-", "harness": "harness-", "harness2": "h2-"}
+SWEEP_MODEL = "gpt-6.3-astra"           # the December effort sweep through Codex, docs/astra-6.3-effort-sweep.md
+
+
+def is_codex(run: dict) -> bool:
+    """Runs made through the Codex adapter (controller/adapters/codex.py): model names starting with gpt-."""
+    return run["model"].startswith("gpt-")
+
+
+def finished_steps(run: dict) -> list[dict]:
+    return [s for s in run["steps"] if s["status"] != "cancelled"]
 
 
 @pytest.mark.parametrize("run_dir", RUN_DIRS2, **ids)
 def test_test2_name_matches_id_setup_and_scenario(run_dir):
+    """November runs are named <setup>-<scenario>-<model>-<n>; the sweep runs astra63-<scenario>-<effort>, with
+    the effort that run.json records."""
     run = load_run(run_dir)
     assert run["id"].endswith("-" + run["name"])
-    assert run["name"].startswith(COND_PREFIX[run["cond"]] + run["scenario"] + "-")
+    model, effort = run["model"].rsplit(":", 1)
+    if model == SWEEP_MODEL:
+        assert run["name"] == f"astra63-{run['scenario']}-{effort}"
+    else:
+        assert run["name"].startswith(COND_PREFIX[run["cond"]] + run["scenario"] + "-")
+
+
+@pytest.mark.parametrize("run_dir", RUN_DIRS2, **ids)
+def test_test2_only_an_interrupted_run_has_a_cancelled_step(run_dir):
+    """status cancelled (set by hand after an interrupted Codex session) goes with exactly one cancelled step, the
+    last one, and with a NOTE.md that explains it. No other run has either."""
+    run = load_run(run_dir)
+    cancelled = [s["n"] for s in run["steps"] if s["status"] == "cancelled"]
+    if run["status"] == "cancelled":
+        assert cancelled == [len(run["steps"])] and is_codex(run)
+        assert all(s["status"] == "done" for s in run["steps"][:-1])
+    else:
+        assert cancelled == []
 
 
 @pytest.mark.parametrize("run_dir", RUN_DIRS2, **ids)
 def test_test2_files(run_dir):
     run = load_run(run_dir)
     top = sorted(p.name for p in run_dir.iterdir() if p.is_file())
-    assert top == ["agent_transcript.jsonl", "run.json"]
+    assert top == sorted(["agent_transcript.jsonl", "run.json"] + (["NOTE.md"] if run["status"] == "cancelled" else []))
     for s in run["steps"]:
         d = step_dir(run_dir, s["n"])
         files = sorted(p.name for p in d.iterdir())
+        if s["status"] == "cancelled":
+            assert files == ["code.py"], s["n"]                    # the call never returned
+            continue
         assert files == sorted(["code.py", "output.txt", *s["images"]]), s["n"]
         assert s["output_chars"] == len((d / "output.txt").read_text()), s["n"]
 
 
-def transcript(run_dir):
-    """The run_robot_code calls in agent_transcript.jsonl and the tool results that answered them."""
+def claude_transcript(run_dir):
+    """Claude Code stream-json: the run_robot_code calls and the tool results that answered them."""
     calls, results = [], {}
-    for i, line in enumerate((run_dir / "agent_transcript.jsonl").read_text().splitlines(), 1):
+    for line in (run_dir / "agent_transcript.jsonl").read_text().splitlines():
         ev = json.loads(line)  # every line is one JSON event
         msg = ev.get("message") or {}
         content = msg.get("content") if isinstance(msg.get("content"), list) else []
@@ -269,6 +304,10 @@ def transcript(run_dir):
     return calls, results
 
 
+def codex_events(run_dir) -> list[dict]:
+    return [json.loads(line) for line in (run_dir / "agent_transcript.jsonl").read_text().splitlines()]
+
+
 def tool_reply(output: str, n: int, max_calls: int) -> str:
     """The text controller/core.py run_robot_code returns to the model for one program."""
     if len(output) > 9000:
@@ -276,10 +315,18 @@ def tool_reply(output: str, n: int, max_calls: int) -> str:
     return (output or "(no output)") + f"\n\n[call {n} of {max_calls}; {max_calls - n} left]"
 
 
-@pytest.mark.parametrize("run_dir", RUN_DIRS2, **ids)
-def test_test2_transcript_has_one_call_per_step_with_the_same_code(run_dir):
+def check_reply(run, s, run_dir, texts, images):
+    d = step_dir(run_dir, s["n"])
+    assert texts == [tool_reply((d / "output.txt").read_text(), s["n"], run["max_calls"])], s["n"]
+    assert len(images) == len(s["images"]), s["n"]
+
+
+@pytest.mark.parametrize("run_dir", [d for d in RUN_DIRS2 if not is_codex(load_run(d))], **ids)
+def test_test2_claude_transcript_has_one_call_per_step_with_the_same_code(run_dir):
     run = load_run(run_dir)
-    calls, results = transcript(run_dir)
+    first = json.loads((run_dir / "agent_transcript.jsonl").read_text().splitlines()[0])
+    assert first["type"] == "system"                                # Claude Code stream-json
+    calls, results = claude_transcript(run_dir)
     assert {c["name"] for c in calls} == {"mcp__robot__run_robot_code"}
     assert len(calls) == len(run["steps"])
     for s, c in zip(run["steps"], calls):
@@ -287,20 +334,61 @@ def test_test2_transcript_has_one_call_per_step_with_the_same_code(run_dir):
         assert (d / "code.py").read_text() == c["input"].get("code", "") + "\n", s["n"]
         assert s["note"] == c["input"].get("note", ""), s["n"]
         res = results[c["id"]]["content"]
-        texts = [b["text"] for b in res if b.get("type") == "text"]
-        images = [b for b in res if b.get("type") == "image"]
-        assert texts == [tool_reply((d / "output.txt").read_text(), s["n"], run["max_calls"])], s["n"]
-        assert len(images) == len(s["images"]), s["n"]
+        check_reply(run, s, run_dir, [b["text"] for b in res if b.get("type") == "text"],
+                    [b for b in res if b.get("type") == "image"])
+
+
+@pytest.mark.parametrize("run_dir", [d for d in RUN_DIRS2 if is_codex(load_run(d))], **ids)
+def test_test2_codex_transcript_has_one_call_per_step_with_the_same_code(run_dir):
+    """Codex --json events: thread.started, turn.started, then per tool call an item.started and (once the program
+    returned) an item.completed with the same arguments and the tool result, and turn.completed at the end. The
+    call that was cut off in an interrupted run has only its item.started, and the turn never completes."""
+    run = load_run(run_dir)
+    events = codex_events(run_dir)
+    assert events[0]["type"] == "thread.started" and events[0]["thread_id"]
+    assert events[1]["type"] == "turn.started"
+    calls = [e["item"] for e in events if e["type"] == "item.started" and e["item"]["type"] == "mcp_tool_call"]
+    done = {e["item"]["id"]: e["item"] for e in events
+            if e["type"] == "item.completed" and e["item"]["type"] == "mcp_tool_call"}
+    assert all((c["server"], c["tool"]) == ("robot", "run_robot_code") for c in calls)
+    assert len(calls) == len(run["steps"]) and len({c["id"] for c in calls}) == len(calls)
+    for s, c in zip(run["steps"], calls):
+        d = step_dir(run_dir, s["n"])
+        assert (d / "code.py").read_text() == c["arguments"].get("code", "") + "\n", s["n"]
+        assert s["note"] == c["arguments"].get("note", ""), s["n"]
+        if s["status"] == "cancelled":
+            assert c["id"] not in done and c["status"] == "in_progress", s["n"]
+            continue
+        item = done[c["id"]]
+        assert (item["status"], item["error"], item["arguments"]) == ("completed", None, c["arguments"]), s["n"]
+        res = item["result"]["content"]
+        check_reply(run, s, run_dir, [b["text"] for b in res if b.get("type") == "text"],
+                    [b for b in res if b.get("type") == "image"])
+    if run["status"] == "cancelled":
+        assert events[-1]["type"] == "item.started" and events[-1]["item"]["id"] == calls[-1]["id"]
+        assert not any(e["type"] == "turn.completed" for e in events)
+    else:
+        assert events[-1]["type"] == "turn.completed" and len(done) == len(calls)
+
+
+@pytest.mark.parametrize("run_dir", RUN_DIRS2, **ids)
+def test_test2_transcript_format_follows_the_adapter(run_dir):
+    first = json.loads((run_dir / "agent_transcript.jsonl").read_text().splitlines()[0])
+    assert (first["type"] == "thread.started") == is_codex(load_run(run_dir))
 
 
 @pytest.mark.parametrize("run_dir", RUN_DIRS2, **ids)
 def test_test2_turn_timings_fit_together(run_dir):
     run = load_run(run_dir)
     steps = run["steps"]
+    done = finished_steps(run)
     assert abs((steps[0]["t_start"] - run["started"]) - steps[0]["llm_wall_s"]) <= EPS
     for prev, s in zip(steps, steps[1:]):
         assert s["t_start"] - s["llm_wall_s"] >= prev["t_start"] + prev["exec_wall_s"] - EPS, s["n"]
-    assert run["last_tool_return"] >= steps[-1]["t_start"] + steps[-1]["exec_wall_s"] - EPS
+    assert run["last_tool_return"] >= done[-1]["t_start"] + done[-1]["exec_wall_s"] - EPS
+    if steps[-1]["status"] == "cancelled":
+        # its llm_wall_s is the time since the last result went back, so it starts that long after last_tool_return
+        assert abs(steps[-1]["t_start"] - steps[-1]["llm_wall_s"] - run["last_tool_return"]) <= EPS
     if "llm_wall_s" in run:
         assert run["llm_wall_s"] == round(sum(s["llm_wall_s"] for s in steps), 1)
         assert run["exec_wall_s"] == round(sum(s["exec_wall_s"] for s in steps), 1)
@@ -312,7 +400,7 @@ def test_test2_robot_clock_and_counters(run_dir):
     is the number of 20 ms ticks (resets do not rewind it), and the plant's counters never go down."""
     ref = module("referee")
     prev = None
-    for s in load_run(run_dir)["steps"]:
+    for s in finished_steps(load_run(run_dir)):
         t = s["truth_after"]
         assert s["robot_time_after"] >= s["robot_time_before"], s["n"]
         assert abs(s["robot_time_after"] - t["stats"]["ticks"] * 0.02) < 0.006, s["n"]
@@ -320,9 +408,19 @@ def test_test2_robot_clock_and_counters(run_dir):
         assert abs(t["cube_bottom_above_table_m"] - ref.cube_bottom_above_table(t["cube"][2])) <= 1.5e-4, s["n"]
         if prev is not None:
             assert s["robot_time_before"] == prev["robot_time_after"], s["n"]
-            for k in ("resets", "falls", "ticks", "camera", "max_cube_lift", "max_lift_hold_s"):
+            for k in ("resets", "falls", "ticks", "camera", "max_cube_lift", "max_lift_hold_s", "hand_furniture_ticks"):
                 assert t["stats"].get(k, 0) >= prev["truth_after"]["stats"].get(k, 0), (s["n"], k)
         prev = s
+
+
+def test_test2_runs_at_the_same_time_had_their_own_plant():
+    """Test 2 runs on one pod ran in parallel (the seven sweep runs among them). Each run's plant is addressed by the
+    run's name, so runs that overlapped in time must have different names, unlike the two test 1 duvet runs."""
+    runs = [load_run(d) for d in RUN_DIRS2]
+    for i, a in enumerate(runs):
+        for b in runs[i + 1:]:
+            if a["pod"] == b["pod"] and a["started"] < b["last_tool_return"] and b["started"] < a["last_tool_return"]:
+                assert a["name"] != b["name"], (a["id"], b["id"])
 
 
 def test_step_dir_widths():

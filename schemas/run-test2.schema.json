@@ -2,9 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "run-test2.schema.json",
   "title": "Test 2 run record (test2-freestanding-mujoco/runs/<run id>/run.json)",
-  "description": "Written by controller/run.py (run header and referee) and controller/core.py (one entry per run_robot_code call). Derived from the 11 published runs. Values marked 'not in published runs' are ones the code can write but no published run has. A new field or value needs a schema update.",
+  "description": "Written by controller/run.py (run header and referee) and controller/core.py (one entry per run_robot_code call). Derived from the 18 published runs: 11 through Claude Code (November) and 7 through Codex (the December GPT-6.3 Astra sweep). Values marked 'not in published runs' are ones the code can write but no published run has. A new field or value needs a schema update.",
   "type": "object",
-  "required": ["id", "name", "pod", "cond", "scenario", "task", "model", "status", "steps", "started", "max_calls", "finished", "last_tool_return"],
+  "required": ["id", "name", "pod", "cond", "scenario", "task", "model", "status", "steps", "started", "max_calls", "last_tool_return"],
   "additionalProperties": false,
   "properties": {
     "id": {"type": "string", "pattern": "^[0-9]{8}-[0-9]{6}-.+$", "description": "Folder name: local start time plus the label."},
@@ -13,13 +13,15 @@
     "cond": {"enum": ["bare", "harness", "harness2"], "description": "Setup: prompts/<cond>.md and the matching SDK."},
     "scenario": {"enum": ["pick", "walk", "carry", "stand"]},
     "task": {"type": "string", "minLength": 1},
-    "model": {"type": "string", "pattern": "^[A-Za-z0-9._-]+:[A-Za-z0-9._-]+$", "description": "model:effort as passed to claude -p."},
+    "model": {"type": "string", "pattern": "^[A-Za-z0-9._-]+:[A-Za-z0-9._-]+$", "description": "model:effort as given to run.py, for example opus:xhigh or gpt-6.3-astra:medium."},
+    "adapter": {"type": "string", "pattern": "^[a-z0-9_]+$", "description": "controller/adapters module that ran the session (codex or claude_code). Written by run.py since the adapters were added; not in published runs."},
+    "session_error": {"type": "string", "minLength": 1, "description": "The exception the adapter raised, when the session ended abnormally; run.py still runs the referee. Not in published runs."},
     "status": {
-      "enum": ["running", "complete", "failed", "out_of_calls", "stopped", "stopped_by_operator"],
-      "description": "complete or failed: the program printed TASK_COMPLETE or TASK_FAILED. stopped: the session ended without either. stopped_by_operator was set by hand. out_of_calls and running are not in published runs."
+      "enum": ["running", "complete", "failed", "out_of_calls", "stopped", "stopped_by_operator", "cancelled"],
+      "description": "complete or failed: the program printed TASK_COMPLETE or TASK_FAILED. stopped: the session ended without either. stopped_by_operator was set by hand. cancelled was set by hand on two Codex runs whose session was interrupted before the referee ran (NOTE.md in the run folder). out_of_calls and running are not in published runs."
     },
     "started": {"type": "number", "description": "Unix time."},
-    "finished": {"type": "number", "description": "Unix time."},
+    "finished": {"type": "number", "description": "Unix time the referee entry was written. Missing only in cancelled runs."},
     "last_tool_return": {"type": "number", "description": "Unix time the last program's result went back to the model."},
     "max_calls": {"type": "integer", "minimum": 1},
     "llm_wall_s": {"type": "number", "minimum": 0, "description": "Sum of the steps' llm_wall_s, rounded to 0.1 s."},
@@ -30,8 +32,11 @@
   },
   "allOf": [
     {"if": {"properties": {"status": {"const": "stopped_by_operator"}}},
-     "then": {"required": ["note"], "not": {"required": ["referee"]}},
-     "else": {"required": ["referee", "llm_wall_s", "exec_wall_s"]}}
+     "then": {"required": ["note", "finished"], "not": {"required": ["referee"]}}},
+    {"if": {"properties": {"status": {"const": "cancelled"}}},
+     "then": {"not": {"anyOf": [{"required": ["referee"]}, {"required": ["finished"]}, {"required": ["llm_wall_s"]}, {"required": ["exec_wall_s"]}]}}},
+    {"if": {"properties": {"status": {"enum": ["stopped_by_operator", "cancelled"]}}},
+     "else": {"required": ["referee", "llm_wall_s", "exec_wall_s", "finished"]}}
   ],
   "$defs": {
     "vec3": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
@@ -73,7 +78,7 @@
       "additionalProperties": false,
       "properties": {
         "n": {"type": "integer", "minimum": 1},
-        "status": {"enum": ["running", "done"], "description": "running: the result was never recorded (not in published runs)."},
+        "status": {"enum": ["running", "done", "cancelled"], "description": "running: the result was never recorded (not in published runs). cancelled: set by hand on the call that was cut off when a Codex session was interrupted; it has no result fields."},
         "note": {"type": "string", "description": "The model's one-sentence note for the call."},
         "llm_wall_s": {"type": "number", "minimum": 0, "description": "Time since the previous result went back to the model."},
         "t_start": {"type": "number", "description": "Unix time the program arrived."},
@@ -84,8 +89,12 @@
         "truth_after": {"$ref": "#/$defs/truth"},
         "output_chars": {"type": "integer", "minimum": 0}
       },
-      "if": {"properties": {"status": {"const": "done"}}},
-      "then": {"required": ["exec_wall_s", "robot_time_before", "robot_time_after", "images", "truth_after", "output_chars"]}
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "done"}}},
+         "then": {"required": ["exec_wall_s", "robot_time_before", "robot_time_after", "images", "truth_after", "output_chars"]}},
+        {"if": {"properties": {"status": {"const": "cancelled"}}},
+         "then": {"not": {"anyOf": [{"required": ["exec_wall_s"]}, {"required": ["truth_after"]}, {"required": ["output_chars"]}, {"required": ["images"]}]}}}
+      ]
     },
     "referee": {
       "type": "object",
