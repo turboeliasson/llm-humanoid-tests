@@ -207,14 +207,14 @@ def test_left_out_files_are_not_in_the_run_folders():
             assert not (d / name).exists(), (d.name, name)
 
 
-@pytest.mark.xfail(strict=True, reason="docs/astra-6.3-effort-sweep.md says the folders have, 'for each tool call "
-                   "step-NNN/code.py, output.txt and any camera frames'. The call that was cut off in each interrupted "
-                   "run (ultra step-032, persistent step-012) has only code.py, because it never returned")
 def test_every_tool_call_folder_has_code_and_output():
-    claim(r"for each tool call `step-NNN/code\.py`, `output\.txt` and any camera frames the model asked for")
+    claim(r"for each tool call `step-NNN/code\.py`, `output\.txt` and any camera frames the model asked for, except "
+          r"that the call that was cut off in each interrupted run\s+\(ultra `step-032`, persistent `step-012`\) has "
+          r"only `code\.py`, because it never returned\.")
     missing = [f"{d.name}/{step_dir(d, s['n']).name}" for d in SWEEP for s in load_run(d)["steps"]
                if not (step_dir(d, s["n"]) / "output.txt").exists()]
-    assert missing == []
+    assert missing == ["20261211-215700-astra63-carry-ultra/step-032", "20261211-220049-astra63-carry-persistent/step-012"]
+    assert all((ROOT / "test2-freestanding-mujoco" / "runs" / m / "code.py").exists() for m in missing)
 
 
 def test_hand_contact_does_not_fail_a_run():

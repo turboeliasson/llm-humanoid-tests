@@ -8,9 +8,10 @@ adapter that needs no CLI; see [the last section](#a-model-you-host-yourself-the
 
 ## What happens in a run
 
-1. `controller/run.py` creates `runs/<run id>/`, writes `run.json` and `system.md`, and starts the robot on
-   the pod.
-2. It builds a `Session` and calls `for_model(args.model).run(session)`.
+1. `controller/run.py` picks the adapter, creates `runs/<run id>/` (also with `--pod local`), writes `system.md`
+   and `prompt.txt`, starts the robot on the pod or on this machine, records the run's provenance and writes
+   `run.json`.
+2. It builds a `Session` and calls the adapter's `run(session)`.
 3. The adapter starts the agent CLI with `controller/robot_mcp.py` as an MCP server. Every `run_robot_code`
    call goes through `controller/core.py`, which ships the program to the pod, runs it there and records
    `step-NNN/` and the timings in `run.json`.
@@ -23,6 +24,18 @@ An adapter is a module in `controller/adapters/` with two names:
 
 - `MODEL_PREFIXES`: a tuple of strings. run.py uses the adapter when `--model` starts with one of them.
 - `run(session)`: runs one whole session and returns when it has ended.
+
+and, so that `run.json` records what the model was given ([run-format.md](run-format.md#runjson-provenance)), up to
+three more:
+
+- `sent_prompt(session)`: `(system prompt or None, first message)`, exactly as `run()` sends them. run.py saves the
+  first message as `prompt.txt` and its hash in `run.json`. Without it the run has no `prompt.txt`.
+- `cli_version()`: the CLI's version string, read without a model call (for example `--version`).
+- `settings(session)`: optional, the non-secret settings `run()` reads besides `--model` and `--effort`. Never a key
+  or a hash of one.
+
+The docstring of [`adapters/__init__.py`](../test2-freestanding-mujoco/controller/adapters/__init__.py "def save_prompt(adapter, session: Session)")
+describes all five.
 
 `session` is an `adapters.Session`:
 
@@ -44,9 +57,9 @@ adapter claims goes to `claude_code`, which keeps the old default.
 - The only tool is `run_robot_code`. Start `mcp_server` with `sys.executable` and `RUN_DIR=<run_dir>` in its
   environment. Turn off everything else the CLI has: shell, file edits, web search, sub-agents, plugins, and
   any MCP servers or settings from the user's own config.
-- Pass the system prompt unchanged. If the CLI has no system prompt option, put it in the first message and
-  save exactly what you sent, as the Codex adapter does with `prompt.txt`. Mention that difference when you
-  compare results.
+- Pass the system prompt unchanged. If the CLI has no system prompt option, put it in the first message, as the
+  Codex adapter does, and return exactly what you send from `sent_prompt()`; run.py then saves it as `prompt.txt`
+  and records `prompt_via` as `first_message`. Mention that difference when you compare results.
 - Start the CLI in an empty temporary directory, so the model can't read the repo or the run logs.
 - Use the vendor's subscription login if the CLI has one, and keep API keys out of the CLI's environment.
   The Claude Code adapter removes `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN`. The Codex adapter forces
@@ -77,13 +90,21 @@ from . import Session
 MODEL_PREFIXES = ("example-",)
 
 
+def sent_prompt(s: Session) -> tuple[str | None, str]:
+    """No system prompt option in this CLI: everything goes in the first message. run.py saves it as prompt.txt."""
+    return None, s.system_prompt + "\n\n" + s.first_message
+
+
+def cli_version() -> str:
+    return subprocess.run(["examplecli", "--version"], capture_output=True, text=True, check=True).stdout.strip()
+
+
 def run(s: Session) -> None:
     env = {k: v for k, v in os.environ.items() if k != "EXAMPLE_API_KEY"}  # plan login only
     mcp = [sys.executable, str(s.mcp_server)]  # give this to the CLI as its only MCP server, with RUN_DIR set
     cmd = ["examplecli", "--model", s.model, "--effort", s.effort, "--json",
            "--mcp-command", " ".join(mcp), "--mcp-env", f"RUN_DIR={s.run_dir}", "--no-other-tools"]
-    prompt = s.system_prompt + "\n\n" + s.first_message  # only if the CLI has no system prompt option
-    (s.run_dir / "prompt.txt").write_text(prompt)
+    prompt = sent_prompt(s)[1]
     with tempfile.TemporaryDirectory(prefix="bench-") as cwd, (s.run_dir / "agent_transcript.jsonl").open("w") as out:
         try:
             subprocess.run(cmd, input=prompt, text=True, stdout=out, stderr=subprocess.STDOUT,
@@ -93,7 +114,7 @@ def run(s: Session) -> None:
 ```
 
 The flags are made up. Look up how your CLI takes an MCP stdio server and how it turns off its other
-tools. `claude_code.py` (about 40 lines) and `codex.py` are the two real examples.
+tools. `claude_code.py` (about 50 lines) and `codex.py` are the two real examples.
 
 ## Checking it before a real run
 
@@ -109,8 +130,10 @@ The second line should print `adapters.example`. To test the session code itself
 and check which files it wrote and which environment variables the fake received.
 
 With a robot: start a run with a label that names the model and effort, for example
-`--label example-carry-high`. Then check that `agent_transcript.jsonl` shows only `run_robot_code` calls and
-that `run.json` has one step per call. For Harness 2 carry runs, `tools/effort_sweep.py --glob
+`--label example-carry-high`. Then check that `agent_transcript.jsonl` shows only `run_robot_code` calls, that
+`run.json` has one step per call, and that `python3 tools/verify_run.py runs/<run id>` reports every file as `same`.
+run.py writes the run folder into `runs/` even with `--pod local`; move a local test run out before you commit
+anything ([open question 17](open-questions.md#17-keep-local-model-runs-out-of-runs)). For Harness 2 carry runs, `tools/effort_sweep.py --glob
 '*-example-carry-*'` makes the same results table as the Astra sweep, if each folder name ends with the
 effort level.
 
