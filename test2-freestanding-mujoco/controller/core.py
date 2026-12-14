@@ -36,6 +36,16 @@ TOOL_DESCRIPTION = (
     "Run one Python program on the robot and return everything it printed, plus any images it attached with "
     "robot.show(). Python variables do not survive between calls; files written to the working directory do. "
     "Every robot move is real and cannot be undone. Print TASK_COMPLETE when the task is done, or TASK_FAILED: <reason>.")
+# The one tool, as robot_mcp.py and adapters/openai_compat.py both offer it. Change it here, not in either of them.
+TOOL_NAME = "run_robot_code"
+TOOL_INPUT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "code": {"type": "string", "description": "The Python program to run."},
+        "note": {"type": "string", "description": "One sentence: what this code does and why."},
+    },
+    "required": ["code"],
+}
 
 
 def ssh_base(pod_id: str) -> list[str]:
@@ -185,3 +195,13 @@ def run_robot_code(run_dir: Path, code: str, note: str = "") -> tuple[str, list[
         output = output[:2500] + "\n...[middle cut]...\n" + output[-6000:]
     left = state["max_calls"] - n
     return (output or "(no output)") + f"\n\n[call {n} of {state['max_calls']}; {left} left]", res["images"]
+
+
+def call_tool(run_dir: Path, args) -> tuple[str, list[dict], bool]:
+    """One run_robot_code tool call with the model's arguments, as robot_mcp.py and adapters/openai_compat.py make it.
+    Returns (text, images, is_error); is_error means the harness itself failed, and text then says so."""
+    try:
+        text, images = run_robot_code(run_dir, args.get("code", ""), args.get("note", ""))
+        return text, images, False
+    except Exception as exc:
+        return f"harness error: {exc}", [], True

@@ -198,14 +198,16 @@ block.
 
 ## 10. Make the bare setup match its prompt
 
+**Done.** The plant refuses `robot.locomotion()` outside Harness 2, and bare gets the 180 s its prompt always said; no prompt changed.
+
 **Why it matters.** The bare prompt says there is no walking controller and that a program gets 180 s of robot time.
 The bare SDK has `robot.locomotion()`, which turns on the trained walking policy, and the plant accepts it from any
 setup. Every setup gets 300 s. The published bare runs never call `locomotion`, but nothing stops a future run from
 doing it and being reported as "nothing trained".
 
 **Where.** [`sdk/robot_sdk.py:137-147`](../test2-freestanding-mujoco/sdk/robot_sdk.py#L137-L147),
-[`plant/server.py:319-328`](../test2-freestanding-mujoco/plant/server.py#L319-L328),
-[`plant/exec_code.py:22`](../test2-freestanding-mujoco/plant/exec_code.py#L22),
+[`plant/server.py:321-330`](../test2-freestanding-mujoco/plant/server.py#L321-L330),
+[`plant/exec_code.py:59`](../test2-freestanding-mujoco/plant/exec_code.py#L59),
 [`prompts/bare.md:3-9`](../test2-freestanding-mujoco/prompts/bare.md#L3-L9).
 
 **Done when.**

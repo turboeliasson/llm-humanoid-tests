@@ -21,7 +21,7 @@ import threading
 from pathlib import Path
 
 import sys
-
+from setups import step_refusal   # plant/setups.py: what each setup's programs may do
 import mujoco
 import numpy as np
 
@@ -102,7 +102,7 @@ class Plant:
         self.img_dir.mkdir(parents=True, exist_ok=True)
         os.chmod(self.img_dir, 0o755)
         self.img_n = 0
-        self.budget = 1e9          # sim seconds the current program may still use
+        self.budget, self.walking_policy = 1e9, False   # robot seconds left, and loco allowed: the operator sets both per program
         self.stats = {"resets": 0, "falls": 0, "ticks": 0, "camera": 0, "first_fall_t": None, "max_cube_lift": -1.0}
         self.traj = []
         self.events = []
@@ -310,6 +310,8 @@ class Plant:
             if o == "obs":
                 return self.obs()
             if o == "step":
+                if refused := step_refusal(r, self.walking_policy):   # before anything is applied
+                    return {"error": refused}
                 if "q" in r:
                     for k, v in r["q"].items():
                         self.q_cmd[self.idx[k]] = float(v)
@@ -359,8 +361,8 @@ class Plant:
                 self.traj, self.events = [], []
                 self.reset(r["scenario"], count=False)
                 return {"ok": True, "scenario": self.scenario}
-            if o == "budget":
-                self.budget = float(r["seconds"])
+            if o == "budget":           # plant/exec_code.py, before every program: the rules of its setup (plant/setups.py)
+                self.budget, self.walking_policy = float(r["seconds"]), bool(r.get("walking_policy", False))
                 return {"ok": True}
             if o == "dump":
                 t = np.array([x[0] for x in self.traj], np.float32)
