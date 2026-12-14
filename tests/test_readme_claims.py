@@ -119,9 +119,10 @@ def test_table_cell_matches_run_logs(setup, model, column, text):
 
 
 @pytest.mark.xfail(strict=True, reason="README says 'One run per cell', but Harness 2 pick has two refereed runs "
-                   "(h2-pick-fable-1 and -2, both shown in the table) and Harness 2 carry has two runs: "
+                   "(h2-pick-fable-1 and -2, both shown in the table) and Harness 2 carry has two Fable runs: "
                    "runs/20261115-211818-h2-carry-fable-1/run.json has status stopped_by_operator, no referee, and is "
-                   "not mentioned in the README")
+                   "not mentioned in the README. (Harness 2 carry also has the seven December GPT-6.3 Astra sweep runs, "
+                   "which docs/astra-6.3-effort-sweep.md reports.)")
 def test_one_run_per_cell():
     claim(r"One run per cell\.")
     for setup, model, column, _ in results_table():
