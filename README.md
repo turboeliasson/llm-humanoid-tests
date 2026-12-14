@@ -2,7 +2,8 @@
 
 ![A simulated humanoid picks an orange cube off a table, walks to a bin and drops it in](docs/media/astra63-carry-medium.gif)
 
-*GPT-6.3 Astra at medium effort on the carry task in test 2. MuJoCo replay at 4x speed.*
+*GPT-6.3 Astra at medium effort on the carry task in test 2. MuJoCo replay at 4x speed. This run passes the
+original referee. It fails the stricter verdict described below, because a finger touched a wall of the bin for 0.48 s.*
 
 Two small simulation tests from November 2026 and a December rerun with GPT-6.3 Astra, with the prompts, the
 harness code and the full run logs.
@@ -75,20 +76,36 @@ balance controller. It tried a LIPM-style dynamic gait first, dropped it, and en
 steps. In the bare carry run it ended up passing the cube to its left hand and throwing it into the bin from
 where it stood. The referee only checks that the cube is in the bin and the robot is standing, so that passed.
 
+### A second, stricter verdict
+
+The referee above is simple on purpose, and the thrown cube shows what that lets through. The referee now also
+gives a stricter verdict next to the original one. It only asks for what the task text or the prompt asks for. In
+pick the right hand must be holding the cube during the 2 seconds. In walk the robot must stand still for the
+3 seconds. In carry the hand must let go of the cube over the bin. In Harness 2 the hand must never touch the
+furniture, because its prompt says so. The original verdict is unchanged, and the tables on this page show the
+original verdict unless they say otherwise.
+
+I re-scored the 13 published passes as far as their logs allow: 2 pass the stricter verdict, 5 fail it and 6 cannot
+be decided. The bare carry fails because the cube was thrown. The Harness 2 carry by Fable fails because the hand
+was on the furniture for 11.1 s. Three of the five Astra carries below fail for the same reason and two pass. The
+four pick passes and the two walk passes cannot be decided, because those runs did not record what the rules need.
+New runs record it. The two passes and the thrown cube rest on positions the programs printed, not on the
+simulator's ground truth. Rules, thresholds and the full table are in [docs/strict-referee.md](docs/strict-referee.md).
+
 ### GPT-6.3 Astra at seven effort levels (December)
 
 On 11 December I reran the Harness 2 carry task with GPT-6.3 Astra through Codex, once at each reasoning-effort
 level. Same prompt file for every run.
 
-| Effort | Outcome | Wall time | Thinking | Robot time | Programs |
-|---|---|---|---|---|---|
-| low | pass | 3.4 min | 0.9 min | 103 s | 14 |
-| medium | pass | 1.8 min | 0.5 min | 54 s | 6 |
-| high | pass | 3.6 min | 1.2 min | 108 s | 15 |
-| xhigh | pass | 4.9 min | 2.5 min | 94 s | 18 |
-| max | pass | 3.5 min | 1.7 min | 73 s | 10 |
-| ultra | did not complete | | | | |
-| persistent | did not complete | | | | |
+| Effort | Outcome | Stricter verdict | Wall time | Thinking | Robot time | Programs |
+|---|---|---|---|---|---|---|
+| low | pass | pass | 3.4 min | 0.9 min | 103 s | 14 |
+| medium | pass | fail, hand on furniture 0.48 s | 1.8 min | 0.5 min | 54 s | 6 |
+| high | pass | fail, hand on furniture 6.88 s | 3.6 min | 1.2 min | 108 s | 15 |
+| xhigh | pass | fail, hand on furniture 2.72 s | 4.9 min | 2.5 min | 94 s | 18 |
+| max | pass | pass | 3.5 min | 1.7 min | 73 s | 10 |
+| ultra | did not complete | | | | | |
+| persistent | did not complete | | | | | |
 
 Ultra and persistent were interrupted while the model was still working, so they have no result. They are not
 passes and not fails. One run per level, so the differences between levels may be noise. Thinking is the time
@@ -123,6 +140,14 @@ tested it on macOS on Apple silicon, and CI runs its stand and pick checks on Li
 In local mode the robot programs run as your own user,
 so read the warning there before letting a model drive it.
 
+Every new test 2 run records what it was made with: the commit, SHA-256 of the prompt, harness, plant and model
+files, the library versions and the noise seed (`--seed`, default 0 as in all published runs).
+`python3 tools/verify_run.py <run folder>` checks a run against your checkout. The published runs predate this and
+have no such record. A run repeats exactly on the same machine. Between my Mac and the Linux CI machines the
+verdicts, robot times, falls and lift holds matched, but the trajectories differ from the first tick, enough in
+the pick to change the fourth decimal of the pelvis end position, so do not expect bit-identical logs from
+another CPU.
+
 For the full setup you need a Linux GPU machine for the simulator (I used RunPod: an RTX 4090 for test 1, any CPU
 box works for the MuJoCo plant in test 2) and something that can call the models.
 
@@ -138,7 +163,9 @@ box works for the MuJoCo plant in test 2) and something that can call the models
 - Models: Claude runs through `claude -p` (Claude Code), Astra through Codex, Gemini through Vertex AI
   (set `GCP_PROJECT`). In test 2 Claude Code and Codex are adapters in
   `test2-freestanding-mujoco/controller/adapters/` (Gemini ran only in test 1), and
-  [docs/adding-a-model.md](docs/adding-a-model.md) explains how to add another. `jev.ask()` calls Jev, a fast
+  [docs/adding-a-model.md](docs/adding-a-model.md) explains how to add another. A third adapter is for models
+  you host yourself: anything that serves the OpenAI chat completions protocol with tool calls
+  (`--model openai-compat:<name>`). I have only tested it against a scripted fake server, not a real model. `jev.ask()` calls Jev, a fast
   typed-judgment model, through the TypeSafe API (set `TYPESAFE_API_KEY`). A model can do without it, but in
   test 1 the SDK also calls it by default on every move of 0.3 s or longer.
 
@@ -176,6 +203,8 @@ If you have ideas for making this a fairer test, or know what would break first 
   page from the logs.
 - [docs/architecture.md](docs/architecture.md): how the controller, the robot tool, the simulator and the referee
   fit together.
+- [docs/strict-referee.md](docs/strict-referee.md): the stricter verdict, its rules and the published runs
+  re-scored with it.
 - [docs/open-questions.md](docs/open-questions.md): what I think should be fixed or tested next.
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to add a run with another model, propose a task or report a flaw.
   [SECURITY.md](SECURITY.md) covers the risk of running model-written code.
