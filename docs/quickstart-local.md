@@ -8,6 +8,9 @@ before you change anything.
 Tested on macOS on Apple silicon (M5, 24 GB) with Python 3.12. Linux should work the same way, but nobody has
 tried it yet (see "Linux" below).
 
+From a fresh clone to the first verdict took about 3 minutes here: 2 min 17 s to install with pip (mostly
+downloads), 15 s to build the model and 27 s for the stand check.
+
 Read the last section before you let a model drive the local robot. Local mode is not a sandbox.
 
 ## What you need
@@ -38,7 +41,7 @@ Pillow and SciPy. Nothing from the repo is packaged; everything runs from the ch
 ```
 
 This compiles the robot and the scene from the files in `test2-freestanding-mujoco/vendor/` into
-`test2-freestanding-mujoco/model/scene.mjb` and `robot_only.mjb`. They are not in git. It took about 12 seconds
+`test2-freestanding-mujoco/model/scene.mjb` and `robot_only.mjb`. They are not in git. It took 12 to 15 seconds
 here. The first lines of the output should be:
 
 ```
@@ -52,7 +55,7 @@ physics may not match the published runs.
 
 ## 3. Run a scripted episode
 
-Stand check, with harness 1. It took about 50 seconds here:
+Stand check, with harness 1. It took 27 and 50 seconds in two runs here:
 
 ```
 .venv/bin/python test2-freestanding-mujoco/controller/run_scripted.py --cond harness --scenario stand \
@@ -65,7 +68,7 @@ It prints the plant's start line, the program's own output, the referee's JSON a
 referee: PASS (stand, harness) robot time 11.0 s, wall 49.8 s, falls 0, upright True, max lift hold 0.0 s
 ```
 
-Pick check, with harness 1. It took about 2.5 minutes here:
+Pick check, with harness 1. It took 106 and 156 seconds in two runs here:
 
 ```
 .venv/bin/python test2-freestanding-mujoco/controller/run_scripted.py --cond harness --scenario pick \
@@ -76,9 +79,9 @@ Pick check, with harness 1. It took about 2.5 minutes here:
 referee: PASS (pick, harness) robot time 31.16 s, wall 155.9 s, falls 0, upright True, max lift hold 4.64 s
 ```
 
-The wall time depends on your CPU. The plant ran about 4 to 5 times slower than real time on this laptop, so a
-program that moves the robot for 30 seconds takes over 2 minutes. Exit code 0 means the referee passed the episode,
-1 that it failed it, 2 that a program did not run at all.
+The wall time depends on your CPU and on what else it is doing: the plant ran 1.6 to 5 times slower than real
+time on this laptop. The verdict, the robot time and the end positions in `run.json` were identical in both runs.
+Exit code 0 means the referee passed the episode, 1 that it failed it, 2 that a program did not run at all.
 
 What a pass means here: the plant, the harness and the referee work together on your machine. It is not a solved
 task. The stand referee only checks that the robot never fell and is upright at the end; it does not check the
